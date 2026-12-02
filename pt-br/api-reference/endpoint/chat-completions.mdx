@@ -32,6 +32,14 @@ Com o SDK Python da OpenAI, passe `extra_body={"extra_body": {"google": {"thinki
 
 Use `google/gemini-4-neon` para selecionar o Neon. O Google documenta uma janela de 1,048,576 tokens compartilhada entre entrada e saída, um limite padrão de saída síncrona de 65,536 tokens e suporte a JSON Schema. Os níveis de raciocínio são `low`, `medium`, `high` (padrão) e `xhigh`. Veja a [documentação do modelo do Google](https://aistudio.google.com/docs/models/gemini-4-neon).
 
+## GLM 5.4
+
+Use `zai/glm-5.4` para selecionar o GLM 5.4. A Z.ai documenta uma janela de contexto de 1M de tokens, até 128K tokens de saída e suporte a raciocínio, chamada de funções, cache de contexto e saída estruturada. Veja a [documentação do modelo da Z.ai](https://docs.z.ai/guides/llm/glm-5.4).
+
+## Qwen4-Max
+
+Use `qwen/qwen4-max` para selecionar o Qwen4-Max. A Alibaba documenta uma janela de contexto de 1M de tokens com entrada de texto, imagem e vídeo. O raciocínio vem ativado por padrão, com o esforço padrão da Alibaba, `high`; envie `reasoning_effort` com `low` para respostas mais rápidas. O modo **Qwen4-Max Thinking** está disponível apenas no chat web. Veja a [documentação do modelo da Alibaba Cloud](https://www.alibabacloud.com/help/en/model-studio/qwen4-max).
+
 ## Pesquisa na web
 
 Este endpoint não oferece pesquisa na web. Para modelos Grok, uma solicitação com um campo `web_search_options` ou `search_parameters` diferente de null falha com HTTP 400:

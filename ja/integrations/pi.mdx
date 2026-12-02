@@ -107,6 +107,12 @@ Pi 1.3.0 は、下記の設定を使い、「対応モデル」のすべての�
           "reasoning": true
         },
         {
+          "id": "zai/glm-5.4",
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true
+        },
+        {
           "id": "zai/glm-5.3-flash",
           "contextWindow": 1000000,
           "maxTokens": 128000,
@@ -122,6 +128,12 @@ Pi 1.3.0 は、下記の設定を使い、「対応モデル」のすべての�
         {
           "id": "moonshot/kimi-k3",
           "contextWindow": 1048576,
+          "maxTokens": 131072,
+          "reasoning": true
+        },
+        {
+          "id": "qwen/qwen4-max",
+          "contextWindow": 1000000,
           "maxTokens": 131072,
           "reasoning": true
         },
@@ -148,7 +160,7 @@ Pi 1.3.0 は、下記の設定を使い、「対応モデル」のすべての�
 
 各設定の役割は次のとおりです。
 
-- プロバイダーの `api` は `openai-completions` のため、Gemini、Grok、GLM、Kimi は Chat Completions を使います。GPT モデルはこれを `openai-responses` で上書きし、Claude モデルは `anthropic-messages` と `/v1` なしの `baseUrl` で上書きします。
+- プロバイダーの `api` は `openai-completions` のため、Gemini、Grok、GLM、Kimi、Qwen は Chat Completions を使います。GPT モデルはこれを `openai-responses` で上書きし、Claude モデルは `anthropic-messages` と `/v1` なしの `baseUrl` で上書きします。
 - `$CAPRIOLE_AI_API_KEY` は環境変数からキーを読み取ります。
 - `authHeader: true` により、どのプロトコルでもキーが Bearer トークンとして送られます。
 - `forceAdaptiveThinking` により、Claude モデルは adaptive thinking を使います。Opus 5.5 は固定の思考予算を拒否します。
@@ -183,9 +195,11 @@ pi -p --model xai/grok-4.7 "Explain this repository."
 | Gemini 4 Argon | `google/gemini-4-argon` | Chat Completions |
 | Gemini 4 Neon | `google/gemini-4-neon` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | Chat Completions |
+| GLM 5.4 | `zai/glm-5.4` | Chat Completions |
 | GLM 5.3 Flash | `zai/glm-5.3-flash` | Chat Completions |
 | Kimi K3.1 Pro | `moonshot/kimi-k3.1-pro` | Chat Completions |
 | Kimi K3 | `moonshot/kimi-k3` | Chat Completions |
+| Qwen4-Max | `qwen/qwen4-max` | Chat Completions |
 
 `openai-latest`、`claude-latest`、`google-latest` は、常に各ファミリーの最新の旗艦モデルを指します。現在は GPT-6.2 Astra、Claude Fable 5.2、Gemini 4 Carbon です。
 

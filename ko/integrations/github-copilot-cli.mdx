@@ -80,7 +80,7 @@ Opus 5.5에는 `COPILOT_PROVIDER_WIRE_MODEL="claude-opus-5-5"`를 설정하세�
 - Copilot이 `/v1/messages`를 직접 추가하므로 Base URL에는 `/v1`이 없습니다.
 - `COPILOT_PROVIDER_MODEL_ID="claude-opus-4.6"`을 유지하세요. `claude-sonnet-4` 같은 이전 프로필을 쓰면 Copilot이 추론 예산을 보내고, Opus 5.5는 `requires adaptive thinking`으로 이를 거부합니다.
 
-### Gemini, Grok, GLM, Kimi 모델
+### Gemini, Grok, GLM, Kimi, Qwen 모델
 
 이 모델은 Chat Completions를 사용합니다.
 
@@ -94,7 +94,7 @@ export COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"
 export COPILOT_PROVIDER_WIRE_MODEL="moonshot/kimi-k3"
 ```
 
-다른 모델은 `COPILOT_PROVIDER_WIRE_MODEL`을 `google-latest`, `google/gemini-4-carbon`, `google/gemini-4-argon`, `google/gemini-4-neon`, `google/gemini-3.8-flash`, `xai/grok-4.7` 또는 `zai/glm-5.3-flash`로 바꾸세요.
+다른 모델은 `COPILOT_PROVIDER_WIRE_MODEL`을 `google-latest`, `google/gemini-4-carbon`, `google/gemini-4-argon`, `google/gemini-4-neon`, `google/gemini-3.8-flash`, `xai/grok-4.7`, `zai/glm-5.4`, `zai/glm-5.3-flash` 또는 `qwen/qwen4-max`로 바꾸세요.
 
 `COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"`를 유지하세요. `gpt-5.4` 같은 GPT 프로필을 쓰면 Copilot이 이 모델들이 거부하는 도구 유형을 보냅니다.
 
@@ -130,9 +130,11 @@ copilot -p "Explain this repository." --allow-all-tools
 | Gemini 4 Neon | `google/gemini-4-neon` | `claude-sonnet-4` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | `claude-sonnet-4` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | `claude-sonnet-4` | Chat Completions |
+| GLM 5.4 | `zai/glm-5.4` | `claude-sonnet-4` | Chat Completions |
 | GLM 5.3 Flash | `zai/glm-5.3-flash` | `claude-sonnet-4` | Chat Completions |
 | Kimi K3.1 Pro | `moonshot/kimi-k3.1-pro` | `claude-opus-4.6` | Chat Completions |
 | Kimi K3 | `moonshot/kimi-k3` | `claude-sonnet-4` | Chat Completions |
+| Qwen4-Max | `qwen/qwen4-max` | `claude-sonnet-4` | Chat Completions |
 
 `openai-latest`, `claude-latest`, `google-latest`는 항상 각 계열의 최신 플래그십 모델을 가리킵니다. 현재는 GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Carbon입니다.
 
@@ -144,13 +146,13 @@ copilot -p "Explain this repository." --allow-all-tools
 
 ### 요청이 엔드포인트 오류로 실패하는 이유는 무엇인가요?
 
-GPT, Gemini, Grok, GLM, Kimi 모델에서 `COPILOT_PROVIDER_BASE_URL`은 `https://api.caprioletech.com/v1`입니다. Claude 모델에서는 `/v1` 없는 `https://api.caprioletech.com`입니다.
+GPT, Gemini, Grok, GLM, Kimi, Qwen 모델에서 `COPILOT_PROVIDER_BASE_URL`은 `https://api.caprioletech.com/v1`입니다. Claude 모델에서는 `/v1` 없는 `https://api.caprioletech.com`입니다.
 
 ### Opus 5.5가 `requires adaptive thinking`으로 실패하는 이유는 무엇인가요?
 
 `COPILOT_PROVIDER_MODEL_ID="claude-opus-4.6"`을 설정하세요.
 
-### Gemini, Grok, GLM, Kimi 요청이 도구 오류로 실패하는 이유는 무엇인가요?
+### Gemini, Grok, GLM, Kimi, Qwen 요청이 도구 오류로 실패하는 이유는 무엇인가요?
 
 `COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"`(Kimi K3.1 Pro는 `"claude-opus-4.6"`)를 설정하세요. GPT 프로필은 OpenAI 모델만 받는 도구 유형을 보냅니다.
 

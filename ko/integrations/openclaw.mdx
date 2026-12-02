@@ -52,9 +52,11 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
         "capriole-ai-openai/openai/gpt-6.2-sol": {},
         "capriole-ai-anthropic/claude-latest": {},
         "capriole-ai-anthropic/claude-opus-5-5": {},
+        "capriole-ai-compatible/zai/glm-5.4": {},
         "capriole-ai-compatible/zai/glm-5.3-flash": {},
         "capriole-ai-compatible/moonshot/kimi-k3.1-pro": {},
         "capriole-ai-compatible/moonshot/kimi-k3": {},
+        "capriole-ai-compatible/qwen/qwen4-max": {},
         "capriole-ai-compatible/xai/grok-4.7": {},
         "capriole-ai-compatible/google-latest": {},
         "capriole-ai-compatible/google/gemini-4-carbon": {},
@@ -133,6 +135,15 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
         "api": "openai-completions",
         "models": [
           {
+            "id": "zai/glm-5.4",
+            "name": "GLM 5.4",
+            "reasoning": true,
+            "input": ["text"],
+            "contextWindow": 1000000,
+            "maxTokens": 128000,
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+          },
+          {
             "id": "zai/glm-5.3-flash",
             "name": "GLM 5.3 Flash",
             "reasoning": true,
@@ -156,6 +167,15 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
             "reasoning": true,
             "input": ["text"],
             "contextWindow": 1048576,
+            "maxTokens": 131072,
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+          },
+          {
+            "id": "qwen/qwen4-max",
+            "name": "Qwen4-Max",
+            "reasoning": true,
+            "input": ["text"],
+            "contextWindow": 1000000,
             "maxTokens": 131072,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
           },
@@ -222,7 +242,7 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
 
 각 설정의 역할은 다음과 같습니다.
 
-- `capriole-ai-openai`는 GPT 모델을 Responses API로 보냅니다. `capriole-ai-anthropic`은 Claude 모델을 Anthropic Messages로 보냅니다. `capriole-ai-compatible`은 Gemini, Grok, GLM, Kimi 모델을 Chat Completions로 보냅니다.
+- `capriole-ai-openai`는 GPT 모델을 Responses API로 보냅니다. `capriole-ai-anthropic`은 Claude 모델을 Anthropic Messages로 보냅니다. `capriole-ai-compatible`은 Gemini, Grok, GLM, Kimi, Qwen 모델을 Chat Completions로 보냅니다.
 - `${CAPRIOLE_AI_API_KEY}`는 환경 변수에서 키를 읽습니다.
 - `authorization-bearer`를 지정한 `request.auth`는 Anthropic 제공자가 키를 Bearer 토큰으로 보내게 합니다.
 - OpenClaw가 `/v1/messages`를 직접 추가하므로 Anthropic `baseUrl`에는 `/v1`이 없습니다.
@@ -272,9 +292,11 @@ openclaw agent --local --session-id capriole-test --message "Summarize the files
 | Gemini 4 Neon | `capriole-ai-compatible/google/gemini-4-neon` | Chat Completions |
 | Gemini 3.8 Flash | `capriole-ai-compatible/google/gemini-3.8-flash` | Chat Completions |
 | Grok 4.7 | `capriole-ai-compatible/xai/grok-4.7` | Chat Completions |
+| GLM 5.4 | `capriole-ai-compatible/zai/glm-5.4` | Chat Completions |
 | GLM 5.3 Flash | `capriole-ai-compatible/zai/glm-5.3-flash` | Chat Completions |
 | Kimi K3.1 Pro | `capriole-ai-compatible/moonshot/kimi-k3.1-pro` | Chat Completions |
 | Kimi K3 | `capriole-ai-compatible/moonshot/kimi-k3` | Chat Completions |
+| Qwen4-Max | `capriole-ai-compatible/qwen/qwen4-max` | Chat Completions |
 
 `openai-latest`, `claude-latest`, `google-latest`는 항상 각 계열의 최신 플래그십 모델을 가리킵니다. 현재는 GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Carbon입니다.
 

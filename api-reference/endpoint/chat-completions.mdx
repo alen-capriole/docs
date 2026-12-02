@@ -32,6 +32,14 @@ With the OpenAI Python SDK, pass `extra_body={"extra_body": {"google": {"thinkin
 
 Call `google/gemini-4-neon` to select Neon. Google documents a shared input and output window of 1,048,576 tokens, a default synchronous output limit of 65,536 tokens, and JSON Schema support. Its thinking levels are `low`, `medium`, `high` (default), and `xhigh`. [Google's model documentation](https://aistudio.google.com/docs/models/gemini-4-neon).
 
+## GLM 5.4
+
+Call `zai/glm-5.4` to select GLM 5.4. Z.ai documents a 1M-token context window, up to 128K output tokens, and support for thinking, function calling, context caching, and structured output. [Z.ai's model documentation](https://docs.z.ai/guides/llm/glm-5.4).
+
+## Qwen4-Max
+
+Call `qwen/qwen4-max` to select Qwen4-Max. Alibaba documents a 1M-token context window with text, image, and video input. Thinking is on by default at Alibaba's default `high` reasoning effort; send `reasoning_effort` `low` for faster replies. The **Qwen4-Max Thinking** preset is available only in web chat. [Alibaba Cloud's model documentation](https://www.alibabacloud.com/help/en/model-studio/qwen4-max).
+
 ## Web search
 
 This endpoint does not provide web search. For Grok models, a request with a non-null `web_search_options` or `search_parameters` field fails with HTTP 400:

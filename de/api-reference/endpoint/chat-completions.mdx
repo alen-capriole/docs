@@ -32,6 +32,14 @@ Bei Kimi K3.1 Pro sind `temperature` auf 1 und `top_p` auf 0.95 festgelegt. Lass
 
 Wählen Sie Neon mit `google/gemini-4-neon` aus. Google dokumentiert ein gemeinsames Kontextfenster für Eingabe und Ausgabe von 1,048,576 Tokens, ein standardmäßiges synchrones Ausgabelimit von 65,536 Tokens und die Unterstützung von JSON Schema. Die Denkstufen sind `low`, `medium`, `high` (Standard) und `xhigh`. [Googles Modelldokumentation](https://aistudio.google.com/docs/models/gemini-4-neon).
 
+## GLM 5.4
+
+Wählen Sie GLM 5.4 mit `zai/glm-5.4` aus. Z.ai dokumentiert ein Kontextfenster von 1M Tokens, bis zu 128K Ausgabe-Tokens sowie Unterstützung für Thinking, Function Calling, Kontext-Caching und strukturierte Ausgabe. [Modelldokumentation von Z.ai](https://docs.z.ai/guides/llm/glm-5.4).
+
+## Qwen4-Max
+
+Wählen Sie Qwen4-Max mit `qwen/qwen4-max` aus. Alibaba dokumentiert ein Kontextfenster von 1M Tokens mit Text-, Bild- und Videoeingabe. Thinking ist standardmäßig aktiv, mit Alibabas Standard-Effort-Stufe `high`; senden Sie `reasoning_effort` mit `low` für schnellere Antworten. Das Preset **Qwen4-Max Thinking** gibt es nur im Web-Chat. [Modelldokumentation von Alibaba Cloud](https://www.alibabacloud.com/help/en/model-studio/qwen4-max).
+
 ## Websuche
 
 Dieser Endpunkt bietet keine Websuche. Bei Grok-Modellen schlägt eine Anfrage mit einem Feld `web_search_options` oder `search_parameters`, das nicht null ist, mit HTTP 400 fehl:

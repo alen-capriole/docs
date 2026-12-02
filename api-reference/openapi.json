@@ -110,6 +110,9 @@
                           "id": "xai/grok-4.5"
                         },
                         {
+                          "id": "zai/glm-5.4"
+                        },
+                        {
                           "id": "zai/glm-5.3-flash"
                         },
                         {
@@ -120,6 +123,9 @@
                         },
                         {
                           "id": "moonshot/kimi-k3"
+                        },
+                        {
+                          "id": "qwen/qwen4-max"
                         }
                       ]
                     }
@@ -730,10 +736,12 @@
               "xai/grok-4.7",
               "xai/grok-4.6",
               "xai/grok-4.5",
+              "zai/glm-5.4",
               "zai/glm-5.3-flash",
               "zai/glm-5.2",
               "moonshot/kimi-k3.1-pro",
-              "moonshot/kimi-k3"
+              "moonshot/kimi-k3",
+              "qwen/qwen4-max"
             ]
           },
           "messages": {

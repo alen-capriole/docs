@@ -32,6 +32,14 @@ Kimi K3.1 Pro 固定 `temperature` 为 1、`top_p` 为 0.95。调用此模型时
 
 调用 `google/gemini-4-neon` 选择 Neon。Google 的模型文档列明输入与输出共享 1,048,576 token 的窗口，默认同步输出上限为 65,536 token，并支持 JSON Schema。思考等级包括 `low`、`medium`、`high`（默认）和 `xhigh`。详见 [Google 模型文档](https://aistudio.google.com/docs/models/gemini-4-neon)。
 
+## GLM 5.4
+
+调用 `zai/glm-5.4` 选择 GLM 5.4。Z.ai 的模型文档列明上下文窗口为 100 万 token，最多输出 128K token，并支持思考模式、函数调用、上下文缓存和结构化输出。详见 [Z.ai 模型文档](https://docs.z.ai/guides/llm/glm-5.4)。
+
+## Qwen4-Max
+
+调用 `qwen/qwen4-max` 选择 Qwen4-Max。阿里云的模型文档列明上下文窗口为 100 万 token，支持文本、图片和视频输入。思考默认开启，使用阿里云默认的 `high` 推理强度；如需更快的回复，请将 `reasoning_effort` 设为 `low`。**Qwen4-Max Thinking** 预设只在网页聊天中提供。详见 [阿里云模型文档](https://www.alibabacloud.com/help/en/model-studio/qwen4-max)。
+
 ## 网页搜索
 
 此端点不提供网页搜索。对于 Grok 模型，如果请求中的 `web_search_options` 或 `search_parameters` 字段不为 null，请求会以 HTTP 400 失败：

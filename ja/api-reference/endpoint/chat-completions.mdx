@@ -32,6 +32,14 @@ OpenAI Python SDK では `extra_body={"extra_body": {"google": {"thinking_config
 
 Neon を選ぶには `google/gemini-4-neon` を指定してください。Google のモデル仕様では、入力と出力で共有するコンテキストウィンドウは 1,048,576 トークン、同期出力の既定の上限は 65,536 トークンです。JSON Schema に対応し、思考レベルは `low`、`medium`、`high`（既定）、`xhigh` です。[Google のモデルドキュメント](https://aistudio.google.com/docs/models/gemini-4-neon)をご覧ください。
 
+## GLM 5.4
+
+GLM 5.4 を選ぶには `zai/glm-5.4` を指定してください。Z.ai のモデル仕様では、コンテキストウィンドウは 100 万トークン、最大出力は 128K トークンで、思考モード、関数呼び出し、コンテキスト キャッシュ、構造化出力に対応しています。[Z.ai のモデルドキュメント](https://docs.z.ai/guides/llm/glm-5.4)をご覧ください。
+
+## Qwen4-Max
+
+Qwen4-Max を選ぶには `qwen/qwen4-max` を指定してください。Alibaba のモデル仕様では、コンテキストウィンドウは 100 万トークンで、テキスト、画像、動画を入力できます。思考は既定でオンで、Alibaba の既定の推論レベル `high` を使います。より速く応答させるには `reasoning_effort` に `low` を指定してください。**Qwen4-Max Thinking** プリセットはウェブチャット専用です。[Alibaba Cloud のモデルドキュメント](https://www.alibabacloud.com/help/en/model-studio/qwen4-max)をご覧ください。
+
 ## ウェブ検索
 
 このエンドポイントはウェブ検索を提供しません。Grok モデルでは、`web_search_options` または `search_parameters` フィールドが null 以外のリクエストは HTTP 400 で失敗します。

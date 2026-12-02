@@ -85,6 +85,15 @@ CAPRIOLE_AI_API_KEY=YOUR_CAPRIOLE_AI_API_KEY
         "wireApi": "responses"
       },
       {
+        "id": "zai/glm-5.4",
+        "name": "zai/glm-5.4",
+        "baseUrl": "https://api.caprioletech.com/v1",
+        "envKey": "CAPRIOLE_AI_API_KEY",
+        "generationConfig": {
+          "contextWindowSize": 1000000
+        }
+      },
+      {
         "id": "zai/glm-5.3-flash",
         "name": "zai/glm-5.3-flash",
         "baseUrl": "https://api.caprioletech.com/v1",
@@ -109,6 +118,15 @@ CAPRIOLE_AI_API_KEY=YOUR_CAPRIOLE_AI_API_KEY
         "envKey": "CAPRIOLE_AI_API_KEY",
         "generationConfig": {
           "contextWindowSize": 1048576
+        }
+      },
+      {
+        "id": "qwen/qwen4-max",
+        "name": "qwen/qwen4-max",
+        "baseUrl": "https://api.caprioletech.com/v1",
+        "envKey": "CAPRIOLE_AI_API_KEY",
+        "generationConfig": {
+          "contextWindowSize": 1000000
         }
       },
       {
@@ -226,9 +244,11 @@ qwen "Explain this repository." -m claude-latest --auth-type anthropic
 | Gemini 4 Neon | `google/gemini-4-neon` | `openai` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | `openai` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | `openai` | Chat Completions |
+| GLM 5.4 | `zai/glm-5.4` | `openai` | Chat Completions |
 | GLM 5.3 Flash | `zai/glm-5.3-flash` | `openai` | Chat Completions |
 | Kimi K3.1 Pro | `moonshot/kimi-k3.1-pro` | `openai` | Chat Completions |
 | Kimi K3 | `moonshot/kimi-k3` | `openai` | Chat Completions |
+| Qwen4-Max | `qwen/qwen4-max` | `openai` | Chat Completions |
 
 `openai-latest`, `claude-latest`, `google-latest`는 항상 각 계열의 최신 플래그십 모델을 가리킵니다. 현재는 GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Carbon입니다.
 

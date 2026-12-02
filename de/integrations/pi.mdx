@@ -107,6 +107,12 @@ Erstellen oder aktualisieren Sie `~/.pi/agent/models.json`:
           "reasoning": true
         },
         {
+          "id": "zai/glm-5.4",
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true
+        },
+        {
           "id": "zai/glm-5.3-flash",
           "contextWindow": 1000000,
           "maxTokens": 128000,
@@ -122,6 +128,12 @@ Erstellen oder aktualisieren Sie `~/.pi/agent/models.json`:
         {
           "id": "moonshot/kimi-k3",
           "contextWindow": 1048576,
+          "maxTokens": 131072,
+          "reasoning": true
+        },
+        {
+          "id": "qwen/qwen4-max",
+          "contextWindow": 1000000,
           "maxTokens": 131072,
           "reasoning": true
         },
@@ -148,7 +160,7 @@ Legen Sie anschließend Capriole AI in `~/.pi/agent/settings.json` als Standard 
 
 Was die einzelnen Einstellungen bewirken:
 
-- Das `api` des Anbieters ist `openai-completions`, sodass Gemini, Grok, GLM und Kimi Chat Completions verwenden. GPT-Modelle überschreiben es mit `openai-responses`, Claude-Modelle mit `anthropic-messages` und einer `baseUrl` ohne `/v1`.
+- Das `api` des Anbieters ist `openai-completions`, sodass Gemini, Grok, GLM, Kimi und Qwen Chat Completions verwenden. GPT-Modelle überschreiben es mit `openai-responses`, Claude-Modelle mit `anthropic-messages` und einer `baseUrl` ohne `/v1`.
 - `$CAPRIOLE_AI_API_KEY` liest Ihren Schlüssel aus der Umgebung.
 - `authHeader: true` sendet den Schlüssel bei jedem Protokoll als Bearer-Token.
 - `forceAdaptiveThinking` sorgt dafür, dass Claude-Modelle adaptives Thinking verwenden. Opus 5.5 lehnt ein festes Thinking-Budget ab.
@@ -183,9 +195,11 @@ pi -p --model xai/grok-4.7 "Explain this repository."
 | Gemini 4 Argon | `google/gemini-4-argon` | Chat Completions |
 | Gemini 4 Neon | `google/gemini-4-neon` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | Chat Completions |
+| GLM 5.4 | `zai/glm-5.4` | Chat Completions |
 | GLM 5.3 Flash | `zai/glm-5.3-flash` | Chat Completions |
 | Kimi K3.1 Pro | `moonshot/kimi-k3.1-pro` | Chat Completions |
 | Kimi K3 | `moonshot/kimi-k3` | Chat Completions |
+| Qwen4-Max | `qwen/qwen4-max` | Chat Completions |
 
 `openai-latest`, `claude-latest` und `google-latest` zeigen immer auf unser neuestes Flaggschiff-Modell der jeweiligen Familie, derzeit GPT-6.2 Astra, Claude Fable 5.2 und Gemini 4 Carbon.
 

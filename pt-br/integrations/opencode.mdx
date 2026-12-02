@@ -151,6 +151,13 @@ Crie ou atualize `~/.config/opencode/opencode.json`:
             "output": 128000
           }
         },
+        "zai/glm-5.4": {
+          "name": "GLM 5.4",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
         "zai/glm-5.3-flash": {
           "name": "GLM 5.3 Flash",
           "limit": {
@@ -171,6 +178,13 @@ Crie ou atualize `~/.config/opencode/opencode.json`:
             "context": 1048576,
             "output": 131072
           }
+        },
+        "qwen/qwen4-max": {
+          "name": "Qwen4-Max",
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          }
         }
       }
     }
@@ -180,7 +194,7 @@ Crie ou atualize `~/.config/opencode/opencode.json`:
 
 O que cada configuração faz:
 
-- `package: "@opencode/ai/providers/openai-compatible"` é o pacote padrão do provedor, então Gemini, Grok, GLM e Kimi usam Chat Completions.
+- `package: "@opencode/ai/providers/openai-compatible"` é o pacote padrão do provedor, então Gemini, Grok, GLM, Kimi e Qwen usam Chat Completions.
 - Cada modelo GPT substitui `package` por `@opencode/ai/providers/openai-compatible/responses`, que usa a API Responses. Cada modelo Claude o substitui por `@opencode/ai/providers/anthropic-compatible`, que usa Anthropic Messages.
 - `env` indica a variável que guarda sua key. O cabeçalho `Authorization` envia a key como Bearer token em todos os pacotes.
 - `reasoningEffort` dá a cada modelo GPT um nível de raciocínio padrão. Sem ele, os modelos GPT respondem sem raciocinar.
@@ -296,6 +310,13 @@ O OpenCode 1 não lê o formato do OpenCode 2, mas o OpenCode 2 lê este, então
             "output": 128000
           }
         },
+        "zai/glm-5.4": {
+          "name": "GLM 5.4",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
         "zai/glm-5.3-flash": {
           "name": "GLM 5.3 Flash",
           "limit": {
@@ -316,6 +337,13 @@ O OpenCode 1 não lê o formato do OpenCode 2, mas o OpenCode 2 lê este, então
             "context": 1048576,
             "output": 131072
           }
+        },
+        "qwen/qwen4-max": {
+          "name": "Qwen4-Max",
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          }
         }
       }
     }
@@ -325,7 +353,7 @@ O OpenCode 1 não lê o formato do OpenCode 2, mas o OpenCode 2 lê este, então
 
 O que cada configuração faz:
 
-- `npm: "@ai-sdk/openai-compatible"` é o pacote padrão do provedor, então Gemini, Grok, GLM e Kimi usam Chat Completions.
+- `npm: "@ai-sdk/openai-compatible"` é o pacote padrão do provedor, então Gemini, Grok, GLM, Kimi e Qwen usam Chat Completions.
 - Cada modelo GPT substitui `provider.npm` por `@ai-sdk/openai`, que usa a API Responses. Cada modelo Claude o substitui por `@ai-sdk/anthropic`, que usa Anthropic Messages.
 - `baseURL` inclui `/v1` em todos os pacotes.
 - `{env:CAPRIOLE_AI_API_KEY}` lê sua key do ambiente. O cabeçalho `Authorization` a envia como Bearer token em todos os pacotes.
@@ -366,9 +394,11 @@ As referências de modelo usam o formato `capriole-ai/<model-id>`.
 | Gemini 4 Neon | `google/gemini-4-neon` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | Chat Completions |
+| GLM 5.4 | `zai/glm-5.4` | Chat Completions |
 | GLM 5.3 Flash | `zai/glm-5.3-flash` | Chat Completions |
 | Kimi K3.1 Pro | `moonshot/kimi-k3.1-pro` | Chat Completions |
 | Kimi K3 | `moonshot/kimi-k3` | Chat Completions |
+| Qwen4-Max | `qwen/qwen4-max` | Chat Completions |
 
 `openai-latest`, `claude-latest` e `google-latest` sempre apontam para o nosso modelo principal mais recente de cada família, atualmente GPT-6.2 Astra, Claude Fable 5.2 e Gemini 4 Carbon.
 

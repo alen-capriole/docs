@@ -80,7 +80,7 @@ export COPILOT_PROVIDER_WIRE_MODEL="claude-latest"
 - Base URL 不含 `/v1`，因为 Copilot 会自行添加 `/v1/messages`。
 - 保持 `COPILOT_PROVIDER_MODEL_ID="claude-opus-4.6"`。如果使用 `claude-sonnet-4` 等较旧的模型配置，Copilot 会发送思考预算，Opus 5.5 会以 `requires adaptive thinking` 拒绝请求。
 
-### Gemini、Grok、GLM 和 Kimi 模型
+### Gemini、Grok、GLM、Kimi 和 Qwen 模型
 
 这些模型使用 Chat Completions。
 
@@ -94,7 +94,7 @@ export COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"
 export COPILOT_PROVIDER_WIRE_MODEL="moonshot/kimi-k3"
 ```
 
-如需使用其他模型，请把 `COPILOT_PROVIDER_WIRE_MODEL` 改为 `google-latest`、`google/gemini-4-carbon`、`google/gemini-4-argon`、`google/gemini-4-neon`、`google/gemini-3.8-flash`、`xai/grok-4.7` 或 `zai/glm-5.3-flash`。
+如需使用其他模型，请把 `COPILOT_PROVIDER_WIRE_MODEL` 改为 `google-latest`、`google/gemini-4-carbon`、`google/gemini-4-argon`、`google/gemini-4-neon`、`google/gemini-3.8-flash`、`xai/grok-4.7`、`zai/glm-5.4`、`zai/glm-5.3-flash` 或 `qwen/qwen4-max`。
 
 保持 `COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"`。如果使用 `gpt-5.4` 等 GPT 模型配置，Copilot 会发送这些模型不接受的工具类型。
 
@@ -130,9 +130,11 @@ copilot -p "Explain this repository." --allow-all-tools
 | Gemini 4 Neon | `google/gemini-4-neon` | `claude-sonnet-4` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | `claude-sonnet-4` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | `claude-sonnet-4` | Chat Completions |
+| GLM 5.4 | `zai/glm-5.4` | `claude-sonnet-4` | Chat Completions |
 | GLM 5.3 Flash | `zai/glm-5.3-flash` | `claude-sonnet-4` | Chat Completions |
 | Kimi K3.1 Pro | `moonshot/kimi-k3.1-pro` | `claude-opus-4.6` | Chat Completions |
 | Kimi K3 | `moonshot/kimi-k3` | `claude-sonnet-4` | Chat Completions |
+| Qwen4-Max | `qwen/qwen4-max` | `claude-sonnet-4` | Chat Completions |
 
 `openai-latest`、`claude-latest` 和 `google-latest` 始终指向各自系列中我们最新的旗舰模型，目前分别是 GPT-6.2 Astra、Claude Fable 5.2 和 Gemini 4 Carbon。
 
@@ -144,13 +146,13 @@ copilot -p "Explain this repository." --allow-all-tools
 
 ### 为什么请求出现端点错误
 
-对于 GPT、Gemini、Grok、GLM 和 Kimi 模型，`COPILOT_PROVIDER_BASE_URL` 是 `https://api.caprioletech.com/v1`。对于 Claude 模型，它是不含 `/v1` 的 `https://api.caprioletech.com`。
+对于 GPT、Gemini、Grok、GLM、Kimi 和 Qwen 模型，`COPILOT_PROVIDER_BASE_URL` 是 `https://api.caprioletech.com/v1`。对于 Claude 模型，它是不含 `/v1` 的 `https://api.caprioletech.com`。
 
 ### 为什么 Opus 5.5 因 `requires adaptive thinking` 失败
 
 设置 `COPILOT_PROVIDER_MODEL_ID="claude-opus-4.6"`。
 
-### 为什么 Gemini、Grok、GLM 或 Kimi 请求出现工具错误
+### 为什么 Gemini、Grok、GLM、Kimi 或 Qwen 请求出现工具错误
 
 设置 `COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"`（Kimi K3.1 Pro 设为 `"claude-opus-4.6"`）。GPT 模型配置会发送只有 OpenAI 模型才接受的工具类型。
 

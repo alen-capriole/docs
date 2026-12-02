@@ -151,6 +151,13 @@ opencode --version
             "output": 128000
           }
         },
+        "zai/glm-5.4": {
+          "name": "GLM 5.4",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
         "zai/glm-5.3-flash": {
           "name": "GLM 5.3 Flash",
           "limit": {
@@ -171,6 +178,13 @@ opencode --version
             "context": 1048576,
             "output": 131072
           }
+        },
+        "qwen/qwen4-max": {
+          "name": "Qwen4-Max",
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          }
         }
       }
     }
@@ -180,7 +194,7 @@ opencode --version
 
 各项设置的作用如下。
 
-- `package: "@opencode/ai/providers/openai-compatible"` 是该提供商的默认包，因此 Gemini、Grok、GLM 和 Kimi 使用 Chat Completions。
+- `package: "@opencode/ai/providers/openai-compatible"` 是该提供商的默认包，因此 Gemini、Grok、GLM、Kimi 和 Qwen 使用 Chat Completions。
 - 每个 GPT 模型都用 `@opencode/ai/providers/openai-compatible/responses` 覆盖 `package`，从而使用 Responses API。每个 Claude 模型都用 `@opencode/ai/providers/anthropic-compatible` 覆盖它，从而使用 Anthropic Messages。
 - `env` 指定存放 API Key 的环境变量。`Authorization` 请求头让每个包都以 Bearer Token 形式发送 Key。
 - `reasoningEffort` 为每个 GPT 模型设定默认推理强度。没有它时，GPT 模型回答时不进行推理。
@@ -296,6 +310,13 @@ OpenCode 1 不读取 OpenCode 2 的写法，但 OpenCode 2 能读取下面的写
             "output": 128000
           }
         },
+        "zai/glm-5.4": {
+          "name": "GLM 5.4",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
         "zai/glm-5.3-flash": {
           "name": "GLM 5.3 Flash",
           "limit": {
@@ -316,6 +337,13 @@ OpenCode 1 不读取 OpenCode 2 的写法，但 OpenCode 2 能读取下面的写
             "context": 1048576,
             "output": 131072
           }
+        },
+        "qwen/qwen4-max": {
+          "name": "Qwen4-Max",
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          }
         }
       }
     }
@@ -325,7 +353,7 @@ OpenCode 1 不读取 OpenCode 2 的写法，但 OpenCode 2 能读取下面的写
 
 各项设置的作用如下。
 
-- `npm: "@ai-sdk/openai-compatible"` 是该提供商的默认包，因此 Gemini、Grok、GLM 和 Kimi 使用 Chat Completions。
+- `npm: "@ai-sdk/openai-compatible"` 是该提供商的默认包，因此 Gemini、Grok、GLM、Kimi 和 Qwen 使用 Chat Completions。
 - 每个 GPT 模型都用 `@ai-sdk/openai` 覆盖 `provider.npm`，从而使用 Responses API。每个 Claude 模型都用 `@ai-sdk/anthropic` 覆盖它，从而使用 Anthropic Messages。
 - 每个包的 `baseURL` 都包含 `/v1`。
 - `{env:CAPRIOLE_AI_API_KEY}` 从环境变量读取你的 API Key。`Authorization` 请求头让每个包都以 Bearer Token 形式发送 Key。
@@ -366,9 +394,11 @@ opencode run -m capriole-ai/claude-latest "Explain this repository."
 | Gemini 4 Neon | `google/gemini-4-neon` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | Chat Completions |
+| GLM 5.4 | `zai/glm-5.4` | Chat Completions |
 | GLM 5.3 Flash | `zai/glm-5.3-flash` | Chat Completions |
 | Kimi K3.1 Pro | `moonshot/kimi-k3.1-pro` | Chat Completions |
 | Kimi K3 | `moonshot/kimi-k3` | Chat Completions |
+| Qwen4-Max | `qwen/qwen4-max` | Chat Completions |
 
 `openai-latest`、`claude-latest` 和 `google-latest` 始终指向各自系列中我们最新的旗舰模型，目前分别是 GPT-6.2 Astra、Claude Fable 5.2 和 Gemini 4 Carbon。
 

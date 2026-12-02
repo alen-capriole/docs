@@ -32,6 +32,14 @@ OpenAI Python SDK에서는 `extra_body={"extra_body": {"google": {"thinking_conf
 
 Neon을 선택하려면 `google/gemini-4-neon`을 호출하세요. Google 문서에 따르면 입력과 출력은 1,048,576 토큰의 컨텍스트 창을 공유하고, 동기 출력의 기본 한도는 65,536 토큰이며, JSON Schema를 지원합니다. 추론 수준은 `low`, `medium`, `high`(기본값), `xhigh`입니다. [Google 모델 문서](https://aistudio.google.com/docs/models/gemini-4-neon)를 확인하세요.
 
+## GLM 5.4
+
+GLM 5.4를 선택하려면 `zai/glm-5.4`를 호출하세요. Z.ai 문서에 따르면 컨텍스트 창은 100만 토큰, 최대 출력은 128K 토큰이며, 추론 모드, 함수 호출, 컨텍스트 캐싱, 구조화된 출력을 지원합니다. [Z.ai 모델 문서](https://docs.z.ai/guides/llm/glm-5.4)를 확인하세요.
+
+## Qwen4-Max
+
+Qwen4-Max를 선택하려면 `qwen/qwen4-max`를 호출하세요. Alibaba 문서에 따르면 컨텍스트 창은 100만 토큰이며 텍스트, 이미지, 동영상 입력을 지원합니다. 추론은 기본으로 켜져 있으며 Alibaba 기본값인 `high` 추론 강도를 씁니다. 더 빠른 응답이 필요하면 `reasoning_effort`를 `low`로 보내세요. **Qwen4-Max Thinking** 프리셋은 웹 채팅에서만 제공됩니다. [Alibaba Cloud 모델 문서](https://www.alibabacloud.com/help/en/model-studio/qwen4-max)를 확인하세요.
+
 ## 웹 검색
 
 이 엔드포인트는 웹 검색을 제공하지 않습니다. Grok 모델에서 `web_search_options` 또는 `search_parameters` 필드가 null이 아닌 요청은 HTTP 400으로 실패합니다.

@@ -52,9 +52,11 @@ Adicione o bloco `models` e as configurações de modelo de `agents.defaults` ab
         "capriole-ai-openai/openai/gpt-6.2-sol": {},
         "capriole-ai-anthropic/claude-latest": {},
         "capriole-ai-anthropic/claude-opus-5-5": {},
+        "capriole-ai-compatible/zai/glm-5.4": {},
         "capriole-ai-compatible/zai/glm-5.3-flash": {},
         "capriole-ai-compatible/moonshot/kimi-k3.1-pro": {},
         "capriole-ai-compatible/moonshot/kimi-k3": {},
+        "capriole-ai-compatible/qwen/qwen4-max": {},
         "capriole-ai-compatible/xai/grok-4.7": {},
         "capriole-ai-compatible/google-latest": {},
         "capriole-ai-compatible/google/gemini-4-carbon": {},
@@ -133,6 +135,15 @@ Adicione o bloco `models` e as configurações de modelo de `agents.defaults` ab
         "api": "openai-completions",
         "models": [
           {
+            "id": "zai/glm-5.4",
+            "name": "GLM 5.4",
+            "reasoning": true,
+            "input": ["text"],
+            "contextWindow": 1000000,
+            "maxTokens": 128000,
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+          },
+          {
             "id": "zai/glm-5.3-flash",
             "name": "GLM 5.3 Flash",
             "reasoning": true,
@@ -156,6 +167,15 @@ Adicione o bloco `models` e as configurações de modelo de `agents.defaults` ab
             "reasoning": true,
             "input": ["text"],
             "contextWindow": 1048576,
+            "maxTokens": 131072,
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+          },
+          {
+            "id": "qwen/qwen4-max",
+            "name": "Qwen4-Max",
+            "reasoning": true,
+            "input": ["text"],
+            "contextWindow": 1000000,
             "maxTokens": 131072,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
           },
@@ -222,7 +242,7 @@ Adicione o bloco `models` e as configurações de modelo de `agents.defaults` ab
 
 O que cada configuração faz:
 
-- `capriole-ai-openai` envia os modelos GPT para a API Responses. `capriole-ai-anthropic` envia os modelos Claude para Anthropic Messages. `capriole-ai-compatible` envia os modelos Gemini, Grok, GLM e Kimi para Chat Completions.
+- `capriole-ai-openai` envia os modelos GPT para a API Responses. `capriole-ai-anthropic` envia os modelos Claude para Anthropic Messages. `capriole-ai-compatible` envia os modelos Gemini, Grok, GLM, Kimi e Qwen para Chat Completions.
 - `${CAPRIOLE_AI_API_KEY}` lê sua key do ambiente.
 - `request.auth` com `authorization-bearer` faz o provedor Anthropic enviar a key como Bearer token.
 - O `baseUrl` da Anthropic não tem `/v1`, porque o próprio OpenClaw adiciona `/v1/messages`.
@@ -272,9 +292,11 @@ As referências de modelo usam o formato `<provider-id>/<model-id>`.
 | Gemini 4 Neon | `capriole-ai-compatible/google/gemini-4-neon` | Chat Completions |
 | Gemini 3.8 Flash | `capriole-ai-compatible/google/gemini-3.8-flash` | Chat Completions |
 | Grok 4.7 | `capriole-ai-compatible/xai/grok-4.7` | Chat Completions |
+| GLM 5.4 | `capriole-ai-compatible/zai/glm-5.4` | Chat Completions |
 | GLM 5.3 Flash | `capriole-ai-compatible/zai/glm-5.3-flash` | Chat Completions |
 | Kimi K3.1 Pro | `capriole-ai-compatible/moonshot/kimi-k3.1-pro` | Chat Completions |
 | Kimi K3 | `capriole-ai-compatible/moonshot/kimi-k3` | Chat Completions |
+| Qwen4-Max | `capriole-ai-compatible/qwen/qwen4-max` | Chat Completions |
 
 `openai-latest`, `claude-latest` e `google-latest` sempre apontam para o nosso modelo principal mais recente de cada família, atualmente GPT-6.2 Astra, Claude Fable 5.2 e Gemini 4 Carbon.
 

@@ -49,10 +49,12 @@ Estes modelos também estão disponíveis no chat web e na API.
 | Gemini 4 Neon (Google) | Engenharia de software complexa, análise e raciocínio científico | 1M de tokens | USD 3 / USD 15 | `google/gemini-4-neon` |
 | Gemini 3.8 Flash (Google) | O modelo Flash mais inteligente do Google, para engenharia de software de longo horizonte, agentes autônomos e fluxos de trabalho empresariais complexos | Não informada | USD 0.75 / USD 3.75 até 31 de dezembro de 2026; depois, USD 1.50 / USD 7.50 | `google/gemini-3.8-flash` |
 | Grok 4.7 (xAI) | Programação, tarefas agênticas e trabalho do conhecimento | 500K tokens | USD 2 / USD 6 para prompts com menos de 200K tokens | `xai/grok-4.7` |
+| GLM 5.4 (Z.ai) | O modelo principal mais recente da Z.ai e o primeiro com arquitetura Loop Transformer, com capacidade de programação que vai além do software, como criar jogos completos e design 3D | 1M de tokens | Não informado | `zai/glm-5.4` |
 | GLM 5.3 Flash (Z.ai) | Mais capacidade que o GLM 5.2 a um custo muito baixo, incluindo tarefas de escritório, pesquisa financeira e processamento de documentos | 1M de tokens | USD 0.15 / USD 0.50 | `zai/glm-5.3-flash` |
 | Kimi K3.1 Pro (Moonshot AI) | O modelo Kimi mais capaz da Moonshot, com ganhos em programação, criação 3D e pesquisa financeira | 1M de tokens | USD 2 / USD 10 | `moonshot/kimi-k3.1-pro` |
+| Qwen4-Max (Alibaba) | O modelo principal multimodal de nova geração da Alibaba, para programação, trabalho de escritório, design de frontend e tarefas agênticas complexas | 1M de tokens | USD 1.50 / USD 4.50 | `qwen/qwen4-max` |
 
-No seletor de modelos do chat web, GPT-6.2 Sol, GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol, GPT-6 Luna, Claude Fable 5.1 e versões anteriores, como Claude Fable 5, ficam em **Mais modelos**. As versões anteriores continuam disponíveis para chats existentes e configurações de API.
+No seletor de modelos do chat web, GPT-6.2 Sol, GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol, GPT-6 Luna, Claude Fable 5.1, GLM 5.2 e versões anteriores, como Claude Fable 5, ficam em **Mais modelos**. As versões anteriores continuam disponíveis para chats existentes e configurações de API.
 
 Gemini 4 Carbon Thinking, Gemini 4 Argon Thinking e Gemini 4 Neon Thinking estão no grupo principal do Google no chat na web.
 
@@ -71,7 +73,8 @@ O Thinking usa mais tokens. No Premium e no Team, o chat web continua ilimitado 
 | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5 | O raciocínio fica sempre ligado. **Thinking** usa esforço médio e **Fast**, esforço baixo. |
 | Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon | Use a predefinição Thinking com o Gemini 4 Carbon / Gemini 4 Argon / Gemini 4 Neon. Selecione **Fast** para mudar para o Gemini 3.8 Flash. |
 | Kimi K3.1 Pro | O modelo sempre raciocina. **Thinking** usa esforço alto e **Fast**, esforço baixo. |
-| GLM | **Fast** é o GLM 5.3 Flash. **Thinking** usa o GLM 5.2, a versão anterior (`zai/glm-5.2` na API). |
+| Qwen4-Max | **Thinking** usa esforço alto e **Fast**, esforço baixo. |
+| GLM 5.4 | Use o modo Thinking com o GLM 5.4. Selecione **Fast** para mudar para o GLM 5.3 Flash. |
 | Grok 4.7 | Um único modo |
 
 Escolha uma predefinição Thinking no chat na web. Na API, chame o ID do modelo e defina a opção de raciocínio na sua solicitação quando precisar de mais raciocínio.
@@ -161,8 +164,9 @@ A Anthropic recomenda começar a maior parte do trabalho no Claude Opus 5.5 e pa
 - [Anthropic: Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview) e [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview)
 - [Google: Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon), [Gemini 4 Argon](https://aistudio.google.com/docs/models/gemini-4-argon) e [preços da API Gemini](https://ai.google.dev/gemini-api/docs/pricing)
 - [xAI: Grok 4.7](https://docs.x.ai/developers/models/grok-4.7)
-- [Z.ai: GLM 5.3 Flash](https://docs.z.ai/guides/llm/glm-5.3-flash) e [preços da Z.ai](https://docs.z.ai/guides/overview/pricing)
+- [Z.ai: GLM 5.4](https://docs.z.ai/guides/llm/glm-5.4), [GLM 5.3 Flash](https://docs.z.ai/guides/llm/glm-5.3-flash) e [preços da Z.ai](https://docs.z.ai/guides/overview/pricing)
 - [Moonshot AI: Kimi K3.1 Pro](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart) e [preços do Kimi](https://platform.kimi.ai/docs/pricing/chat)
+- [Alibaba Cloud: Qwen4-Max](https://www.alibabacloud.com/help/en/model-studio/qwen4-max)
 
 ## Comece a usar a Capriole AI
 

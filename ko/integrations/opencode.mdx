@@ -151,6 +151,13 @@ OpenCode 2.2.5 버전은 OpenCode 2 구성으로 지원 모델 섹션의 모든 
             "output": 128000
           }
         },
+        "zai/glm-5.4": {
+          "name": "GLM 5.4",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
         "zai/glm-5.3-flash": {
           "name": "GLM 5.3 Flash",
           "limit": {
@@ -171,6 +178,13 @@ OpenCode 2.2.5 버전은 OpenCode 2 구성으로 지원 모델 섹션의 모든 
             "context": 1048576,
             "output": 131072
           }
+        },
+        "qwen/qwen4-max": {
+          "name": "Qwen4-Max",
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          }
         }
       }
     }
@@ -180,7 +194,7 @@ OpenCode 2.2.5 버전은 OpenCode 2 구성으로 지원 모델 섹션의 모든 
 
 각 설정의 역할은 다음과 같습니다.
 
-- `package: "@opencode/ai/providers/openai-compatible"`은 제공자의 기본 패키지이므로 Gemini, Grok, GLM, Kimi는 Chat Completions를 사용합니다.
+- `package: "@opencode/ai/providers/openai-compatible"`은 제공자의 기본 패키지이므로 Gemini, Grok, GLM, Kimi, Qwen은 Chat Completions를 사용합니다.
 - 각 GPT 모델은 `package`를 Responses API를 사용하는 `@opencode/ai/providers/openai-compatible/responses`로 재정의합니다. 각 Claude 모델은 Anthropic Messages를 사용하는 `@opencode/ai/providers/anthropic-compatible`로 재정의합니다.
 - `env`는 키를 담은 환경 변수를 지정합니다. `Authorization` 헤더는 모든 패키지에서 키를 Bearer 토큰으로 보냅니다.
 - `reasoningEffort`는 각 GPT 모델의 기본 추론 강도를 정합니다. 이 설정이 없으면 GPT 모델은 추론 없이 답합니다.
@@ -296,6 +310,13 @@ OpenCode 1은 OpenCode 2 형식을 읽지 않지만, OpenCode 2는 이 형식도
             "output": 128000
           }
         },
+        "zai/glm-5.4": {
+          "name": "GLM 5.4",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
         "zai/glm-5.3-flash": {
           "name": "GLM 5.3 Flash",
           "limit": {
@@ -316,6 +337,13 @@ OpenCode 1은 OpenCode 2 형식을 읽지 않지만, OpenCode 2는 이 형식도
             "context": 1048576,
             "output": 131072
           }
+        },
+        "qwen/qwen4-max": {
+          "name": "Qwen4-Max",
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          }
         }
       }
     }
@@ -325,7 +353,7 @@ OpenCode 1은 OpenCode 2 형식을 읽지 않지만, OpenCode 2는 이 형식도
 
 각 설정의 역할은 다음과 같습니다.
 
-- `npm: "@ai-sdk/openai-compatible"`은 제공자의 기본 패키지이므로 Gemini, Grok, GLM, Kimi는 Chat Completions를 사용합니다.
+- `npm: "@ai-sdk/openai-compatible"`은 제공자의 기본 패키지이므로 Gemini, Grok, GLM, Kimi, Qwen은 Chat Completions를 사용합니다.
 - 각 GPT 모델은 `provider.npm`을 Responses API를 사용하는 `@ai-sdk/openai`로 재정의합니다. 각 Claude 모델은 Anthropic Messages를 사용하는 `@ai-sdk/anthropic`으로 재정의합니다.
 - `baseURL`에는 모든 패키지에서 `/v1`이 포함됩니다.
 - `{env:CAPRIOLE_AI_API_KEY}`는 환경 변수에서 키를 읽습니다. `Authorization` 헤더는 모든 패키지에서 키를 Bearer 토큰으로 보냅니다.
@@ -366,9 +394,11 @@ opencode run -m capriole-ai/claude-latest "Explain this repository."
 | Gemini 4 Neon | `google/gemini-4-neon` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | Chat Completions |
+| GLM 5.4 | `zai/glm-5.4` | Chat Completions |
 | GLM 5.3 Flash | `zai/glm-5.3-flash` | Chat Completions |
 | Kimi K3.1 Pro | `moonshot/kimi-k3.1-pro` | Chat Completions |
 | Kimi K3 | `moonshot/kimi-k3` | Chat Completions |
+| Qwen4-Max | `qwen/qwen4-max` | Chat Completions |
 
 `openai-latest`, `claude-latest`, `google-latest`는 항상 각 계열의 최신 플래그십 모델을 가리킵니다. 현재는 GPT-6.2 Astra, Claude Fable 5.2, Gemini 4 Carbon입니다.
 

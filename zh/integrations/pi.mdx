@@ -107,6 +107,12 @@ npm install -g --ignore-scripts @earendil-works/pi-coding-agent
           "reasoning": true
         },
         {
+          "id": "zai/glm-5.4",
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true
+        },
+        {
           "id": "zai/glm-5.3-flash",
           "contextWindow": 1000000,
           "maxTokens": 128000,
@@ -122,6 +128,12 @@ npm install -g --ignore-scripts @earendil-works/pi-coding-agent
         {
           "id": "moonshot/kimi-k3",
           "contextWindow": 1048576,
+          "maxTokens": 131072,
+          "reasoning": true
+        },
+        {
+          "id": "qwen/qwen4-max",
+          "contextWindow": 1000000,
           "maxTokens": 131072,
           "reasoning": true
         },
@@ -148,7 +160,7 @@ npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 
 各项设置的作用如下。
 
-- 提供商的 `api` 是 `openai-completions`，因此 Gemini、Grok、GLM 和 Kimi 使用 Chat Completions。GPT 模型用 `openai-responses` 覆盖它，Claude 模型则用 `anthropic-messages` 和不含 `/v1` 的 `baseUrl` 覆盖它。
+- 提供商的 `api` 是 `openai-completions`，因此 Gemini、Grok、GLM、Kimi 和 Qwen 使用 Chat Completions。GPT 模型用 `openai-responses` 覆盖它，Claude 模型则用 `anthropic-messages` 和不含 `/v1` 的 `baseUrl` 覆盖它。
 - `$CAPRIOLE_AI_API_KEY` 从环境变量读取你的 API Key。
 - `authHeader: true` 让每种协议都以 Bearer Token 形式发送 Key。
 - `forceAdaptiveThinking` 让 Claude 模型使用自适应思考。Opus 5.5 会拒绝固定的思考预算。
@@ -183,9 +195,11 @@ pi -p --model xai/grok-4.7 "Explain this repository."
 | Gemini 4 Argon | `google/gemini-4-argon` | Chat Completions |
 | Gemini 4 Neon | `google/gemini-4-neon` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | Chat Completions |
+| GLM 5.4 | `zai/glm-5.4` | Chat Completions |
 | GLM 5.3 Flash | `zai/glm-5.3-flash` | Chat Completions |
 | Kimi K3.1 Pro | `moonshot/kimi-k3.1-pro` | Chat Completions |
 | Kimi K3 | `moonshot/kimi-k3` | Chat Completions |
+| Qwen4-Max | `qwen/qwen4-max` | Chat Completions |
 
 `openai-latest`、`claude-latest` 和 `google-latest` 始终指向各自系列中我们最新的旗舰模型，目前分别是 GPT-6.2 Astra、Claude Fable 5.2 和 Gemini 4 Carbon。
 

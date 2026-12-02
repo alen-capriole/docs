@@ -80,7 +80,7 @@ For Opus 5.5, set `COPILOT_PROVIDER_WIRE_MODEL="claude-opus-5-5"`.
 - The base URL has no `/v1`, because Copilot adds `/v1/messages` itself.
 - Keep `COPILOT_PROVIDER_MODEL_ID="claude-opus-4.6"`. With an older profile such as `claude-sonnet-4`, Copilot sends a thinking budget, and Opus 5.5 rejects it with `requires adaptive thinking`.
 
-### Gemini, Grok, GLM, and Kimi models
+### Gemini, Grok, GLM, Kimi, and Qwen models
 
 These models use Chat Completions:
 
@@ -94,7 +94,7 @@ export COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"
 export COPILOT_PROVIDER_WIRE_MODEL="moonshot/kimi-k3"
 ```
 
-Change `COPILOT_PROVIDER_WIRE_MODEL` to `google-latest`, `google/gemini-4-carbon`, `google/gemini-4-argon`, `google/gemini-4-neon`, `google/gemini-3.8-flash`, `xai/grok-4.7`, or `zai/glm-5.3-flash` for the other models.
+Change `COPILOT_PROVIDER_WIRE_MODEL` to `google-latest`, `google/gemini-4-carbon`, `google/gemini-4-argon`, `google/gemini-4-neon`, `google/gemini-3.8-flash`, `xai/grok-4.7`, `zai/glm-5.4`, `zai/glm-5.3-flash`, or `qwen/qwen4-max` for the other models.
 
 Keep `COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"`. With a GPT profile such as `gpt-5.4`, Copilot sends tool types that these models reject.
 
@@ -130,9 +130,11 @@ copilot -p "Explain this repository." --allow-all-tools
 | Gemini 4 Neon | `google/gemini-4-neon` | `claude-sonnet-4` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | `claude-sonnet-4` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | `claude-sonnet-4` | Chat Completions |
+| GLM 5.4 | `zai/glm-5.4` | `claude-sonnet-4` | Chat Completions |
 | GLM 5.3 Flash | `zai/glm-5.3-flash` | `claude-sonnet-4` | Chat Completions |
 | Kimi K3.1 Pro | `moonshot/kimi-k3.1-pro` | `claude-opus-4.6` | Chat Completions |
 | Kimi K3 | `moonshot/kimi-k3` | `claude-sonnet-4` | Chat Completions |
+| Qwen4-Max | `qwen/qwen4-max` | `claude-sonnet-4` | Chat Completions |
 
 `openai-latest`, `claude-latest`, and `google-latest` always point to our latest flagship in each family, currently GPT-6.2 Astra, Claude Fable 5.2, and Gemini 4 Carbon.
 
@@ -144,13 +146,13 @@ Confirm that `CAPRIOLE_AI_API_KEY` is exported in the same shell. For Claude mod
 
 ### Why do requests fail with endpoint errors?
 
-For GPT, Gemini, Grok, GLM, and Kimi models, `COPILOT_PROVIDER_BASE_URL` is `https://api.caprioletech.com/v1`. For Claude models, it is `https://api.caprioletech.com` without `/v1`.
+For GPT, Gemini, Grok, GLM, Kimi, and Qwen models, `COPILOT_PROVIDER_BASE_URL` is `https://api.caprioletech.com/v1`. For Claude models, it is `https://api.caprioletech.com` without `/v1`.
 
 ### Why does Opus 5.5 fail with `requires adaptive thinking`?
 
 Set `COPILOT_PROVIDER_MODEL_ID="claude-opus-4.6"`.
 
-### Why do Gemini, Grok, GLM, or Kimi requests fail with a tools error?
+### Why do Gemini, Grok, GLM, Kimi, or Qwen requests fail with a tools error?
 
 Set `COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"`, or `"claude-opus-4.6"` for Kimi K3.1 Pro. A GPT profile sends tool types that only OpenAI models accept.
 

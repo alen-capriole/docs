@@ -151,6 +151,13 @@ Erstellen oder aktualisieren Sie `~/.config/opencode/opencode.json`:
             "output": 128000
           }
         },
+        "zai/glm-5.4": {
+          "name": "GLM 5.4",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
         "zai/glm-5.3-flash": {
           "name": "GLM 5.3 Flash",
           "limit": {
@@ -171,6 +178,13 @@ Erstellen oder aktualisieren Sie `~/.config/opencode/opencode.json`:
             "context": 1048576,
             "output": 131072
           }
+        },
+        "qwen/qwen4-max": {
+          "name": "Qwen4-Max",
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          }
         }
       }
     }
@@ -180,7 +194,7 @@ Erstellen oder aktualisieren Sie `~/.config/opencode/opencode.json`:
 
 Was die einzelnen Einstellungen bewirken:
 
-- `package: "@opencode/ai/providers/openai-compatible"` ist das Standardpaket für den Anbieter, sodass Gemini, Grok, GLM und Kimi Chat Completions verwenden.
+- `package: "@opencode/ai/providers/openai-compatible"` ist das Standardpaket für den Anbieter, sodass Gemini, Grok, GLM, Kimi und Qwen Chat Completions verwenden.
 - Jedes GPT-Modell überschreibt `package` mit `@opencode/ai/providers/openai-compatible/responses`, das die Responses API verwendet. Jedes Claude-Modell überschreibt es mit `@opencode/ai/providers/anthropic-compatible`, das Anthropic Messages verwendet.
 - `env` nennt die Variable, die Ihren Schlüssel enthält. Der `Authorization`-Header sendet den Schlüssel für jedes Paket als Bearer-Token.
 - `reasoningEffort` gibt jedem GPT-Modell eine Standardstufe für das Reasoning. Ohne diese Einstellung antworten GPT-Modelle ohne Reasoning.
@@ -296,6 +310,13 @@ OpenCode 1 liest die OpenCode-2-Form nicht, OpenCode 2 liest aber diese Form, so
             "output": 128000
           }
         },
+        "zai/glm-5.4": {
+          "name": "GLM 5.4",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
         "zai/glm-5.3-flash": {
           "name": "GLM 5.3 Flash",
           "limit": {
@@ -316,6 +337,13 @@ OpenCode 1 liest die OpenCode-2-Form nicht, OpenCode 2 liest aber diese Form, so
             "context": 1048576,
             "output": 131072
           }
+        },
+        "qwen/qwen4-max": {
+          "name": "Qwen4-Max",
+          "limit": {
+            "context": 1000000,
+            "output": 131072
+          }
         }
       }
     }
@@ -325,7 +353,7 @@ OpenCode 1 liest die OpenCode-2-Form nicht, OpenCode 2 liest aber diese Form, so
 
 Was die einzelnen Einstellungen bewirken:
 
-- `npm: "@ai-sdk/openai-compatible"` ist das Standardpaket für den Anbieter, sodass Gemini, Grok, GLM und Kimi Chat Completions verwenden.
+- `npm: "@ai-sdk/openai-compatible"` ist das Standardpaket für den Anbieter, sodass Gemini, Grok, GLM, Kimi und Qwen Chat Completions verwenden.
 - Jedes GPT-Modell überschreibt `provider.npm` mit `@ai-sdk/openai`, das die Responses API verwendet. Jedes Claude-Modell überschreibt es mit `@ai-sdk/anthropic`, das Anthropic Messages verwendet.
 - `baseURL` enthält für jedes Paket `/v1`.
 - `{env:CAPRIOLE_AI_API_KEY}` liest Ihren Schlüssel aus der Umgebung. Der `Authorization`-Header sendet ihn für jedes Paket als Bearer-Token.
@@ -366,9 +394,11 @@ Modellreferenzen haben die Form `capriole-ai/<model-id>`.
 | Gemini 4 Neon | `google/gemini-4-neon` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | Chat Completions |
+| GLM 5.4 | `zai/glm-5.4` | Chat Completions |
 | GLM 5.3 Flash | `zai/glm-5.3-flash` | Chat Completions |
 | Kimi K3.1 Pro | `moonshot/kimi-k3.1-pro` | Chat Completions |
 | Kimi K3 | `moonshot/kimi-k3` | Chat Completions |
+| Qwen4-Max | `qwen/qwen4-max` | Chat Completions |
 
 `openai-latest`, `claude-latest` und `google-latest` zeigen immer auf unser neuestes Flaggschiff-Modell der jeweiligen Familie, derzeit GPT-6.2 Astra, Claude Fable 5.2 und Gemini 4 Carbon.
 
