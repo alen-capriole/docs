@@ -15,6 +15,7 @@ A Capriole AI também inclui uma API que custa até 92% menos que os preços ofi
 | Preço dos principais modelos GPT e Claude | USD 9 por mês (Premium) | USD 20 por mês (Standard); a tabela de planos dele lista os modelos premium, como os níveis mais altos de GPT e Claude, a partir do Pro, de USD 40 | Sem preço público fixo | O Pro custa USD 18 por mês; modelos de texto de fronteira usam créditos | Pagamento por uso aos preços de lista dos provedores, mais uma taxa de 5.5% (mínimo de USD 0.80) na compra de créditos Standard com cartão |
 | Como o chat com modelos principais é medido | [Ilimitado](/pt-br/guides/plans-and-limits#o-que-significa-ilimitado) em todos os modelos suportados, sem medidor de tokens | Uso no valor do plano a cada mês, com recargas | Uma cota Base que se recarrega a cada 4 horas e uma cota Burst overage que se recarrega na data de renovação mensal | 100 créditos por mês no Pro, que valem USD 1 | Cada solicitação é descontada dos seus créditos |
 | Modelos principais atuais listados | GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon | GPT-6.2 Astra, GPT-6 Astra, Claude Opus 5.5, Gemini 4 Carbon; nenhum modelo Claude Fable na página de modelos dele | Não constam nas páginas conferidas | GPT, Claude e Gemini pelo proxy da Venice | Dependem dos provedores do catálogo dele |
+| Comparação de modelos lado a lado | Uma mensagem para dois ou três modelos; depois, continue com a resposta que você preferir | Não consta na página de recursos dele | Não documentada; o quadro de feedback dele marca o pedido como fechado | Não consta na página de recursos dela; foi solicitada no quadro de feedback dela | Sim, no Chatroom dele |
 | Entrada gratuita | 5 mensagens por dia sem conta; 500,000 tokens por mês com uma conta gratuita | Sem plano gratuito; garantia de reembolso de 30 dias | Não documentada no FAQ dele | Plano gratuito com modelos básicos e 10 prompts de texto por dia | Modelos gratuitos com limites de taxa |
 | API para desenvolvedores | OpenAI Chat Completions, OpenAI Responses e Anthropic Messages; 5M de tokens por mês incluídos | Não documentada | Não documentada | Paga por uso, nas tarifas de modelo publicadas | Paga por uso, compatível com OpenAI |
 | Agentes de programação | Guias de configuração para 10 agentes, incluindo Claude Code e Codex | Não documentados | Não documentados | Guias para vários agentes, incluindo Codex CLI, Cline, Kilo Code, OpenCode e Claude Code, que precisa de um roteador complementar | Funciona com clientes que aceitam um provedor personalizado |
@@ -24,6 +25,8 @@ Os modelos principais são os mais caros nas APIs dos próprios provedores, como
 ## Trocar de modelo na mesma conversa
 
 Trocar de modelo no meio de uma tarefa é o principal motivo para usar uma única plataforma em vez de vários apps. Na Capriole AI, você escolhe outro modelo no menu e a próxima resposta vem dele, na mesma conversa, com os arquivos salvos mantidos quando o novo modelo e o modo de armazenamento oferecem suporte a eles. Suas instruções personalizadas e sua memória salva pertencem à sua conta, então valem para qualquer modelo que responda. [Trocar modelos no meio do chat](/pt-br/articles/switch-models-mid-chat) explica o que é mantido e o que a Capriole AI adapta entre os formatos de cada provedor.
+
+Para ver como os modelos se diferenciam na mesma pergunta, envie uma mensagem para dois ou três deles e leia as respostas lado a lado; depois, continue a conversa com a que você preferir. [Compare modelos lado a lado](/pt-br/guides/choose-a-model#compare-modelos-lado-a-lado) mostra como.
 
 A página de preços do Magai também lista a troca de modelo no meio do chat sem perder o fio da conversa. O quadro oficial de feedback do T3 Chat marca como concluídos a ramificação de conversas e um seletor de modelos pelo teclado; a [comparação dele com a Capriole AI](/pt-br/articles/capriole-ai-vs-t3-chat) cobre o resto do espaço de trabalho.
 
@@ -56,7 +59,7 @@ Veja no [guia de segurança de gateways de LLM](/pt-br/articles/llm-gateway-secu
     Para chat ilimitado com GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5 e Gemini 4 Carbon por um preço fixo, a Capriole AI custa USD 9 por mês e inclui uma API. Magai, T3 Chat, Venice e OpenRouter controlam o uso dos modelos principais com orçamentos de uso, cotas de uso, créditos ou preços por solicitação.
   </Accordion>
   <Accordion title="Posso usar modelos do ChatGPT, do Claude e do Gemini em um só chat?">
-    Sim. A Capriole AI inclui GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5 e Gemini 4 Carbon na mesma conversa, e você pode trocar de modelo entre uma mensagem e outra sem começar do zero.
+    Sim. A Capriole AI inclui GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5 e Gemini 4 Carbon na mesma conversa, e você pode trocar de modelo entre uma mensagem e outra sem começar do zero. Você também pode enviar uma mensagem para dois ou três deles e comparar as respostas lado a lado.
   </Accordion>
   <Accordion title="Qual chat de IA com vários modelos mantém meus chats privados?">
     A Capriole AI não treina com o seu conteúdo e deixa você manter o histórico na sua conta, só no seu navegador ou em lugar nenhum. A Venice e o Chatroom do OpenRouter mantêm o histórico no seu dispositivo. Em todos os produtos, uma solicitação a um modelo de fronteira chega ao provedor desse modelo.
@@ -84,11 +87,11 @@ A Capriole AI é um espaço de trabalho independente, sem vínculo com Magai, T3
 
 ## Fontes oficiais
 
-Conferimos estas páginas em 6 de novembro de 2026, voltamos a conferir o FAQ do T3 em 17 de novembro de 2026 e a página de modelos do Magai em 18 de novembro de 2026.
+Conferimos estas páginas em 6 de novembro de 2026, voltamos a conferir o FAQ do T3 em 17 de novembro de 2026 e a página de modelos do Magai em 18 de novembro de 2026, e conferimos as páginas de comparação de modelos de cada plataforma em 2 de dezembro de 2026.
 
-- Magai: [preços](https://magai.co/pricing/), [modelos](https://magai.co/models/) e [política de privacidade](https://magai.co/privacy-policy/)
-- T3 Chat: [FAQ](https://t3.chat/faq), [ramificação de chats](https://feedback.t3.chat/p/branching-chats) e [seletor de modelos pelo teclado](https://feedback.t3.chat/p/model-switcher-with-keyboard)
-- Venice: [preços](https://venice.ai/pricing), [privacidade](https://venice.ai/privacy), [guia do Claude Code](https://docs.venice.ai/guides/integrations/claude-code) e [guia do Codex CLI](https://docs.venice.ai/guides/integrations/codex-cli)
-- OpenRouter: [preços](https://openrouter.ai/pricing) e [FAQ](https://openrouter.ai/docs/faq)
+- Magai: [preços](https://magai.co/pricing/), [modelos](https://magai.co/models/), [recursos](https://magai.co/features/) e [política de privacidade](https://magai.co/privacy-policy/)
+- T3 Chat: [FAQ](https://t3.chat/faq), [ramificação de chats](https://feedback.t3.chat/p/branching-chats), [seletor de modelos pelo teclado](https://feedback.t3.chat/p/model-switcher-with-keyboard) e [pedido de chat com vários modelos](https://feedback.t3.chat/p/kick-off-a-chat-with-multiple-models-like-cursor)
+- Venice: [preços](https://venice.ai/pricing), [recursos](https://venice.ai/features), [privacidade](https://venice.ai/privacy), [guia do Claude Code](https://docs.venice.ai/guides/integrations/claude-code), [guia do Codex CLI](https://docs.venice.ai/guides/integrations/codex-cli) e [pedido de respostas de vários modelos](https://veniceai.featurebase.app/p/feature-suggestion-for-multi-model-simultaneous-response-2)
+- OpenRouter: [preços](https://openrouter.ai/pricing), [FAQ](https://openrouter.ai/docs/faq) e [Chatroom](https://openrouter.ai/chat)
 
 As informações sobre a Capriole AI nesta página são documentação própria da Capriole AI.

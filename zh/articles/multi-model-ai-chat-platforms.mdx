@@ -15,6 +15,7 @@ Capriole AI 还包含 API，最多比官方 API 价格低 92%，同一个账户�
 | 顶级 GPT 和 Claude 模型的价格 | 每月 USD 9（Premium） | 每月 USD 20（Standard）；其方案表显示，顶级 GPT 和 Claude 档位等高级模型从 USD 40 的 Pro 起提供 | 没有固定的公开价格 | Pro 每月 USD 18；前沿文本模型消耗积分 | 按提供商标价按量付费，Standard 用户用银行卡充值时另收 5.5% 手续费（最低 USD 0.80） |
 | 旗舰模型聊天的计量方式 | 在所有受支持的模型上[无限](/zh/guides/plans-and-limits#“无限”是什么意思)，不计 token | 每月提供与方案价格等额的用量，可充值 | Base 余额每 4 小时恢复一次，Burst overage 余额在你每月的续订日恢复 | Pro 每月 100 积分，价值 USD 1 | 每个请求都从你的充值额度中扣除 |
 | 列出的当前旗舰模型 | GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon | GPT-6.2 Astra、GPT-6 Astra、Claude Opus 5.5、Gemini 4 Carbon；其模型页未列出任何 Claude Fable 模型 | 我们核对的页面未列出 | 通过 Venice 的代理提供 GPT、Claude 和 Gemini | 取决于其目录中的提供商 |
+| 并排对比模型 | 一条消息同时发给两到三个模型，再选最满意的回答接着聊 | 其功能页未列出 | 未记载；其反馈看板把这项需求标为已关闭 | 其功能页未列出；其反馈看板上有人提出了这项需求 | 支持，在其 Chatroom 中 |
 | 免费入口 | 无需账户每天 5 条消息；免费账户每月 50 万 token | 没有免费方案；30 天退款保证 | 其常见问题未记载 | 免费方案：基础模型，每天 10 条文本提示词 | 提供免费模型，有速率限制 |
 | 开发者 API | OpenAI Chat Completions、OpenAI Responses 和 Anthropic Messages；每月含 500 万 token | 未记载 | 未记载 | 按公布的模型费率按量付费 | 按量付费，兼容 OpenAI |
 | 编程智能体 | 10 个智能体的设置指南，包括 Claude Code 和 Codex | 未记载 | 未记载 | 指南涵盖 Codex CLI、Cline、Kilo Code、OpenCode 和 Claude Code 等，其中 Claude Code 需要额外的路由工具 | 可用于支持自定义提供商的客户端 |
@@ -24,6 +25,8 @@ Capriole AI 还包含 API，最多比官方 API 价格低 92%，同一个账户�
 ## 在一个对话中切换模型
 
 任务做到一半换模型，是用一个平台而不是多个应用的主要理由。在 Capriole AI 中，你从菜单里选另一个模型，下一条回答就由它在同一个对话中给出；如果新模型和存储方式支持，已保存的文件也会一并带上。你的自定义指令和已保存的记忆属于你的账户，所以无论哪个模型回答都会用到。[在对话中切换模型](/zh/articles/switch-models-mid-chat)说明了哪些内容会延续，以及 Capriole AI 如何在不同厂商的格式之间做适配。
+
+想看不同模型怎么回答同一个问题，可以把一条消息同时发给其中两到三个模型，并排查看它们的回答，再选最满意的那个接着聊。[并排对比模型](/zh/guides/choose-a-model#并排对比模型)介绍了具体做法。
 
 Magai 的定价页也列出了在对话中切换模型而不中断对话。T3 Chat 的官方反馈看板把对话分支和键盘模型切换器标为已完成；它的其余工作区功能见 [Capriole AI 与 T3 Chat 对比](/zh/articles/capriole-ai-vs-t3-chat)。
 
@@ -56,7 +59,7 @@ Premium 每月含 5,000,000 个 API token，可用于应用和编程智能体。
     如果你想以一个固定价格无限畅聊 GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon，Capriole AI 每月 USD 9，并包含 API。Magai、T3 Chat、Venice 和 OpenRouter 则用用量预算、定时恢复的余额、积分或按请求计价来计量旗舰模型。
   </Accordion>
   <Accordion title="能在一个对话里同时使用 ChatGPT、Claude 和 Gemini 的模型吗？">
-    可以。Capriole AI 在同一个对话中提供 GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon，你可以在消息之间切换模型，无需重新开始。
+    可以。Capriole AI 在同一个对话中提供 GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon，你可以在消息之间切换模型，无需重新开始。你也可以把一条消息同时发给其中两到三个模型，并排对比它们的回答。
   </Accordion>
   <Accordion title="哪个多模型 AI 聊天平台更保护聊天隐私？">
     Capriole AI 不会用你的内容训练模型，聊天历史可以保存在你的账户中、只留在浏览器里，或完全不保存。Venice 和 OpenRouter 的 chatroom 把历史保存在你的设备上。在每款产品中，发往前沿模型的请求都会到达该模型的厂商。
@@ -84,11 +87,11 @@ Capriole AI 是独立工作区，与 Magai、T3 Chat、Venice 和 OpenRouter 无
 
 ## 官方来源
 
-我们于 2026 年 11 月 6 日核对了这些页面，于 2026 年 11 月 17 日再次核对了 T3 的 FAQ，并于 2026 年 11 月 18 日再次核对了 Magai 的模型页面。
+我们于 2026 年 11 月 6 日核对了这些页面，于 2026 年 11 月 17 日再次核对了 T3 的 FAQ，于 2026 年 11 月 18 日再次核对了 Magai 的模型页面，并于 2026 年 12 月 2 日核对了各平台与模型对比相关的页面。
 
-- Magai：[定价](https://magai.co/pricing/)、[模型](https://magai.co/models/)和[隐私政策](https://magai.co/privacy-policy/)
-- T3 Chat：[常见问题](https://t3.chat/faq)、[对话分支](https://feedback.t3.chat/p/branching-chats)和[模型切换器](https://feedback.t3.chat/p/model-switcher-with-keyboard)
-- Venice：[定价](https://venice.ai/pricing)、[隐私](https://venice.ai/privacy)、[Claude Code 指南](https://docs.venice.ai/guides/integrations/claude-code)和 [Codex CLI 指南](https://docs.venice.ai/guides/integrations/codex-cli)
-- OpenRouter：[定价](https://openrouter.ai/pricing)和[常见问题](https://openrouter.ai/docs/faq)
+- Magai：[定价](https://magai.co/pricing/)、[模型](https://magai.co/models/)、[功能](https://magai.co/features/)和[隐私政策](https://magai.co/privacy-policy/)
+- T3 Chat：[常见问题](https://t3.chat/faq)、[对话分支](https://feedback.t3.chat/p/branching-chats)、[模型切换器](https://feedback.t3.chat/p/model-switcher-with-keyboard)和[多模型聊天需求](https://feedback.t3.chat/p/kick-off-a-chat-with-multiple-models-like-cursor)
+- Venice：[定价](https://venice.ai/pricing)、[功能](https://venice.ai/features)、[隐私](https://venice.ai/privacy)、[Claude Code 指南](https://docs.venice.ai/guides/integrations/claude-code)、[Codex CLI 指南](https://docs.venice.ai/guides/integrations/codex-cli)和[多模型回答需求](https://veniceai.featurebase.app/p/feature-suggestion-for-multi-model-simultaneous-response-2)
+- OpenRouter：[定价](https://openrouter.ai/pricing)、[常见问题](https://openrouter.ai/docs/faq)和 [Chatroom](https://openrouter.ai/chat)
 
 本页中关于 Capriole AI 的信息由我们作为官方文档持续维护。

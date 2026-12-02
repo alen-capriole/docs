@@ -8,7 +8,7 @@ description: "Capriole AI と T3 Chat の比較。月額 USD 9 で GPT-6.2 Astra
 
 T3 Chat は Base と Burst overage の 2 つのバケットでブラウザ使用量を計量します。確認した公開ページには、同様の汎用 API とコーディング エージェントのワークフローは記載されていません。
 
-この比較では、2026 年 11 月 17 日に T3 の FAQ、プライバシー ポリシー、公式の製品フィードバック ページを確認しました。T3 は安定した公開価格ページを用意していないため、この記事では T3 の固定価格やプランの利用枠は掲載しません。
+この比較では、2026 年 11 月 17 日に T3 の FAQ、プライバシー ポリシー、公式の製品フィードバック ページを、2026 年 12 月 2 日に複数モデルでのチャットのリクエストを確認しました。T3 は安定した公開価格ページを用意していないため、この記事では T3 の固定価格やプランの利用枠は掲載しません。
 
 ## 製品がアクセスを構成する方法
 
@@ -20,6 +20,7 @@ T3 Chat は Base と Burst overage の 2 つのバケットでブラウザ使用
 | 公開 API | OpenAI Chat Completions、OpenAI Responses、Anthropic Messages | 確認した公式ページは、公開の汎用デベロッパー API を文書化していない |
 | コーディング エージェント経路 | 10 のコーディング エージェント向けセットアップ ガイド | 確認した公式ドキュメントは、それらのクライアント向けのセットアップ ページを維持していない |
 | ワークスペースとストレージ | モデル切り替え、ファイル、ウェブ検索、チャットをまたぐメモリ、および Synced、Local、または No Storage の履歴 | チャット優先ワークスペース。一時チャット動作は別に文書化 |
+| モデルの比較 | 1 つのメッセージを 2〜3 個のモデルに送って回答を並べて読み、いちばん気に入った回答で会話を続けられる | 記載なし。フィードバック ボードでは、複数のモデルでチャットを始めるリクエストがクローズ済みになっている |
 
 より広い [OpenRouter 代替ガイド](/ja/articles/openrouter-alternatives) は、両製品をゲートウェイと設定可能な BYOK クライアントの横に置きます。Capriole AI と [Poe](/ja/articles/capriole-ai-vs-poe)、[TypingMind](/ja/articles/capriole-ai-vs-typingmind)、[Magai](/ja/articles/capriole-ai-vs-magai)、[Venice](/ja/articles/capriole-ai-vs-venice) の比較もあります。
 
@@ -27,7 +28,7 @@ T3 Chat は Base と Burst overage の 2 つのバケットでブラウザ使用
 
 サインアウト中の訪問者と Free ユーザーは、対応旗艦モデルの無料のチャットで Capriole を始められます。Premium はその後、対応する Premium セット全体でウェブチャットのメーターを外します。
 
-ファイル、ウェブ検索、保存履歴、[会話中のモデル切り替え](/ja/articles/switch-models-mid-chat) は同じワークスペースに残ります。同じアカウントは、公開 API エンドポイントと維持されているコーディング エージェント設定を通じて、その後ブラウザを離れられます。
+ファイル、ウェブ検索、保存履歴、[会話中のモデル切り替え](/ja/articles/switch-models-mid-chat)、[モデルを並べて比較する機能](/ja/guides/choose-a-model#モデルを並べて比較する)は同じワークスペースに残ります。同じアカウントは、公開 API エンドポイントと維持されているコーディング エージェント設定を通じて、その後ブラウザを離れられます。
 
 Server Storage を使うログイン済みアカウントでは、GPT Image 2.6、Nano Banana 2.1、Seedream 5.5 による無料の画像生成も利用できます。詳しくは [画像生成ガイド](/ja/guides/files-web-search) をご覧ください。
 
@@ -80,6 +81,7 @@ Capriole AI は、T3 Chat から独立して運営されているワークスペ
 - [T3 BYOK 機能のステータス](https://feedback.t3.chat/p/use-our-own-api-keys)
 - [T3 会話の分岐機能のステータス](https://feedback.t3.chat/p/branching-chats)
 - [T3 モデル切り替え機能のステータス](https://feedback.t3.chat/p/model-switcher-with-keyboard)
+- [T3 複数モデルでのチャットのリクエストのステータス](https://feedback.t3.chat/p/kick-off-a-chat-with-multiple-models-like-cursor)
 
 T3 のフィードバック サイト上のユーザー コメントは、製品事実として扱いませんでした。特定できた場合は、製品ステータスとスタッフ回答を使いました。
 
