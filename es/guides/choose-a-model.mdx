@@ -54,13 +54,19 @@ Estos modelos también están disponibles en el chat web y en la API.
 | Kimi K3.1 Pro (Moonshot AI) | El modelo Kimi más capaz de Moonshot, con mejoras en programación, creación 3D e investigación financiera | 1M de tokens | USD 2 / USD 10 | `moonshot/kimi-k3.1-pro` |
 | Qwen4-Max (Alibaba) | El modelo insignia multimodal de nueva generación de Alibaba, para programación, trabajo de oficina, diseño frontend y tareas agénticas complejas | 1M de tokens | USD 1.50 / USD 4.50 | `qwen/qwen4-max` |
 
-En el selector de modelos del chat web, GPT-6.2 Sol, GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol, GPT-6 Luna, Claude Fable 5.1, GLM 5.2 y versiones anteriores como Claude Fable 5 están en **Más modelos**. Las versiones anteriores siguen disponibles para los chats existentes y las configuraciones de API.
+En el menú de modelos del chat web, GPT-6.2 Sol es uno de los modelos actuales de OpenAI, junto a GPT-6.2 Astra. GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol, GPT-6 Luna, Claude Fable 5.1, GLM 5.2 y versiones anteriores como Claude Fable 5 están en **Mostrar más**, en la página de su proveedor. Las versiones anteriores siguen disponibles para los chats existentes y las configuraciones de API.
 
-Gemini 4 Carbon, Gemini 4 Argon y Gemini 4 Neon están en el grupo principal de Google en el chat web, en **Thinking**.
+## Busca un modelo en el menú
+
+En el chat web, abre el menú de modelos en el cuadro de mensaje. A la izquierda, elige **Favoritos** (la estrella de arriba) o el logotipo de un proveedor, o escribe en **Buscar modelos** para encontrar cualquier modelo por nombre o proveedor. Cada modelo ocupa una fila: elígelo y luego elige **Thinking** o **Fast** en **Modo**, en la columna junto a la lista o, en un teléfono, en la línea debajo de ella. El menú sigue abierto mientras eliges, así que puedes cambiar ambas cosas de una vez; pulsa **Esc** o haz clic fuera del menú para cerrarlo. **Texto** e **Imagen**, en la parte inferior del menú, alternan entre los modelos de chat y los de imagen.
+
+### Favoritos
+
+**Favoritos** empieza con todos los modelos actuales, los que la página de cada proveedor muestra antes de **Mostrar más**. Con la sesión iniciada, selecciona la estrella de la fila de un modelo para añadirlo a **Favoritos**, y vuelve a seleccionarla para quitarlo. La estrella aparece al pasar el puntero por la fila, y siempre en una pantalla táctil. Una estrella cubre los dos modos del modelo. Tus favoritos se guardan en tu cuenta, así que te siguen a cualquier navegador donde inicies sesión. Los invitados ven los modelos actuales en **Favoritos**, sin estrellas. Los modelos de imagen no tienen estrellas. El menú se abre en **Favoritos** cuando tu modelo es uno de ellos y, si no, en la página de su proveedor.
 
 ## Thinking o Fast
 
-La mayoría de los modelos del chat web vienen en dos modos. Selecciona **Thinking** o **Fast** en **Modo**, al final del menú de modelos del cuadro de mensaje. El menú nombra cada modelo una sola vez y muestra solo los modelos del modo elegido, así que un modelo con un solo modo aparece únicamente en ese modo: Grok 4.7, por ejemplo, solo está en **Thinking**. El botón del modelo muestra el icono del modo elegido.
+La mayoría de los modelos del chat web vienen en dos modos. En el menú de modelos, elige el modelo y luego **Thinking** o **Fast** en **Modo**. Un modelo con un solo modo ofrece solo ese, y el otro aparece en gris. El botón del modelo en el cuadro de mensaje muestra el nombre del modelo y el icono del modo.
 
 - **Thinking** razona más antes de responder, para tareas complejas. Los modos Thinking de Claude muestran un resumen de su razonamiento.
 - **Fast** usa menos esfuerzo de razonamiento para responder más rápido.
@@ -71,11 +77,10 @@ Thinking consume más tokens. En Premium y Team, el chat web sigue siendo ilimit
 |---|---|
 | GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol, GPT-6 Luna | **Thinking** (esfuerzo medio) y **Fast** (esfuerzo bajo) |
 | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5 | El razonamiento está siempre activado. **Thinking** usa esfuerzo medio y **Fast**, esfuerzo bajo. |
-| Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon | Usa el ajuste Thinking con Gemini 4 Carbon / Gemini 4 Argon / Gemini 4 Neon. Selecciona **Fast** para cambiar a Gemini 3.8 Flash. |
 | Kimi K3.1 Pro | El modelo siempre razona. **Thinking** usa esfuerzo alto y **Fast**, esfuerzo bajo. |
 | Qwen4-Max | **Thinking** usa esfuerzo alto y **Fast**, esfuerzo bajo. |
-| GLM 5.4 | Usa el modo Thinking con GLM 5.4. Selecciona **Fast** para cambiar a GLM 5.3 Flash. |
-| Grok 4.7 | Un solo modo |
+| Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon, GLM 5.4, Grok 4.7 | Solo **Thinking** |
+| Gemini 3.8 Flash, GLM 5.3 Flash | Solo **Fast** |
 
 Elige un ajuste Thinking en el chat web. En la API, llama al ID del modelo y define la opción de razonamiento en tu solicitud cuando necesites más razonamiento.
 
@@ -89,14 +94,14 @@ Con **Activar cambio automático de modelo** activado en **Cuenta** → **Ajuste
 
 ## Compara modelos lado a lado
 
-Para ver cómo responden distintos modelos a la misma pregunta, compáralos en el chat web, en el primer mensaje de un chat nuevo:
+Para ver cómo responden distintos modelos a la misma pregunta, envía el primer mensaje de un chat nuevo a dos o tres de ellos a la vez. Puedes comparar sin cuenta.
 
-1. Abre el menú de modelos en el cuadro de mensaje y activa **Comparar modelos**.
-2. Marca dos o tres modelos, también de **Más modelos**, y selecciona **Listo**. El menú muestra solo los modelos del modo actual; si cambias entre **Thinking** y **Fast**, cada modelo marcado pasa a ese mismo modelo en el nuevo modo y se desmarca el que no tenga ese modo.
+1. Empieza un chat nuevo, abre el menú de modelos en el cuadro de mensaje y, en **Texto**, selecciona **Comparar** en la parte inferior del menú.
+2. Marca dos o tres modelos, también versiones anteriores de **Mostrar más**. Cada modelo se marca en el modo actual o, si solo tiene uno, en ese. Para comparar las respuestas **Thinking** y **Fast** de un mismo modelo, marca los dos en **Modo**; cuentan como dos de los tres. Luego selecciona **Listo**.
 3. Envía tu mensaje. Las respuestas aparecen lado a lado, o en pestañas en un teléfono o si la ventana es estrecha.
-4. Debajo de la respuesta que prefieras, selecciona **Continuar con esta**. El chat conserva tu mensaje y esa respuesta, y el menú de modelos cambia a ese modelo. Las demás respuestas se descartan.
+4. Debajo de la respuesta que prefieras, selecciona **Continuar con esta**. El chat conserva tu mensaje y esa respuesta y sigue con ese modelo. Las demás respuestas se descartan.
 
-No se guarda nada hasta que continúas, y entonces solo tu mensaje y la respuesta elegida; empezar un chat nuevo o abrir otro chat descarta la comparación. La respuesta de cada modelo cuenta como un mensaje enviado, así que comparar tres modelos usa tres de los 5 mensajes diarios de un invitado, y en Free cada respuesta consume tu asignación mensual. La comparación solo funciona en un chat nuevo fuera de un proyecto y sin archivos adjuntos; al activarla se quitan los archivos que ya habías adjuntado. Las respuestas comparadas no usan tu memoria.
+No se guarda nada hasta que continúas, y entonces solo tu mensaje y la respuesta elegida. Empezar un chat nuevo o abrir otro chat descarta la comparación. La respuesta de cada modelo cuenta como un mensaje enviado, así que comparar tres modelos usa tres de los 5 mensajes diarios de un invitado, y en Free cada respuesta consume parte de tu asignación mensual. La comparación solo funciona en el primer mensaje de un chat nuevo fuera de un proyecto, con modelos de texto y sin archivos: al activarla se quitan los archivos que ya habías adjuntado. Las respuestas comparadas no usan tu memoria y, con la sesión iniciada, continuar no cambia el modelo con el que empiezan los chats nuevos.
 
 ## IDs de modelo para la API
 

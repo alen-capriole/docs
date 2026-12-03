@@ -54,13 +54,19 @@ These models are also available in web chat and on the API.
 | Kimi K3.1 Pro (Moonshot AI) | Moonshot's most capable Kimi model, with gains in coding, 3D creation, and financial research | 1M tokens | USD 2 / USD 10 | `moonshot/kimi-k3.1-pro` |
 | Qwen4-Max (Alibaba) | Alibaba's next-generation flagship multimodal model, for coding, office work, frontend design, and complex agentic tasks | 1M tokens | USD 1.50 / USD 4.50 | `qwen/qwen4-max` |
 
-In the web chat model menu, GPT-6.2 Sol, GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol, GPT-6 Luna, Claude Fable 5.1, GLM 5.2, and earlier versions such as Claude Fable 5 are under **More models**. Earlier versions stay available for existing chats and API setups.
+In the web chat model menu, GPT-6.2 Sol is one of OpenAI's current models, next to GPT-6.2 Astra. GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol, GPT-6 Luna, Claude Fable 5.1, GLM 5.2, and earlier versions such as Claude Fable 5 are under **Show more** on their provider's page. Earlier versions stay available for existing chats and API setups.
 
-In web chat, Gemini 4 Carbon, Gemini 4 Argon, and Gemini 4 Neon are in the primary Google group under **Thinking**.
+## Find a model in the menu
+
+In web chat, open the model menu in the message box. On the left, choose **Favorites** (the star at the top) or a provider's logo, or type in **Search models** to find any model by name or provider. Each model has one row: pick it, then pick **Thinking** or **Fast** under **Mode**, in the column next to the list or, on a phone, in the line under it. The menu stays open while you choose, so you can change both in one go; press **Esc** or click outside the menu to close it. **Text** and **Image** at the bottom of the menu switch between chat models and image models.
+
+### Favorites
+
+**Favorites** starts with every current model, the ones a provider's page lists before **Show more**. When you're signed in, select the star on a model's row to add the model to **Favorites**, and select it again to remove it. The star appears when you point at the row, and always on a touch screen. One star covers both of the model's modes. Your favorites are saved to your account, so they follow you to any browser where you sign in. Guests see the current models in **Favorites**, without stars. Image models have no stars. The menu opens on **Favorites** when your model is one of them, otherwise on its provider's page.
 
 ## Thinking or Fast
 
-Most models in web chat come as a pair of presets. Select **Thinking** or **Fast** under **Mode** at the bottom of the model menu in the message box. The menu names each model once and lists only the selected mode's models, so a model with one preset appears in just one mode; Grok 4.7, for example, is listed only under **Thinking**. The model button shows the selected mode's icon.
+Most models in web chat come as a pair of presets. In the model menu, pick the model, then **Thinking** or **Fast** under **Mode**. A model with one preset offers only that mode, and the other one is grayed out. The model button in the message box shows the model's name and the mode's icon.
 
 - **Thinking** reasons more before it answers, for complex tasks. Claude Thinking presets show a summary of their thinking.
 - **Fast** uses lower reasoning effort for quicker replies.
@@ -71,11 +77,10 @@ Thinking uses more tokens. On Premium and Team, web chat stays unlimited either 
 |---|---|
 | GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol, GPT-6 Luna | **Thinking** (medium effort) and **Fast** (low effort) |
 | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5 | Thinking is always on. **Thinking** uses medium effort and **Fast** low effort. |
-| Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon | Use the Thinking preset for Gemini 4 Carbon / Gemini 4 Argon / Gemini 4 Neon. Select **Fast** to switch to Gemini 3.8 Flash. |
 | Kimi K3.1 Pro | The model always thinks. **Thinking** uses high effort and **Fast** low effort. |
 | Qwen4-Max | **Thinking** uses high effort and **Fast** low effort. |
-| GLM 5.4 | Use the Thinking preset for GLM 5.4. Select **Fast** to switch to GLM 5.3 Flash. |
-| Grok 4.7 | One preset |
+| Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon, GLM 5.4, Grok 4.7 | **Thinking** only |
+| Gemini 3.8 Flash, GLM 5.3 Flash | **Fast** only |
 
 Choose a Thinking preset in web chat. On the API, call the model's ID and set the reasoning option in your request when you need more reasoning.
 
@@ -89,14 +94,14 @@ With **Enable model auto-switching** turned on in **Account** → **Settings**, 
 
 ## Compare models side by side
 
-To see how different models answer the same question, compare them on the first message of a new chat in web chat:
+To see how different models answer the same question, send the first message of a new chat to two or three of them at once. You can compare without an account.
 
-1. Open the model menu in the message box and turn on **Compare models**.
-2. Tick two or three models, including any under **More models**, then select **Done**. The menu lists only the current mode's models. If you switch between **Thinking** and **Fast**, each ticked model moves to its preset in the new mode, and a model without one is unticked.
+1. Start a new chat, open the model menu in the message box, and, on **Text**, select **Compare** at the bottom of the menu.
+2. Tick two or three models, including earlier versions under **Show more**. A model is ticked in the current mode, or in its only one. To compare one model's **Thinking** and **Fast** answers, tick both under **Mode**; they count as two of the three. Then select **Done**.
 3. Send your message. The answers appear side by side, or as tabs on a phone or in a narrow window.
-4. Under the answer you prefer, select **Continue with this**. The chat keeps your message and that answer, and the model menu switches to that model. The other answers are discarded.
+4. Under the answer you prefer, select **Continue with this**. The chat keeps your message and that answer and continues with that model. The other answers are discarded.
 
-Nothing is saved until you continue, and then only your message and the answer you chose; starting a new chat or opening another chat discards the comparison. Each model's answer counts as a message you send, so comparing three models uses three of a guest's 5 daily messages, and on Free each answer uses your monthly allowance. Compare works only on a new chat outside a project and without attached files; turning it on removes files you have already attached. Compared answers don't use your memory.
+Nothing is saved until you continue, and then only your message and the answer you chose. Starting a new chat or opening another chat discards the comparison. Each model's answer counts as a message you send, so comparing three models uses three of a guest's 5 daily messages, and on Free each answer counts toward your monthly allowance. Compare works only on the first message of a new chat outside a project, with text models and without files: turning it on removes files you have already attached. Compared answers don't use your memory, and when you're signed in, continuing doesn't change the model your new chats start with.
 
 ## Model IDs for the API
 

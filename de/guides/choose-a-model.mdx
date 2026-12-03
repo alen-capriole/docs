@@ -54,13 +54,19 @@ Diese Modelle sind ebenfalls im Web-Chat und über die API verfügbar.
 | Kimi K3.1 Pro (Moonshot AI) | Das leistungsfähigste Kimi-Modell von Moonshot, mit Fortschritten bei Coding, 3D-Erstellung und Finanzrecherche | 1M Tokens | USD 2 / USD 10 | `moonshot/kimi-k3.1-pro` |
 | Qwen4-Max (Alibaba) | Das multimodale Flaggschiffmodell der nächsten Generation von Alibaba, für Coding, Büroarbeit, Frontend-Design und komplexe agentische Aufgaben | 1M Tokens | USD 1.50 / USD 4.50 | `qwen/qwen4-max` |
 
-Im Modellmenü des Web-Chats finden Sie GPT-6.2 Sol, GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol, GPT-6 Luna, Claude Fable 5.1, GLM 5.2 und frühere Versionen wie Claude Fable 5 unter **Weitere Modelle**. Frühere Versionen bleiben für bestehende Chats und API-Setups verfügbar.
+Im Modellmenü des Web-Chats gehört GPT-6.2 Sol zu den aktuellen Modellen von OpenAI und steht neben GPT-6.2 Astra. GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol, GPT-6 Luna, Claude Fable 5.1, GLM 5.2 und frühere Versionen wie Claude Fable 5 finden Sie unter **Mehr anzeigen** auf der Seite ihres Anbieters. Frühere Versionen bleiben für bestehende Chats und API-Setups verfügbar.
 
-Gemini 4 Carbon, Gemini 4 Argon und Gemini 4 Neon stehen im Web-Chat unter **Thinking** in der Hauptgruppe Google.
+## Ein Modell im Menü finden
+
+Öffnen Sie im Web-Chat das Modellmenü im Nachrichtenfeld. Wählen Sie links **Favoriten** (den Stern oben) oder das Logo eines Anbieters, oder tippen Sie in **Modelle suchen**, um ein beliebiges Modell nach Name oder Anbieter zu finden. Jedes Modell hat eine Zeile: Wählen Sie es und dann **Thinking** oder **Fast** unter **Modus**, in der Spalte neben der Liste oder auf dem Smartphone in der Zeile darunter. Das Menü bleibt beim Auswählen geöffnet, sodass Sie beides in einem Zug ändern können; mit **Esc** oder einem Klick außerhalb des Menüs schließen Sie es. **Text** und **Bild** unten im Menü wechseln zwischen Chat- und Bildmodellen.
+
+### Favoriten
+
+**Favoriten** enthält anfangs alle aktuellen Modelle, also die Modelle, die eine Anbieterseite vor **Mehr anzeigen** auflistet. Wenn Sie angemeldet sind, wählen Sie den Stern in der Zeile eines Modells, um es zu **Favoriten** hinzuzufügen, und wählen ihn erneut, um es zu entfernen. Der Stern erscheint, wenn Sie mit dem Mauszeiger auf die Zeile zeigen, auf Touchscreens immer. Ein Stern gilt für beide Modi des Modells. Ihre Favoriten werden in Ihrem Konto gespeichert und begleiten Sie in jeden Browser, in dem Sie sich anmelden. Gäste sehen unter **Favoriten** die aktuellen Modelle, ohne Sterne. Bildmodelle haben keine Sterne. Das Menü öffnet sich auf **Favoriten**, wenn Ihr Modell dazugehört, sonst auf der Seite seines Anbieters.
 
 ## Thinking oder Fast
 
-Die meisten Modelle im Web-Chat gibt es als Paar von Presets. Wählen Sie **Thinking** oder **Fast** unter **Modus** unten im Modellmenü des Nachrichtenfelds. Das Modellmenü nennt jedes Modell einmal und zeigt nur die Modelle des gewählten Modus. Ein Modell mit einem einzigen Preset erscheint deshalb in nur einem Modus, Grok 4.7 etwa nur unter **Thinking**. Die Modellschaltfläche zeigt das Symbol des gewählten Modus.
+Die meisten Modelle im Web-Chat gibt es als Paar von Presets. Wählen Sie im Modellmenü das Modell und dann **Thinking** oder **Fast** unter **Modus**. Ein Modell mit nur einem Preset bietet nur diesen Modus, der andere ist ausgegraut. Die Modellschaltfläche im Nachrichtenfeld zeigt den Namen des Modells und das Symbol des Modus.
 
 - **Thinking** denkt vor der Antwort gründlicher nach, für komplexe Aufgaben. Die Thinking-Presets von Claude zeigen eine Zusammenfassung ihres Denkprozesses.
 - **Fast** nutzt eine niedrigere Effort-Stufe für schnellere Antworten.
@@ -71,11 +77,10 @@ Thinking verbraucht mehr Tokens. Mit Premium und Team bleibt der Web-Chat in bei
 |---|---|
 | GPT-6.2 Astra, GPT-6.2 Sol, GPT-6 Astra, GPT-6.1 Sol, GPT-6 Sol, GPT-6 Luna | **Thinking** (mittlere Effort-Stufe) und **Fast** (niedrige Effort-Stufe) |
 | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5 | Thinking ist immer aktiv. **Thinking** nutzt die mittlere, **Fast** die niedrige Effort-Stufe. |
-| Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon | Nutzen Sie die Thinking-Voreinstellung für Gemini 4 Carbon / Gemini 4 Argon / Gemini 4 Neon. Mit **Fast** wechseln Sie zu Gemini 3.8 Flash. |
 | Kimi K3.1 Pro | Das Modell denkt immer nach. **Thinking** nutzt eine hohe, **Fast** eine niedrige Effort-Stufe. |
 | Qwen4-Max | **Thinking** nutzt eine hohe, **Fast** eine niedrige Effort-Stufe. |
-| GLM 5.4 | Nutzen Sie das Thinking-Preset für GLM 5.4. Mit **Fast** wechseln Sie zu GLM 5.3 Flash. |
-| Grok 4.7 | Ein Preset |
+| Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon, GLM 5.4, Grok 4.7 | Nur **Thinking** |
+| Gemini 3.8 Flash, GLM 5.3 Flash | Nur **Fast** |
 
 Wählen Sie im Web-Chat eine Thinking-Voreinstellung. Wenn Sie über die API mehr Reasoning brauchen, rufen Sie die ID des Modells auf und setzen die Reasoning-Option in Ihrer Anfrage.
 
@@ -89,14 +94,14 @@ Ist **Automatischen Modellwechsel aktivieren** unter **Konto** → **Einstellung
 
 ## Modelle nebeneinander vergleichen
 
-Um zu sehen, wie verschiedene Modelle dieselbe Frage beantworten, vergleichen Sie sie im Web-Chat bei der ersten Nachricht eines neuen Chats:
+Um zu sehen, wie verschiedene Modelle dieselbe Frage beantworten, senden Sie die erste Nachricht eines neuen Chats gleichzeitig an zwei oder drei davon. Vergleichen können Sie auch ohne Konto.
 
-1. Öffnen Sie das Modellmenü im Eingabefeld und aktivieren Sie **Modelle vergleichen**.
-2. Haken Sie zwei oder drei Modelle an, auch unter **Weitere Modelle**, und wählen Sie dann **Fertig**. Das Menü zeigt nur die Modelle des aktuellen Modus; wechseln Sie zwischen **Thinking** und **Fast**, gehen Ihre Haken auf dieselben Modelle im neuen Modus über, und ein Modell ohne Preset in diesem Modus wird abgewählt.
+1. Starten Sie einen neuen Chat, öffnen Sie das Modellmenü im Nachrichtenfeld und wählen Sie unten im Menü **Vergleichen** (unter **Text**).
+2. Haken Sie zwei oder drei Modelle an, auch frühere Versionen unter **Mehr anzeigen**. Ein Modell wird im aktuellen Modus angehakt oder, wenn es nur einen hat, in diesem. Um die **Thinking**- und die **Fast**-Antwort desselben Modells zu vergleichen, haken Sie unter **Modus** beide an; sie zählen als zwei der drei. Wählen Sie dann **Fertig**.
 3. Senden Sie Ihre Nachricht. Die Antworten erscheinen nebeneinander, auf dem Smartphone oder in einem schmalen Fenster als Tabs.
-4. Wählen Sie unter der Antwort, die Sie bevorzugen, **Damit weitermachen**. Der Chat behält Ihre Nachricht und diese Antwort, und das Modellmenü wechselt zu diesem Modell. Die anderen Antworten werden verworfen.
+4. Wählen Sie unter der Antwort, die Sie bevorzugen, **Damit weitermachen**. Der Chat behält Ihre Nachricht und diese Antwort und geht mit diesem Modell weiter. Die anderen Antworten werden verworfen.
 
-Gespeichert wird erst, wenn Sie weitermachen, und dann nur Ihre Nachricht und die gewählte Antwort; ein neuer Chat oder das Öffnen eines anderen Chats verwirft den Vergleich. Jede Modellantwort zählt wie eine gesendete Nachricht: Ein Vergleich von drei Modellen verbraucht drei der 5 täglichen Nachrichten eines Gasts, und mit Free verbraucht jede Antwort Ihr monatliches Kontingent. Vergleichen lässt sich nur in einem neuen Chat außerhalb eines Projekts und ohne angehängte Dateien; beim Einschalten werden bereits angehängte Dateien entfernt. Die verglichenen Antworten nutzen Ihre Erinnerungen nicht.
+Gespeichert wird erst, wenn Sie weitermachen, und dann nur Ihre Nachricht und die gewählte Antwort. Ein neuer Chat oder das Öffnen eines anderen Chats verwirft den Vergleich. Jede Modellantwort zählt als gesendete Nachricht: Ein Vergleich von drei Modellen verbraucht drei der 5 täglichen Nachrichten eines Gasts, und mit Free verbraucht jede Antwort einen Teil Ihres monatlichen Kontingents. Vergleichen lässt sich nur bei der ersten Nachricht eines neuen Chats außerhalb eines Projekts, mit Textmodellen und ohne Dateien: Beim Einschalten werden bereits angehängte Dateien entfernt. Die verglichenen Antworten nutzen Ihre Erinnerungen nicht, und wenn Sie angemeldet sind, ändert das Weitermachen nicht das Modell, mit dem neue Chats starten.
 
 ## Modell-IDs für die API
 
