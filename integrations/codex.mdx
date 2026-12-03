@@ -44,13 +44,33 @@ codex --version
 
 Download the app from [OpenAI Codex](https://developers.openai.com/codex).
 
+## Connect with one command
+
+On the [API page](https://www.capriole.ai/?view=api), select **Connect agent**, choose Codex CLI and macOS or Linux, and paste your API key. Run the command it shows in Terminal.
+
+The script lists every change and asks before it writes anything. It backs up the files it changes, sends one test request, and puts every file back if that request fails. To undo it, choose **disconnect** in the same dialog and run that command.
+
+To set up Codex yourself, follow the steps below.
+
 ## Configuration
 
 ### Model validation
 
 Codex CLI 0.169.1 passes a file-read, file-write, and final-answer check through Capriole AI with the configuration below.
 
-Create or update `~/.codex/config.toml`:
+### Save your API key
+
+Save your key in a file that only you can read:
+
+```bash
+mkdir -p ~/.capriole-ai
+printf '%s\n' "YOUR_CAPRIOLE_AI_API_KEY" > ~/.capriole-ai/key
+chmod 600 ~/.capriole-ai/key
+```
+
+### Add Capriole AI to Codex
+
+Create or update `~/.codex/config.toml`. Replace `/Users/you` with your home folder, which `echo $HOME` prints:
 
 ```toml
 model = "gpt-6.2-astra"
@@ -61,8 +81,10 @@ model_provider = "capriole_ai"
 name = "Capriole AI"
 base_url = "https://api.caprioletech.com/v1"
 wire_api = "responses"
-env_key = "CAPRIOLE_AI_API_KEY"
-env_key_instructions = "Export CAPRIOLE_AI_API_KEY before starting Codex"
+
+[model_providers.capriole_ai.auth]
+command = "/bin/cat"
+args = ["/Users/you/.capriole-ai/key"]
 ```
 
 What each setting does:
@@ -71,16 +93,17 @@ What each setting does:
 - `model_provider` selects the Capriole AI provider defined below it.
 - `base_url` includes `/v1`, because Codex adds `/responses` itself.
 - `wire_api = "responses"` uses the Responses API, the only protocol Codex supports for custom providers.
-- `env_key` reads your key from the environment and sends it as a Bearer token.
+- `[model_providers.capriole_ai.auth]` runs `cat` on your key file and sends what it prints as a Bearer token. `args` needs the full path, because Codex does not expand `~`.
 
 ## Run Codex
 
-Set your API key, then start Codex from your project directory:
+Start Codex from your project directory:
 
 ```bash
-export CAPRIOLE_AI_API_KEY="YOUR_CAPRIOLE_AI_API_KEY"
 codex
 ```
+
+The Codex app reads the same `config.toml`. Restart it after you change the file.
 
 For a non-interactive run, use `codex exec`:
 
@@ -113,7 +136,11 @@ Codex has built-in metadata only for OpenAI's native model IDs. For `openai-late
 
 ### Why does Codex return an authentication error?
 
-Confirm that `CAPRIOLE_AI_API_KEY` is exported in the same shell before running `codex`.
+Run `cat ~/.capriole-ai/key` and confirm that it prints your API key. Then confirm that `args` under `[model_providers.capriole_ai.auth]` holds the full path to that file.
+
+### Why does Codex say provider auth cannot be combined with env_key?
+
+Remove `env_key` and `env_key_instructions` from `[model_providers.capriole_ai]`. The key file replaces them, and Codex refuses a provider that sets both.
 
 ### Why can't Codex find the model?
 
@@ -133,6 +160,6 @@ Confirm that `~/.codex/config.toml` is the active user config file, trust the pr
 
 ## Notes
 
-- The configuration uses `env_key` so your API key stays in your shell environment instead of the config file.
+- Your API key stays in its own file, outside `config.toml`, and Codex CLI and the Codex app both read it from there.
 - To use the same key with your other coding agents, see [Use one API key with coding agents](/guides/one-api-key-coding-agents).
 - Official references: [Codex CLI](https://developers.openai.com/codex/cli), [Codex config basics](https://developers.openai.com/codex/config-basic), [Codex config reference](https://developers.openai.com/codex/config-reference), and [sample configuration](https://developers.openai.com/codex/config-sample).

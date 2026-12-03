@@ -71,7 +71,7 @@ test -n "$CAPRIOLE_AI_API_KEY" && echo "Capriole API key is set"
 
 表の統合ページを開き、掲載している設定をコピーします。そのクライアントがトークンを求める場所では、`CAPRIOLE_AI_API_KEY` の同じ値を使ってください。
 
-- Codex は `env_key` 経由で `CAPRIOLE_AI_API_KEY` からキーを読みます。
+- Codex はプロバイダーの `auth` コマンドで `~/.capriole-ai/key` からキーを読むため、Codex アプリからも見つけられます。手順は [API キーを保存する](/ja/integrations/codex#api-キーを保存する)を参照してください。
 - Claude Code は `ANTHROPIC_AUTH_TOKEN` を使います。起動前に共有変数から設定してください。
 - Kilo Code は `apiKey` と `Authorization` ヘッダーで `{env:CAPRIOLE_AI_API_KEY}` を参照します。1 つの Capriole プロバイダーが、モデル系統ごとに Responses、Messages、または Chat Completions へ送信します。
 - GitHub Copilot CLI は OpenAI 互換経路で `COPILOT_PROVIDER_API_KEY`、Anthropic Messages で `COPILOT_PROVIDER_BEARER_TOKEN` を使います。

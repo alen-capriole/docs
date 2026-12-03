@@ -44,13 +44,33 @@ codex --version
 
 Baixe o aplicativo em [OpenAI Codex](https://developers.openai.com/codex).
 
+## Conectar com um comando
+
+Na [página da API](https://www.capriole.ai/pt-br?view=api), selecione **Conectar agente**, escolha Codex CLI e macOS ou Linux, e cole sua API key. Execute no Terminal o comando exibido.
+
+O script lista cada mudança e pergunta antes de gravar qualquer coisa. Ele faz backup dos arquivos que altera, envia uma solicitação de teste e restaura todos os arquivos se essa solicitação falhar. Para desfazer, escolha **desconectar** na mesma caixa de diálogo e execute esse comando.
+
+Para configurar o Codex por conta própria, siga as etapas abaixo.
+
 ## Configuração
 
 ### Validação dos modelos
 
 O Codex CLI 0.169.1 passa nas verificações de leitura de arquivo, escrita de arquivo e resposta final pela Capriole AI com a configuração abaixo.
 
-Crie ou atualize `~/.codex/config.toml`:
+### Salvar sua API key
+
+Salve sua key em um arquivo que só você possa ler:
+
+```bash
+mkdir -p ~/.capriole-ai
+printf '%s\n' "YOUR_CAPRIOLE_AI_API_KEY" > ~/.capriole-ai/key
+chmod 600 ~/.capriole-ai/key
+```
+
+### Adicionar a Capriole AI ao Codex
+
+Crie ou atualize `~/.codex/config.toml`. Substitua `/Users/you` pela sua pasta pessoal, que `echo $HOME` mostra:
 
 ```toml
 model = "gpt-6.2-astra"
@@ -61,8 +81,10 @@ model_provider = "capriole_ai"
 name = "Capriole AI"
 base_url = "https://api.caprioletech.com/v1"
 wire_api = "responses"
-env_key = "CAPRIOLE_AI_API_KEY"
-env_key_instructions = "Export CAPRIOLE_AI_API_KEY before starting Codex"
+
+[model_providers.capriole_ai.auth]
+command = "/bin/cat"
+args = ["/Users/you/.capriole-ai/key"]
 ```
 
 O que cada configuração faz:
@@ -71,16 +93,17 @@ O que cada configuração faz:
 - `model_provider` seleciona o provedor Capriole AI definido logo abaixo.
 - `base_url` inclui `/v1`, porque o próprio Codex adiciona `/responses`.
 - `wire_api = "responses"` usa a API Responses, o único protocolo que o Codex suporta para provedores personalizados.
-- `env_key` lê sua key do ambiente e a envia como Bearer token.
+- `[model_providers.capriole_ai.auth]` executa `cat` no seu arquivo de key e envia o que ele imprime como Bearer token. `args` precisa do caminho completo, porque o Codex não expande `~`.
 
 ## Executar Codex
 
-Defina sua API key e inicie o Codex no diretório do projeto:
+Inicie o Codex no diretório do projeto:
 
 ```bash
-export CAPRIOLE_AI_API_KEY="YOUR_CAPRIOLE_AI_API_KEY"
 codex
 ```
+
+O Codex app lê o mesmo `config.toml`. Reinicie-o depois de alterar o arquivo.
 
 Para uma execução não interativa, use `codex exec`:
 
@@ -113,7 +136,11 @@ O Codex só tem metadados integrados para os IDs de modelo nativos da OpenAI. Pa
 
 ### Por que o Codex retorna um erro de autenticação?
 
-Confirme que `CAPRIOLE_AI_API_KEY` está exportada no mesmo shell antes de executar `codex`.
+Execute `cat ~/.capriole-ai/key` e confirme que ele mostra sua API key. Depois confirme que `args` em `[model_providers.capriole_ai.auth]` contém o caminho completo desse arquivo.
+
+### Por que o Codex diz que a autenticação do provedor não pode ser combinada com env_key?
+
+Remova `env_key` e `env_key_instructions` de `[model_providers.capriole_ai]`. O arquivo de key substitui os dois, e o Codex recusa um provedor que define ambos.
 
 ### Por que o Codex não encontra o modelo?
 
@@ -133,6 +160,6 @@ Confirme que `~/.codex/config.toml` é o arquivo de configuração ativo do usu�
 
 ## Observações
 
-- A configuração usa `env_key` para que sua API key fique no ambiente do shell, e não no arquivo de configuração.
+- Sua API key fica em um arquivo próprio, fora do `config.toml`, e o Codex CLI e o Codex app a leem de lá.
 - Para usar a mesma key nos seus outros agentes de programação, veja [Usar uma API key com agentes de programação](/pt-br/guides/one-api-key-coding-agents).
 - Referências oficiais: [Codex CLI](https://developers.openai.com/codex/cli), [Fundamentos de configuração do Codex](https://developers.openai.com/codex/config-basic), [Referência de configuração do Codex](https://developers.openai.com/codex/config-reference) e [configuração de exemplo](https://developers.openai.com/codex/config-sample).

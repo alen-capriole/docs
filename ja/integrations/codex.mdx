@@ -44,13 +44,33 @@ codex --version
 
 [OpenAI Codex](https://developers.openai.com/codex) からアプリをダウンロードしてください。
 
+## 1 つのコマンドで接続する
+
+[API ページ](https://www.capriole.ai/ja?view=api)で **エージェントを接続** を選び、Codex CLI と macOS または Linux を選んで、API キーを貼り付けます。表示されたコマンドをターミナルで実行します。
+
+スクリプトはすべての変更を一覧表示し、何かを書き込む前に確認を求めます。変更するファイルをバックアップし、テスト リクエストを 1 回送り、そのリクエストが失敗した場合はすべてのファイルを元に戻します。取り消すには、同じダイアログで **接続を解除する** を選び、そのコマンドを実行します。
+
+Codex を自分で設定する場合は、以下の手順に従ってください。
+
 ## 設定
 
 ### モデルの検証
 
 Codex CLI 0.169.1 は、下記の設定を使い、Capriole AI 経由のファイル読み取り、ファイル書き込み、最終回答の確認に合格しています。
 
-`~/.codex/config.toml` を作成または更新します。
+### API キーを保存する
+
+自分だけが読み取れるファイルにキーを保存します。
+
+```bash
+mkdir -p ~/.capriole-ai
+printf '%s\n' "YOUR_CAPRIOLE_AI_API_KEY" > ~/.capriole-ai/key
+chmod 600 ~/.capriole-ai/key
+```
+
+### Codex に Capriole AI を追加する
+
+`~/.codex/config.toml` を作成または更新します。`/Users/you` はホーム フォルダーに置き換えてください。ホーム フォルダーは `echo $HOME` で表示できます。
 
 ```toml
 model = "gpt-6.2-astra"
@@ -61,8 +81,10 @@ model_provider = "capriole_ai"
 name = "Capriole AI"
 base_url = "https://api.caprioletech.com/v1"
 wire_api = "responses"
-env_key = "CAPRIOLE_AI_API_KEY"
-env_key_instructions = "Export CAPRIOLE_AI_API_KEY before starting Codex"
+
+[model_providers.capriole_ai.auth]
+command = "/bin/cat"
+args = ["/Users/you/.capriole-ai/key"]
 ```
 
 各設定の役割は次のとおりです。
@@ -71,16 +93,17 @@ env_key_instructions = "Export CAPRIOLE_AI_API_KEY before starting Codex"
 - `model_provider` は、その下で定義している Capriole AI プロバイダーを選択します。
 - Codex が `/responses` を自動で付加するため、`base_url` には `/v1` を含めます。
 - `wire_api = "responses"` は Responses API を使います。Codex がカスタム プロバイダーで対応しているプロトコルはこれだけです。
-- `env_key` は環境変数からキーを読み取り、Bearer トークンとして送ります。
+- `[model_providers.capriole_ai.auth]` はキー ファイルに対して `cat` を実行し、その出力を Bearer トークンとして送ります。Codex は `~` を展開しないため、`args` にはフル パスが必要です。
 
 ## Codex を実行する
 
-API キーを設定してから、プロジェクト ディレクトリから Codex を起動します。
+プロジェクト ディレクトリから Codex を起動します。
 
 ```bash
-export CAPRIOLE_AI_API_KEY="YOUR_CAPRIOLE_AI_API_KEY"
 codex
 ```
+
+Codex アプリも同じ `config.toml` を読み込みます。ファイルを変更したら、Codex アプリを再起動してください。
 
 非対話で実行するには、`codex exec` を使います。
 
@@ -113,7 +136,11 @@ Codex に組み込まれているメタデータは、OpenAI のネイティブ 
 
 ### Codex が認証エラーを返すのはなぜですか？
 
-`codex` を実行する前に、同じシェルで `CAPRIOLE_AI_API_KEY` がエクスポートされていることを確認してください。
+`cat ~/.capriole-ai/key` を実行し、API キーが表示されることを確認してください。次に、`[model_providers.capriole_ai.auth]` の下の `args` にそのファイルのフル パスが指定されていることを確認してください。
+
+### Codex がプロバイダーの auth は env_key と併用できないと表示するのはなぜですか？
+
+`[model_providers.capriole_ai]` から `env_key` と `env_key_instructions` を削除してください。キー ファイルがこれらの代わりになります。Codex は両方を設定したプロバイダーを受け付けません。
 
 ### Codex がモデルを見つけられないのはなぜですか？
 
@@ -133,6 +160,6 @@ Codex に組み込まれているメタデータは、OpenAI のネイティブ 
 
 ## 注意事項
 
-- この設定は `env_key` を使うため、API キーは設定ファイルではなくシェル環境に残ります。
+- API キーは `config.toml` とは別の専用ファイルに保存され、Codex CLI と Codex アプリの両方がそこから読み取ります。
 - 同じキーを他のコーディング エージェントでも使うには、[1 つの API キーでコーディング エージェントを使う](/ja/guides/one-api-key-coding-agents)を参照してください。
 - 公式リファレンス：[Codex CLI](https://developers.openai.com/codex/cli)、[Codex 設定の基本](https://developers.openai.com/codex/config-basic)、[Codex 設定リファレンス](https://developers.openai.com/codex/config-reference)、[設定サンプル](https://developers.openai.com/codex/config-sample)。

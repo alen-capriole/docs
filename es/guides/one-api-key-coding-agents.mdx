@@ -71,7 +71,7 @@ El resultado esperado es `Capriole API key is set`.
 
 Abre la página de integración de la tabla y copia su configuración mantenida. Usa el mismo valor de `CAPRIOLE_AI_API_KEY` donde ese cliente pida un token.
 
-- Codex lee la clave de `CAPRIOLE_AI_API_KEY` a través de `env_key`.
+- Codex lee la clave de `~/.capriole-ai/key` mediante el comando `auth` de su proveedor, así que la app de Codex también la encuentra. [Guardar tu clave API](/es/integrations/codex#guardar-tu-clave-api) explica cómo.
 - Claude Code usa `ANTHROPIC_AUTH_TOKEN`. Defínela a partir de la variable compartida antes del inicio.
 - Kilo Code referencia `{env:CAPRIOLE_AI_API_KEY}` en `apiKey` y en un encabezado `Authorization`. Su único proveedor de Capriole envía cada familia de modelo a Responses, Messages o Chat Completions.
 - GitHub Copilot CLI usa `COPILOT_PROVIDER_API_KEY` en las rutas compatibles con OpenAI y `COPILOT_PROVIDER_BEARER_TOKEN` en Anthropic Messages.
