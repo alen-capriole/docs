@@ -40,9 +40,9 @@ Verify the install:
 codex --version
 ```
 
-### Codex app
+### ChatGPT app (Codex)
 
-Download the app from [OpenAI Codex](https://developers.openai.com/codex).
+Download the [ChatGPT desktop app](https://learn.chatgpt.com/docs/app). Codex is built in.
 
 ## Connect with one command
 
@@ -56,7 +56,7 @@ To set up Codex yourself, follow the steps below.
 
 ### Model validation
 
-Codex CLI 0.169.1 passes a file-read, file-write, and final-answer check through Capriole AI with the configuration below.
+Codex CLI 0.173.0 and Codex in the ChatGPT desktop app 26.1120 pass a file-read, file-write, and final-answer check through Capriole AI with the configuration below.
 
 ### Save your API key
 
@@ -103,7 +103,7 @@ Start Codex from your project directory:
 codex
 ```
 
-The Codex app reads the same `config.toml`. Restart it after you change the file.
+Codex in the ChatGPT app reads the same `config.toml`. Restart the app after you change the file.
 
 For a non-interactive run, use `codex exec`:
 
@@ -160,6 +160,6 @@ Confirm that `~/.codex/config.toml` is the active user config file, trust the pr
 
 ## Notes
 
-- Your API key stays in its own file, outside `config.toml`, and Codex CLI and the Codex app both read it from there.
+- Your API key stays in its own file, outside `config.toml`, and Codex CLI and Codex in the ChatGPT app both read it from there.
 - To use the same key with your other coding agents, see [Use one API key with coding agents](/guides/one-api-key-coding-agents).
 - Official references: [Codex CLI](https://developers.openai.com/codex/cli), [Codex config basics](https://developers.openai.com/codex/config-basic), [Codex config reference](https://developers.openai.com/codex/config-reference), and [sample configuration](https://developers.openai.com/codex/config-sample).
