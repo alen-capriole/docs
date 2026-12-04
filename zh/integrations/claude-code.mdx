@@ -8,7 +8,7 @@ description: "用一个设置文件让 Claude Code 接入 Capriole AI，使用 C
 
 ## Claude Code 是什么
 
-Claude Code 是 Anthropic 推出的智能体编程工具，可以读取代码库、编辑文件、运行命令并与开发工具集成。这套配置通过 Claude Code 的网关设置让它使用 Capriole AI，包括 API 端点、身份验证 Token 和每个别名对应的模型。用 Claude Pro 或 Max 账户登录时，Claude Code 消耗的是方案的[五小时和每周用量限制](/zh/articles/claude-usage-limits)；改用 Capriole AI API Key 后，消耗的是你的 API token 余额。
+Claude Code 是 Anthropic 推出的智能体编程工具，可以读取代码库、编辑文件、运行命令并与开发工具集成。这套配置通过 Claude Code 的网关设置让它使用 Capriole AI，包括 API 端点、身份验证 Token 和每个别名对应的模型。用 Claude Pro 或 Max 账户登录时，Claude Code 消耗的是方案的[五小时和每周用量限制](/zh/articles/claude-usage-limits)；改用 Capriole AI API Key 后，消耗的是你的 API token 余额。[Claude Code 每月要花多少钱](/zh/articles/claude-code-cost)对比了各方案和 API。
 
 ## 前置条件
 
@@ -105,7 +105,7 @@ claude --model claude-fable-5-2
 claude
 ```
 
-在会话中使用 `/model` 切换模型，例如用 `/model opus` 切换到 Opus 5.5。如需非交互式运行，请使用 print 模式。
+在会话中使用 `/model` 切换模型，例如用 `/model opus` 切换到 Opus 5.5（[编程该用哪个模型](/zh/articles/claude-fable-vs-opus)）。如需非交互式运行，请使用 print 模式。
 
 ```bash
 claude -p "Explain this repository."

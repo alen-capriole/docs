@@ -8,7 +8,7 @@ Mit einem einzigen Capriole-AI-API-Schlüssel nutzen Sie Claude Fable 5.2 und Op
 
 ## Was ist Claude Code
 
-Claude Code ist das agentische Coding-Tool von Anthropic zum Lesen von Codebasen, Bearbeiten von Dateien, Ausführen von Befehlen und zur Integration mit Entwicklungswerkzeugen. Dieses Setup leitet Claude Code über seine Gateway-Einstellungen an Capriole AI weiter: API-Endpunkt, Auth-Token und das Modell für jeden Alias. Mit einer Claude-Pro- oder Max-Anmeldung zehrt Claude Code von den [Fünf-Stunden- und Wochenlimits](/de/articles/claude-usage-limits) des Plans; mit einem Capriole-AI-API-Schlüssel nutzt es stattdessen Ihr API-Token-Guthaben.
+Claude Code ist das agentische Coding-Tool von Anthropic zum Lesen von Codebasen, Bearbeiten von Dateien, Ausführen von Befehlen und zur Integration mit Entwicklungswerkzeugen. Dieses Setup leitet Claude Code über seine Gateway-Einstellungen an Capriole AI weiter: API-Endpunkt, Auth-Token und das Modell für jeden Alias. Mit einer Claude-Pro- oder Max-Anmeldung zehrt Claude Code von den [Fünf-Stunden- und Wochenlimits](/de/articles/claude-usage-limits) des Plans; mit einem Capriole-AI-API-Schlüssel nutzt es stattdessen Ihr API-Token-Guthaben. [Claude-Code-Kosten pro Monat](/de/articles/claude-code-cost) vergleicht die Pläne mit der API.
 
 ## Voraussetzungen
 
@@ -105,7 +105,7 @@ Starten Sie Claude Code aus Ihrem Projektverzeichnis:
 claude
 ```
 
-Wechseln Sie das Modell in einer Sitzung mit `/model`, zum Beispiel `/model opus` für Opus 5.5. Für einen nicht interaktiven Lauf verwenden Sie den Print-Modus:
+Wechseln Sie das Modell in einer Sitzung mit `/model`, zum Beispiel `/model opus` für Opus 5.5 ([welches Modell fürs Coding passt](/de/articles/claude-fable-vs-opus)). Für einen nicht interaktiven Lauf verwenden Sie den Print-Modus:
 
 ```bash
 claude -p "Explain this repository."

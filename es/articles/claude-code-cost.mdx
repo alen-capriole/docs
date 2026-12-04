@@ -1,0 +1,170 @@
+---
+title: "Costo de Claude Code: suscripción vs API, hasta un 90% menos"
+sidebarTitle: "Costo de Claude Code"
+description: "Claude Code cuesta de USD 20 a USD 200 al mes con los planes de Claude, o por token con la API. Capriole AI: chat ilimitado por USD 9 y una API hasta un 90% más barata."
+---
+
+Claude Code cuesta **USD 20 al mes con Claude Pro, USD 100 con Max y USD 200 con Ultra**. Con la API de Claude, en cambio, pagas por token: Claude Fable 5.2 cuesta USD 8 por 1M de tokens de entrada y USD 40 por 1M de tokens de salida, y Claude Opus 5.5, USD 4 y USD 20. Anthropic informa que, en sus despliegues empresariales, Claude Code cuesta en promedio unos USD 13 por desarrollador y día activo, y de USD 150 a USD 250 por desarrollador al mes.
+
+Capriole AI Premium cuesta USD 9 al mes e incluye chat web ilimitado con GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5 y Gemini 4 Carbon, y su API ejecuta Claude Code hasta un 90% por debajo de los precios oficiales de la API. Premium incluye 5M de tokens de API al mes, y los adicionales cuestan USD 8 por cada 5M en cualquier modelo Claude. En el [mes de ejemplo más abajo](#ejemplo-práctico-un-mes-de-claude-code), Claude Code cuesta USD 378 con Fable 5.2 a los precios de lista de Anthropic y USD 81 en Capriole AI, con Premium incluido.
+
+## ¿Cuánto cuesta Claude Code al mes?
+
+Anthropic ofrece Claude Code en sus planes de pago de Claude y mediante facturación de la API. Claude Free no incluye Claude Code.
+
+| Opción | Precio | Cómo se cuenta el uso de Claude Code |
+|---|---|---|
+| Claude Pro | USD 20 al mes, o USD 17 al mes con facturación anual | Comparte un límite de cinco horas y uno semanal con el chat de Claude. Los modelos Fable se pagan con créditos de uso |
+| Claude Max | USD 100 al mes | 5 veces el uso de Pro cada cinco horas y cada semana. Los modelos Fable pueden usar hasta la mitad de los límites semanales |
+| Claude Ultra | USD 200 al mes | 10 veces el uso de Pro cada semana, sin límite de cinco horas en cuentas verificadas |
+| Claude Team | USD 25 por plaza al mes para una plaza Standard y USD 125 para una plaza Premium; USD 20 y USD 100 con facturación anual | Una asignación por plaza compartida con el chat de Claude y Cowork, con ventanas de cinco horas y semanales. Una plaza Premium tiene 5 veces el uso de una plaza Standard |
+| Claude API | Por token, a precio de lista | Se factura cada token de entrada, de caché y de salida |
+| Capriole AI Premium | USD 9 al mes, con chat web ilimitado | 5M de tokens cobrados al mes incluidos; después, USD 8 por cada 5M en cualquier modelo Claude. Las lecturas de caché cuentan al 10% |
+
+Claude Code también funciona en Amazon Bedrock, en Agent Platform de Google Cloud y en Microsoft Foundry, donde se factura por token a tu cuenta en la nube.
+
+## Claude Code con suscripción vs con API
+
+Un plan de Claude le da a Claude Code un precio mensual fijo y límites de uso. La API factura cada token. Estas reglas deciden cuánto pagas en cada caso:
+
+- **Límites compartidos.** En Pro, Max y Ultra, todo lo que haces en Claude y Claude Code cuenta para los mismos límites. [Límites de uso de Claude](/es/articles/claude-usage-limits) explica cómo se restablecen el límite de cinco horas y el semanal.
+- **Al superar el límite.** Los créditos de uso mantienen Claude Code en marcha, facturados a las tarifas estándar de la API.
+- **Créditos de API en Max y Ultra.** Max incluye USD 100 al mes en créditos de API, y Ultra, USD 200. Anthropic indica que no se aplican al uso interactivo de Claude Code en la terminal, el IDE, el escritorio o la web, ni al uso que supere los límites del plan. Los créditos no usados caducan al final de cada ciclo de facturación.
+- **Qué facturación usa Claude Code.** Si la variable de entorno `ANTHROPIC_API_KEY` está definida, Claude Code se autentica con esa clave en lugar de con tu suscripción, y el uso se factura a la API.
+- **Empezar con la API.** La API de Claude no tiene nivel gratuito. La compra mínima de créditos es de USD 5.
+
+Si también quieres sustituir el plan para el chat, consulta [una alternativa más barata a Claude Pro y Max](/es/articles/claude-pro-alternative).
+
+## Precios de la API para Claude Code por 1M de tokens
+
+Claude Code envía cuatro tipos de tokens: entrada sin caché, escrituras en la caché de prompts, lecturas de la caché de prompts y salida. Anthropic pone un precio distinto a cada uno. Capriole AI los cuenta como tokens cobrados a una sola tarifa.
+
+| Tipo de token | Claude Fable 5.2 | Claude Opus 5.5 | Recarga de Capriole AI, cualquier modelo Claude |
+|---|---:|---:|---:|
+| Entrada | USD 8 | USD 4 | USD 1.60 |
+| Escritura de caché de 5 minutos | USD 10 | USD 5 | USD 1.60 |
+| Escritura de caché de 1 hora | USD 16 | USD 8 | USD 1.60 |
+| Lectura de caché | USD 0.20 | USD 0.20 | USD 0.16 |
+| Salida, incluido el pensamiento | USD 40 | USD 20 | USD 1.60 |
+
+La columna de Capriole equivale a USD 8 por cada 5M de tokens cobrados. Las escrituras de caché cuentan como entrada normal y las lecturas de caché al 10%, como muestra [Tokens cobrados explicados](/es/articles/charged-tokens). Los modelos Fable y Opus 5.5 siempre usan pensamiento extendido en Claude Code, y los tokens de pensamiento se facturan como salida. En la salida, los USD 40 por 1M de Fable 5.2 pasan a USD 1.60, un 96% menos.
+
+Con las tarifas estándar de entrada y salida, y tres tokens de entrada por cada token de salida, 5M de tokens cuestan USD 80 en Fable 5.2 y USD 8 en Capriole AI, un 90% menos. [Precio de la API de Claude](/es/articles/claude-api-pricing) cubre las tarifas por lotes, del modo rápido y de inferencia solo en EE. UU.
+
+## Cuánto gasta un desarrollador en Claude Code
+
+La [guía de costos de Claude Code](https://code.claude.com/docs/en/costs) de Anthropic dice que Claude Code cobra según el consumo de tokens de la API y que el costo por desarrollador depende del modelo, del tamaño del código base y de hábitos como ejecutar varias instancias o automatizaciones. En sus despliegues empresariales, Anthropic informa un promedio de unos USD 13 por desarrollador y día activo y de USD 150 a USD 250 por desarrollador al mes, con el 90% de los usuarios por debajo de USD 30 por día activo.
+
+Para ver tus propias cifras, ejecuta `/usage` en Claude Code. Con facturación por API, su bloque **Session** muestra un costo estimado a precio de lista y los tokens de entrada, salida, lectura de caché y escritura de caché de cada modelo. Los suscriptores de Pro, Max y Ultra ven ahí, en cambio, las barras de uso del plan.
+
+## Ejemplo práctico: un mes de Claude Code
+
+Claude Code reenvía la conversación completa con cada solicitud y lee la mayor parte desde la caché de prompts. En la sesión de ejemplo de la guía de costos de Anthropic, las lecturas de caché suponen cerca del 94% de los tokens. Este ejemplo mantiene esa proporción para el mes de un desarrollador. Las escrituras de caché usan la tarifa de cinco minutos, que es la que Claude Code usa por defecto con una clave API.
+
+| Tokens del mes | Cantidad | Fable 5.2, API de Anthropic | Opus 5.5, API de Anthropic | Tokens cobrados en Capriole AI |
+|---|---:|---:|---:|---:|
+| Entrada sin caché | 1M | USD 8 | USD 4 | 1M |
+| Escrituras de caché (5 minutos) | 15M | USD 150 | USD 75 | 15M |
+| Lecturas de caché | 300M | USD 60 | USD 60 | 30M |
+| Salida, incluido el pensamiento | 4M | USD 160 | USD 80 | 4M |
+| **Total** | **320M** | **USD 378** | **USD 219** | **50M** |
+
+A los precios de lista de Anthropic, el mes cuesta USD 378 con Fable 5.2 y USD 219 con Opus 5.5; la cifra de Opus queda dentro de los USD 150 a USD 250 al mes que Anthropic informa para despliegues empresariales.
+
+En Capriole AI, los 50M de tokens cobrados cuestan lo mismo con cualquiera de los dos modelos. Los USD 9 de Premium incluyen 5M, y nueve recargas de 5M a USD 8 cubren los otros 45M. El mes cuesta **USD 81** en total, con chat web ilimitado incluido. Si compras los nueve paquetes en una sola compra, el descuento del 12% por varios paquetes lo deja en USD 72.36, un 81% menos que con Fable 5.2.
+
+### Calcula tu propio mes
+
+Copia los cuatro recuentos de tokens del bloque **Session** de `/usage`, o tus totales mensuales, en estas fórmulas:
+
+```text
+anthropic_cost = uncached_input × input_price
+               + cache_writes × cache_write_price
+               + cache_reads × cache_read_price
+               + output × output_price
+
+capriole_charged_tokens = uncached_input + cache_writes + cache_reads × 0.1 + output
+
+capriole_topup_cost = capriole_charged_tokens ÷ 5,000,000 × USD 8
+```
+
+Los 5M de tokens mensuales de Premium se descuentan del total cobrado antes de cualquier recarga.
+
+## Ejecuta Claude Code en Capriole AI
+
+1. Suscríbete a Premium y crea una clave API en la [página de API](https://www.capriole.ai/es?view=api).
+2. En `~/.claude/settings.json`, configura `ANTHROPIC_BASE_URL` como `https://api.caprioletech.com`, `ANTHROPIC_AUTH_TOKEN` como tu clave y `model` como `claude-fable-5-2` o `claude-opus-5-5`.
+3. Ejecuta `claude` en tu proyecto y cambia de modelo con `/model`.
+
+La [guía de configuración de Claude Code](/es/integrations/claude-code) tiene el archivo de ajustes completo, incluidos los alias que hacen que `/model opus` seleccione Opus 5.5, y soluciones para errores comunes. Después, cada solicitud aparece en la tabla de uso de la página de API, con sus tokens de entrada, en caché y cobrados.
+
+## Cómo gastar menos en Claude Code
+
+La guía de costos y la guía de caché de prompts de Anthropic recomiendan estos hábitos:
+
+- **Limpia entre tareas.** `/clear` empieza de cero, así que el contexto antiguo no se envía con cada solicitud.
+- **Usa un solo modelo por sesión.** Cada modelo tiene su propia caché, así que cambiar a mitad de sesión vuelve a leer toda la conversación sin caché.
+- **Ajusta el esfuerzo a la tarea.** Baja el nivel de esfuerzo con `/effort` para trabajos sencillos, porque los tokens de pensamiento se facturan como salida.
+- **Compacta en las pausas naturales.** Ejecuta `/compact` entre tareas en lugar de dejar que la compactación empiece a mitad de una tarea.
+- **Mantén CLAUDE.md breve.** Se carga en cada sesión; pasa las instrucciones de flujo de trabajo a skills, que solo se cargan cuando se usan.
+- **Asigna un modelo más pequeño a los subagentes** para tareas sencillas.
+
+Anthropic también recomienda empezar la mayor parte del trabajo con Opus 5.5, que cuesta la mitad por token en su API; [qué modelo de Claude usar en cada caso](/es/articles/claude-fable-vs-opus) lo compara con Fable 5.2.
+
+En Capriole AI, mantener la caché activa también reduce tu cargo, porque las lecturas de caché cuentan al 10%.
+
+## Qué incluyen USD 9 al mes
+
+- [Chat web ilimitado](/es/guides/plans-and-limits#qué-significa-ilimitado) con GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon y todos los demás modelos compatibles.
+- 5M de tokens de API al mes para Claude Code y tus otros agentes de programación.
+- Más tokens de API a USD 8 por cada 5M, con descuentos por varios paquetes de hasta el 15%.
+- Una sola clave para [10 agentes de programación documentados](/es/articles/coding-agent-compatibility), entre ellos Codex y OpenCode.
+- Generación gratuita de imágenes (GPT Image 2.6, Nano Banana 2.1 y Seedream 5.5), archivos y búsqueda web, [comparación de modelos lado a lado](/es/guides/choose-a-model#compara-modelos-lado-a-lado) y proyectos.
+
+La clave API viene con Premium o Team. Team cuesta USD 70 al mes por 5 plazas y 50M de tokens de API compartidos.
+
+## Preguntas frecuentes
+
+### ¿Cuál es la forma más barata de usar Claude Code?
+
+Usar menos tokens y pagar menos por cada uno. Limpia el contexto entre tareas, usa un solo modelo por sesión y baja el esfuerzo para trabajos sencillos. Después, ejecuta Claude Code con la API de Capriole AI: USD 8 por cada 5M de tokens cobrados con Claude Fable 5.2 u Opus 5.5, hasta un 90% por debajo de los precios de la API de Anthropic, con 5M de tokens al mes incluidos en el plan Premium de USD 9.
+
+### ¿Claude Code sale más barato con suscripción o con la API?
+
+Depende de cuántos tokens uses. Un plan de Claude tiene un precio fijo y límites de uso, y la API cobra cada token. Toma tus recuentos de tokens de `/usage` y calcula su precio con las [fórmulas de arriba](#calcula-tu-propio-mes). El mes de ejemplo cuesta USD 378 con Fable 5.2 a través de la API de Anthropic y USD 81 en Capriole AI.
+
+### ¿Claude Pro incluye Claude Code?
+
+Sí. Pro incluye Claude Code dentro de los mismos límites de cinco horas y semanales que el chat de Claude. En Pro, los modelos Fable se pagan con créditos de uso a las tarifas estándar de la API.
+
+### ¿Los créditos de API de Max y Ultra pagan Claude Code?
+
+No en las sesiones interactivas. Anthropic indica que los créditos mensuales de API no se aplican al uso interactivo de Claude Code en la terminal, el IDE, el escritorio o la web, ni al uso que supere los límites del plan.
+
+### ¿Puedo usar Claude Code con una clave de Capriole AI?
+
+Sí. Configura `ANTHROPIC_BASE_URL` como `https://api.caprioletech.com` y `ANTHROPIC_AUTH_TOKEN` como tu clave de Capriole. La [configuración de Claude Code](/es/integrations/claude-code) incluye todos los ajustes.
+
+### ¿Cómo veo cuánto me cuesta Claude Code?
+
+Ejecuta `/usage` en Claude Code para ver los tokens de la sesión y su costo estimado a precio de lista. En Capriole AI, la tabla de uso de la [página de API](https://www.capriole.ai/es?view=api) muestra los tokens de entrada, en caché y cobrados de cada solicitud.
+
+## Empieza con Capriole AI
+
+[Empieza a chatear gratis](https://www.capriole.ai/es) sin cuenta, o [consigue una clave API](https://www.capriole.ai/es?view=api) con Premium y apunta Claude Code hacia ella.
+
+Capriole AI es un espacio de trabajo independiente, sin afiliación con Anthropic.
+
+## Fuentes oficiales
+
+Revisamos estas páginas el 4 de diciembre de 2026.
+
+- Anthropic: [planes y precios de Claude](https://claude.com/pricing)
+- Anthropic: [precios de la API de Claude](https://platform.claude.com/docs/en/about-claude/pricing)
+- Documentación de Claude Code: [gestiona los costos de forma eficaz](https://code.claude.com/docs/en/costs)
+- Documentación de Claude Code: [cómo usa Claude Code la caché de prompts](https://code.claude.com/docs/en/prompt-caching)
+- Centro de ayuda de Claude: [Use Claude Code with your Pro, Max, or Ultra plan](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)
+- Centro de ayuda de Claude: [Claude Fable models on your plan](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan)
+- Centro de ayuda de Claude: [Monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)
+
+La información sobre planes, recargas y tokens cobrados de Capriole AI de esta página es documentación propia de Capriole AI.

@@ -1,0 +1,169 @@
+---
+title: "ChatGPT 各方案用量限制：Chat、Codex、生图和语音"
+sidebarTitle: "ChatGPT 用量限制"
+description: "ChatGPT 各方案用量限制、Codex 与哪些功能共用额度，以及每月 USD 9 网页聊天无限用 GPT-6.2 Astra、Claude Fable 5.2、Opus 5.5 和 Gemini 4 Carbon 的对比。"
+---
+
+ChatGPT 的用量限制取决于你的方案和使用场景。在 Free、Go、Plus 和 Pro 上，日常文字聊天不限量，但受防滥用规则约束；Thinking、GPT-6 Pro、生图和语音则各有自己的限制。Codex 与 ChatGPT Work 共用一份额度。在 Plus 上，这份额度有五小时窗口和每周限制，OpenAI 估计每五小时可发送 6 至 50 条本地 GPT-6.2 Astra 消息。Capriole AI Premium **每月 USD 9**，就能在网页聊天中无限使用 **GPT-6.2 Astra**、**Claude Fable 5.2**、**Claude Opus 5.5** 和 **Gemini 4 Carbon**。
+
+同一账户还包含 API，价格最多比官方 API 低 90%。包括 Codex 在内的编程智能体都使用这份 API 余额，不会挤占你的聊天。
+
+## ChatGPT 各方案与限制对比
+
+| 方案 | 价格 | 日常聊天 | Work 和 Codex | GPT-6.2 Astra |
+|---|---|---|---|---|
+| ChatGPT Free | USD 0 | 文字聊天不限量，受防滥用规则约束 | Codex 用量有限；桌面端 Work 用量有限 | 不包含 |
+| ChatGPT Go | 每月 USD 8 | 文字聊天不限量，受防滥用规则约束 | Codex 用量有限，按月提供额度 | 不包含 |
+| ChatGPT Plus | 每月 USD 20 | 文字聊天不限量，受防滥用规则约束；Thinking 另有限制 | 共用一份额度，有五小时限制和每周限制 | 在 Work 和 Codex 中，每五小时约 6 至 50 条本地消息 |
+| ChatGPT Pro | 每月 USD 100、USD 200 或 USD 500 | 不限量，受防滥用规则约束；GPT-6 Pro 有每周限制 | 共用额度更大，没有五小时限制 | 在 Work 和 Codex 中使用，计入每周额度 |
+| ChatGPT Business | 2 名及以上用户，按年付费每人每月 USD 20，按月付费每人每月 USD 25 | Instant 聊天几乎不限量，受安全保护措施约束 | Standard 席位：有五小时和每周限制。Premium 席位：用量更多，没有五小时限制 | 在 Work 和 Codex 中 |
+| Capriole AI Premium | 每月 USD 9 | 所有受支持的模型都能[无限网页聊天](/zh/guides/plans-and-limits#“无限”是什么意思) | 包括 Codex 在内的编程智能体使用 API 余额：每月含 500 万 token | 无限网页聊天 |
+
+## ChatGPT 和 Codex 共用用量限制吗？
+
+Codex 与 ChatGPT Work 共用额度，而不是与常规 Chat 共用。OpenAI 的 Work 和 Codex 定价页写明，ChatGPT Work 和 Codex 共用定价、积分和用量限制（“ChatGPT Work and Codex share pricing, credits, and usage limits”）。
+
+**共用额度。** 在采用共用额度或积分的方案上，Codex、ChatGPT Work、ChatGPT for Excel 和工作区智能体（workspace agents）消耗同一份额度和同一个积分池。在 Plus 和 Pro 上，ChatGPT for Word 和 PowerPoint 也使用这份额度。Work 和 Codex 中的生图计入同一份额度，OpenAI 称它消耗套餐内额度的速度平均是不含图片的类似回合的 3 至 5 倍。在桌面端 Work 或 Codex 中用语音发起的任务，同样从这份额度中扣除。
+
+**独立限制。** 常规 Chat 保留自己的限制。Chat 中 GPT-6 Pro 的消息限制与 Work 和 Codex 的额度分开计算。OpenAI 帮助中心称，ChatGPT 的文件上传、生图和语音各有独立的用量限制、重置周期和提示横幅（“have separate usage limits, reset periods, and banners”），而且这些限制不适用于 Codex。Chat 中的语音不消耗 Codex 用量。
+
+OpenAI 的定价页和帮助中心都是这样划分的，两者都没有提到一份同时覆盖常规 Chat 的额度。在 ChatGPT 的 **Settings** → **Usage** 中可以看到你的账户适用哪些限制。
+
+## Work 和 Codex 的额度如何运作
+
+在 Plus 和 Business 的 Standard 席位上，这份额度有两道限制，两者都还有余量时才能继续使用：
+
+- **五小时限制。** 上一个窗口结束后，你发出的第一条 Work 或 Codex 消息会开启新窗口。不到五小时也可能用完。
+- **每周限制**，决定你在每周周期内最多能用多少套餐内用量。
+
+Pro 100、Pro 200 和 Pro 500 在 Work 和 Codex 中没有五小时限制。Pro 200 的用量多于 Pro 100，Pro 500 最多。Business 的 Premium 席位同样没有五小时限制。
+
+OpenAI 对 Plus 和 Business Standard 席位每个五小时窗口可发送的本地消息数估计如下：
+
+| 模型 | 每五小时本地消息数 |
+|---|---|
+| GPT-6.2 Astra | 6 至 50 |
+| GPT-6.2 Sol | 17 至 180 |
+| GPT-6 Astra | 5 至 45 |
+| GPT-6.1 Sol | 15 至 160 |
+| GPT-6.1 Terra | 35 至 285 |
+| GPT-6 Sol | 15 至 150 |
+| GPT-6 Luna | 350 至 3,000 |
+
+OpenAI 表示，这些数字并不是固定的消息上限（“are not fixed message limits”）。云端任务可能比本地消息消耗更多。模型、上下文、推理等级、工具使用、检索、缓存和速度都会影响一条消息的消耗。Fast 模式消耗套餐内额度的速度是 Standard 的 2 至 2.5 倍，具体取决于模型。每个 MCP 服务器都会给消息增加上下文，较大的 `AGENTS.md` 文件也一样。
+
+## Chat 限制：Thinking、GPT-6 Pro、生图和语音
+
+**日常聊天。** OpenAI 的定价页将 Free、Go、Plus 和 Pro 的日常文字聊天标为不限量，并注明用量须合理。OpenAI 的 Plus 页面补充说，Plus 可能有消息上限，尤其是在高峰期。
+
+**Thinking。** Plus 在 Chat 中包含 Medium 和 High 思考等级。Extra High 和 Pro 思考等级包含在 Pro、Business 和 Enterprise 中。Thinking 的限制因方案而异，达到限制后，ChatGPT 可能会改用其他可用模型继续回答。
+
+**GPT-6 Pro。** GPT-6 Pro 是 Chat 中由 GPT-6 Astra 驱动的选项，在 Pro、Business 和 Enterprise 上提供。OpenAI 称，Pro 订阅并不包含 GPT-6 Pro 模型的无限使用（“does not include unlimited use of the GPT-6 Pro model”）。Business Standard 每月含 15 条 Pro 消息，Business Premium 每周含 50 条，这些额度与 GPT-5.6 Sol Pro 共用。
+
+**Chat 中的生图和语音。** OpenAI 的定价页按档位而不是按次数描述生图限制。Chat 中的语音按滚动 24 小时计算。
+
+| 方案 | Chat 中的生图 | Chat 中的语音（每滚动 24 小时） |
+|---|---|---|
+| Free | 有限 | 可有限使用 GPT-Live-1.1 Quip |
+| Go | 比 Free 生成更多图片 | 使用 GPT-Live-1.1 Quip 3 小时 |
+| Plus | 包含，也可用 Thinking 生图 | 使用 GPT-Live-1.1 3 小时 |
+| Pro | 不限量且更快，受防滥用规则约束 | Pro 100 为 15 小时；Pro 200 不限量，受防滥用规则约束 |
+
+## 如何查看和重置 ChatGPT 用量限制
+
+1. **查看用量。** 在 ChatGPT 中打开 **Settings** → **Usage**，查看剩余额度、重置时间和积分余额。在 Codex CLI 中输入 `/status`。
+2. **等待重置。** 五小时窗口和每周周期会自动重置，用量页面会显示重置时间。OpenAI 客服不会帮你重置用量限制。
+3. **购买积分。** 在 Plus 和 Pro 上，套餐内额度用完后，积分可让你在 Codex、ChatGPT Work、Word、Excel 和 PowerPoint 中继续符合条件的使用。OpenAI 注明，积分并不能为所有 ChatGPT 模型或功能增加用量。
+4. **购买即时重置。** 符合条件的 Plus 和 Pro 账户可以购买一次重置，刷新 Work 和 Codex 的五小时额度和每周额度，能否购买取决于账户和账单所在国家。
+5. **使用 API Key。** Codex 可以用 API Key 按 API 价格运行，不占用你的 ChatGPT 额度。
+
+如果你在一个正在进行的 Codex 回合中达到限制，OpenAI 称智能体可以继续完成这一回合，但受合理使用限制约束。
+
+## 每月 USD 9 无限使用 GPT-6.2 Astra 网页聊天
+
+Capriole AI Premium 每月 USD 9，可在网页聊天中无限使用所有受支持的模型，包括 GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon。网页聊天没有五小时或每周上限。Claude 的方案见 [Claude Pro 和 Max 对比](/zh/articles/claude-pro-alternative)。
+
+Premium 上各项用途的消耗如下：
+
+| Premium 上的用途 | 消耗什么 |
+|---|---|
+| 用任意受支持的模型网页聊天 | 不消耗，无限使用。 |
+| 网页聊天中的生图 | 不消耗，免费。 |
+| Codex 等编程智能体和 API 请求 | 每月含 500 万 API token，之后每 500 万 token USD 8，价格最多比官方低 90% |
+
+你可以[在对话中切换模型](/zh/articles/switch-models-mid-chat)，例如从 GPT-6.2 Astra 换到 Claude Fable 5.2 来核对答案；也可以把一条消息同时发给两者，[并排对比它们的回答](/zh/guides/choose-a-model#并排对比模型)。
+
+Premium 还包括用 GPT Image 2.6、Nano Banana 2.1 和 Seedream 5.5 [免费生成图片](/zh/guides/files-web-search)，以及文件和网页搜索、项目、聊天导出、[个性化与记忆](/zh/guides/personalization-and-memory)和存储控制。
+
+## 用 Capriole AI API Key 运行 Codex
+
+Codex 通过 Responses API 将 Capriole AI 接入为自定义模型提供商，模型选择器中有 GPT-6.2 Astra、GPT-6.2 Sol 和 GPT-6 Astra。请求消耗你的 API 余额，价格最多比官方 API 低 90%。
+
+| 模型 | 官方 API 价格，每 100 万 token（输入 / 输出） | 按输入与输出 token 3:1 计算的官方价格 | Capriole AI 个人 API 充值 |
+|---|---|---|---|
+| GPT-6.2 Astra | USD 8 / USD 40 | 每 100 万 token USD 16 | 每 100 万 token USD 1.60，低 90% |
+| GPT-6 Astra | USD 10 / USD 50 | 每 100 万 token USD 20 | 每 100 万 token USD 1.60，低 92% |
+| GPT-6.2 Sol | USD 2 / USD 10 | 每 100 万 token USD 4 | 每 100 万 token USD 1.60，低 60% |
+
+充值价格为每 500 万 token USD 8，可用于任意受支持的模型，相当于每 100 万 token USD 1.60，输入和输出同价。Premium 每月含 500 万 API token。按 GPT-6.2 Astra 的官方价格、输入与输出 token 3:1 的比例计算，500 万 token 要 USD 80。缓存输入按 10% 计算，详见[计费 token](/zh/articles/charged-tokens)。
+
+从 [Codex 配置](/zh/integrations/codex)开始。同一个 key 可用于 [10 个有文档说明的编程智能体](/zh/guides/one-api-key-coding-agents)，包括 Claude Code；[OpenAI API 价格](/zh/articles/openai-api-pricing)对比涵盖所有 GPT 模型。
+
+## 常见问题
+
+<AccordionGroup>
+  <Accordion title="ChatGPT 和 Codex 共用用量限制吗？">
+    Codex 与 ChatGPT Work 共用一份额度，在 Plus 和 Pro 上还与 ChatGPT for Excel、Word 和 PowerPoint 共用。常规 Chat 有自己的限制，Chat 中的生图、语音和文件上传各有独立限制，且不适用于 Codex。在 **Settings** → **Usage** 中查看你账户的限制。
+  </Accordion>
+  <Accordion title="ChatGPT Plus 有哪些限制？">
+    日常文字聊天不限量，受防滥用规则约束；Thinking 另有限制。Work 和 Codex 共用一份额度，有五小时窗口和每周限制。OpenAI 估计每五小时可发送 6 至 50 条本地 GPT-6.2 Astra 消息、5 至 45 条 GPT-6 Astra 消息。Chat 中的语音每滚动 24 小时可用 3 小时。
+  </Accordion>
+  <Accordion title="ChatGPT 用量限制什么时候重置？">
+    Work 和 Codex 的五小时窗口从上一个窗口结束后你发出的第一条消息开始计算，每周限制每周重置一次。Chat 中的语音按滚动 24 小时计算。**Settings** → **Usage** 会显示你的重置时间。
+  </Accordion>
+  <Accordion title="ChatGPT Plus 能用 GPT-6.2 Astra 吗？">
+    能，在 ChatGPT Work 和 Codex 中使用，计入共用额度。OpenAI 估计 Plus 用户每个五小时窗口可发送 6 至 50 条本地 GPT-6.2 Astra 消息。在 Capriole AI Premium 上，GPT-6.2 Astra 属于每月 USD 9 的无限网页聊天。
+  </Accordion>
+  <Accordion title="生图会计入 ChatGPT 用量限制吗？">
+    在 Chat 中，生图有自己的限制，与 Codex 分开。在 Work 和 Codex 中，生图计入共用额度，平均消耗速度快 3 至 5 倍。在 Capriole AI 上，网页聊天中的生图免费，不消耗聊天额度或 API 余额。
+  </Accordion>
+  <Accordion title="相比 ChatGPT 的免费聊天，Capriole AI 多了什么？">
+    ChatGPT 的免费日常聊天不包含 GPT-6.2 Astra。Capriole AI Premium 每月 USD 9，可在网页聊天中无限使用 GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon，另含每月 500 万 API token，可用于 Codex 和其他编程智能体。
+  </Accordion>
+</AccordionGroup>
+
+## 开始使用
+
+<CardGroup cols={2}>
+  <Card title="开始聊天" icon="message" href="https://www.capriole.ai/zh">
+    无需账户即可试用 GPT-6.2 Astra、Claude 和 Gemini。
+  </Card>
+  <Card title="获取 Premium" icon="crown" href="https://www.capriole.ai/zh?view=api">
+    每月 USD 9，享受无限网页聊天和可用于 Codex 的 API Key。
+  </Card>
+</CardGroup>
+
+可以在 [ChatGPT Plus 替代方案](/zh/articles/chatgpt-plus-alternative)页面全面比较 ChatGPT Plus 与 Capriole AI，了解 [Claude 的用量限制](/zh/articles/claude-usage-limits)如何运作，或[按任务比较 Claude 和 ChatGPT](/zh/articles/claude-vs-chatgpt)。
+
+Capriole AI 是独立工作区，与 OpenAI 无隶属关系。
+
+## 官方来源
+
+我们于 2026 年 12 月 4 日核对了这些页面。
+
+- [ChatGPT Work and Codex pricing](https://learn.chatgpt.com/docs/pricing)
+- [ChatGPT plans and pricing](https://chatgpt.com/pricing)
+- [What is ChatGPT Plus?](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus)
+- [What is ChatGPT Go?](https://help.openai.com/en/articles/11989085-what-is-chatgpt-go)
+- [About ChatGPT Pro tiers](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers)
+- [ChatGPT Business models and limits](https://help.openai.com/en/articles/12003714-chatgpt-business-models-and-limits)
+- [GPT-6 and other models in ChatGPT](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt)
+- [ChatGPT Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex)
+- [Managing usage with GPT-6 Astra in Work and Codex](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex)
+- [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)
+- [How resets work in Codex](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex)
+- [Using credits for flexible usage in ChatGPT (personal plans)](https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans)
+- [ChatGPT Voice](https://help.openai.com/en/articles/20001274-chatgpt-voice)
+- [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra)、[GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol) 和 [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra) 模型页面
+
+本页中关于 Capriole AI 的信息由我们作为官方文档持续维护。

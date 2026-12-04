@@ -8,7 +8,7 @@ Capriole AI API 키 하나로 Claude Code에서 Claude Fable 5.2와 Opus 5.5 모
 
 ## Claude Code란
 
-Claude Code는 코드베이스 읽기, 파일 편집, 명령 실행, 개발 도구 통합을 위한 Anthropic의 에이전틱 코딩 도구입니다. 이 구성은 Claude Code의 게이트웨이 설정인 API 엔드포인트, 인증 토큰, 별칭별 모델을 지정해 Claude Code가 Capriole AI를 사용하게 합니다. Claude Pro나 Max로 로그인한 Claude Code는 플랜의 [5시간 및 주간 사용량 한도](/ko/articles/claude-usage-limits)를 쓰지만, Capriole AI API 키를 쓰면 API 토큰 잔액을 사용합니다.
+Claude Code는 코드베이스 읽기, 파일 편집, 명령 실행, 개발 도구 통합을 위한 Anthropic의 에이전틱 코딩 도구입니다. 이 구성은 Claude Code의 게이트웨이 설정인 API 엔드포인트, 인증 토큰, 별칭별 모델을 지정해 Claude Code가 Capriole AI를 사용하게 합니다. Claude Pro나 Max로 로그인한 Claude Code는 플랜의 [5시간 및 주간 사용량 한도](/ko/articles/claude-usage-limits)를 쓰지만, Capriole AI API 키를 쓰면 API 토큰 잔액을 사용합니다. [Claude Code 월 비용](/ko/articles/claude-code-cost)에서 플랜과 API를 비교합니다.
 
 ## 사전 준비
 
@@ -105,7 +105,7 @@ claude --model claude-fable-5-2
 claude
 ```
 
-세션에서는 `/model`로 모델을 전환하세요. 예를 들어 Opus 5.5를 쓰려면 `/model opus`를 입력합니다. 비대화형으로 실행하려면 print 모드를 사용하세요.
+세션에서는 `/model`로 모델을 전환하세요. 예를 들어 Opus 5.5를 쓰려면 `/model opus`를 입력합니다([코딩에 어떤 모델을 쓸지](/ko/articles/claude-fable-vs-opus) 참고). 비대화형으로 실행하려면 print 모드를 사용하세요.
 
 ```bash
 claude -p "Explain this repository."

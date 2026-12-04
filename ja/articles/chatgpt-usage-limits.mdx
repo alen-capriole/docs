@@ -1,0 +1,169 @@
+---
+title: "ChatGPT のプラン別使用制限：Chat・Codex・画像・音声"
+sidebarTitle: "ChatGPT の使用制限"
+description: "ChatGPT のプラン別の制限と Codex の共有利用枠を解説し、GPT-6.2 Astra、Claude Fable 5.2、Opus 5.5、Gemini 4 Carbon を USD 9 で無制限に使えるウェブチャットと比較します。"
+---
+
+ChatGPT の使用制限は、プランとどこで作業するかによって変わります。日常的なテキスト チャットは Free、Go、Plus、Pro で無制限です（乱用防止のガードレールの範囲内）。一方、Thinking、GPT-6 Pro、画像生成、音声にはそれぞれ独自の制限があります。Codex は ChatGPT Work と 1 つの利用枠を共有します。Plus ではこの利用枠に 5 時間の枠と週間制限があり、OpenAI は GPT-6.2 Astra のローカル メッセージを 5 時間あたり 6〜50 件と見積もっています。Capriole AI Premium なら、**月額 USD 9** で **GPT-6.2 Astra**、**Claude Fable 5.2**、**Claude Opus 5.5**、**Gemini 4 Carbon** とのウェブチャットが無制限です。
+
+同じアカウントには、公式 API 価格より最大 90% 安い API も含まれます。Codex を含むコーディング エージェントはこの API 残高で動くため、チャットに影響することはありません。
+
+## ChatGPT のプランと制限の比較
+
+| プラン | 料金 | 日常のチャット | Work と Codex | GPT-6.2 Astra |
+|---|---|---|---|---|
+| ChatGPT Free | USD 0 | テキスト チャットは無制限（乱用防止のガードレールの範囲内） | Codex は限定的、デスクトップの Work も限定的 | 含まれない |
+| ChatGPT Go | 月額 USD 8 | テキスト チャットは無制限（乱用防止のガードレールの範囲内） | Codex は限定的で、月ごとの利用枠あり | 含まれない |
+| ChatGPT Plus | 月額 USD 20 | テキスト チャットは無制限（乱用防止のガードレールの範囲内）。Thinking には独自の制限あり | 5 時間の制限と週間制限がある共有の利用枠 | Work と Codex で、5 時間あたり約 6〜50 件のローカル メッセージ |
+| ChatGPT Pro | 月額 USD 100、USD 200、または USD 500 | 無制限（乱用防止のガードレールの範囲内）。GPT-6 Pro には週間制限あり | より大きな共有の利用枠。5 時間の制限なし | Work と Codex で、週間の利用枠の範囲内 |
+| ChatGPT Business | 2 ユーザー以上で、年払いなら 1 ユーザーあたり月額 USD 20、月払いなら USD 25 | Instant のチャットは事実上無制限（保護措置の範囲内） | Standard シート：5 時間と週間の制限あり。Premium シート：使用量が多く、5 時間の制限なし | Work と Codex で |
+| Capriole AI Premium | 月額 USD 9 | すべての対応モデルで[無制限のウェブチャット](/ja/guides/plans-and-limits#「無制限」の意味) | Codex を含むコーディング エージェントは API 残高を使用：毎月 500 万トークンを含む | 無制限のウェブチャット |
+
+## ChatGPT と Codex は使用制限を共有しますか？
+
+Codex が利用枠を共有するのは ChatGPT Work であり、通常の Chat ではありません。OpenAI の Work と Codex の料金ページには、ChatGPT Work と Codex は料金、クレジット、使用制限を共有すると書かれています（"ChatGPT Work and Codex share pricing, credits, and usage limits"）。
+
+**共有の利用枠。** 共有の利用枠やクレジットを使うプランでは、Codex、ChatGPT Work、ChatGPT for Excel、ワークスペース エージェントが 1 つの利用枠とクレジット プールを消費します。Plus と Pro では、ChatGPT for Word と PowerPoint もこの枠を使います。Work と Codex の中での画像生成も同じ利用枠に数えられ、OpenAI によると、画像のない同様のターンと比べて平均 3〜5 倍の速さで含まれる枠を消費します。デスクトップの Work や Codex で音声から始めたタスクも、この枠から引かれます。
+
+**別枠の制限。** 通常の Chat には独自の制限があります。Chat での GPT-6 Pro のメッセージ制限は、Work と Codex の利用枠とは別です。OpenAI のヘルプセンターによると、ChatGPT のファイル アップロード、画像生成、音声には、それぞれ別の使用制限、リセット周期、通知バナーがあり（"have separate usage limits, reset periods, and banners"）、これらの制限は Codex には適用されません。Chat での音声は Codex の使用量を消費しません。
+
+OpenAI の料金ページとヘルプセンターはこの区分を説明しており、どちらにも通常の Chat までカバーする 1 つの利用枠という説明はありません。ChatGPT の **Settings** → **Usage** で、自分のアカウントに適用される制限を確認できます。
+
+## Work と Codex の制限の仕組み
+
+Plus と Business の Standard シートでは、利用枠に 2 つの制限があり、作業を続けるには両方に余裕が必要です。
+
+- **5 時間の制限。** 前の枠が終わったあと、最初の Work または Codex のメッセージで新しい枠が始まります。5 時間たつ前に上限に達することもあります。
+- **週間制限。** 週ごとの期間に使える、含まれる使用量の上限です。
+
+Pro 100、Pro 200、Pro 500 には、Work と Codex で 5 時間の制限がありません。Pro 200 には Pro 100 より多い使用量が含まれ、Pro 500 が最も多く含みます。Business の Premium シートにも 5 時間の制限はありません。
+
+OpenAI は、Plus と Business Standard での 5 時間の枠あたりのローカル メッセージを次のように見積もっています。
+
+| モデル | 5 時間あたりのローカル メッセージ |
+|---|---|
+| GPT-6.2 Astra | 6〜50 |
+| GPT-6.2 Sol | 17〜180 |
+| GPT-6 Astra | 5〜45 |
+| GPT-6.1 Sol | 15〜160 |
+| GPT-6.1 Terra | 35〜285 |
+| GPT-6 Sol | 15〜150 |
+| GPT-6 Luna | 350〜3,000 |
+
+OpenAI は、これらは固定のメッセージ上限ではないとしています（"are not fixed message limits"）。クラウド タスクはローカル メッセージより多く消費することがあります。モデル、コンテキスト、推論レベル、ツールの使用、検索、キャッシュ、速度によって、1 件のメッセージの消費量が変わります。Fast モードは、モデルに応じて Standard の 2〜2.5 倍の速さで含まれる利用枠を消費します。MCP サーバーを 1 つ追加するごとにメッセージのコンテキストが増え、大きな `AGENTS.md` ファイルも同様です。
+
+## Chat の制限：Thinking、GPT-6 Pro、画像、音声
+
+**日常のチャット。** OpenAI の料金ページでは、日常的なテキスト チャットは Free、Go、Plus、Pro で無制限とされ、利用は妥当な範囲である必要があると注記されています。OpenAI の Plus のページには、特に混雑時には Plus にメッセージ上限がかかる場合があるとも書かれています。
+
+**Thinking。** Plus の Chat には Medium と High の思考レベルが含まれます。Extra High と Pro は Pro、Business、Enterprise に含まれます。Thinking の制限はプランによって異なり、上限に達すると、ChatGPT は利用可能な別のモデルで続けることがあります。
+
+**GPT-6 Pro。** GPT-6 Astra を基盤とする Chat のオプション GPT-6 Pro は、Pro、Business、Enterprise で利用できます。OpenAI によると、Pro サブスクリプションには GPT-6 Pro モデルの無制限利用は含まれません（"does not include unlimited use of the GPT-6 Pro model"）。Business Standard には月 15 件、Business Premium には週 50 件の Pro メッセージが含まれ、GPT-5.6 Sol Pro と共有されます。
+
+**Chat での画像と音声。** OpenAI の料金ページでは、画像の制限を件数ではなく段階で示しています。Chat での音声は、直近 24 時間の移動枠で計測されます。
+
+| プラン | Chat での画像生成 | Chat での音声（直近 24 時間あたり） |
+|---|---|---|
+| Free | 限定的 | GPT-Live-1.1 Quip を限定的に利用可能 |
+| Go | Free より多く画像を作成可能 | GPT-Live-1.1 Quip で 3 時間 |
+| Plus | 含まれる。Thinking を使った画像生成も可能 | GPT-Live-1.1 で 3 時間 |
+| Pro | 無制限でより高速（乱用防止のガードレールの範囲内） | Pro 100 は 15 時間。Pro 200 は無制限（乱用防止のガードレールの範囲内） |
+
+## ChatGPT の使用制限を確認・リセットする方法
+
+1. **使用量を確認する。** ChatGPT の **Settings** → **Usage** で、残りの利用枠、リセット時刻、クレジット残高を確認できます。Codex CLI では `/status` と入力します。
+2. **リセットを待つ。** 5 時間の枠と週ごとの期間は自動でリセットされ、使用量ページにその時刻が表示されます。OpenAI のサポートは使用制限をリセットしません。
+3. **クレジットを購入する。** Plus と Pro では、含まれる利用枠を使い切ったあとも、クレジットで Codex、ChatGPT Work、Word、Excel、PowerPoint の対象となる利用を続けられます。OpenAI は、クレジットですべての ChatGPT モデルや機能の使用量が増えるわけではないと注記しています。
+4. **即時リセットを購入する。** 対象となる Plus と Pro のアカウントは、Work と Codex の 5 時間と週間の利用枠を回復するリセットを購入できます。可否はアカウントと請求先の国によって異なります。
+5. **API キーを使う。** Codex は、ChatGPT の利用枠の代わりに API キーを使い、API 料金で動かせます。
+
+実行中の Codex のターンで制限に達した場合でも、OpenAI によると、エージェントはそのターンの作業を続けられます。ただし、フェアユースの制限の範囲内です。
+
+## USD 9 で GPT-6.2 Astra と無制限にウェブチャット
+
+Capriole AI Premium は月額 USD 9 で、GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon を含むすべての対応モデルでウェブチャットが無制限です。ウェブチャットには 5 時間ごとや週ごとの上限はありません。Claude のプランについては [Claude Pro・Max の比較](/ja/articles/claude-pro-alternative)をご覧ください。
+
+Premium で各操作が消費するものは次のとおりです。
+
+| Premium での操作 | 消費するもの |
+|---|---|
+| 任意の対応モデルでのウェブチャット | なし。無制限です。 |
+| ウェブチャットでの画像生成 | なし。無料です。 |
+| Codex などのコーディング エージェントと API リクエスト | 毎月 500 万 API トークンを含み、その後は 500 万トークンあたり USD 8。公式価格より最大 90% 安い |
+
+[会話の途中でモデルを切り替え](/ja/articles/switch-models-mid-chat)られるので、たとえば GPT-6.2 Astra から Claude Fable 5.2 に切り替えて答えを確認できます。1 つのメッセージを両方に送って[回答を並べて比較](/ja/guides/choose-a-model#モデルを並べて比較する)することもできます。
+
+Premium には、GPT Image 2.6・Nano Banana 2.1・Seedream 5.5 による[無料の画像生成](/ja/guides/files-web-search)、ファイルとウェブ検索、プロジェクト、チャットのエクスポート、[パーソナライズとメモリ](/ja/guides/personalization-and-memory)、ストレージ制御も含まれます。
+
+## Capriole AI の API キーで Codex を使う
+
+Codex は Responses API を通じて Capriole AI にカスタム モデル プロバイダーとして接続し、モデル ピッカーで GPT-6.2 Astra、GPT-6.2 Sol、GPT-6 Astra を選べます。リクエストは API 残高から引かれ、料金は公式 API 価格より最大 90% 安くなります。
+
+| モデル | 公式 API 料金（100 万トークンあたり、入力 / 出力） | 出力 1 トークンにつき入力 3 トークンでの公式料金 | Capriole AI の個人向け API チャージ |
+|---|---|---|---|
+| GPT-6.2 Astra | USD 8 / USD 40 | 100 万トークンあたり USD 16 | 100 万トークンあたり USD 1.60、90% 安い |
+| GPT-6 Astra | USD 10 / USD 50 | 100 万トークンあたり USD 20 | 100 万トークンあたり USD 1.60、92% 安い |
+| GPT-6.2 Sol | USD 2 / USD 10 | 100 万トークンあたり USD 4 | 100 万トークンあたり USD 1.60、60% 安い |
+
+チャージは、どの対応モデルでも 500 万トークンあたり USD 8 で、入力・出力とも 100 万トークンあたり USD 1.60 です。Premium には毎月 500 万 API トークンが含まれます。GPT-6.2 Astra の公式料金では、出力 1 トークンにつき入力 3 トークンの比率で 500 万トークンを使うと USD 80 になります。[課金トークン](/ja/articles/charged-tokens)で説明しているとおり、キャッシュ入力は 10% で数えます。
+
+まずは [Codex のセットアップ](/ja/integrations/codex)から始めてください。同じキーで、Claude Code を含む[ドキュメントのある 10 種類のコーディング エージェント](/ja/guides/one-api-key-coding-agents)を使えます。すべての GPT モデルの料金は [OpenAI API の料金](/ja/articles/openai-api-pricing)の比較で確認できます。
+
+## よくある質問
+
+<AccordionGroup>
+  <Accordion title="ChatGPT と Codex は使用制限を共有しますか？">
+    Codex は ChatGPT Work と 1 つの利用枠を共有し、Plus と Pro では ChatGPT for Excel、Word、PowerPoint とも共有します。通常の Chat には独自の制限があり、Chat での画像生成、音声、ファイル アップロードには Codex に適用されない別枠の制限があります。アカウントの制限は **Settings** → **Usage** で確認してください。
+  </Accordion>
+  <Accordion title="ChatGPT Plus の制限は？">
+    日常的なテキスト チャットは無制限（乱用防止のガードレールの範囲内）で、Thinking には独自の制限があります。Work と Codex は、5 時間の枠と週間制限がある利用枠を共有します。OpenAI は 5 時間あたりのローカル メッセージを GPT-6.2 Astra で 6〜50 件、GPT-6 Astra で 5〜45 件と見積もっています。Chat での音声は、直近 24 時間あたり 3 時間使えます。
+  </Accordion>
+  <Accordion title="ChatGPT の使用制限はいつリセットされますか？">
+    Work と Codex の 5 時間の枠は、前の枠が終わったあとの最初のメッセージから始まり、週間制限は週に 1 回リセットされます。Chat での音声は、直近 24 時間の移動枠で計測されます。リセット時刻は **Settings** → **Usage** で確認できます。
+  </Accordion>
+  <Accordion title="ChatGPT Plus で GPT-6.2 Astra は使えますか？">
+    はい。ChatGPT Work と Codex で、共有の利用枠の範囲内で使えます。OpenAI は、Plus での GPT-6.2 Astra のローカル メッセージを 5 時間の枠あたり 6〜50 件と見積もっています。Capriole AI Premium なら、GPT-6.2 Astra は月額 USD 9 の無制限ウェブチャットに含まれます。
+  </Accordion>
+  <Accordion title="画像生成は ChatGPT の使用制限に数えられますか？">
+    Chat では、画像生成には Codex とは別の独自の制限があります。Work と Codex では共有の利用枠に数えられ、平均 3〜5 倍の速さで枠を消費します。Capriole AI では、ウェブチャットでの画像生成は無料で、チャットの枠も API 残高も消費しません。
+  </Accordion>
+  <Accordion title="ChatGPT の無料チャットと比べて、Capriole AI では何が増えますか？">
+    ChatGPT の無料の日常チャットには GPT-6.2 Astra は含まれません。Capriole AI Premium は月額 USD 9 で、GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon とのウェブチャットが無制限になり、Codex などのコーディング エージェントに使える毎月 500 万 API トークンも付きます。
+  </Accordion>
+</AccordionGroup>
+
+## 今すぐ始める
+
+<CardGroup cols={2}>
+  <Card title="チャットを始める" icon="message" href="https://www.capriole.ai/ja">
+    GPT-6.2 Astra、Claude、Gemini をアカウントなしで試せます。
+  </Card>
+  <Card title="Premium にアップグレード" icon="crown" href="https://www.capriole.ai/ja?view=api">
+    無制限のウェブチャットと Codex 用の API キーが月額 USD 9。
+  </Card>
+</CardGroup>
+
+ChatGPT Plus と Capriole AI の詳しい比較は [ChatGPT Plus の代替](/ja/articles/chatgpt-plus-alternative)のページをご覧ください。[Claude の使用制限](/ja/articles/claude-usage-limits)の仕組みや、[タスク別の Claude と ChatGPT の比較](/ja/articles/claude-vs-chatgpt)もあわせてどうぞ。
+
+Capriole AI は、OpenAI から独立して運営されているワークスペースです。
+
+## 公式ソース
+
+これらのページは 2026 年 12 月 4 日に確認しました。
+
+- [ChatGPT Work and Codex pricing](https://learn.chatgpt.com/docs/pricing)
+- [ChatGPT plans and pricing](https://chatgpt.com/pricing)
+- [What is ChatGPT Plus?](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus)
+- [What is ChatGPT Go?](https://help.openai.com/en/articles/11989085-what-is-chatgpt-go)
+- [About ChatGPT Pro tiers](https://help.openai.com/en/articles/9793128-about-chatgpt-pro-tiers)
+- [ChatGPT Business models and limits](https://help.openai.com/en/articles/12003714-chatgpt-business-models-and-limits)
+- [GPT-6 and other models in ChatGPT](https://help.openai.com/en/articles/20001354-gpt-6-and-other-models-in-chatgpt)
+- [ChatGPT Work and Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex)
+- [Managing usage with GPT-6 Astra in Work and Codex](https://help.openai.com/en/articles/20001516-managing-usage-with-gpt-6-astra-in-work-and-codex)
+- [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)
+- [How resets work in Codex](https://help.openai.com/en/articles/20001498-how-resets-work-in-codex)
+- [Using credits for flexible usage in ChatGPT (personal plans)](https://help.openai.com/en/articles/12642688-using-credits-for-flexible-usage-in-chatgpt-personal-plans)
+- [ChatGPT Voice](https://help.openai.com/en/articles/20001274-chatgpt-voice)
+- [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra)、[GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)、[GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra) のモデル ページ
+
+このページの Capriole AI に関する情報は、当社が公式ドキュメントとして管理しています。

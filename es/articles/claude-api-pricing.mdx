@@ -78,7 +78,7 @@ message = client.messages.create(
 print(message.content[0].text)
 ```
 
-La misma clave funciona con OpenAI Chat Completions en `/v1/chat/completions`, que también acepta `claude-latest`. Cada clave permite 300 solicitudes por minuto. Consulta la [referencia de Messages](/es/api-reference/endpoint/messages) para ver todos los IDs de modelo de Claude aceptados, y la [configuración de Claude Code](/es/integrations/claude-code) para usar Claude Code con tu clave de Capriole.
+La misma clave funciona con OpenAI Chat Completions en `/v1/chat/completions`, que también acepta `claude-latest`. Cada clave permite 300 solicitudes por minuto. Consulta la [referencia de Messages](/es/api-reference/endpoint/messages) para ver todos los IDs de modelo de Claude aceptados, y la [configuración de Claude Code](/es/integrations/claude-code) para usar Claude Code con tu clave de Capriole. Para ver el costo calculado de un mes de uso de Claude Code, consulta [Costo de Claude Code](/es/articles/claude-code-cost).
 
 ## Qué incluyen USD 9 al mes
 
@@ -97,7 +97,7 @@ Claude Fable 5.2 cuesta USD 8 por 1M de tokens de entrada y USD 40 por 1M de tok
 
 ### ¿Claude Opus 5.5 es más barato que Claude Fable 5.2?
 
-Sí. En la API de Anthropic, Opus 5.5 cuesta la mitad por token que Fable 5.2 y un 60% menos que Fable 5.1. Los tres modelos consumen el mismo saldo en Capriole AI. Una recarga de 5M de tokens de Premium personal cuesta USD 8.
+Sí. En la API de Anthropic, Opus 5.5 cuesta la mitad por token que Fable 5.2 y un 60% menos que Fable 5.1. Los tres modelos consumen el mismo saldo en Capriole AI. Una recarga de 5M de tokens de Premium personal cuesta USD 8. Para ver benchmarks y cuál usar en cada caso, consulta [Claude Fable 5.2 vs Opus 5.5](/es/articles/claude-fable-vs-opus).
 
 ### ¿Qué significa `claude-latest` en Capriole AI?
 

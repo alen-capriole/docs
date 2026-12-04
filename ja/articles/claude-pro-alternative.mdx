@@ -1,0 +1,144 @@
+---
+title: "Claude Pro の代替：USD 9 で Fable 5.2 と Opus 5.5"
+sidebarTitle: "Claude Pro の代替"
+description: "Claude Pro・Max より安い代替。月額 USD 9 で Claude Fable 5.2、Opus 5.5、GPT-6.2 Astra、Gemini 4 Carbon と無制限にチャットでき、5 時間の制限もありません。"
+---
+
+Capriole AI Premium は **月額 USD 9** で使える Claude Pro の代替です。**Claude Fable 5.2** と **Claude Opus 5.5** に加え、**GPT-6.2 Astra** と **Gemini 4 Carbon** とのウェブチャットが無制限で、5 時間ごとや週ごとの制限もありません。Claude Pro は月額 USD 20 で、Opus には 5 時間の制限と週間制限がかかり、Fable のメッセージはすべて API 料金で利用クレジットに請求されます。Claude Max は月額 USD 100、Claude Ultra は USD 200 です。
+
+同じアカウントには毎月 500 万 API トークンと、公式価格より最大 90% 安い API が含まれます。Claude Code は Capriole AI のキーで動かし、ウェブチャットは無制限のまま使えます。
+
+## Claude Pro・Max・Ultra と Capriole AI Premium の比較
+
+| | Claude Pro | Claude Max | Claude Ultra | Capriole AI Premium |
+|---|---|---|---|---|
+| 料金 | 月額 USD 20、年払いなら月額 USD 17（USD 200 を前払い） | 月額 USD 100 | 月額 USD 200 | 月額 USD 9 |
+| 12 か月 | USD 240、年払いなら USD 200 | USD 1,200 | USD 2,400 | USD 108 |
+| Claude Fable 5.2 | プランの制限の対象外。メッセージごとに標準の API 料金の利用クレジットで支払い | 週間制限の半分まで。その後は利用クレジット | 週間制限の半分まで。その後は利用クレジット | [無制限のウェブチャット](/ja/guides/plans-and-limits#「無制限」の意味) |
+| Claude Opus | プランの制限内 | プランの制限内 | プランの制限内 | 無制限のウェブチャットで Claude Opus 5.5 |
+| 使用制限 | 5 時間のセッション制限と、全モデル共通の週間制限 | 5 時間ごと・週ごとに Pro の 5 倍 | 週あたり Pro の 10 倍。認証済みアカウントは 5 時間の制限なし | ウェブチャットに 5 時間・週間の制限なし |
+| Claude Code | 含まれる。プランの制限をチャットと共有 | 含まれる。プランの制限をチャットと共有 | 含まれる。プランの制限をチャットと共有 | 含まれる。毎月 500 万 API トークンを公式価格より最大 90% 安く使え、ウェブチャットは無制限のまま |
+| API | 含まれない | 毎月 USD 100 分の Claude API クレジット。Claude Code や Claude アプリでは使えない | 毎月 USD 200 分の Claude API クレジット。ルールは Max と同じ | 毎月 500 万 API トークンを Claude Code やアプリで利用。チャージは 500 万トークンあたり USD 8 |
+| 他社のモデル | 含まれない | 含まれない | 含まれない | GPT-6.2 Astra、Gemini 4 Carbon に加え、Grok、GLM、Kimi、Qwen のモデル |
+
+Anthropic の料金ページに表示される価格は、該当する税金を含みません。Max と Ultra は月額のサブスクリプションです。5 時間と週間の制限がいつリセットされるか、何が枠を消費するかは [Claude の使用制限を解説](/ja/articles/claude-usage-limits)で説明しています。
+
+## Claude Pro で Claude Fable 5.2 を使うといくらかかるか
+
+Claude Pro では、Fable モデルはプランの使用制限に含まれないため、Anthropic は最初のメッセージから従量課金の利用クレジットで動かします。利用クレジットは標準の API 料金で請求され、Claude Fable 5.2 では入力 100 万トークンあたり USD 8、出力 100 万トークンあたり USD 40 です。[Fable 5.2 と Opus 5.5 の比較](/ja/articles/claude-fable-vs-opus)では、Fable 5.2 が必要なタスクを紹介しています。
+
+出力 1 トークンにつき入力 3 トークンの比率では、Fable 5.2 の 100 万トークンは USD 16 です。入力 750,000 トークンは 100 万あたり USD 8 で USD 6、出力 250,000 トークンは 100 万あたり USD 40 で USD 10 になります。これが USD 20 のプラン料金に上乗せされます。
+
+| Claude Fable 5.2 の使用量 | Claude Pro（標準の API 料金の利用クレジット） | Capriole AI のウェブチャット | Capriole AI の API |
+|---|---|---|---|
+| 100 万トークン | USD 16 | 無制限のウェブチャットに含まれる | Premium の毎月 500 万 API トークンに含まれる |
+| 500 万トークン | USD 80 | 無制限のウェブチャットに含まれる | Premium の毎月 500 万 API トークンに含まれる |
+| 2,500 万トークン | USD 400 | 無制限のウェブチャットに含まれる | 500 万トークンのチャージ 4 回で USD 32（複数パック割引の適用前） |
+
+Capriole AI の API は、どのモデルでも 500 万トークンあたり USD 8、つまり 100 万トークンあたり USD 1.60 です。同じ 3 対 1 の比率なら、Fable 5.2 の USD 16 より 90%、Claude Opus 5.5 の USD 8（100 万トークンあたり入力 USD 4、出力 USD 20）より 80% 安くなります。[課金トークン](/ja/articles/charged-tokens)で説明しているとおり、キャッシュ入力は 10% で数えます。ほかの計算例は [Claude API の料金](/ja/articles/claude-api-pricing)に載っています。
+
+## 使用量が多いなら Claude Max と Ultra
+
+Claude Max は月額 USD 100 で、5 時間ごと・週ごとに Pro の 5 倍を使えます。Claude Ultra は月額 USD 200 で、週あたり Pro の 10 倍を使え、認証済みの Ultra アカウントには 5 時間の制限がありません。
+
+どちらのプランでも、Fable モデルには別の週間制限があります。週間の使用量の半分までは追加料金なしで使え、その後は利用クレジットで続けます。Claude Code とチャットは同じ制限を共有します。[Claude Code の料金](/ja/articles/claude-code-cost)では、コーディングでのプランと API を比べています。
+
+Max と Ultra には、毎月それぞれ USD 100 と USD 200 分の Claude API クレジットが含まれます。Anthropic によると、このクレジットは Claude API 用で、対話型の Claude Code、Claude アプリ、プランの制限に達した後の追加使用には使えません。
+
+12 か月では、Capriole AI Premium は USD 108 です。年払いの Claude Pro より USD 92、Max より USD 1,092、Ultra より USD 2,292 安くなります。
+
+## Capriole AI の USD 9 で得られるもの
+
+- **Claude と無制限にウェブチャット。** Claude Fable 5.2、Claude Fable 5.1、Claude Opus 5.5 にはそれぞれ **Thinking** と **Fast** のプリセットがあり、5 時間ごとや週ごとの制限はありません。
+- **ほかの旗艦モデルも同じチャットで。** GPT-6.2 Astra と Gemini 4 Carbon も同じ無制限のウェブチャットに含まれます。[会話の途中でモデルを切り替え](/ja/articles/switch-models-mid-chat)て GPT-6.2 Astra の回答を Claude Fable 5.2 に確認してもらったり、1 つのメッセージで[モデルを並べて比較](/ja/guides/choose-a-model#モデルを並べて比較する)したりできます。
+- **公式価格より最大 90% 安い API。** Premium には毎月 500 万 API トークンが含まれ、チャージはどの対応モデルでも 500 万トークンあたり USD 8 です。1 つのキーで Claude Code と[ドキュメントのある 10 種類のコーディング エージェント](/ja/guides/one-api-key-coding-agents)を使えます。
+- **プロジェクトとメモリ。** 関連するチャットを、独自の指示とファイルを持つ[プロジェクト](/ja/guides/projects)にまとめられます。[メモリ](/ja/guides/personalization-and-memory)は、チャットやモデルが変わってもあなたに関する情報を引き継ぎます。
+
+GPT Image 2.6、Nano Banana 2.1、Seedream 5.5 による無料の画像生成も含まれます。詳しくは[画像生成ガイド](/ja/guides/files-web-search)をご覧ください。
+
+## Claude Pro や Max から乗り換える
+
+<Steps>
+<Step title="Claude Fable 5.2 を無料で試す">
+
+[Capriole AI](https://www.capriole.ai/ja) を開けば、アカウントなしでチャットできます。ゲストはどの対応モデルも試せ、無料アカウントでは毎月 500,000 トークン分のウェブチャットが加わります。
+
+</Step>
+
+<Step title="Premium を購読する">
+
+ログインし、サイドバー下部の自分の名前を選び、**料金** を選んでから、Premium の **購読する** を選びます。
+
+</Step>
+
+<Step title="Claude モデルを選ぶ">
+
+メッセージ ボックスのモデル メニューを開き、Anthropic のロゴを選んで、Claude Fable 5.2 か Claude Opus 5.5 を選びます。続けて **モード** で **Thinking** か **Fast** を選びます。
+
+</Step>
+
+<Step title="Claude のプロジェクトを作り直す">
+
+サイドバーで **プロジェクト** にポインターを合わせて **+** を選び、プロジェクトに名前を付けて **作成** を選びます。プロジェクトの三点メニューの **プロジェクトを管理** でページを開き、**指示** タブに指示を貼り付け、**ファイル** タブにファイルを追加します。
+
+</Step>
+
+<Step title="Claude Code の接続先を Capriole AI にする">
+
+[API ページ](https://www.capriole.ai/ja?view=api)で API キーを作成します。次に [Claude Code のセットアップ](/ja/integrations/claude-code)に従って、エンドポイント `https://api.caprioletech.com`、キー、Claude のモデル名を `~/.claude/settings.json` に設定します。これで Claude Code は API トークン残高を使うようになり、`/model opus` で Opus 5.5 に切り替わります。
+
+</Step>
+</Steps>
+
+## よくある質問
+
+<AccordionGroup>
+  <Accordion title="Claude Pro より安い代替はありますか？">
+    あります。Capriole AI Premium は月額 USD 9 で、Claude Fable 5.2 と Claude Opus 5.5 に加え、GPT-6.2 Astra と Gemini 4 Carbon とのウェブチャットが無制限です。Claude Pro は月額 USD 20 または年額 USD 200 で、Fable のメッセージは標準の API 料金で利用クレジットに請求されます。
+  </Accordion>
+  <Accordion title="Capriole AI は Claude Max より安いですか？">
+    はい。Claude Max は月額 USD 100、Claude Ultra は USD 200 です。Capriole AI Premium は月額 USD 9 で Max より USD 91 安く、ウェブチャットには 5 時間ごとや週ごとの制限もありません。
+  </Accordion>
+  <Accordion title="Claude Fable 5.2 や Opus 5.5 を無料で使えますか？">
+    Claude の Free プランに含まれるのは Sonnet と Haiku で、Fable と Opus には有料の Claude プランが必要です。Capriole AI では、ゲストがアカウントなしで、Claude Fable 5.2 と Claude Opus 5.5 を含むすべての対応モデルを試せます。無料アカウントでは毎月 500,000 トークン分のウェブチャットが加わります。[ログイン不要の AI チャット](/ja/articles/ai-chat-without-login)をご覧ください。
+  </Accordion>
+  <Accordion title="Capriole AI で Claude Code を使えますか？">
+    はい。Premium には API キーと、Claude Code に使える毎月 500 万 API トークンが含まれ、公式 API 価格より最大 90% 安く、追加は 500 万トークンあたり USD 8 です。ウェブチャットは無制限のままです。[Claude Code のセットアップ](/ja/integrations/claude-code)をご覧ください。
+  </Accordion>
+  <Accordion title="Capriole AI の Claude ウェブチャットは本当に無制限ですか？">
+    はい。Premium の[ウェブチャット](/ja/guides/plans-and-limits#「無制限」の意味)は、Claude の **Thinking** プリセットを含むすべての対応モデルで無制限で、5 時間ごとや週ごとの制限もありません。
+  </Accordion>
+  <Accordion title="Capriole AI Premium はいつでも解約できますか？">
+    はい。契約の縛りや解約手数料はありません。Premium は請求期間の終わりまで有効で、保存したチャットはそのまま残り、エクスポートできます。
+  </Accordion>
+</AccordionGroup>
+
+## 今すぐ始める
+
+<CardGroup cols={2}>
+  <Card title="チャットを始める" icon="message" href="https://www.capriole.ai/ja">
+    Claude Fable 5.2 と Opus 5.5 をアカウントなしで試せます。
+  </Card>
+  <Card title="Premium にアップグレード" icon="crown" href="https://www.capriole.ai/ja?view=api">
+    無制限のウェブチャットと Claude Code 用の API キーが月額 USD 9。
+  </Card>
+</CardGroup>
+
+Capriole AI は、Anthropic から独立して運営されているワークスペースです。
+
+## 公式ソース
+
+これらのページは 2026 年 12 月 4 日に確認しました。
+
+- [Claude plans and pricing](https://claude.com/pricing)
+- [What is the Pro plan?](https://support.claude.com/en/articles/8325606-what-is-the-pro-plan)
+- [What is the Max plan?](https://support.claude.com/en/articles/11049741-what-is-the-max-plan)
+- [What is the Ultra plan?](https://support.claude.com/en/articles/17728952-what-is-the-ultra-plan)
+- [Claude Fable models on your plan](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan)
+- [Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)
+- [How do usage and length limits work?](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)
+- [Use Claude Code with your Pro, Max, or Ultra plan](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)
+- [Monthly API credits for Max, Ultra, and Team plans](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)
+- [Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+
+このページの Capriole AI に関する情報は、当社が公式ドキュメントとして管理しています。

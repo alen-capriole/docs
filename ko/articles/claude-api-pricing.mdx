@@ -78,7 +78,7 @@ message = client.messages.create(
 print(message.content[0].text)
 ```
 
-같은 키는 `/v1/chat/completions`의 OpenAI Chat Completions에서도 작동하며, 여기서도 `claude-latest`를 쓸 수 있습니다. 키마다 분당 300개 요청을 보낼 수 있습니다. 허용되는 모든 Claude 모델 ID는 [Messages 레퍼런스](/ko/api-reference/endpoint/messages)에서, Capriole 키로 Claude Code를 실행하는 방법은 [Claude Code 설정](/ko/integrations/claude-code)에서 확인하세요.
+같은 키는 `/v1/chat/completions`의 OpenAI Chat Completions에서도 작동하며, 여기서도 `claude-latest`를 쓸 수 있습니다. 키마다 분당 300개 요청을 보낼 수 있습니다. 허용되는 모든 Claude 모델 ID는 [Messages 레퍼런스](/ko/api-reference/endpoint/messages)에서, Capriole 키로 Claude Code를 실행하는 방법은 [Claude Code 설정](/ko/integrations/claude-code)에서 확인하세요. 한 달 동안 Claude Code를 쓸 때의 비용은 [Claude Code 비용](/ko/articles/claude-code-cost)에서 계산합니다.
 
 ## 월 USD 9에 포함되는 것
 
@@ -97,7 +97,7 @@ Claude Fable 5.2는 입력 토큰 100만당 USD 8, 출력 토큰 100만당 USD 4
 
 ### Claude Opus 5.5가 Claude Fable 5.2보다 저렴한가요?
 
-예. Anthropic API에서 Opus 5.5의 토큰당 가격은 Fable 5.2의 절반이고, Fable 5.1보다는 60% 저렴합니다. Capriole AI에서는 세 모델이 같은 잔액을 사용합니다. 개인 Premium에서 토큰 5,000,000개를 추가로 충전하는 가격은 USD 8입니다.
+예. Anthropic API에서 Opus 5.5의 토큰당 가격은 Fable 5.2의 절반이고, Fable 5.1보다는 60% 저렴합니다. Capriole AI에서는 세 모델이 같은 잔액을 사용합니다. 개인 Premium에서 토큰 5,000,000개를 추가로 충전하는 가격은 USD 8입니다. 벤치마크와 상황별로 어떤 모델을 쓸지는 [Claude Fable 5.2 vs Opus 5.5](/ko/articles/claude-fable-vs-opus)를 참고하세요.
 
 ### Capriole AI에서 `claude-latest`는 무엇을 뜻하나요?
 

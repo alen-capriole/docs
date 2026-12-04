@@ -1,0 +1,187 @@
+---
+title: "Claude Fable 5.2 vs Opus 5.5：该用哪个？USD 9 两个都能用"
+sidebarTitle: "Fable 5.2 vs Opus 5.5"
+description: "Fable 5.2 与 Opus 5.5 对比：基准测试、速度、API 价格，以及编程该用哪个；每月 USD 9 即可无限畅聊两者，API 最多比官方价格低 90%。"
+---
+
+大多数编程和日常工作先用 **Claude Opus 5.5**，遇到最难的推理和要运行好几个小时的智能体任务，再升级到 **Claude Fable 5.2**。这正是 Anthropic 自己的建议：它称 Opus 5.5 是其最强的日常主力模型，并表示在其评估的几乎所有能力上，Fable 5.2 都比 Opus 5.5 高出一档。两者的上下文窗口都是 100 万 token；在 Anthropic 的 API 上，Fable 5.2 的价格是 Opus 5.5 的两倍，每 100 万 token USD 8 / USD 40，而 Opus 5.5 为 USD 4 / USD 20。Capriole AI **每月 USD 9**，让你在无限网页聊天中使用这两个模型，外加 GPT-6.2 Astra 和 Gemini 4 Carbon，你可以在同一个对话中切换它们，也可以并排对比它们的回答。
+
+同一账户还包含 API，价格最多比官方低 90%：每 500 万 token USD 8，Fable 5.2 与 Opus 5.5 同价。
+
+## Fable 5.2 与 Opus 5.5 速览
+
+| | Claude Fable 5.2 | Claude Opus 5.5 |
+|---|---|---|
+| 发布日期 | 2026 年 11 月 9 日 | 2026 年 9 月 22 日 |
+| Anthropic 的设计用途 | 高难度推理和长周期智能体工作 | 长时间运行的智能体编程和知识工作 |
+| Anthropic 列出的典型用途 | 持续数小时的智能体会话、多步骤研究，以及最终产出文档、表格或演示文稿的分析 | 持续数小时的编程智能体、大型重构、复杂系统工程、大量依赖视觉的工作和计算机操作 |
+| 延迟（Anthropic 的评级） | 中等 | 中等 |
+| 上下文窗口 | 100 万 token | 100 万 token |
+| 最大输出 | 128K token | 128K token |
+| 输入与输出 | 输入文本和图片，输出文本 | 输入文本和图片，输出文本 |
+| 思考 | 始终开启 | 始终开启 |
+| API 默认推理强度 | `high` | `medium` |
+| 可靠知识截止时间 | 2026 年 6 月 | 2026 年 6 月 |
+| API 价格，每 100 万 token（输入 / 输出） | USD 8 / USD 40 | USD 4 / USD 20 |
+| Claude Free | 不包含 | 不包含 |
+| Claude Pro（每月 USD 20） | 按量付费的用量积分 | 包含在 Pro 的用量限制内 |
+| Claude Max（USD 100）和 Ultra（USD 200） | 最多使用每周限制的一半 | 包含在方案的用量限制内 |
+| Capriole AI Premium（每月 USD 9） | 无限网页聊天 | 无限网页聊天 |
+
+Anthropic 表示，Opus 5.5 在大多数工作上的表现与 Claude Fable 5.1 相当；发布时，它在 Anthropic 的智能体编程、计算机操作和知识工作基准测试中领先。Fable 5.2 在编程、推理和视觉理解上都比 Fable 5.1 有所提升，表达也更清晰；在 Anthropic 发布时的对比表中，它几乎在每一项基准测试上都高于 Opus 5.5。Anthropic 建议大多数编程和知识类任务先从 Opus 5.5 开始，随着任务范围和复杂度增加，再升级到 Fable 5.2。
+
+## 该用哪一个
+
+| 你的任务 | 先用 | 原因 |
+|---|---|---|
+| 回答问题、起草邮件、总结长文档 | Opus 5.5 | Anthropic 对大多数知识工作建议的起点。想更快回复，选 **Fast**。 |
+| 修复 bug、添加功能、编写测试、审查 pull request | Opus 5.5 | Anthropic 建议大多数编程任务用它 |
+| 重构或迁移大型代码库 | Opus 5.5 | 大规模重构是它的典型用途之一 |
+| 根据截图工作或操作应用（视觉理解、计算机操作） | Opus 5.5 | 大量依赖视觉的工作和计算机操作都是它的典型用途 |
+| 让智能体连续运行数小时，例如构建并测试一个完整的应用 | Fable 5.2 | 专为长周期智能体工作打造 |
+| 分多步研究一个主题，最后产出报告、表格或演示文稿 | Fable 5.2 | Anthropic 列出的典型用途之一 |
+| 解决数学、逻辑或科学难题 | Fable 5.2 | 使用工具的 Humanity's Last Exam：74.2% 对 67.7% |
+| 从图表和插图中读取数值 | Fable 5.2 | Chartography：73.4% 对 64.4% |
+| Opus 5.5 的回答不够好时再进一步 | Fable 5.2 | 当提高推理强度的 Opus 5.5 仍不够用时，Anthropic 建议这样做 |
+| 判断哪个回答更好 | 两个都用，并排对比 | 在一个对话中用你自己的任务对比它们 |
+
+## 每月 USD 9，在一个对话中同时使用
+
+Capriole AI Premium 每月 USD 9，可在网页聊天中无限使用所有受支持的模型，包括 Claude Fable 5.2、Claude Opus 5.5、GPT-6.2 Astra 和 Gemini 4 Carbon。开始之前，你不必只选一个 Claude 模型：
+
+- **在对话中途切换。** 先用 Opus 5.5 起草，再切换到 Fable 5.2，让它检查草稿或完成最难的一步。对话、其中的文件和上下文都会保留。[了解在对话中途切换模型的原理](/zh/articles/switch-models-mid-chat)。
+- **并排对比。** 在模型菜单底部选择 **对比**，勾选 Claude Fable 5.2 和 Claude Opus 5.5，然后发送消息。两个回答会并排显示，选择 **用这个继续** 即可用你更满意的那个接着聊。[并排对比模型](/zh/guides/choose-a-model#并排对比模型)。
+- **换另一个模型重试。** 在最新回答下方选择 **重试**，再选另一个模型。回答旁边的箭头可以在两个回答之间切换。
+
+在网页聊天中，**Thinking** 让两个模型都有充分的推理空间，并显示思考摘要；**Fast** 则回复更快。
+
+Premium 还包括每月 500 万 API token、用 GPT Image 2.6、Nano Banana 2.1 和 Seedream 5.5 [免费生成图片](/zh/guides/files-web-search)、文件和网页搜索、项目、记忆以及聊天导出。
+
+## 编程用 Fable 5.2 还是 Opus 5.5
+
+Anthropic 为长时间运行的智能体编程打造了 Opus 5.5，并建议大多数编程工作从它开始。在 Anthropic 的 Fable 5.2 发布对比表中，Fable 5.2 在两项编程基准测试上的分数都更高：
+
+- **FrontierCode 2.0** 检验开源项目维护者是否会合并模型提交的代码修改：Fable 5.2 在 Xhigh 推理强度下为 49.1%，Opus 5.5 为 45.5%。
+- **FrontierSWE v2**：Fable 5.2 为 69.9%，Opus 5.5 为 62.3%。
+
+每 token 价格更高，并不一定意味着每个任务的花费更高。Anthropic 报告，在 FrontierCode 2.0 上，Fable 5.2 在 High 推理强度下的得分与 Opus 5.5 在 Max 推理强度下取得的最佳成绩大致持平，而每个任务的成本约为一半。Anthropic 还表示，Fable 5.2 展现出很强的工程判断力，面对含糊的需求也能给出好结果。
+
+实际使用时，日常改动交给 Opus 5.5；涉及很多文件、要持续很多小时、只有一个粗略想法，或者 Opus 5.5 已经卡住的工作，交给 Fable 5.2。
+
+在 Capriole AI 上，一个 API Key 就能在编程智能体中运行这两个模型，每 token 价格相同。[Claude Code 配置](/zh/integrations/claude-code)默认使用 Fable 5.2，在同一会话中输入 `/model opus` 即可切换到 Opus 5.5。这个 Key 也适用于 [10 个有文档说明的编程智能体](/zh/guides/one-api-key-coding-agents)，[一个月的 Claude Code 要花多少](/zh/articles/claude-code-cost)则算出了智能体工作的费用。
+
+## Anthropic 公布的基准测试
+
+Anthropic 的 Fable 5.2 发布公告在同一张表中给出了两个模型的分数。除非另有注明，每个分数都使用该模型可用的最高推理强度，并开启了 Anthropic 的安全防护。
+
+| 基准测试 | Claude Fable 5.2 | Claude Opus 5.5 |
+|---|---:|---:|
+| 智能体编程：FrontierCode 2.0 | 49.1%（Xhigh 推理强度） | 45.5% |
+| 智能体编程：FrontierSWE v2 | 69.9% | 62.3% |
+| 业务流程：AutomationBench | 51.4% | 42.5% |
+| 智能体搜索：WANDR (relaxed score) | 82.1% | 72.3% |
+| 计算机操作：OSWorld 2.1 (offline set, partial) | 89.3% | 87.2% |
+| 知识工作：AA-Briefcase v1.1 (rubric) | 66.1% | 61.2% |
+| 知识工作：AA-Briefcase v1.1（Elo） | 1785 | 1800 |
+| 知识工作：Remote Labor Index | 41.3%（High 推理强度） | 21.3% |
+| 推理：Humanity's Last Exam（使用工具） | 74.2% | 67.7% |
+| 图表阅读：Chartography（不使用工具） | 73.4% | 64.4% |
+| 科学研究：Terminal-Bench-Science 0.1 | 74.6% | 58.7% |
+
+Anthropic 还比较了较低推理强度下每个任务的成本：
+
+- **Humanity's Last Exam**：在 Low 推理强度下，Fable 5.2 追平 Opus 5.5 的最高分，每个任务的成本不到其十分之一。
+- **WANDR**：在 Medium 推理强度下，Fable 5.2 追平 Opus 5.5 的最高分，每个任务的成本约为其 40%。
+- **Chartography**：在 Medium 推理强度下，Fable 5.2 得分 66.4%，高于 Max 推理强度下的 Opus 5.5，每个任务的成本不到其十分之一。
+
+Opus 5.5 自己的发布文章使用的是较早的基准测试版本，例如 FrontierCode v1.1，因此那些分数不能与这张表比较。基准测试无法告诉你哪个模型更适合你的任务；在同一个对话里问两个模型，就能知道。
+
+## 速度、上下文窗口和推理强度
+
+Anthropic 将两个模型的延迟都评为其当前产品线中的中等，并表示实际延迟取决于提示词长度、输出长度和推理强度。
+
+- **推理强度**：在 API 上，Fable 5.2 默认使用 `high`，Opus 5.5 默认使用 `medium`。推理强度越低，回复越快，消耗的 token 也越少。
+- **生成速度**：Anthropic 表示，Fable 5.2 的输出速度比 Fable 5.1 最多快 30%，Opus 5.5 比 Opus 5 快 30% 以上。
+- **快速模式**：在 Anthropic 的 API 上，两个模型每秒输出的 token 最多可达 2.5 倍，价格为每 100 万 token Fable 5.2 USD 16 / USD 80、Opus 5.5 USD 8 / USD 40。快速模式加快的是输出，而不是首个 token 的等待时间，并且不能与 Batch API 一起使用。
+
+两个模型都最多可读取 100 万 token（Anthropic 估算约为 555,000 个单词），每次回复最多输出 128K token。在 Batch API 上，Opus 5.5 加上 beta 请求头后最多可输出 300K token。两者都能读取文本和图片、输出文本，可靠知识截至 2026 年 6 月。
+
+## 每 100 万 token 的 API 价格
+
+下表是 Anthropic 的标准费率，并附上 Capriole AI 个人充值的价格作对比。Capriole 对所有模型收取同一费率，所以 Fable 5.2 每 token 的价格与 Opus 5.5 相同。
+
+| 每 100 万 token 价格 | Claude Fable 5.2 | Claude Opus 5.5 | Capriole AI 充值（任一模型） |
+|---|---:|---:|---:|
+| 输入 | USD 8 | USD 4 | USD 1.60 |
+| 输出 | USD 40 | USD 20 | USD 1.60 |
+| 缓存读取 | USD 0.20 | USD 0.20 | USD 0.16 |
+| 5 分钟缓存写入 | USD 10 | USD 5 | USD 1.60 |
+| 100 万 token，输入 / 输出 3:1 | USD 16 | USD 8 | USD 1.60 |
+| 500 万 token，输入 / 输出 3:1 | USD 80 | USD 40 | **USD 8** |
+
+在 Fable 5.2 上，500 万 token、每个输出 token 对应三个输入 token，费用为 3.75 × USD 8 + 1.25 × USD 40 = USD 80，因此 Capriole USD 8 的充值价低 90%。在 Opus 5.5 上，同样的工作负载要 3.75 × USD 4 + 1.25 × USD 20 = USD 40，USD 8 低 80%。100 万这一行是 USD 8 一包 500 万 token 折合的每 100 万 token 价格。
+
+按这一比例和 Anthropic 的标准费率计算，Premium 每月包含的 500 万 token 在 Fable 5.2 上要花 USD 80，在 Opus 5.5 上要花 USD 40。Capriole 将缓存输入按 10% 计算，缓存写入按普通输入计算，详见[计费 token](/zh/articles/charged-tokens)。
+
+在 API 上，通过 Anthropic Messages 端点调用 `claude-fable-5-2` 或 `claude-opus-5-5`，或通过 OpenAI Chat Completions 调用 `anthropic/claude-fable-5-2` 和 `anthropic/claude-opus-5-5`。`claude-latest` 指向 Fable 5.2。[Claude API 价格](/zh/articles/claude-api-pricing)更详细地介绍了缓存、批处理和 Fable 5.1。
+
+## Claude 方案中的 Fable 5.2 和 Opus 5.5
+
+Anthropic 自己的方案对这两个模型区别对待：
+
+- **Free**：Fable 和 Opus 都不包含。
+- **Pro**，每月 USD 20，按年付费则每月 USD 17：Opus 包含在 Pro 的五小时限制和每周限制内。Fable 模型（包括 Fable 5.2）不计入方案的用量限制，按量消耗用量积分。
+- **Max**（每月 USD 100）和 **Ultra**（每月 USD 200）：Fable 模型最多可使用每周限制的一半。Max 的用量是 Pro 的 5 倍；Ultra 每周的用量是 Pro 的 10 倍，已验证账户没有五小时限制。
+
+[Claude 用量限制详解](/zh/articles/claude-usage-limits)详细介绍了这些限制；想换用的话，可以看看 [Premium 与 Pro、Max 和 Ultra 的对比](/zh/articles/claude-pro-alternative)。
+
+在 Capriole AI 上，两个模型都包含在 Premium 每月 USD 9 的[无限网页聊天](/zh/guides/plans-and-limits#“无限”是什么意思)中，没有五小时或每周限制。无需账户即可试用两者，免费账户每月有 500,000 token 的网页聊天额度。
+
+## 常见问题
+
+<AccordionGroup>
+  <Accordion title="Claude Fable 5.2 比 Opus 5.5 更好吗？">
+    在大多数方面是的。Anthropic 表示，在其评估的几乎所有能力上，Fable 5.2 都比 Opus 5.5 高出一档；在上面的表格中，除 AA-Briefcase 的 Elo 评分外，它在每一项基准测试上都得分更高。不过，Anthropic 仍建议大多数编程和知识类任务使用 API 价格只有一半的 Opus 5.5，任务需要更多能力时再用 Fable 5.2。
+  </Accordion>
+  <Accordion title="编程用 Fable 5.2 还是 Opus 5.5 更好？">
+    按 Anthropic 的建议，大多数编程先用 Opus 5.5。Fable 5.2 在 FrontierCode 2.0（49.1% 对 45.5%）和 FrontierSWE v2（69.9% 对 62.3%）上得分更高，适合长时间的智能体会话。在 Capriole AI 上，两者都能在 Claude Code 中运行，每 token 价格相同。
+  </Accordion>
+  <Accordion title="Fable 5.2 比 Opus 5.5 贵多少？">
+    在 Anthropic 的 API 上，每 token 价格是两倍：每 100 万 token USD 8 / USD 40，而 Opus 5.5 为 USD 4 / USD 20。按每个输出 token 对应三个输入 token 计算，500 万 token 在 Fable 5.2 上要 USD 80，在 Opus 5.5 上要 USD 40。在 Capriole AI 上，两者都是每 500 万 API token USD 8，每月 USD 9 就能无限使用两者的网页聊天。
+  </Accordion>
+  <Accordion title="Fable 5.2 比 Opus 5.5 慢吗？">
+    Anthropic 将两者的延迟都评为中等，并表示实际延迟取决于提示词长度、输出长度和推理强度。在 API 上，Fable 5.2 默认使用 `high` 推理强度，Opus 5.5 默认使用 `medium`。在 Capriole AI 网页聊天中，想让任一模型更快回复就选 **Fast**，想要更深入的回答就选 **Thinking**。
+  </Accordion>
+  <Accordion title="可以免费使用 Fable 5.2 和 Opus 5.5 吗？">
+    Claude 的 Free 方案两者都不包含。在 Capriole AI 上，你可以无需账户试用两者，也可以用免费账户，每月有 500,000 token 的网页聊天额度。Premium 每月 USD 9，两者的网页聊天都不限量。
+  </Accordion>
+  <Accordion title="Fable 5.2 和 Opus 5.5 的上下文窗口一样吗？">
+    一样。两者都最多读取 100 万 token、每次回复最多输出 128K token，并且都接受文本和图片输入。
+  </Accordion>
+</AccordionGroup>
+
+## 开始使用
+
+<CardGroup cols={2}>
+  <Card title="开始聊天" icon="message" href="https://www.capriole.ai/zh">
+    无需账户，在同一个对话中试用 Claude Fable 5.2 和 Opus 5.5。
+  </Card>
+  <Card title="获取 Premium" icon="crown" href="https://www.capriole.ai/zh?view=api">
+    每月 USD 9，享受无限网页聊天和 API Key。
+  </Card>
+</CardGroup>
+
+[选择模型指南](/zh/guides/choose-a-model)对比了全部四个旗舰模型，[Claude vs ChatGPT](/zh/articles/claude-vs-chatgpt) 则把这两个 Claude 模型与 GPT-6.2 Astra 进行了对比。
+
+Capriole AI 是独立工作区，与 Anthropic 无隶属关系。
+
+## 官方来源
+
+我们于 2026 年 12 月 4 日核对了这些页面。
+
+- Anthropic 发布公告：[Claude Fable 5.2 与 Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) 和 [Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5)
+- Anthropic 模型文档：[模型概览](https://platform.claude.com/docs/en/models/overview)、[Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview)、[Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) 和 [选择模型](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
+- Anthropic 定价：[Claude API 定价](https://platform.claude.com/docs/en/about-claude/pricing) 和 [快速模式](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
+- Claude 方案：[Claude 方案与价格](https://claude.com/pricing) 和 [Claude Fable models on your plan](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan)
+
+本页中关于 Capriole AI 方案、价格和功能的信息由我们作为官方文档持续维护。

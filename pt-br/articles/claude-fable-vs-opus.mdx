@@ -1,0 +1,187 @@
+---
+title: "Claude Fable 5.2 vs Opus 5.5: qual usar e os dois por USD 9"
+sidebarTitle: "Fable 5.2 vs Opus 5.5"
+description: "Fable 5.2 vs Opus 5.5: benchmarks, velocidade, preços da API e qual usar para programar, além de chat ilimitado com os dois por USD 9 e uma API até 90% mais barata."
+---
+
+Comece pelo **Claude Opus 5.5** na maior parte da programação e do trabalho do dia a dia, e suba para o **Claude Fable 5.2** no raciocínio mais difícil e em tarefas de agentes que rodam por horas. Esse é o conselho da própria Anthropic: ela chama o Opus 5.5 de seu modelo mais forte para o dia a dia e diz que o Fable 5.2 está um degrau acima dele em quase todas as capacidades que avaliou. Os dois têm janela de contexto de 1M de tokens, e na API da Anthropic o Fable 5.2 custa o dobro: USD 8 / USD 40 por 1M de tokens contra USD 4 / USD 20. A Capriole AI inclui os dois, além do GPT-6.2 Astra e do Gemini 4 Carbon, em chat web ilimitado por **USD 9 por mês**, então você pode alternar entre eles em um mesmo chat ou comparar as respostas lado a lado.
+
+A mesma conta inclui uma API até 90% abaixo dos preços oficiais: USD 8 por 5M de tokens, o mesmo preço para o Fable 5.2 e para o Opus 5.5.
+
+## Fable 5.2 vs Opus 5.5 em resumo
+
+| | Claude Fable 5.2 | Claude Opus 5.5 |
+|---|---|---|
+| Lançamento | 9 de novembro de 2026 | 22 de setembro de 2026 |
+| Para que a Anthropic o criou | Raciocínio exigente e trabalho agêntico de longo horizonte | Programação agêntica de longa duração e trabalho de conhecimento |
+| Usos típicos segundo a Anthropic | Sessões de agentes que duram horas, pesquisa em várias etapas e análises que terminam em um documento, uma planilha ou uma apresentação | Agentes de programação que rodam por horas, grandes refatorações, engenharia de sistemas complexa, trabalho com muita visão e uso do computador |
+| Latência, segundo a Anthropic | Moderada | Moderada |
+| Janela de contexto | 1M de tokens | 1M de tokens |
+| Saída máxima | 128K tokens | 128K tokens |
+| Entrada e saída | Texto e imagens na entrada, texto na saída | Texto e imagens na entrada, texto na saída |
+| Raciocínio | Sempre ligado | Sempre ligado |
+| Esforço padrão na API | `high` | `medium` |
+| Data de corte do conhecimento confiável | Junho de 2026 | Junho de 2026 |
+| Preço da API por 1M de tokens (entrada / saída) | USD 8 / USD 40 | USD 4 / USD 20 |
+| Claude Free | Não incluído | Não incluído |
+| Claude Pro (USD 20 por mês) | Créditos de uso pagos conforme o uso | Incluído nos limites de uso do Pro |
+| Claude Max (USD 100) e Ultra (USD 200) | Até metade do limite semanal | Incluído nos limites de uso do plano |
+| Capriole AI Premium (USD 9 por mês) | Chat web ilimitado | Chat web ilimitado |
+
+A Anthropic diz que o Opus 5.5 tem desempenho no nível do Claude Fable 5.1 na maior parte do trabalho e que, no lançamento, liderava os benchmarks da Anthropic em programação agêntica, uso do computador e trabalho de conhecimento. O Fable 5.2 supera o Fable 5.1 em programação, raciocínio e visão, se comunica com mais clareza e tem pontuação acima do Opus 5.5 em quase todos os benchmarks da tabela de lançamento da Anthropic. A Anthropic recomenda começar a maioria das tarefas de programação e de conhecimento pelo Opus 5.5 e subir para o Fable 5.2 conforme a tarefa cresce em escopo e complexidade.
+
+## Qual usar
+
+| Sua tarefa | Comece com | Por quê |
+|---|---|---|
+| Responder a uma pergunta, rascunhar um e-mail, resumir um documento longo | Opus 5.5 | O ponto de partida da Anthropic para a maior parte do trabalho de conhecimento. Escolha **Fast** para respostas mais rápidas. |
+| Corrigir um bug, adicionar um recurso, escrever testes, revisar um pull request | Opus 5.5 | A Anthropic o recomenda para a maioria das tarefas de programação |
+| Refatorar ou migrar uma base de código grande | Opus 5.5 | Refatoração em grande escala é um dos seus usos típicos |
+| Trabalhar a partir de capturas de tela ou operar um app (visão, uso do computador) | Opus 5.5 | Trabalho com muita visão e uso do computador estão entre os seus usos típicos |
+| Rodar um agente por horas, por exemplo para criar e testar um app completo | Fable 5.2 | Feito para trabalho agêntico de longo horizonte |
+| Pesquisar um tema em muitas etapas e terminar com um relatório, uma planilha ou uma apresentação | Fable 5.2 | Um dos usos típicos que a Anthropic cita |
+| Resolver uma questão difícil de matemática, lógica ou ciências | Fable 5.2 | 74.2% contra 67.7% no Humanity's Last Exam com ferramentas |
+| Ler valores de gráficos e figuras | Fable 5.2 | 73.4% contra 64.4% no Chartography |
+| Ir além de uma resposta do Opus 5.5 que não basta | Fable 5.2 | O conselho da Anthropic quando o Opus 5.5 com mais esforço não é suficiente |
+| Decidir qual resposta é melhor | Os dois, lado a lado | Compare os dois na sua própria tarefa em um chat |
+
+## Use os dois em um chat por USD 9
+
+O Premium da Capriole AI custa USD 9 por mês para chat web ilimitado em todos os modelos suportados, incluindo Claude Fable 5.2, Claude Opus 5.5, GPT-6.2 Astra e Gemini 4 Carbon. Você não precisa escolher um único modelo Claude antes de começar:
+
+- **Troque no meio do chat.** Rascunhe com o Opus 5.5, depois troque para o Fable 5.2 e peça que ele revise o rascunho ou cuide da etapa mais difícil. A conversa, os arquivos e o contexto continuam juntos. [Como funciona a troca de modelo no meio do chat](/pt-br/articles/switch-models-mid-chat).
+- **Compare lado a lado.** Selecione **Comparar** na parte de baixo do menu de modelos, marque Claude Fable 5.2 e Claude Opus 5.5 e envie sua mensagem. As duas respostas aparecem lado a lado, e **Continuar com esta** segue o chat com a que você preferir. [Compare modelos lado a lado](/pt-br/guides/choose-a-model#compare-modelos-lado-a-lado).
+- **Tente de novo com o outro modelo.** Selecione **Tentar novamente** abaixo da sua última resposta e escolha o outro modelo. As setas ao lado da resposta alternam entre as duas.
+
+No chat web, **Thinking** dá aos dois modelos espaço para raciocinar e mostra um resumo do raciocínio, e **Fast** responde mais rápido.
+
+O Premium também inclui 5M de tokens de API por mês, [geração gratuita de imagens](/pt-br/guides/files-web-search) (GPT Image 2.6, Nano Banana 2.1 e Seedream 5.5), arquivos e pesquisa na web, projetos, memória e exportação de chats.
+
+## Fable 5.2 vs Opus 5.5 para programar
+
+A Anthropic criou o Opus 5.5 para programação agêntica de longa duração e o recomenda como ponto de partida para a maior parte do trabalho de programação. O Fable 5.2 tem pontuação maior nos dois benchmarks de programação da tabela de lançamento do Fable 5.2 da Anthropic:
+
+- **FrontierCode 2.0**, que verifica se mantenedores de projetos de código aberto fariam merge das alterações de código de um modelo: 49.1% para o Fable 5.2 com esforço Xhigh e 45.5% para o Opus 5.5.
+- **FrontierSWE v2**: 69.9% para o Fable 5.2 e 62.3% para o Opus 5.5.
+
+Um preço maior por token nem sempre significa um preço maior por tarefa. No FrontierCode 2.0, a Anthropic informa que o Fable 5.2 com esforço High ficou praticamente empatado com a melhor pontuação do Opus 5.5, obtida com esforço Max, por cerca de metade do custo por tarefa. A Anthropic também diz que o Fable 5.2 mostra bom julgamento de engenharia e produz bons resultados a partir de pedidos ambíguos.
+
+Na prática, use o Opus 5.5 para mudanças do dia a dia e entregue ao Fable 5.2 o trabalho que envolve muitos arquivos e muitas horas, parte de uma ideia vaga ou já travou o Opus 5.5.
+
+Na Capriole AI, uma única API key roda os dois em agentes de programação pelo mesmo preço por token. A [configuração do Claude Code](/pt-br/integrations/claude-code) começa no Fable 5.2, e `/model opus` troca para o Opus 5.5 na mesma sessão. A key também funciona em [10 agentes de programação documentados](/pt-br/guides/one-api-key-coding-agents), e [quanto custa um mês de Claude Code](/pt-br/articles/claude-code-cost) calcula o custo do trabalho com agentes.
+
+## Benchmarks publicados pela Anthropic
+
+O anúncio do Fable 5.2 da Anthropic pontua os dois modelos em uma única tabela. Salvo indicação em contrário, cada pontuação usa o maior nível de esforço disponível do modelo, com as salvaguardas da Anthropic ativadas.
+
+| Benchmark | Claude Fable 5.2 | Claude Opus 5.5 |
+|---|---:|---:|
+| Programação agêntica: FrontierCode 2.0 | 49.1% (esforço Xhigh) | 45.5% |
+| Programação agêntica: FrontierSWE v2 | 69.9% | 62.3% |
+| Fluxos de trabalho empresariais: AutomationBench | 51.4% | 42.5% |
+| Busca agêntica: WANDR (relaxed score) | 82.1% | 72.3% |
+| Uso do computador: OSWorld 2.1 (offline set, partial) | 89.3% | 87.2% |
+| Trabalho de conhecimento: AA-Briefcase v1.1 (rubric) | 66.1% | 61.2% |
+| Trabalho de conhecimento: AA-Briefcase v1.1 (Elo) | 1785 | 1800 |
+| Trabalho de conhecimento: Remote Labor Index | 41.3% (esforço High) | 21.3% |
+| Raciocínio: Humanity's Last Exam (com ferramentas) | 74.2% | 67.7% |
+| Leitura de gráficos: Chartography (sem ferramentas) | 73.4% | 64.4% |
+| Pesquisa científica: Terminal-Bench-Science 0.1 | 74.6% | 58.7% |
+
+A Anthropic também compara o custo por tarefa em níveis de esforço mais baixos:
+
+- **Humanity's Last Exam**: com esforço Low, o Fable 5.2 iguala a melhor pontuação do Opus 5.5 por menos de um décimo do custo por tarefa.
+- **WANDR**: com esforço Medium, o Fable 5.2 iguala a melhor pontuação do Opus 5.5 por cerca de 40% do custo por tarefa.
+- **Chartography**: com esforço Medium, o Fable 5.2 marca 66.4%, à frente do Opus 5.5 com esforço Max, por menos de um décimo do custo por tarefa.
+
+O anúncio de lançamento do próprio Opus 5.5 usou versões anteriores dos benchmarks, como o FrontierCode v1.1, então essas pontuações não são comparáveis com esta tabela. Benchmarks não dizem qual modelo resolve melhor a sua tarefa; perguntar aos dois no mesmo chat, sim.
+
+## Velocidade, janela de contexto e esforço
+
+A Anthropic classifica a latência dos dois modelos como moderada dentro da sua linha atual e diz que a latência real depende do tamanho do prompt, do tamanho da saída e do esforço.
+
+- **Esforço**: na API, o Fable 5.2 usa por padrão o esforço `high` e o Opus 5.5, `medium`. Um esforço menor gera respostas mais rápidas que usam menos tokens.
+- **Geração**: segundo a Anthropic, o Fable 5.2 escreve a saída até 30% mais rápido que o Fable 5.1, e o Opus 5.5 mais de 30% mais rápido que o Opus 5.
+- **Modo rápido**: na API da Anthropic, os dois modelos oferecem até 2.5 vezes mais tokens de saída por segundo, a USD 16 / USD 80 por 1M de tokens no Fable 5.2 e USD 8 / USD 40 no Opus 5.5. O modo rápido acelera a saída, não o tempo até o primeiro token, e não funciona com a Batch API.
+
+Os dois modelos leem até 1M de tokens, o que a Anthropic estima em cerca de 555,000 palavras, e escrevem até 128K tokens por resposta. Na Batch API, o Opus 5.5 pode escrever até 300K tokens com um header beta. Os dois leem texto e imagens, escrevem texto e têm conhecimento confiável até junho de 2026.
+
+## Preços da API por 1M de tokens
+
+Abaixo estão as tarifas padrão da Anthropic, com a recarga pessoal da Capriole AI para comparação. A Capriole cobra uma única tarifa para todos os modelos, então o Fable 5.2 custa o mesmo por token que o Opus 5.5.
+
+| Preço por 1M de tokens | Claude Fable 5.2 | Claude Opus 5.5 | Recarga da Capriole AI, qualquer um dos dois |
+|---|---:|---:|---:|
+| Entrada | USD 8 | USD 4 | USD 1.60 |
+| Saída | USD 40 | USD 20 | USD 1.60 |
+| Leitura de cache | USD 0.20 | USD 0.20 | USD 0.16 |
+| Gravação de cache de 5 minutos | USD 10 | USD 5 | USD 1.60 |
+| 1M de tokens com entrada/saída 3:1 | USD 16 | USD 8 | USD 1.60 |
+| 5M de tokens com entrada/saída 3:1 | USD 80 | USD 40 | **USD 8** |
+
+No Fable 5.2, 5M de tokens com três tokens de entrada para cada token de saída custam 3.75 × USD 8 + 1.25 × USD 40 = USD 80, então a recarga de USD 8 da Capriole é 90% menos. No Opus 5.5, a mesma carga de trabalho custa 3.75 × USD 4 + 1.25 × USD 20 = USD 40, e USD 8 é 80% menos. A linha de 1M mostra a tarifa por milhão de um pacote de 5M de tokens por USD 8.
+
+Os 5M de tokens incluídos no Premium todo mês custariam USD 80 no Fable 5.2 ou USD 40 no Opus 5.5 nas tarifas padrão da Anthropic com essa proporção. A Capriole conta a entrada em cache a 10% e as gravações de cache como entrada normal, como explica [tokens cobrados](/pt-br/articles/charged-tokens).
+
+Na API, chame `claude-fable-5-2` ou `claude-opus-5-5` no endpoint do Anthropic Messages, ou `anthropic/claude-fable-5-2` e `anthropic/claude-opus-5-5` no OpenAI Chat Completions. `claude-latest` aponta para o Fable 5.2. [Preços da API do Claude](/pt-br/articles/claude-api-pricing) explica cache, processamento em lote e o Fable 5.1 em mais detalhes.
+
+## Fable 5.2 e Opus 5.5 nos planos do Claude
+
+Os planos da própria Anthropic tratam os dois modelos de forma diferente:
+
+- **Free**: não inclui nem o Fable nem o Opus.
+- **Pro**, USD 20 por mês ou USD 17 por mês com cobrança anual: o Opus está incluído dentro dos limites de cinco horas e semanal do Pro. Os modelos Fable, incluindo o Fable 5.2, ficam fora dos limites de uso do plano e usam créditos de uso pagos conforme o uso.
+- **Max**, USD 100 por mês, e **Ultra**, USD 200 por mês: os modelos Fable podem usar até metade do limite semanal. O Max oferece 5 vezes o uso do Pro, e o Ultra 10 vezes o uso semanal do Pro, sem limite de cinco horas em contas verificadas.
+
+[Limites de uso do Claude explicados](/pt-br/articles/claude-usage-limits) detalha esses limites, e [como o Premium se compara com o Pro, o Max e o Ultra](/pt-br/articles/claude-pro-alternative) explica a troca de plano.
+
+Na Capriole AI, os dois modelos fazem parte do [chat web ilimitado](/pt-br/guides/plans-and-limits#o-que-significa-ilimitado) do Premium por USD 9 por mês, sem limite de cinco horas nem semanal. Você pode experimentar os dois sem conta, e uma conta gratuita recebe 500,000 tokens de chat web por mês.
+
+## Perguntas frequentes
+
+<AccordionGroup>
+  <Accordion title="O Claude Fable 5.2 é melhor que o Opus 5.5?">
+    Na maioria dos aspectos, sim. A Anthropic diz que o Fable 5.2 está um degrau acima do Opus 5.5 em quase todas as capacidades que avaliou, e ele tem pontuação maior em todos os benchmarks da tabela acima, exceto na nota Elo do AA-Briefcase. Mesmo assim, a Anthropic recomenda o Opus 5.5, pela metade do preço da API, para a maioria das tarefas de programação e de conhecimento, e o Fable 5.2 quando a tarefa exige mais.
+  </Accordion>
+  <Accordion title="Para programar, é melhor o Fable 5.2 ou o Opus 5.5?">
+    Comece pelo Opus 5.5 na maior parte da programação, como a Anthropic recomenda. O Fable 5.2 tem pontuação maior no FrontierCode 2.0 (49.1% contra 45.5%) e no FrontierSWE v2 (69.9% contra 62.3%) e combina com sessões longas de agentes. Na Capriole AI, os dois rodam no Claude Code pelo mesmo preço por token.
+  </Accordion>
+  <Accordion title="Quanto o Fable 5.2 custa a mais que o Opus 5.5?">
+    O dobro por token na API da Anthropic: USD 8 / USD 40 por 1M de tokens contra USD 4 / USD 20. Com três tokens de entrada para cada token de saída, 5M de tokens custam USD 80 no Fable 5.2 e USD 40 no Opus 5.5. Na Capriole AI, os dois custam USD 8 por 5M de tokens de API, e o chat web com os dois é ilimitado por USD 9 por mês.
+  </Accordion>
+  <Accordion title="O Fable 5.2 é mais lento que o Opus 5.5?">
+    A Anthropic classifica a latência dos dois como moderada e diz que a latência real depende do tamanho do prompt, do tamanho da saída e do esforço. Na API, o Fable 5.2 usa por padrão o esforço `high` e o Opus 5.5, `medium`. No chat web da Capriole AI, escolha **Fast** para respostas mais rápidas de qualquer um dos dois, ou **Thinking** para respostas mais profundas.
+  </Accordion>
+  <Accordion title="Posso usar o Fable 5.2 e o Opus 5.5 de graça?">
+    O plano Free do Claude não inclui nenhum dos dois. Na Capriole AI, você pode experimentar os dois sem conta, ou com uma conta gratuita e 500,000 tokens de chat web por mês. O Premium deixa o chat web com os dois ilimitado por USD 9 por mês.
+  </Accordion>
+  <Accordion title="O Fable 5.2 e o Opus 5.5 têm a mesma janela de contexto?">
+    Sim. Os dois leem até 1M de tokens e escrevem até 128K tokens por resposta, e os dois aceitam texto e imagens.
+  </Accordion>
+</AccordionGroup>
+
+## Comece agora
+
+<CardGroup cols={2}>
+  <Card title="Comece a conversar" icon="message" href="https://www.capriole.ai/pt-br">
+    Experimente o Claude Fable 5.2 e o Opus 5.5 em um mesmo chat, sem precisar de conta.
+  </Card>
+  <Card title="Assine o Premium" icon="crown" href="https://www.capriole.ai/pt-br?view=api">
+    Chat web ilimitado e uma API key por USD 9 por mês.
+  </Card>
+</CardGroup>
+
+O [guia de modelos](/pt-br/guides/choose-a-model) compara os quatro modelos principais, e [Claude vs ChatGPT](/pt-br/articles/claude-vs-chatgpt) compara os dois modelos Claude com o GPT-6.2 Astra.
+
+A Capriole AI é um espaço de trabalho independente, sem vínculo com Anthropic.
+
+## Fontes oficiais
+
+Conferimos estas páginas em 4 de dezembro de 2026.
+
+- Anúncios da Anthropic: [Claude Fable 5.2 e Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) e [Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5)
+- Documentação de modelos da Anthropic: [visão geral dos modelos](https://platform.claude.com/docs/en/models/overview), [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) e [como escolher um modelo](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
+- Preços da Anthropic: [preços da API do Claude](https://platform.claude.com/docs/en/about-claude/pricing) e [modo rápido](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
+- Planos do Claude: [planos e preços do Claude](https://claude.com/pricing) e [Claude Fable models on your plan](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan)
+
+As informações sobre planos, preços e recursos da Capriole AI nesta página são documentação própria da Capriole AI.

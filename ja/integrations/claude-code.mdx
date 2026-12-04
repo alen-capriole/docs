@@ -8,7 +8,7 @@ Capriole AI の API キー 1 つで、Claude Code から Claude Fable 5.2 と Op
 
 ## Claude Code とは
 
-Claude Code は、コードベースの読み取り、ファイル編集、コマンド実行、開発ツールとの統合を行う Anthropic のエージェント型コーディング ツールです。このセットアップでは、Claude Code のゲートウェイ設定（API エンドポイント、認証トークン、各エイリアスのモデル）を使って、接続先を Capriole AI にします。Claude Pro や Max でサインインした Claude Code はプランの [5 時間と週の使用制限](/ja/articles/claude-usage-limits)を消費しますが、Capriole AI の API キーを使うと API トークン残高を使います。
+Claude Code は、コードベースの読み取り、ファイル編集、コマンド実行、開発ツールとの統合を行う Anthropic のエージェント型コーディング ツールです。このセットアップでは、Claude Code のゲートウェイ設定（API エンドポイント、認証トークン、各エイリアスのモデル）を使って、接続先を Capriole AI にします。Claude Pro や Max でサインインした Claude Code はプランの [5 時間と週の使用制限](/ja/articles/claude-usage-limits)を消費しますが、Capriole AI の API キーを使うと API トークン残高を使います。[Claude Code の月額料金](/ja/articles/claude-code-cost)では、プランと API を比べています。
 
 ## 前提条件
 
@@ -105,7 +105,7 @@ claude --model claude-fable-5-2
 claude
 ```
 
-セッション中は `/model` でモデルを切り替えます。たとえば `/model opus` で Opus 5.5 に切り替わります。非対話で実行するには、print モードを使います。
+セッション中は `/model` でモデルを切り替えます。たとえば `/model opus` で Opus 5.5 に切り替わります（[コーディングでの使い分け](/ja/articles/claude-fable-vs-opus)）。非対話で実行するには、print モードを使います。
 
 ```bash
 claude -p "Explain this repository."
