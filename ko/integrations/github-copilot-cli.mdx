@@ -34,6 +34,14 @@ copilot --version
 
 `COPILOT_PROVIDER_BASE_URL`이 설정되어 있으면 GitHub에 로그인할 필요가 없습니다.
 
+## 명령 하나로 연결
+
+[API 페이지](https://www.capriole.ai/ko?view=api)에서 **에이전트 연결**을 선택하고 GitHub Copilot CLI와 macOS 또는 Linux를 고른 다음 API 키를 붙여 넣으세요. 표시된 명령을 터미널에서 실행하세요. 이 명령은 아래 GPT 프로필을 zsh 또는 bash 설정 파일(예: `~/.zshrc`) 끝에 추가하며, 이 프로필은 `CAPRIOLE_AI_API_KEY` 대신 `~/.capriole-ai/key`에서 키를 읽습니다. 그런 다음 새 터미널을 열고 `copilot`을 실행하세요.
+
+스크립트는 모든 변경 사항을 보여 주고, 무엇이든 쓰기 전에 먼저 확인을 요청합니다. 변경하는 파일을 백업하고 테스트 요청을 한 번 보내며, 그 요청이 실패하면 모든 파일을 원래대로 되돌립니다. 취소하려면 같은 대화 상자에서 **연결 해제하기**를 선택하고 해당 명령을 실행하세요. 스크립트가 추가한 줄을 삭제합니다(그 뒤에 직접 바꾼 줄은 그대로 둡니다).
+
+GitHub Copilot CLI를 직접 설정하려면 아래 단계를 따르세요.
+
 ## 구성
 
 ### 모델 검증

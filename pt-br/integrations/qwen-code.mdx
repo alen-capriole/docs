@@ -38,6 +38,14 @@ Verifique a instalação:
 qwen --version
 ```
 
+## Conectar com um comando
+
+Na [página da API](https://www.capriole.ai/pt-br?view=api), selecione **Conectar agente**, escolha Qwen Code e macOS ou Linux, e cole sua API key. Execute no Terminal o comando exibido. Ele adiciona os modelos abaixo a `~/.qwen/settings.json`, salva sua API key em `~/.qwen/.env` e define `openai-latest` como modelo padrão.
+
+O script lista cada mudança e pergunta antes de gravar qualquer coisa. Ele faz backup dos arquivos que altera, envia uma solicitação de teste e restaura todos os arquivos se essa solicitação falhar. Para desfazer, escolha **desconectar** na mesma caixa de diálogo e execute esse comando. Isso remove os modelos e a API key da Capriole AI e restaura as configurações que o script alterou, exceto as que você alterou depois.
+
+Para configurar o Qwen Code por conta própria, siga as etapas abaixo.
+
 ## Configuração
 
 ### Validação dos modelos
@@ -192,6 +200,13 @@ Crie ou atualize `~/.qwen/settings.json`:
         "envKey": "CAPRIOLE_AI_API_KEY",
         "generationConfig": {
           "contextWindowSize": 1000000
+        },
+        "capabilities": {
+          "reasoning": {
+            "profile": "anthropic-adaptive",
+            "efforts": ["low", "medium", "high"],
+            "defaultEffort": "high"
+          }
         }
       },
       {
@@ -212,6 +227,7 @@ O que cada configuração faz:
 
 - Os modelos em `openai` usam Chat Completions. Os modelos GPT adicionam `wireApi: "responses"` para usar a API Responses.
 - Os modelos em `anthropic` usam Anthropic Messages. O `baseUrl` deles não tem `/v1`.
+- `capabilities.reasoning` informa ao Qwen Code que o `claude-latest` usa raciocínio adaptativo. Sem isso, o Qwen Code envia um orçamento de raciocínio, e a solicitação falha com `requires adaptive thinking`.
 - `envKey` indica a variável de ambiente que contém sua key. O Qwen Code envia a key como Bearer token para a Capriole AI.
 - `contextWindowSize` informa ao Qwen Code a janela de contexto de cada modelo.
 - `security.auth.selectedType` e `model.name` definem o modelo padrão. `/model` atualiza os dois quando você troca de modelo.

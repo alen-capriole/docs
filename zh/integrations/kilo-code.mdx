@@ -36,6 +36,14 @@ kilo --version
 
 在 VS Code 的扩展视图中安装 Kilo Code。该扩展与 CLI 读取同一个全局配置文件。
 
+## 用一条命令连接
+
+在 [API 页面](https://www.capriole.ai/zh?view=api)选择 **连接智能体**，选择 Kilo Code 和 macOS 或 Linux，然后粘贴 API Key。在终端中运行它显示的命令。命令会把下面的配置加入 `~/.config/kilo/kilo.jsonc`，并让 Kilo 从 `~/.capriole-ai/key` 读取 API Key，所以 VS Code 扩展无需设置 `CAPRIOLE_AI_API_KEY` 变量也能使用。
+
+脚本会列出每一项改动，写入任何内容前都会先询问你。它会备份要修改的文件，发送一个测试请求；如果请求失败，会把所有文件恢复原样。如需撤销，在同一个对话框中选择 **断开**，然后运行对应的命令。断开会移除 Capriole AI 提供商，并恢复脚本改动过的设置（你之后自己改过的除外）。
+
+如果想自己配置 Kilo Code，请按以下步骤操作。
+
 ## 配置
 
 ### 模型验证

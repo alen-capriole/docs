@@ -38,6 +38,14 @@ Verify the install:
 qwen --version
 ```
 
+## Connect with one command
+
+On the [API page](https://www.capriole.ai/?view=api), select **Connect agent**, choose Qwen Code and macOS or Linux, and paste your API key. Run the command it shows in Terminal. It adds the models below to `~/.qwen/settings.json`, saves your key in `~/.qwen/.env`, and makes `openai-latest` the default model.
+
+The script lists every change and asks before it writes anything. It backs up the files it changes, sends one test request, and puts every file back if that request fails. To undo it, choose **disconnect** in the same dialog and run that command. It removes the Capriole AI models and key and restores the settings the script changed, except any you have edited since.
+
+To set up Qwen Code yourself, follow the steps below.
+
 ## Configuration
 
 ### Model validation
@@ -192,6 +200,13 @@ Create or update `~/.qwen/settings.json`:
         "envKey": "CAPRIOLE_AI_API_KEY",
         "generationConfig": {
           "contextWindowSize": 1000000
+        },
+        "capabilities": {
+          "reasoning": {
+            "profile": "anthropic-adaptive",
+            "efforts": ["low", "medium", "high"],
+            "defaultEffort": "high"
+          }
         }
       },
       {
@@ -212,6 +227,7 @@ What each setting does:
 
 - Models under `openai` use Chat Completions. GPT models add `wireApi: "responses"` to use the Responses API.
 - Models under `anthropic` use Anthropic Messages. Their `baseUrl` has no `/v1`.
+- `capabilities.reasoning` tells Qwen Code that `claude-latest` takes adaptive thinking. Without it, Qwen Code sends a thinking budget, and the request fails with `requires adaptive thinking`.
 - `envKey` names the environment variable that holds your key. Qwen Code sends the key as a Bearer token to Capriole AI.
 - `contextWindowSize` tells Qwen Code each model's context window.
 - `security.auth.selectedType` and `model.name` set the default model. `/model` updates both when you switch.

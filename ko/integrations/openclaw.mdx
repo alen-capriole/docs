@@ -32,6 +32,14 @@ curl -fsSL https://openclaw.ai/install.sh | bash
 openclaw onboard
 ```
 
+## 명령 하나로 연결
+
+[API 페이지](https://www.capriole.ai/ko?view=api)에서 **에이전트 연결**을 선택하고 OpenClaw와 macOS 또는 Linux를 고른 다음 API 키를 붙여 넣으세요. `openclaw onboard`를 마친 뒤 표시된 명령을 터미널에서 실행하세요. 이 명령은 아래의 제공자와 모델을 `~/.openclaw/openclaw.json`에 추가하고 Claude latest를 기본 모델로 정하며, OpenClaw가 `~/.capriole-ai/key`에서 키를 읽게 하므로 키를 내보낼 필요가 없습니다. 실행 중인 게이트웨이는 다시 시작하지 않아도 변경 사항을 반영합니다. 다만 이 명령이 `~/.capriole-ai/key`의 이전 키를 바꿨다면 `openclaw secrets reload`를 실행해 게이트웨이가 새 키를 쓰게 하세요. 이미 다른 모델을 쓰는 채팅은 그 채팅에서 `/model default`를 보낼 때까지 그 모델을 유지합니다.
+
+스크립트는 모든 변경 사항을 보여 주고, 무엇이든 쓰기 전에 먼저 확인을 요청합니다. 변경하는 파일을 백업하고 테스트 요청을 한 번 보내며, 그 요청이 실패하면 모든 파일을 원래대로 되돌립니다. 취소하려면 같은 대화 상자에서 **연결 해제하기**를 선택하고 해당 명령을 실행하세요. Capriole AI 제공자를 삭제하고 스크립트가 바꾼 설정을 원래대로 되돌립니다(그 뒤에 직접 바꾼 설정은 그대로 둡니다).
+
+OpenClaw를 직접 설정하려면 아래 단계를 따르세요.
+
 ## 구성
 
 ### 모델 검증
@@ -78,7 +86,7 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
             "id": "openai-latest",
             "name": "OpenAI latest",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 872000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
@@ -88,7 +96,7 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
             "id": "openai/gpt-6.2-sol",
             "name": "GPT-6.2 Sol",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 872000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
@@ -110,8 +118,8 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
           {
             "id": "claude-latest",
             "name": "Claude latest",
-            "reasoning": true,
-            "input": ["text"],
+            "reasoning": false,
+            "input": ["text", "image"],
             "contextWindow": 1000000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
@@ -121,7 +129,7 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
             "id": "claude-opus-5-5",
             "name": "Opus 5.5",
             "reasoning": false,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1000000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
@@ -138,7 +146,7 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
             "id": "zai/glm-5.4",
             "name": "GLM 5.4",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1000000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -147,7 +155,7 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
             "id": "zai/glm-5.3-flash",
             "name": "GLM 5.3 Flash",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1000000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -156,7 +164,7 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
             "id": "moonshot/kimi-k3.1-pro",
             "name": "Kimi K3.1 Pro",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 131072,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -165,7 +173,7 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
             "id": "moonshot/kimi-k3",
             "name": "Kimi K3",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 131072,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -174,7 +182,7 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
             "id": "qwen/qwen4-max",
             "name": "Qwen4-Max",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1000000,
             "maxTokens": 131072,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -192,7 +200,7 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
             "id": "google-latest",
             "name": "Google latest",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 65536,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -201,7 +209,7 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
             "id": "google/gemini-4-carbon",
             "name": "Gemini 4 Carbon",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 65536,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -210,7 +218,7 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
             "id": "google/gemini-4-argon",
             "name": "Gemini 4 Argon",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 65536,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -219,7 +227,7 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
             "id": "google/gemini-4-neon",
             "name": "Gemini 4 Neon",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 65536,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -228,7 +236,7 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
             "id": "google/gemini-3.8-flash",
             "name": "Gemini 3.8 Flash",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 65536,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -246,9 +254,10 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
 - `${CAPRIOLE_AI_API_KEY}`는 환경 변수에서 키를 읽습니다.
 - `authorization-bearer`를 지정한 `request.auth`는 Anthropic 제공자가 키를 Bearer 토큰으로 보내게 합니다.
 - OpenClaw가 `/v1/messages`를 직접 추가하므로 Anthropic `baseUrl`에는 `/v1`이 없습니다.
-- Opus 5.5의 `reasoning`은 `false`입니다. `true`이면 OpenClaw가 추론 예산을 보내고, Opus 5.5는 `requires adaptive thinking`으로 이를 거부합니다.
+- Claude latest와 Opus 5.5의 `reasoning`은 `false`입니다. `true`이면 OpenClaw가 추론 예산을 보내고, 두 모델 모두 `requires adaptive thinking`으로 이를 거부합니다.
 - `contextWindow`와 `maxTokens`는 OpenClaw에 각 모델의 한도를 알려 줍니다.
-- `agents.defaults.models`는 에이전트가 사용할 수 있는 모델 목록입니다. `agents.defaults.model.primary`는 기본 모델입니다.
+- `input`은 각 모델이 받는 입력 목록입니다. `"image"`가 있으면 OpenClaw가 이미지를 모델에 보내고, 없으면 각 이미지를 안내 문구로 바꿉니다.
+- `agents.defaults.model.primary`는 기본 모델입니다. OpenClaw 2026.8.1 이전에는 `agents.defaults.models`가 에이전트가 사용할 수 있는 모델 목록입니다. 2026.8.1부터는 별칭과 모델별 설정만 담고, 사용할 수 있는 모델은 `agents.defaults.modelPolicy.allow` 목록이 제한합니다. 설정에 이 목록이 있으면 `capriole-ai-openai/*`, `capriole-ai-anthropic/*`, `capriole-ai-compatible/*`를 추가하세요.
 
 ## OpenClaw 실행
 
@@ -306,13 +315,13 @@ openclaw agent --local --session-id capriole-test --message "Summarize the files
 
 `openclaw gateway` 또는 `openclaw agent`를 시작하는 터미널에서 `CAPRIOLE_AI_API_KEY`를 내보내세요. 변수가 설정되지 않으면 OpenClaw는 `missing env var`를 출력합니다.
 
-### Opus 5.5가 `requires adaptive thinking`으로 실패하는 이유는 무엇인가요?
+### Claude latest와 Opus 5.5가 `requires adaptive thinking`으로 실패하는 이유는 무엇인가요?
 
-`claude-opus-5-5`의 `reasoning`을 `false`로 설정하세요.
+`claude-latest`와 `claude-opus-5-5`의 `reasoning`을 `false`로 설정하세요.
 
 ### OpenClaw가 모델이 허용되지 않았거나 없다고 보고하는 이유는 무엇인가요?
 
-`openclaw models list`를 실행하세요. 모델 참조가 `agents.defaults.models`에 있는지, 모델 항목에 `id`와 `name`만이 아니라 위에 표시된 전체 객체가 있는지 확인하세요.
+`openclaw models list`를 실행하세요. 모델 참조가 `agents.defaults.models`에 있는지(OpenClaw 2026.8.1부터 `agents.defaults.modelPolicy.allow` 목록이 있다면 그 목록에 모델이 포함되는지), 모델 항목에 `id`와 `name`만이 아니라 위에 표시된 전체 객체가 있는지 확인하세요.
 
 ### 새 세션이 설정 대화로 시작하는 이유는 무엇인가요?
 

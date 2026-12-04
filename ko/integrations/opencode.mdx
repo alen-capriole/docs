@@ -40,6 +40,14 @@ OpenCode 1에서 옮기려면 `opencode upgrade --major`를 실행하세요. `ht
 opencode --version
 ```
 
+## 명령 하나로 연결
+
+[API 페이지](https://www.capriole.ai/ko?view=api)에서 **에이전트 연결**을 선택하고 OpenCode CLI와 macOS 또는 Linux를 고른 다음 API 키를 붙여 넣으세요. 표시된 명령을 터미널에서 실행하세요. 이 명령은 아래의 OpenCode 1 구성(OpenCode 2도 이 구성을 읽습니다)을 `~/.config/opencode/opencode.json`에 추가하고 OpenCode가 `~/.capriole-ai/key`에서 키를 읽게 하므로 `CAPRIOLE_AI_API_KEY`를 내보내지 않아도 됩니다.
+
+스크립트는 모든 변경 사항을 보여 주고, 무엇이든 쓰기 전에 먼저 확인을 요청합니다. 변경하는 파일을 백업하고 테스트 요청을 한 번 보내며, 그 요청이 실패하면 모든 파일을 원래대로 되돌립니다. 취소하려면 같은 대화 상자에서 **연결 해제하기**를 선택하고 해당 명령을 실행하세요. Capriole AI 제공자를 삭제하고 스크립트가 바꾼 설정을 원래대로 되돌립니다(그 뒤에 직접 바꾼 설정은 그대로 둡니다).
+
+OpenCode를 직접 설정하려면 아래 단계를 따르세요.
+
 ## 구성
 
 ### 모델 검증

@@ -32,6 +32,14 @@ curl -fsSL https://pi.dev/install.sh | sh
 npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 ```
 
+## 用一条命令连接
+
+在 [API 页面](https://www.capriole.ai/zh?view=api)选择 **连接智能体**，选择 Pi 和 macOS 或 Linux，然后粘贴 API Key。先安装 Pi，再在终端中运行它显示的命令。这条命令会把下面的 Capriole AI 提供商加入 `~/.pi/agent/models.json`（API Key 从 `~/.capriole-ai/key` 读取），并把 `claude-latest` 设为默认模型。
+
+脚本会列出每一项改动，写入任何内容前都会先询问你。它会备份要修改的文件，发送一个测试请求；如果请求失败，会把所有文件恢复原样。如需撤销，在同一个对话框中选择 **断开**，然后运行对应的命令。断开会移除 Capriole AI 提供商，并恢复脚本改动过的设置（你之后自己改过的除外）。
+
+如果想自己配置 Pi，请按以下步骤操作。
+
 ## 配置
 
 ### 模型验证

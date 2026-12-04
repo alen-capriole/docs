@@ -38,6 +38,14 @@ Prüfen Sie die Installation:
 qwen --version
 ```
 
+## Mit einem Befehl verbinden
+
+Wählen Sie auf der [API-Seite](https://www.capriole.ai/de?view=api) **Agent verbinden**, wählen Sie Qwen Code mit macOS oder Linux aus und fügen Sie Ihren API-Schlüssel ein. Führen Sie den angezeigten Befehl im Terminal aus. Er fügt die Modelle unten zu `~/.qwen/settings.json` hinzu, speichert Ihren Schlüssel in `~/.qwen/.env` und macht `openai-latest` zum Standardmodell.
+
+Das Skript listet jede Änderung auf und fragt nach, bevor es etwas schreibt. Es sichert die Dateien, die es ändert, sendet eine Testanfrage und stellt alle Dateien wieder her, wenn diese Anfrage fehlschlägt. Zum Rückgängigmachen wählen Sie im selben Dialog **trennen** und führen diesen Befehl aus. Dabei werden die Capriole-AI-Modelle und der Schlüssel entfernt und die Einstellungen wiederhergestellt, die das Skript geändert hat, sofern Sie sie seitdem nicht selbst geändert haben.
+
+Wenn Sie Qwen Code selbst einrichten möchten, folgen Sie den Schritten unten.
+
 ## Konfiguration
 
 ### Modellvalidierung
@@ -192,6 +200,13 @@ Erstellen oder aktualisieren Sie `~/.qwen/settings.json`:
         "envKey": "CAPRIOLE_AI_API_KEY",
         "generationConfig": {
           "contextWindowSize": 1000000
+        },
+        "capabilities": {
+          "reasoning": {
+            "profile": "anthropic-adaptive",
+            "efforts": ["low", "medium", "high"],
+            "defaultEffort": "high"
+          }
         }
       },
       {
@@ -212,6 +227,7 @@ Was die einzelnen Einstellungen bewirken:
 
 - Modelle unter `openai` verwenden Chat Completions. GPT-Modelle ergänzen `wireApi: "responses"`, um die Responses API zu verwenden.
 - Modelle unter `anthropic` verwenden Anthropic Messages. Ihre `baseUrl` hat kein `/v1`.
+- `capabilities.reasoning` teilt Qwen Code mit, dass `claude-latest` adaptives Thinking verwendet. Ohne diese Angabe sendet Qwen Code ein Thinking-Budget, und die Anfrage schlägt mit `requires adaptive thinking` fehl.
 - `envKey` benennt die Umgebungsvariable, die Ihren Schlüssel enthält. Qwen Code sendet den Schlüssel als Bearer-Token an Capriole AI.
 - `contextWindowSize` teilt Qwen Code das Kontextfenster jedes Modells mit.
 - `security.auth.selectedType` und `model.name` legen das Standardmodell fest. `/model` aktualisiert beide, wenn Sie das Modell wechseln.

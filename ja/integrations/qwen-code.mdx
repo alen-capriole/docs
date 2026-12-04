@@ -38,6 +38,14 @@ brew install qwen-code
 qwen --version
 ```
 
+## 1 つのコマンドで接続する
+
+[API ページ](https://www.capriole.ai/ja?view=api)で **エージェントを接続** を選び、Qwen Code と macOS または Linux を選んで、API キーを貼り付けます。表示されたコマンドをターミナルで実行します。このコマンドは以下のモデルを `~/.qwen/settings.json` に追加し、API キーを `~/.qwen/.env` に保存して、`openai-latest` を既定のモデルにします。
+
+スクリプトはすべての変更を一覧表示し、何かを書き込む前に確認を求めます。変更するファイルをバックアップし、テスト リクエストを 1 回送り、そのリクエストが失敗した場合はすべてのファイルを元に戻します。取り消すには、同じダイアログで **接続を解除する** を選び、そのコマンドを実行します。Capriole AI のモデルとキーを削除し、スクリプトが変更した設定を元に戻します（その後に自分で変更した設定はそのままです）。
+
+Qwen Code を自分で設定する場合は、以下の手順に従ってください。
+
 ## 設定
 
 ### モデルの検証
@@ -192,6 +200,13 @@ CAPRIOLE_AI_API_KEY=YOUR_CAPRIOLE_AI_API_KEY
         "envKey": "CAPRIOLE_AI_API_KEY",
         "generationConfig": {
           "contextWindowSize": 1000000
+        },
+        "capabilities": {
+          "reasoning": {
+            "profile": "anthropic-adaptive",
+            "efforts": ["low", "medium", "high"],
+            "defaultEffort": "high"
+          }
         }
       },
       {
@@ -212,6 +227,7 @@ CAPRIOLE_AI_API_KEY=YOUR_CAPRIOLE_AI_API_KEY
 
 - `openai` の下のモデルは Chat Completions を使います。GPT モデルは `wireApi: "responses"` を追加して Responses API を使います。
 - `anthropic` の下のモデルは Anthropic Messages を使います。その `baseUrl` には `/v1` を付けません。
+- `capabilities.reasoning` は、`claude-latest` がアダプティブ思考を使うことを Qwen Code に伝えます。これがないと Qwen Code は思考予算を送り、リクエストは `requires adaptive thinking` で失敗します。
 - `envKey` は、キーを格納する環境変数の名前です。Qwen Code はキーを Bearer トークンとして Capriole AI に送ります。
 - `contextWindowSize` は各モデルのコンテキスト ウィンドウを Qwen Code に伝えます。
 - `security.auth.selectedType` と `model.name` はデフォルト モデルを設定します。`/model` でモデルを切り替えると、両方が更新されます。

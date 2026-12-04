@@ -40,6 +40,14 @@ Verifique a instalação:
 opencode --version
 ```
 
+## Conectar com um comando
+
+Na [página da API](https://www.capriole.ai/pt-br?view=api), selecione **Conectar agente**, escolha OpenCode CLI e macOS ou Linux, e cole sua API key. Execute no Terminal o comando exibido. Ele adiciona a configuração do OpenCode 1 abaixo, que o OpenCode 2 também lê, a `~/.config/opencode/opencode.json` e faz o OpenCode ler sua API key de `~/.capriole-ai/key`, então você não precisa exportar `CAPRIOLE_AI_API_KEY`.
+
+O script lista cada mudança e pergunta antes de gravar qualquer coisa. Ele faz backup dos arquivos que altera, envia uma solicitação de teste e restaura todos os arquivos se essa solicitação falhar. Para desfazer, escolha **desconectar** na mesma caixa de diálogo e execute esse comando. Isso remove o provedor da Capriole AI e restaura as configurações que o script alterou, exceto as que você alterou depois.
+
+Para configurar o OpenCode por conta própria, siga as etapas abaixo.
+
 ## Configuração
 
 ### Validação dos modelos

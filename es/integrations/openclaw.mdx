@@ -32,6 +32,14 @@ Después completa la configuración inicial propia de OpenClaw:
 openclaw onboard
 ```
 
+## Conectar con un solo comando
+
+En la [página de API](https://www.capriole.ai/es?view=api), selecciona **Conectar agente**, elige OpenClaw y macOS o Linux, y pega tu clave API. Después de `openclaw onboard`, ejecuta en Terminal el comando que aparece. El comando añade a `~/.openclaw/openclaw.json` los proveedores y modelos de abajo, deja Claude latest como modelo predeterminado y hace que OpenClaw lea tu clave de `~/.capriole-ai/key`, así que no necesitas exportarla. Un gateway en ejecución aplica el cambio sin reiniciarse, pero si el comando reemplaza una clave anterior en `~/.capriole-ai/key`, ejecuta `openclaw secrets reload` para que el gateway use la nueva. Un chat que ya usa otro modelo lo mantiene hasta que envíes `/model default` en ese chat.
+
+El script muestra cada cambio y pregunta antes de escribir nada. Hace una copia de seguridad de los archivos que modifica, envía una solicitud de prueba y restaura todos los archivos si esa solicitud falla. Para deshacerlo, elige **desconectar** en el mismo diálogo y ejecuta ese comando. Así se quitan los proveedores de Capriole AI y se restauran los ajustes que cambió el script, salvo los que hayas cambiado después.
+
+Para configurar OpenClaw por tu cuenta, sigue los pasos de abajo.
+
 ## Configuración
 
 ### Validación de modelos
@@ -78,7 +86,7 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
             "id": "openai-latest",
             "name": "OpenAI latest",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 872000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
@@ -88,7 +96,7 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
             "id": "openai/gpt-6.2-sol",
             "name": "GPT-6.2 Sol",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 872000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
@@ -110,8 +118,8 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
           {
             "id": "claude-latest",
             "name": "Claude latest",
-            "reasoning": true,
-            "input": ["text"],
+            "reasoning": false,
+            "input": ["text", "image"],
             "contextWindow": 1000000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
@@ -121,7 +129,7 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
             "id": "claude-opus-5-5",
             "name": "Opus 5.5",
             "reasoning": false,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1000000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
@@ -138,7 +146,7 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
             "id": "zai/glm-5.4",
             "name": "GLM 5.4",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1000000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -147,7 +155,7 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
             "id": "zai/glm-5.3-flash",
             "name": "GLM 5.3 Flash",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1000000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -156,7 +164,7 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
             "id": "moonshot/kimi-k3.1-pro",
             "name": "Kimi K3.1 Pro",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 131072,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -165,7 +173,7 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
             "id": "moonshot/kimi-k3",
             "name": "Kimi K3",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 131072,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -174,7 +182,7 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
             "id": "qwen/qwen4-max",
             "name": "Qwen4-Max",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1000000,
             "maxTokens": 131072,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -192,7 +200,7 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
             "id": "google-latest",
             "name": "Google latest",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 65536,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -201,7 +209,7 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
             "id": "google/gemini-4-carbon",
             "name": "Gemini 4 Carbon",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 65536,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -210,7 +218,7 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
             "id": "google/gemini-4-argon",
             "name": "Gemini 4 Argon",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 65536,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -219,7 +227,7 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
             "id": "google/gemini-4-neon",
             "name": "Gemini 4 Neon",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 65536,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -228,7 +236,7 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
             "id": "google/gemini-3.8-flash",
             "name": "Gemini 3.8 Flash",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 65536,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -246,9 +254,10 @@ Qué hace cada ajuste:
 - `${CAPRIOLE_AI_API_KEY}` lee tu clave del entorno.
 - `request.auth` con `authorization-bearer` hace que el proveedor de Anthropic envíe la clave como token Bearer.
 - El `baseUrl` de Anthropic no lleva `/v1`, porque OpenClaw añade `/v1/messages` por su cuenta.
-- `reasoning` es `false` para Opus 5.5. Cuando es `true`, OpenClaw envía un presupuesto de razonamiento y Opus 5.5 lo rechaza con `requires adaptive thinking`.
+- `reasoning` es `false` para Claude latest y Opus 5.5. Cuando es `true`, OpenClaw envía un presupuesto de razonamiento y ambos modelos lo rechazan con `requires adaptive thinking`.
 - `contextWindow` y `maxTokens` indican a OpenClaw los límites de cada modelo.
-- `agents.defaults.models` es la lista de modelos que pueden usar los agentes. `agents.defaults.model.primary` es el modelo por defecto.
+- `input` indica qué entradas acepta cada modelo. Con `"image"`, OpenClaw envía las imágenes al modelo; sin él, OpenClaw sustituye cada imagen por una nota.
+- `agents.defaults.model.primary` es el modelo por defecto. Antes de OpenClaw 2026.8.1, `agents.defaults.models` es la lista de modelos que pueden usar los agentes. Desde 2026.8.1 solo guarda alias y ajustes por modelo, y una lista en `agents.defaults.modelPolicy.allow` limita los modelos. Si tu configuración tiene esa lista, añade `capriole-ai-openai/*`, `capriole-ai-anthropic/*` y `capriole-ai-compatible/*`.
 
 ## Ejecutar OpenClaw
 
@@ -306,13 +315,13 @@ Las referencias de modelo usan el formato `<provider-id>/<model-id>`.
 
 Exporta `CAPRIOLE_AI_API_KEY` en la terminal que inicia `openclaw gateway` u `openclaw agent`. OpenClaw muestra `missing env var` cuando la variable no está definida.
 
-### ¿Por qué Opus 5.5 falla con `requires adaptive thinking`?
+### ¿Por qué Claude latest y Opus 5.5 fallan con `requires adaptive thinking`?
 
-Define `reasoning` como `false` para `claude-opus-5-5`.
+Define `reasoning` como `false` para `claude-latest` y `claude-opus-5-5`.
 
 ### ¿Por qué OpenClaw indica que un modelo no está permitido o que falta?
 
-Ejecuta `openclaw models list`. Confirma que la referencia de modelo está en `agents.defaults.models` y que la entrada del modelo tiene el objeto completo mostrado arriba, no solo `id` y `name`.
+Ejecuta `openclaw models list`. Confirma que la referencia de modelo está en `agents.defaults.models` (desde OpenClaw 2026.8.1, si tienes una lista en `agents.defaults.modelPolicy.allow`, que esa lista incluya el modelo) y que la entrada del modelo tiene el objeto completo mostrado arriba, no solo `id` y `name`.
 
 ### ¿Por qué una sesión nueva empieza con una conversación de configuración?
 

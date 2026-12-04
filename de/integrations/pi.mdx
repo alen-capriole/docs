@@ -32,6 +32,14 @@ Oder installieren Sie es mit npm (Node.js 22.19 oder neuer):
 npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 ```
 
+## Mit einem Befehl verbinden
+
+Wählen Sie auf der [API-Seite](https://www.capriole.ai/de?view=api) **Agent verbinden**, wählen Sie Pi mit macOS oder Linux aus und fügen Sie Ihren API-Schlüssel ein. Installieren Sie zuerst Pi und führen Sie dann den angezeigten Befehl im Terminal aus. Er fügt den unten beschriebenen Capriole-AI-Anbieter zu `~/.pi/agent/models.json` hinzu, der Ihren Schlüssel aus `~/.capriole-ai/key` liest, und macht `claude-latest` zum Standardmodell.
+
+Das Skript listet jede Änderung auf und fragt nach, bevor es etwas schreibt. Es sichert die Dateien, die es ändert, sendet eine Testanfrage und stellt alle Dateien wieder her, wenn diese Anfrage fehlschlägt. Zum Rückgängigmachen wählen Sie im selben Dialog **trennen** und führen diesen Befehl aus. Dabei werden der Capriole-AI-Anbieter entfernt und die Einstellungen wiederhergestellt, die das Skript geändert hat, sofern Sie sie seitdem nicht selbst geändert haben.
+
+Wenn Sie Pi selbst einrichten möchten, folgen Sie den Schritten unten.
+
 ## Konfiguration
 
 ### Modellvalidierung

@@ -38,6 +38,14 @@ brew install qwen-code
 qwen --version
 ```
 
+## 用一条命令连接
+
+在 [API 页面](https://www.capriole.ai/zh?view=api)选择 **连接智能体**，选择 Qwen Code 和 macOS 或 Linux，然后粘贴 API Key。在终端中运行它显示的命令。命令会把下面的模型加入 `~/.qwen/settings.json`，把 API Key 保存在 `~/.qwen/.env`，并把 `openai-latest` 设为默认模型。
+
+脚本会列出每一项改动，写入任何内容前都会先询问你。它会备份要修改的文件，发送一个测试请求；如果请求失败，会把所有文件恢复原样。如需撤销，在同一个对话框中选择 **断开**，然后运行对应的命令。断开会移除 Capriole AI 模型和 API Key，并恢复脚本改动过的设置（你之后自己改过的除外）。
+
+如果想自己配置 Qwen Code，请按以下步骤操作。
+
 ## 配置
 
 ### 模型验证
@@ -192,6 +200,13 @@ CAPRIOLE_AI_API_KEY=YOUR_CAPRIOLE_AI_API_KEY
         "envKey": "CAPRIOLE_AI_API_KEY",
         "generationConfig": {
           "contextWindowSize": 1000000
+        },
+        "capabilities": {
+          "reasoning": {
+            "profile": "anthropic-adaptive",
+            "efforts": ["low", "medium", "high"],
+            "defaultEffort": "high"
+          }
         }
       },
       {
@@ -212,6 +227,7 @@ CAPRIOLE_AI_API_KEY=YOUR_CAPRIOLE_AI_API_KEY
 
 - `openai` 下的模型使用 Chat Completions。GPT 模型额外添加 `wireApi: "responses"`，以使用 Responses API。
 - `anthropic` 下的模型使用 Anthropic Messages。它们的 `baseUrl` 不含 `/v1`。
+- `capabilities.reasoning` 告诉 Qwen Code，`claude-latest` 使用自适应思考。缺少这一项时，Qwen Code 会发送思考预算，请求会以 `requires adaptive thinking` 失败。
 - `envKey` 指定保存 API Key 的环境变量名。Qwen Code 会以 Bearer Token 形式把 Key 发送给 Capriole AI。
 - `contextWindowSize` 告诉 Qwen Code 每个模型的上下文窗口。
 - `security.auth.selectedType` 和 `model.name` 设置默认模型。使用 `/model` 切换时，这两项会同时更新。

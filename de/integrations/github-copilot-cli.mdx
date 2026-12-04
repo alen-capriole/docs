@@ -34,6 +34,14 @@ copilot --version
 
 Sie müssen sich nicht bei GitHub anmelden, wenn `COPILOT_PROVIDER_BASE_URL` gesetzt ist.
 
+## Mit einem Befehl verbinden
+
+Wählen Sie auf der [API-Seite](https://www.capriole.ai/de?view=api) **Agent verbinden**, wählen Sie GitHub Copilot CLI mit macOS oder Linux aus und fügen Sie Ihren API-Schlüssel ein. Führen Sie den angezeigten Befehl im Terminal aus. Er fügt das GPT-Profil unten am Ende Ihres zsh- oder bash-Profils hinzu, etwa in `~/.zshrc`, und dieses Profil liest Ihren Schlüssel aus `~/.capriole-ai/key` statt aus `CAPRIOLE_AI_API_KEY`. Öffnen Sie danach ein neues Terminal und führen Sie `copilot` aus.
+
+Das Skript listet jede Änderung auf und fragt nach, bevor es etwas schreibt. Es sichert die Dateien, die es ändert, sendet eine Testanfrage und stellt alle Dateien wieder her, wenn diese Anfrage fehlschlägt. Zum Rückgängigmachen wählen Sie im selben Dialog **trennen** und führen diesen Befehl aus. Dabei werden die Zeilen entfernt, die das Skript hinzugefügt hat, sofern Sie sie seitdem nicht selbst geändert haben.
+
+Wenn Sie GitHub Copilot CLI selbst einrichten möchten, folgen Sie den Schritten unten.
+
 ## Konfiguration
 
 ### Modellvalidierung

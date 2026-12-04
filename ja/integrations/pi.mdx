@@ -32,6 +32,14 @@ curl -fsSL https://pi.dev/install.sh | sh
 npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 ```
 
+## 1 つのコマンドで接続する
+
+[API ページ](https://www.capriole.ai/ja?view=api)で **エージェントを接続** を選び、Pi と macOS または Linux を選んで、API キーを貼り付けます。先に Pi をインストールしてから、表示されたコマンドをターミナルで実行します。このコマンドは以下の Capriole AI プロバイダーを `~/.pi/agent/models.json` に追加し（API キーは `~/.capriole-ai/key` から読み込みます）、`claude-latest` を既定のモデルにします。
+
+スクリプトはすべての変更を一覧表示し、何かを書き込む前に確認を求めます。変更するファイルをバックアップし、テスト リクエストを 1 回送り、そのリクエストが失敗した場合はすべてのファイルを元に戻します。取り消すには、同じダイアログで **接続を解除する** を選び、そのコマンドを実行します。Capriole AI のプロバイダーを削除し、スクリプトが変更した設定を元に戻します（その後に自分で変更した設定はそのままです）。
+
+Pi を自分で設定する場合は、以下の手順に従ってください。
+
 ## 設定
 
 ### モデルの検証

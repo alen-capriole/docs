@@ -38,6 +38,14 @@ Verify the install:
 crush --version
 ```
 
+## Connect with one command
+
+On the [API page](https://www.capriole.ai/?view=api), select **Connect agent**, choose Crush and macOS or Linux, and paste your API key. Once Crush is installed, run the command it shows in Terminal. It adds the configuration below to `~/.config/crush/crushrc` and has Crush read your key from `~/.capriole-ai/key`, so you do not need to export `CAPRIOLE_AI_API_KEY`.
+
+The script lists every change and asks before it writes anything. It backs up the files it changes, sends one test request, and puts every file back if that request fails. To undo it, choose **disconnect** in the same dialog and run that command. It removes the Capriole AI provider and restores the settings the script changed, except any you have edited since.
+
+To set up Crush yourself, follow the steps below.
+
 ## Configuration
 
 ### Model validation

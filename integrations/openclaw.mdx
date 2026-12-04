@@ -32,6 +32,14 @@ Then complete OpenClaw's own setup:
 openclaw onboard
 ```
 
+## Connect with one command
+
+On the [API page](https://www.capriole.ai/?view=api), select **Connect agent**, choose OpenClaw and macOS or Linux, and paste your API key. After `openclaw onboard`, run the command it shows in Terminal. It adds the providers and models below to `~/.openclaw/openclaw.json`, makes Claude latest the default model, and has OpenClaw read your key from `~/.capriole-ai/key`, so you do not need to export it. A running gateway picks up the change without a restart, but if the command replaces an older key in `~/.capriole-ai/key`, run `openclaw secrets reload` so the gateway uses the new one. A chat that already uses another model keeps it until you send `/model default` there.
+
+The script lists every change and asks before it writes anything. It backs up the files it changes, sends one test request, and puts every file back if that request fails. To undo it, choose **disconnect** in the same dialog and run that command. It removes the Capriole AI providers and restores the settings the script changed, except any you have edited since.
+
+To set up OpenClaw yourself, follow the steps below.
+
 ## Configuration
 
 ### Model validation
@@ -78,7 +86,7 @@ Add the `models` block and the `agents.defaults` model settings below to `~/.ope
             "id": "openai-latest",
             "name": "OpenAI latest",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 872000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
@@ -88,7 +96,7 @@ Add the `models` block and the `agents.defaults` model settings below to `~/.ope
             "id": "openai/gpt-6.2-sol",
             "name": "GPT-6.2 Sol",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 872000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
@@ -110,8 +118,8 @@ Add the `models` block and the `agents.defaults` model settings below to `~/.ope
           {
             "id": "claude-latest",
             "name": "Claude latest",
-            "reasoning": true,
-            "input": ["text"],
+            "reasoning": false,
+            "input": ["text", "image"],
             "contextWindow": 1000000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
@@ -121,7 +129,7 @@ Add the `models` block and the `agents.defaults` model settings below to `~/.ope
             "id": "claude-opus-5-5",
             "name": "Opus 5.5",
             "reasoning": false,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1000000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
@@ -138,7 +146,7 @@ Add the `models` block and the `agents.defaults` model settings below to `~/.ope
             "id": "zai/glm-5.4",
             "name": "GLM 5.4",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1000000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -147,7 +155,7 @@ Add the `models` block and the `agents.defaults` model settings below to `~/.ope
             "id": "zai/glm-5.3-flash",
             "name": "GLM 5.3 Flash",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1000000,
             "maxTokens": 128000,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -156,7 +164,7 @@ Add the `models` block and the `agents.defaults` model settings below to `~/.ope
             "id": "moonshot/kimi-k3.1-pro",
             "name": "Kimi K3.1 Pro",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 131072,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -165,7 +173,7 @@ Add the `models` block and the `agents.defaults` model settings below to `~/.ope
             "id": "moonshot/kimi-k3",
             "name": "Kimi K3",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 131072,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -174,7 +182,7 @@ Add the `models` block and the `agents.defaults` model settings below to `~/.ope
             "id": "qwen/qwen4-max",
             "name": "Qwen4-Max",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1000000,
             "maxTokens": 131072,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -192,7 +200,7 @@ Add the `models` block and the `agents.defaults` model settings below to `~/.ope
             "id": "google-latest",
             "name": "Google latest",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 65536,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -201,7 +209,7 @@ Add the `models` block and the `agents.defaults` model settings below to `~/.ope
             "id": "google/gemini-4-carbon",
             "name": "Gemini 4 Carbon",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 65536,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -210,7 +218,7 @@ Add the `models` block and the `agents.defaults` model settings below to `~/.ope
             "id": "google/gemini-4-argon",
             "name": "Gemini 4 Argon",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 65536,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -219,7 +227,7 @@ Add the `models` block and the `agents.defaults` model settings below to `~/.ope
             "id": "google/gemini-4-neon",
             "name": "Gemini 4 Neon",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 65536,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -228,7 +236,7 @@ Add the `models` block and the `agents.defaults` model settings below to `~/.ope
             "id": "google/gemini-3.8-flash",
             "name": "Gemini 3.8 Flash",
             "reasoning": true,
-            "input": ["text"],
+            "input": ["text", "image"],
             "contextWindow": 1048576,
             "maxTokens": 65536,
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
@@ -246,9 +254,10 @@ What each setting does:
 - `${CAPRIOLE_AI_API_KEY}` reads your key from the environment.
 - `request.auth` with `authorization-bearer` makes the Anthropic provider send the key as a Bearer token.
 - The Anthropic `baseUrl` has no `/v1`, because OpenClaw adds `/v1/messages` itself.
-- `reasoning` is `false` for Opus 5.5. When it is `true`, OpenClaw sends a thinking budget, and Opus 5.5 rejects it with `requires adaptive thinking`.
+- `reasoning` is `false` for Claude latest and Opus 5.5. When it is `true`, OpenClaw sends a thinking budget, and both reject it with `requires adaptive thinking`.
 - `contextWindow` and `maxTokens` tell OpenClaw each model's limits.
-- `agents.defaults.models` is the list of models that agents can use. `agents.defaults.model.primary` is the default.
+- `input` lists what each model accepts. With `"image"`, OpenClaw sends images to the model; without it, OpenClaw replaces each image with a note.
+- `agents.defaults.model.primary` is the default. Before OpenClaw 2026.8.1, `agents.defaults.models` is the list of models that agents can use. From 2026.8.1 it holds only aliases and per-model settings, and a list in `agents.defaults.modelPolicy.allow` limits the models. If your config has that list, add `capriole-ai-openai/*`, `capriole-ai-anthropic/*`, and `capriole-ai-compatible/*` to it.
 
 ## Run OpenClaw
 
@@ -306,13 +315,13 @@ Model references use the form `<provider-id>/<model-id>`.
 
 Export `CAPRIOLE_AI_API_KEY` in the terminal that starts `openclaw gateway` or `openclaw agent`. OpenClaw prints `missing env var` when the variable is not set.
 
-### Why does Opus 5.5 fail with `requires adaptive thinking`?
+### Why do Claude latest and Opus 5.5 fail with `requires adaptive thinking`?
 
-Set `reasoning` to `false` for `claude-opus-5-5`.
+Set `reasoning` to `false` for `claude-latest` and `claude-opus-5-5`.
 
 ### Why does OpenClaw report that a model is not allowed or missing?
 
-Run `openclaw models list`. Confirm that the model reference is in `agents.defaults.models`, and that the model entry has the full object shown above, not only `id` and `name`.
+Run `openclaw models list`. Confirm that the model reference is in `agents.defaults.models` (from OpenClaw 2026.8.1, if you have a list in `agents.defaults.modelPolicy.allow`, that the list includes the model), and that the model entry has the full object shown above, not only `id` and `name`.
 
 ### Why does a new session start with a setup conversation?
 

@@ -32,6 +32,14 @@ Verify the install:
 cline --version
 ```
 
+## Connect with one command
+
+On the [API page](https://www.capriole.ai/?view=api), select **Connect agent**, choose Cline and macOS or Linux, and paste your API key. Run the command it shows in Terminal. It sets up Cline CLI as the `cline auth` command below does: it saves the provider and your key to `~/.cline/data/settings/providers.json`, with `claude-latest` as the default model.
+
+The script lists every change and asks before it writes anything. It backs up the files it changes, sends one test request, and puts every file back if that request fails. To undo it, choose **disconnect** in the same dialog and run that command.
+
+To set up Cline yourself or in VS Code, follow the steps below.
+
 ## Configuration
 
 ### Model validation

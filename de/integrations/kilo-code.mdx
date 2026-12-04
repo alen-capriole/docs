@@ -36,6 +36,14 @@ kilo --version
 
 Installieren Sie Kilo Code über die Erweiterungsansicht von VS Code. Die Erweiterung liest dieselbe globale Konfigurationsdatei wie die CLI.
 
+## Mit einem Befehl verbinden
+
+Wählen Sie auf der [API-Seite](https://www.capriole.ai/de?view=api) **Agent verbinden**, wählen Sie Kilo Code mit macOS oder Linux aus und fügen Sie Ihren API-Schlüssel ein. Führen Sie den angezeigten Befehl im Terminal aus. Er fügt die Konfiguration unten zu `~/.config/kilo/kilo.jsonc` hinzu und lässt Kilo Ihren Schlüssel aus `~/.capriole-ai/key` lesen, sodass die VS-Code-Erweiterung ohne die Variable `CAPRIOLE_AI_API_KEY` funktioniert.
+
+Das Skript listet jede Änderung auf und fragt nach, bevor es etwas schreibt. Es sichert die Dateien, die es ändert, sendet eine Testanfrage und stellt alle Dateien wieder her, wenn diese Anfrage fehlschlägt. Zum Rückgängigmachen wählen Sie im selben Dialog **trennen** und führen diesen Befehl aus. Dabei werden der Capriole-AI-Anbieter entfernt und die Einstellungen wiederhergestellt, die das Skript geändert hat, sofern Sie sie seitdem nicht selbst geändert haben.
+
+Wenn Sie Kilo Code selbst einrichten möchten, folgen Sie den Schritten unten.
+
 ## Konfiguration
 
 ### Modellvalidierung

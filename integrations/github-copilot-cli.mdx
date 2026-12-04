@@ -34,6 +34,14 @@ copilot --version
 
 You do not need to sign in to GitHub when `COPILOT_PROVIDER_BASE_URL` is set.
 
+## Connect with one command
+
+On the [API page](https://www.capriole.ai/?view=api), select **Connect agent**, choose GitHub Copilot CLI and macOS or Linux, and paste your API key. Run the command it shows in Terminal. It adds the GPT profile below to the end of your zsh or bash profile, such as `~/.zshrc`, and the profile reads your key from `~/.capriole-ai/key` instead of `CAPRIOLE_AI_API_KEY`. Then open a new terminal and run `copilot`.
+
+The script lists every change and asks before it writes anything. It backs up the files it changes, sends one test request, and puts every file back if that request fails. To undo it, choose **disconnect** in the same dialog and run that command. It removes the lines the script added, except any you have edited since.
+
+To set up GitHub Copilot CLI yourself, follow the steps below.
+
 ## Configuration
 
 ### Model validation

@@ -36,6 +36,14 @@ kilo --version
 
 Install Kilo Code from the VS Code Extensions view. The extension reads the same global config file as the CLI.
 
+## Connect with one command
+
+On the [API page](https://www.capriole.ai/?view=api), select **Connect agent**, choose Kilo Code and macOS or Linux, and paste your API key. Run the command it shows in Terminal. It adds the configuration below to `~/.config/kilo/kilo.jsonc` and has Kilo read your key from `~/.capriole-ai/key`, so the VS Code extension works without the `CAPRIOLE_AI_API_KEY` variable.
+
+The script lists every change and asks before it writes anything. It backs up the files it changes, sends one test request, and puts every file back if that request fails. To undo it, choose **disconnect** in the same dialog and run that command. It removes the Capriole AI provider and restores the settings the script changed, except any you have edited since.
+
+To set up Kilo Code yourself, follow the steps below.
+
 ## Configuration
 
 ### Model validation
