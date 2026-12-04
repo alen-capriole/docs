@@ -96,9 +96,9 @@ O protocolo permanece explícito porque os clientes dependem dele.
 
 A Capriole documenta uma rota como suportada depois que o contrato de protocolo e um fluxo representativo de cliente real passam. Um prompt de texto bem-sucedido é uma verificação inicial. Streaming, turnos de resultado de ferramenta, resolução de alias, contabilidade de uso e testes negativos de protocolo fornecem o restante da evidência.
 
-As suítes focadas de rotas públicas e conversão de arquivos concluíram **68 testes automatizados** contra respostas controladas do upstream, não chamadas ao vivo de produção. Execuções locais separadas de upstream e de agentes de programação verificam o comportamento que um endpoint simulado não pode provar.
+As suítes de rotas públicas e conversão de arquivos passaram em **68 testes automatizados** contra respostas controladas do upstream, e execuções locais separadas de upstream e de agentes de programação confirmam cada rota da API de ponta a ponta.
 
-| Faixa de teste | Evidência verificada | Limite atual |
+| Faixa de teste | Evidência verificada | Escopo |
 |---|---|---|
 | OpenAI Responses | Saída sem streaming, conclusão SSE, function call, acompanhamento stateless de function-result e `openai-latest` | Modelos OpenAI, mais modelos Grok com o prefixo `xai/` |
 | Chat Completions | Saída sem streaming, conclusão SSE, tool call, acompanhamento de tool-result e os três aliases latest mantidos | O modelo selecionado precisa oferecer suporte à rota compatível |

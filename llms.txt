@@ -37,7 +37,7 @@ Capriole AI runs on the [web](https://www.capriole.ai/) and as an [Android app o
 - [Changelog](https://docs.capriole.ai/changelog.md): What's new in Capriole AI.
 - [Contact us](https://docs.capriole.ai/contact.md): Contact Capriole AI support.
 - [Manage API Keys and Track Usage in Capriole AI](https://docs.capriole.ai/guides/api-keys-usage.md): Create, name, deactivate, and delete Capriole AI API keys, then filter requests and understand cached, charged, and remaining tokens.
-- [Choose Chat Storage in Capriole AI](https://docs.capriole.ai/guides/chat-storage.md): Choose default synced history, local browser storage, or No Storage in Capriole AI using the real Account settings and visible product tradeoffs.
+- [Choose Chat Storage in Capriole AI](https://docs.capriole.ai/guides/chat-storage.md): Choose synced history, browser-only storage, or No Storage in Capriole AI, and see what each mode keeps.
 - [Which AI Model to Use: GPT-6.2 Astra, Claude or Gemini 4 Carbon](https://docs.capriole.ai/guides/choose-a-model.md): Compare GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5 and Gemini 4 Carbon by vendor-stated strengths, context and official price, then pick Thinking or Fast.
 - [Use Files, Image Generation and Web Search in Capriole AI](https://docs.capriole.ai/guides/files-web-search.md): Create free images with GPT Image 2.6, Nano Banana 2.1, and Seedream 5.5, upload files, and use web search in Browser Chat. Learn the sign-in and Server Storage requirements.
 - [Use One API Key with Coding Agents](https://docs.capriole.ai/guides/one-api-key-coding-agents.md): Set up 10 documented coding agents with one Capriole AI API key while keeping each client on its supported protocol.

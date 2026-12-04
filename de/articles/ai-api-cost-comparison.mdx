@@ -8,7 +8,7 @@ OpenRouter berechnet den Listenpreis des jeweiligen Anbieters und erhebt beim Ka
 
 Mit Gemini 3.8 Flash kostet diese Nutzung über die direkte API USD 6.75 oder über OpenRouter einschließlich der Gebühr für den Guthabenkauf USD 7.55. Das Premium-Abo für USD 9 umfasst auch unbegrenzten Web-Chat.
 
-Dies ist ein reproduzierbarer Vergleich, kein universelles Preisversprechen. Er hält die Token-Mischung konstant und verwendet die angegebenen öffentlichen Preise. Preise geprüft am 4. Dezember 2026.
+Dies ist ein reproduzierbarer Vergleich, kein universelles Preisversprechen. Er hält die Token-Mischung konstant und verwendet die angegebenen öffentlichen Preise. Preise, Gebühren und Limits geprüft am 4. Dezember 2026.
 
 ## Was kosten 5M Tokens bei den einzelnen APIs?
 
@@ -62,6 +62,23 @@ Dieselbe Arithmetik ergibt USD 75.96 für GPT-6.2 Astra und Claude Fable 5.2 (4 
 Für Gemini 3.1 Pro Preview ergeben die Preise je 1M Eingabe- und Ausgabetokens direkte Kosten von 4 × USD 2 + 1 × USD 12 = USD 20. Bei OpenRouter kostet dieselbe Inferenz USD 20. Für den Guthabenkauf per Karte kommen USD 1.10 hinzu.
 
 OpenRouter kann dasselbe Modell an unterschiedliche Anbieter oder Dienststufen routen, und Fallback kann den Endpunkt ändern, der eine Anfrage bedient. Die Tabelle vergleicht daher den angezeigten passenden Inferenzsatz; sie garantiert nicht die Rechnung jeder Standard-Routing-Konfiguration.
+
+### OpenRouter-Gebühren, kostenlose Modelle und Rate Limits
+
+OpenRouter berechnet seine Gebühr beim Kauf von Credits, nie für einzelne Anfragen. Kostenlose Modelle kosten nichts, sind aber auf eine bestimmte Zahl von Anfragen begrenzt.
+
+| OpenRouter-Plan oder Zahlungsart | Gebühr | Limits |
+|---|---|---|
+| Free | Keine | 25+ kostenlose Modelle; 20 Anfragen pro Minute und 50 pro Tag |
+| Standard, Karte | 5.5% jedes Credit-Kaufs, mindestens USD 0.80 | Bezahlte Modelle: die Rate Limits des jeweiligen Anbieters. Kostenlose Modelle: 1,000 Anfragen pro Tag, sobald Sie Credits für USD 10 gekauft haben |
+| Standard, Krypto (USDC) | 5% jedes Credit-Kaufs | Wie bei Karte |
+| Business | 8% jedes Credit-Kaufs | Wie Standard, plus In-Region-Routing in der EU und den USA |
+| Eigener Schlüssel (BYOK) | Keine auf die ersten USD 25,000 Inferenz zum Listenpreis pro Monat, danach 5% | Ihr Anbieter rechnet die Inferenz direkt ab |
+| Enterprise | Vertraglich rabattierte Gebühren | Höhere Kontingente und Rechnungsstellung |
+
+Standard akzeptiert Karten, AliPay und USDC. Eine Erstattung ungenutzter Credits können Sie innerhalb von 24 Stunden nach dem Kauf beantragen, außer bei Kryptozahlungen; die Gebühr wird nicht erstattet. OpenRouter behält sich vor, ungenutzte Credits ein Jahr nach dem Kauf verfallen zu lassen. Eine Anfrage, die von einem `:free`-Modell auf ein bezahltes Modell zurückfällt, wird zum Preis des bezahlten Modells abgerechnet.
+
+Capriole AI Premium kostet USD 9 im Monat und bietet unbegrenzten Web-Chat mit GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5 und Gemini 4 Carbon sowie 5M API-Tokens; weitere 5M kosten USD 8.
 
 ## Warum Capriole eine andere Einheit verwendet
 
@@ -119,7 +136,7 @@ Capriole AI ist ein unabhängiger Arbeitsbereich und steht in keiner Verbindung 
 - OpenAI: [API-Preise](https://developers.openai.com/api/docs/pricing)
 - Anthropic: [Preise der Claude API](https://platform.claude.com/docs/en/about-claude/pricing)
 - Google: [Preise der Gemini Developer API](https://ai.google.dev/gemini-api/docs/pricing), einschließlich der [API-Preise für Gemini 4 Neon](https://aistudio.google.com/docs/pricing#gemini-4-neon)
-- OpenRouter: [Preise](https://openrouter.ai/pricing), [Gebühren beim Credit-Kauf](https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/) und die Modellseiten für [GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra), [GPT-6 Astra](https://openrouter.ai/openai/gpt-6-astra), [GPT-6.2 Sol](https://openrouter.ai/openai/gpt-6.2-sol), [Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2), [Claude Fable 5.1](https://openrouter.ai/anthropic/claude-fable-5.1), [Claude Opus 5.5](https://openrouter.ai/anthropic/claude-opus-5.5), [Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon), [Gemini 4 Argon](https://openrouter.ai/google/gemini-4-argon), [Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon), [Gemini 3.8 Flash](https://openrouter.ai/google/gemini-3.8-flash), [Claude Fable 5](https://openrouter.ai/anthropic/claude-fable-5/pricing) und [Gemini 3.1 Pro Preview](https://openrouter.ai/google/gemini-3.1-pro-preview/providers)
+- OpenRouter: [Preise](https://openrouter.ai/pricing), [Gebühren beim Credit-Kauf](https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/), [FAQ zu Gebühren, Zahlung und Erstattung](https://openrouter.ai/docs/faq#pricing-and-fees), [Limits für kostenlose Modelle und Rate Limits](https://openrouter.ai/docs/api-reference/limits), [Abrechnung der Free-Variante](https://openrouter.ai/docs/guides/routing/model-variants/free) und die Modellseiten für [GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra), [GPT-6 Astra](https://openrouter.ai/openai/gpt-6-astra), [GPT-6.2 Sol](https://openrouter.ai/openai/gpt-6.2-sol), [Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2), [Claude Fable 5.1](https://openrouter.ai/anthropic/claude-fable-5.1), [Claude Opus 5.5](https://openrouter.ai/anthropic/claude-opus-5.5), [Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon), [Gemini 4 Argon](https://openrouter.ai/google/gemini-4-argon), [Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon), [Gemini 3.8 Flash](https://openrouter.ai/google/gemini-3.8-flash), [Claude Fable 5](https://openrouter.ai/anthropic/claude-fable-5/pricing) und [Gemini 3.1 Pro Preview](https://openrouter.ai/google/gemini-3.1-pro-preview/providers)
 - Capriole AI: [öffentliches Produkt und Plan](https://www.capriole.ai/de) und [aktueller öffentlicher Modellkatalog](https://api.caprioletech.com/v1/models)
 
 Die Angaben zu Plänen, Aufstockungen und abgerechneten Tokens von Capriole auf dieser Seite pflegt Capriole AI selbst. Der Vergleich verwendet nur öffentliche Kundenpreise und Kontingentregeln.

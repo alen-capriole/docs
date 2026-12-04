@@ -8,7 +8,7 @@ OpenRouter は各プロバイダーの公開価格で課金し、Standard のク
 
 Gemini 3.8 Flash で同じ量を使うと、公式 API では USD 6.75、OpenRouter ではクレジット購入手数料込みで USD 7.55 です。USD 9 の Premium には無制限のウェブチャットも含まれます。
 
-これは再現可能な比較であり、どんな使い方でもこの価格になると約束するものではありません。トークン構成を一定に保ち、引用した公開価格を使います。料金の確認日：2026 年 12 月 4 日。
+これは再現可能な比較であり、どんな使い方でもこの価格になると約束するものではありません。トークン構成を一定に保ち、引用した公開価格を使います。料金、手数料、制限の確認日：2026 年 12 月 4 日。
 
 ## 500 万トークンの料金は API ごとにいくらですか？
 
@@ -62,6 +62,23 @@ USD 90 + max(USD 0.80, USD 4.95) = USD 94.95
 Gemini 3.1 Pro Preview の 1,000,000 トークンあたりの入力料金と出力料金で計算すると、公式 API は 4 × USD 2 + 1 × USD 12 = USD 20 です。OpenRouter でも推論料金は USD 20 で、カードによるクレジット購入手数料が USD 1.10 加わります。
 
 OpenRouter は同じモデルを異なるプロバイダーまたはサービス階層へルーティングでき、フォールバックはリクエストを処理するエンドポイントを変える場合があります。したがって表は、表示されている一致推論レートを比較するものです。デフォルトのルーティング設定で必ずこの請求額になるわけではありません。
+
+### OpenRouter の手数料、無料モデル、レート制限
+
+OpenRouter の手数料はクレジット購入時にかかり、個々のリクエストにはかかりません。無料モデルは料金がかかりませんが、リクエスト数に上限があります。
+
+| OpenRouter のプランまたは支払い方法 | 手数料 | 制限 |
+|---|---|---|
+| Free | なし | 25 以上の無料モデル。1 分あたり 20 リクエスト、1 日 50 リクエスト |
+| Standard（カード） | クレジット購入額の 5.5%（最低 USD 0.80） | 有料モデル：各プロバイダーのレート制限。無料モデル：累計 USD 10 分のクレジットを購入すると 1 日 1,000 リクエスト |
+| Standard（暗号資産、USDC） | クレジット購入額の 5% | カードと同じ |
+| Business | クレジット購入額の 8% | Standard と同じ。さらに EU と米国のリージョン内ルーティング |
+| 自分のキーを使う（BYOK） | 定価ベースの推論が月 USD 25,000 までは無料、超えた分は 5% | 推論料金はプロバイダーが直接請求 |
+| Enterprise | 契約による割引手数料 | より高い上限と請求書払い |
+
+Standard ではカード、AliPay、USDC で支払えます。未使用のクレジットは、暗号資産での支払いを除き、購入から 24 時間以内なら返金を申請できますが、手数料は返金されません。OpenRouter は、未使用のクレジットを購入から 1 年後に失効させる権利を留保しています。`:free` モデルから有料モデルにフォールバックしたリクエストは、有料モデルの料金で請求されます。
+
+Capriole AI Premium は月額 USD 9 で、GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon とのウェブチャットが無制限になり、500 万 API トークンも含まれます。追加の 500 万トークンは USD 8 です。
 
 ## Capriole が異なる単位を使う理由
 
@@ -119,7 +136,7 @@ Capriole AI は、OpenRouter から独立して運営されているワークス
 - OpenAI: [API 料金](https://developers.openai.com/api/docs/pricing)
 - Anthropic: [Claude API の料金](https://platform.claude.com/docs/en/about-claude/pricing)
 - Google: [Gemini Developer API の料金](https://ai.google.dev/gemini-api/docs/pricing)（[Gemini 4 Neon](https://aistudio.google.com/docs/pricing#gemini-4-neon)を含む）
-- OpenRouter: [料金](https://openrouter.ai/pricing)、[クレジット購入手数料](https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/)、および [GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra)、[GPT-6 Astra](https://openrouter.ai/openai/gpt-6-astra)、[GPT-6.2 Sol](https://openrouter.ai/openai/gpt-6.2-sol)、[Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2)、[Claude Fable 5.1](https://openrouter.ai/anthropic/claude-fable-5.1)、[Claude Opus 5.5](https://openrouter.ai/anthropic/claude-opus-5.5)、[Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon)、[Gemini 4 Argon](https://openrouter.ai/google/gemini-4-argon)、[Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon)、[Gemini 3.8 Flash](https://openrouter.ai/google/gemini-3.8-flash)、[Claude Fable 5](https://openrouter.ai/anthropic/claude-fable-5/pricing)、[Gemini 3.1 Pro Preview](https://openrouter.ai/google/gemini-3.1-pro-preview/providers) のモデル ページ
+- OpenRouter: [料金](https://openrouter.ai/pricing)、[クレジット購入手数料](https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/)、[手数料・支払い・返金の FAQ](https://openrouter.ai/docs/faq#pricing-and-fees)、[無料モデルとレート制限](https://openrouter.ai/docs/api-reference/limits)、[無料バリアントの課金](https://openrouter.ai/docs/guides/routing/model-variants/free)、および [GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra)、[GPT-6 Astra](https://openrouter.ai/openai/gpt-6-astra)、[GPT-6.2 Sol](https://openrouter.ai/openai/gpt-6.2-sol)、[Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2)、[Claude Fable 5.1](https://openrouter.ai/anthropic/claude-fable-5.1)、[Claude Opus 5.5](https://openrouter.ai/anthropic/claude-opus-5.5)、[Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon)、[Gemini 4 Argon](https://openrouter.ai/google/gemini-4-argon)、[Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon)、[Gemini 3.8 Flash](https://openrouter.ai/google/gemini-3.8-flash)、[Claude Fable 5](https://openrouter.ai/anthropic/claude-fable-5/pricing)、[Gemini 3.1 Pro Preview](https://openrouter.ai/google/gemini-3.1-pro-preview/providers) のモデル ページ
 - Capriole AI: [公開製品とプラン](https://www.capriole.ai/ja) と [現在の公開モデルカタログ](https://api.caprioletech.com/v1/models)
 
 このページの Capriole のプラン、チャージ、課金トークンに関する情報は、当社が公式ドキュメントとして管理しています。比較には、公開されている顧客向け料金とクォータ規則だけを使っています。

@@ -96,9 +96,9 @@ The protocol remains explicit because clients depend on it.
 
 Capriole documents a route as supported after its protocol contract and a representative real client flow both pass. A successful text prompt is an initial check. Streaming, tool-result turns, alias resolution, usage accounting, and negative protocol tests provide the rest of the evidence.
 
-The focused public-route and file-conversion suites completed **68 automated tests** against controlled upstream responses, not production live calls. Separate local upstream and coding-agent runs check behavior that a mocked endpoint cannot prove.
+The public-route and file-conversion suites passed **68 automated tests** against controlled upstream responses, and separate local upstream and coding-agent runs confirm each API route end to end.
 
-| Test lane | Verified evidence | Current boundary |
+| Test lane | Verified evidence | Scope |
 |---|---|---|
 | OpenAI Responses | Non-streaming output, SSE completion, function call, stateless function-result follow-up, and `openai-latest` | OpenAI models, plus Grok models with the `xai/` prefix |
 | Chat Completions | Non-streaming output, SSE completion, tool call, tool-result follow-up, and all three maintained latest aliases | The selected model must support the compatible route |

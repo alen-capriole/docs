@@ -8,7 +8,7 @@ OpenRouter cobra el precio de lista de cada proveedor y añade una tarifa del 5.
 
 Con Gemini 3.8 Flash, esta carga cuesta USD 6.75 con la API directa o USD 7.55 con OpenRouter, incluida la comisión por comprar créditos. La suscripción Premium de USD 9 también incluye chat web ilimitado.
 
-Esta es una comparación reproducible, no una promesa universal de precio. Mantiene constante la mezcla de tokens y usa los precios públicos citados. Tarifas verificadas el 4 de diciembre de 2026.
+Esta es una comparación reproducible, no una promesa universal de precio. Mantiene constante la mezcla de tokens y usa los precios públicos citados. Tarifas, comisiones y límites verificados el 4 de diciembre de 2026.
 
 ## ¿Cuánto cuestan 5M de tokens en cada API?
 
@@ -62,6 +62,23 @@ La misma aritmética produce USD 75.96 para GPT-6.2 Astra y Claude Fable 5.2 (4 
 Para Gemini 3.1 Pro Preview, las tarifas por 1M de tokens de entrada y salida dan un costo directo de 4 × USD 2 + 1 × USD 12 = USD 20. En OpenRouter, la misma inferencia cuesta USD 20 y la comisión por pagar con tarjeta añade USD 1.10.
 
 OpenRouter puede enrutar el mismo modelo a distintos proveedores o niveles de servicio, y el fallback puede cambiar el endpoint que atiende una solicitud. La tabla por tanto compara la tarifa de inferencia coincidente mostrada; no garantiza la factura de cada configuración de enrutamiento por defecto.
+
+### Comisiones, modelos gratuitos y límites de solicitudes de OpenRouter
+
+OpenRouter cobra su comisión al comprar créditos, nunca por solicitudes individuales. Los modelos gratuitos no cuestan nada, pero tienen un tope de solicitudes.
+
+| Plan o forma de pago de OpenRouter | Comisión | Límites |
+|---|---|---|
+| Free | Ninguna | Más de 25 modelos gratuitos; 20 solicitudes por minuto y 50 al día |
+| Standard, tarjeta | 5.5% de cada compra de créditos, mínimo USD 0.80 | Modelos de pago: los límites de solicitudes del propio proveedor. Modelos gratuitos: 1,000 solicitudes al día cuando hayas comprado USD 10 en créditos |
+| Standard, cripto (USDC) | 5% de cada compra de créditos | Igual que con tarjeta |
+| Business | 8% de cada compra de créditos | Igual que Standard, más enrutamiento dentro de la región en la UE y EE. UU. |
+| Clave propia (BYOK) | Ninguna en los primeros USD 25,000 de inferencia a precio de lista al mes; después, 5% | Tu proveedor factura la inferencia directamente |
+| Enterprise | Comisiones con descuento por contrato | Asignaciones más altas y facturación |
+
+Standard acepta tarjetas, AliPay y USDC. Puedes pedir el reembolso de los créditos no usados en las 24 horas siguientes a la compra, salvo en pagos con cripto, y la comisión no se reembolsa. OpenRouter se reserva el derecho de hacer caducar los créditos no usados un año después de la compra. Una solicitud que pasa de un modelo `:free` a un modelo de pago se cobra al precio del modelo de pago.
+
+Capriole AI Premium cuesta USD 9 al mes e incluye chat web ilimitado con GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5 y Gemini 4 Carbon, más 5M de tokens de API; otros 5M cuestan USD 8.
 
 ## Por qué Capriole usa una unidad distinta
 
@@ -119,7 +136,7 @@ Capriole AI es un espacio de trabajo independiente, sin afiliación con OpenRout
 - OpenAI: [precios de la API](https://developers.openai.com/api/docs/pricing)
 - Anthropic: [precios de la API de Claude](https://platform.claude.com/docs/en/about-claude/pricing)
 - Google: [precios de la Gemini Developer API](https://ai.google.dev/gemini-api/docs/pricing), incluidos los de [Gemini 4 Neon](https://aistudio.google.com/docs/pricing#gemini-4-neon)
-- OpenRouter: [precios](https://openrouter.ai/pricing), [comisiones por compra de créditos](https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/) y las páginas de modelo de [GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra), [GPT-6 Astra](https://openrouter.ai/openai/gpt-6-astra), [GPT-6.2 Sol](https://openrouter.ai/openai/gpt-6.2-sol), [Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2), [Claude Fable 5.1](https://openrouter.ai/anthropic/claude-fable-5.1), [Claude Opus 5.5](https://openrouter.ai/anthropic/claude-opus-5.5), [Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon), [Gemini 4 Argon](https://openrouter.ai/google/gemini-4-argon), [Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon), [Gemini 3.8 Flash](https://openrouter.ai/google/gemini-3.8-flash), [Claude Fable 5](https://openrouter.ai/anthropic/claude-fable-5/pricing) y [Gemini 3.1 Pro Preview](https://openrouter.ai/google/gemini-3.1-pro-preview/providers)
+- OpenRouter: [precios](https://openrouter.ai/pricing), [comisiones por compra de créditos](https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/), [preguntas frecuentes sobre comisiones, pagos y reembolsos](https://openrouter.ai/docs/faq#pricing-and-fees), [límites de modelos gratuitos y de solicitudes](https://openrouter.ai/docs/api-reference/limits), [facturación de la variante gratuita](https://openrouter.ai/docs/guides/routing/model-variants/free) y las páginas de modelo de [GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra), [GPT-6 Astra](https://openrouter.ai/openai/gpt-6-astra), [GPT-6.2 Sol](https://openrouter.ai/openai/gpt-6.2-sol), [Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2), [Claude Fable 5.1](https://openrouter.ai/anthropic/claude-fable-5.1), [Claude Opus 5.5](https://openrouter.ai/anthropic/claude-opus-5.5), [Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon), [Gemini 4 Argon](https://openrouter.ai/google/gemini-4-argon), [Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon), [Gemini 3.8 Flash](https://openrouter.ai/google/gemini-3.8-flash), [Claude Fable 5](https://openrouter.ai/anthropic/claude-fable-5/pricing) y [Gemini 3.1 Pro Preview](https://openrouter.ai/google/gemini-3.1-pro-preview/providers)
 - Capriole AI: [producto y plan públicos](https://www.capriole.ai/es) y [catálogo público actual de modelos](https://api.caprioletech.com/v1/models)
 
 La información sobre planes, recargas y tokens cobrados de Capriole de esta página es documentación propia de Capriole AI. La comparación usa solo precios y reglas de cuota públicos para clientes.

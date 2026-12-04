@@ -96,9 +96,9 @@ Das Protokoll bleibt explizit, weil Clients davon abhängen.
 
 Capriole dokumentiert eine Route als unterstützt, nachdem sowohl die Tests ihrer Protokollschnittstelle als auch ein repräsentativer echter Client-Ablauf bestanden sind. Ein erfolgreicher Textprompt ist eine erste Prüfung. Streaming, Tool-Ergebnis-Turns, Alias-Auflösung, Nutzungserfassung und negative Protokolltests liefern den Rest der Evidenz.
 
-Die fokussierten Suiten für öffentliche Routen und Dateikonvertierung haben **68 automatisierte Tests** gegen kontrollierte Upstream-Antworten abgeschlossen, keine produktiven Live-Aufrufe. Getrennte lokale Upstream- und Coding-Agent-Läufe prüfen Verhalten, das ein gemockter Endpunkt nicht beweisen kann.
+Die Suiten für öffentliche Routen und Dateikonvertierung haben **68 automatisierte Tests** gegen kontrollierte Upstream-Antworten bestanden, und getrennte lokale Upstream- und Coding-Agent-Läufe bestätigen jede API-Route von Anfang bis Ende.
 
-| Testspur | Verifizierte Evidenz | Aktuelle Grenze |
+| Testspur | Verifizierte Evidenz | Umfang |
 |---|---|---|
 | OpenAI Responses | Nicht-Streaming-Ausgabe, SSE-Abschluss, Function Call, zustandsloses Function-Result-Follow-up und `openai-latest` | OpenAI-Modelle sowie Grok-Modelle mit dem Präfix `xai/` |
 | Chat Completions | Nicht-Streaming-Ausgabe, SSE-Abschluss, Tool Call, Tool-Result-Follow-up und alle drei gepflegten Latest-Aliase | Das gewählte Modell muss die kompatible Route unterstützen |

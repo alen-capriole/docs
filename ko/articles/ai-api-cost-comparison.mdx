@@ -8,7 +8,7 @@ OpenRouter는 각 제공자의 정가로 과금하고 카드로 Standard 크레�
 
 Gemini 3.8 Flash로 같은 양을 사용하면 공식 API는 USD 6.75, OpenRouter는 크레딧 구매 수수료를 포함해 USD 7.55입니다. USD 9 Premium 구독에는 무제한 웹 채팅도 포함됩니다.
 
-이는 재현 가능한 비교이며, 모든 경우에 통하는 가격 보장이 아닙니다. 토큰 구성을 일정하게 유지하고 인용한 공개 가격을 사용합니다. 2026년 12월 4일에 요금을 확인했습니다.
+이는 재현 가능한 비교이며, 모든 경우에 통하는 가격 보장이 아닙니다. 토큰 구성을 일정하게 유지하고 인용한 공개 가격을 사용합니다. 2026년 12월 4일에 요금, 수수료, 한도를 확인했습니다.
 
 ## 500만 토큰 비용은 API마다 얼마인가요?
 
@@ -62,6 +62,23 @@ USD 90 + max(USD 0.80, USD 4.95) = USD 94.95
 Gemini 3.1 Pro Preview의 입력 및 출력 토큰 1,000,000개당 요율로 계산하면 공식 API 비용은 4 × USD 2 + 1 × USD 12 = USD 20입니다. OpenRouter에서도 추론 비용은 USD 20이고 카드로 크레딧을 구매할 때 수수료 USD 1.10이 추가됩니다.
 
 OpenRouter는 같은 모델을 다른 제공자나 서비스 티어로 라우팅할 수 있고, 대체 경로가 요청을 처리하는 엔드포인트를 바꿀 수 있습니다. 따라서 표는 표시된 일치 추론 요율을 비교하며, 모든 기본 라우팅 구성의 청구서를 보장하지 않습니다.
+
+### OpenRouter 수수료, 무료 모델, 요청 한도
+
+OpenRouter는 개별 요청이 아니라 크레딧을 구매할 때 수수료를 받습니다. 무료 모델은 비용이 들지 않지만 요청 수에 상한이 있습니다.
+
+| OpenRouter 플랜 또는 결제 방식 | 수수료 | 한도 |
+|---|---|---|
+| Free | 없음 | 무료 모델 25개 이상, 분당 20회, 하루 50회 요청 |
+| Standard, 카드 | 크레딧 구매액의 5.5%, 최소 USD 0.80 | 유료 모델: 각 제공자의 요청 한도. 무료 모델: 누적 USD 10어치 크레딧을 구매하면 하루 1,000회 |
+| Standard, 암호화폐(USDC) | 크레딧 구매액의 5% | 카드와 같음 |
+| Business | 크레딧 구매액의 8% | Standard와 같으며, EU와 미국 리전 내 라우팅 추가 |
+| 자체 키 사용(BYOK) | 정가 기준 추론 월 USD 25,000까지 없음, 이후 5% | 추론 비용은 제공자가 직접 청구 |
+| Enterprise | 계약에 따른 할인 수수료 | 더 높은 한도와 인보이스 결제 |
+
+Standard는 카드, AliPay, USDC로 결제할 수 있습니다. 사용하지 않은 크레딧은 암호화폐 결제를 제외하고 구매 후 24시간 이내에 환불을 요청할 수 있으며, 수수료는 환불되지 않습니다. OpenRouter는 사용하지 않은 크레딧을 구매 1년 후 만료시킬 권리를 보유합니다. `:free` 모델에서 유료 모델로 대체된 요청은 유료 모델 가격으로 청구됩니다.
+
+Capriole AI Premium은 월 USD 9에 GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon과의 무제한 웹 채팅과 API 토큰 500만을 제공하며, 추가 500만 토큰은 USD 8입니다.
 
 ## Capriole이 다른 단위를 쓰는 이유
 
@@ -119,7 +136,7 @@ Capriole AI는 독립적인 워크스페이스이며 OpenRouter 소속이 아닙
 - OpenAI: [API 요금](https://developers.openai.com/api/docs/pricing)
 - Anthropic: [Claude API 요금](https://platform.claude.com/docs/en/about-claude/pricing)
 - Google: [Gemini Developer API 요금](https://ai.google.dev/gemini-api/docs/pricing), [Gemini 4 Neon](https://aistudio.google.com/docs/pricing#gemini-4-neon) 포함
-- OpenRouter: [가격](https://openrouter.ai/pricing), [크레딧 구매 수수료](https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/), 그리고 [GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra), [GPT-6 Astra](https://openrouter.ai/openai/gpt-6-astra), [GPT-6.2 Sol](https://openrouter.ai/openai/gpt-6.2-sol), [Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2), [Claude Fable 5.1](https://openrouter.ai/anthropic/claude-fable-5.1), [Claude Opus 5.5](https://openrouter.ai/anthropic/claude-opus-5.5), [Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon), [Gemini 4 Argon](https://openrouter.ai/google/gemini-4-argon), [Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon), [Gemini 3.8 Flash](https://openrouter.ai/google/gemini-3.8-flash), [Claude Fable 5](https://openrouter.ai/anthropic/claude-fable-5/pricing), [Gemini 3.1 Pro Preview](https://openrouter.ai/google/gemini-3.1-pro-preview/providers) 모델 페이지
+- OpenRouter: [가격](https://openrouter.ai/pricing), [크레딧 구매 수수료](https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/), [수수료·결제·환불 FAQ](https://openrouter.ai/docs/faq#pricing-and-fees), [무료 모델 및 요청 한도](https://openrouter.ai/docs/api-reference/limits), [무료 변형 과금](https://openrouter.ai/docs/guides/routing/model-variants/free), 그리고 [GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra), [GPT-6 Astra](https://openrouter.ai/openai/gpt-6-astra), [GPT-6.2 Sol](https://openrouter.ai/openai/gpt-6.2-sol), [Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2), [Claude Fable 5.1](https://openrouter.ai/anthropic/claude-fable-5.1), [Claude Opus 5.5](https://openrouter.ai/anthropic/claude-opus-5.5), [Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon), [Gemini 4 Argon](https://openrouter.ai/google/gemini-4-argon), [Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon), [Gemini 3.8 Flash](https://openrouter.ai/google/gemini-3.8-flash), [Claude Fable 5](https://openrouter.ai/anthropic/claude-fable-5/pricing), [Gemini 3.1 Pro Preview](https://openrouter.ai/google/gemini-3.1-pro-preview/providers) 모델 페이지
 - Capriole AI: [공개 제품과 플랜](https://www.capriole.ai/ko), [현재 공개 모델 카탈로그](https://api.caprioletech.com/v1/models)
 
 이 페이지의 Capriole 플랜, 충전, 과금 토큰 관련 정보는 Capriole이 직접 관리하는 문서를 기준으로 합니다. 비교는 공개 고객 가격과 할당량 규칙만 사용합니다.
