@@ -69,6 +69,8 @@ test -n "$CAPRIOLE_AI_API_KEY" && echo "Capriole API key is set"
 
 <Step title="选择客户端路径">
 
+在 macOS 或 Linux 上用 Codex 或 Claude Code，可以跳过这一步：在 [API 页面](https://www.capriole.ai/zh?view=api)选择 **连接智能体**，运行它显示的命令。做法见 [Codex](/zh/integrations/codex#用一条命令连接) 和 [Claude Code](/zh/integrations/claude-code#用一条命令连接) 页面。
+
 打开表格中的集成页面，复制其中持续维护的配置。客户端要求提供 Token 时，统一使用 `CAPRIOLE_AI_API_KEY` 的值。
 
 - Codex 通过其提供商的 `auth` 命令从 `~/.capriole-ai/key` 读取 Key，因此 ChatGPT 应用里的 Codex 也能找到它。做法见[保存 API Key](/zh/integrations/codex#保存-api-key)。

@@ -69,6 +69,8 @@ test -n "$CAPRIOLE_AI_API_KEY" && echo "Capriole API key is set"
 
 <Step title="クライアント経路を選ぶ">
 
+macOS または Linux で Codex または Claude Code を使うなら、この手順は省略できます。[API ページ](https://www.capriole.ai/ja?view=api)で **エージェントを接続** を選び、表示されたコマンドを実行してください。手順は [Codex](/ja/integrations/codex#1-つのコマンドで接続する) と [Claude Code](/ja/integrations/claude-code#1-つのコマンドで接続する) のページにあります。
+
 表の統合ページを開き、掲載している設定をコピーします。そのクライアントがトークンを求める場所では、`CAPRIOLE_AI_API_KEY` の同じ値を使ってください。
 
 - Codex はプロバイダーの `auth` コマンドで `~/.capriole-ai/key` からキーを読むため、ChatGPT アプリの Codex でもキーを読み取れます。手順は [API キーを保存する](/ja/integrations/codex#api-キーを保存する)を参照してください。
