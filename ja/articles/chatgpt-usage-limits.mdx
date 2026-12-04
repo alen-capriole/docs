@@ -4,7 +4,7 @@ sidebarTitle: "ChatGPT の使用制限"
 description: "ChatGPT のプラン別の制限と Codex の共有利用枠を解説し、GPT-6.2 Astra、Claude Fable 5.2、Opus 5.5、Gemini 4 Carbon を USD 9 で無制限に使えるウェブチャットと比較します。"
 ---
 
-ChatGPT の使用制限は、プランとどこで作業するかによって変わります。日常的なテキスト チャットは Free、Go、Plus、Pro で無制限です（乱用防止のガードレールの範囲内）。一方、Thinking、GPT-6 Pro、画像生成、音声にはそれぞれ独自の制限があります。Codex は ChatGPT Work と 1 つの利用枠を共有します。Plus ではこの利用枠に 5 時間の枠と週間制限があり、OpenAI は GPT-6.2 Astra のローカル メッセージを 5 時間あたり 6〜50 件と見積もっています。Capriole AI Premium なら、**月額 USD 9** で **GPT-6.2 Astra**、**Claude Fable 5.2**、**Claude Opus 5.5**、**Gemini 4 Carbon** とのウェブチャットが無制限です。
+ChatGPT の使用制限は、プランとどこで作業するかによって変わります。日常的なテキスト チャットは Free、Go、Plus、Pro で無制限です（乱用防止のガードレールの範囲内）。一方、Thinking、GPT-6 Pro、画像生成、音声にはそれぞれ独自の制限があります。2026 年 12 月から、Plus、Pro、Business では ChatGPT と Codex がトークンで計測される 1 つの利用枠を共有し、Instant のチャットはこの枠を消費しません。Plus では Work と Codex の利用枠に 5 時間の枠と週間制限があり、OpenAI は GPT-6.2 Astra のローカル メッセージを 5 時間あたり 6〜50 件と見積もっています。Capriole AI Premium なら、**月額 USD 9** で **GPT-6.2 Astra**、**Claude Fable 5.2**、**Claude Opus 5.5**、**Gemini 4 Carbon** とのウェブチャットが無制限です。
 
 同じアカウントには、公式 API 価格より最大 90% 安い API も含まれます。Codex を含むコーディング エージェントはこの API 残高で動くため、チャットに影響することはありません。
 
@@ -21,13 +21,13 @@ ChatGPT の使用制限は、プランとどこで作業するかによって変
 
 ## ChatGPT と Codex は使用制限を共有しますか？
 
-Codex が利用枠を共有するのは ChatGPT Work であり、通常の Chat ではありません。OpenAI の Work と Codex の料金ページには、ChatGPT Work と Codex は料金、クレジット、使用制限を共有すると書かれています（"ChatGPT Work and Codex share pricing, credits, and usage limits"）。
+はい。2026 年 12 月から、Plus、Pro、Business で共有されます。OpenAI のヘルプセンターによると、これらのプランの利用枠は ChatGPT と Codex で共有されるようになり、トークンで計測され、Instant のチャットはこの枠を消費しません。この変更がアカウントに適用されるまでは、Codex が利用枠を共有するのは ChatGPT Work であり、通常の Chat ではありません。OpenAI の Work と Codex の料金ページには、ChatGPT Work と Codex は料金、クレジット、使用制限を共有すると書かれています。
 
 **共有の利用枠。** 共有の利用枠やクレジットを使うプランでは、Codex、ChatGPT Work、ChatGPT for Excel、ワークスペース エージェントが 1 つの利用枠とクレジット プールを消費します。Plus と Pro では、ChatGPT for Word と PowerPoint もこの枠を使います。Work と Codex の中での画像生成も同じ利用枠に数えられ、OpenAI によると、画像のない同様のターンと比べて平均 3〜5 倍の速さで含まれる枠を消費します。デスクトップの Work や Codex で音声から始めたタスクも、この枠から引かれます。
 
-**別枠の制限。** 通常の Chat には独自の制限があります。Chat での GPT-6 Pro のメッセージ制限は、Work と Codex の利用枠とは別です。OpenAI のヘルプセンターによると、ChatGPT のファイル アップロード、画像生成、音声には、それぞれ別の使用制限、リセット周期、通知バナーがあり（"have separate usage limits, reset periods, and banners"）、これらの制限は Codex には適用されません。Chat での音声は Codex の使用量を消費しません。
+**別枠の制限。** Chat での GPT-6 Pro のメッセージ制限は、Work と Codex の利用枠とは別です。OpenAI の Codex のヘルプ記事によると、ChatGPT のファイル アップロード、画像生成、音声には、それぞれ別の使用制限、リセット周期、通知バナーがあり、これらの制限は Codex には適用されません。Chat での音声は Codex の使用量を消費しません。
 
-OpenAI の料金ページとヘルプセンターはこの区分を説明しており、どちらにも通常の Chat までカバーする 1 つの利用枠という説明はありません。ChatGPT の **Settings** → **Usage** で、自分のアカウントに適用される制限を確認できます。
+OpenAI の 12 月の発表では、Chat での画像生成、音声、ファイル アップロードが共有の利用枠に加わるかどうかは示されていません。ChatGPT の **Settings** → **Usage** で、合算した残りの使用量とリセット時刻を確認できます。
 
 ## Work と Codex の制限の仕組み
 
@@ -50,7 +50,7 @@ OpenAI は、Plus と Business Standard での 5 時間の枠あたりのロー�
 | GPT-6 Sol | 15〜150 |
 | GPT-6 Luna | 350〜3,000 |
 
-OpenAI は、これらは固定のメッセージ上限ではないとしています（"are not fixed message limits"）。クラウド タスクはローカル メッセージより多く消費することがあります。モデル、コンテキスト、推論レベル、ツールの使用、検索、キャッシュ、速度によって、1 件のメッセージの消費量が変わります。Fast モードは、モデルに応じて Standard の 2〜2.5 倍の速さで含まれる利用枠を消費します。MCP サーバーを 1 つ追加するごとにメッセージのコンテキストが増え、大きな `AGENTS.md` ファイルも同様です。
+OpenAI は、これらは固定のメッセージ上限ではないとしています。クラウド タスクはローカル メッセージより多く消費することがあります。モデル、コンテキスト、推論レベル、ツールの使用、検索、キャッシュ、速度によって、1 件のメッセージの消費量が変わります。Fast モードは、モデルに応じて Standard の 2〜2.5 倍の速さで含まれる利用枠を消費します。MCP サーバーを 1 つ追加するごとにメッセージのコンテキストが増え、大きな `AGENTS.md` ファイルも同様です。
 
 ## Chat の制限：Thinking、GPT-6 Pro、画像、音声
 
@@ -58,7 +58,7 @@ OpenAI は、これらは固定のメッセージ上限ではないとしてい�
 
 **Thinking。** Plus の Chat には Medium と High の思考レベルが含まれます。Extra High と Pro は Pro、Business、Enterprise に含まれます。Thinking の制限はプランによって異なり、上限に達すると、ChatGPT は利用可能な別のモデルで続けることがあります。
 
-**GPT-6 Pro。** GPT-6 Astra を基盤とする Chat のオプション GPT-6 Pro は、Pro、Business、Enterprise で利用できます。OpenAI によると、Pro サブスクリプションには GPT-6 Pro モデルの無制限利用は含まれません（"does not include unlimited use of the GPT-6 Pro model"）。Business Standard には月 15 件、Business Premium には週 50 件の Pro メッセージが含まれ、GPT-5.6 Sol Pro と共有されます。
+**GPT-6 Pro。** GPT-6 Astra を基盤とする Chat のオプション GPT-6 Pro は、Pro、Business、Enterprise で利用できます。OpenAI によると、Pro サブスクリプションには GPT-6 Pro モデルの無制限利用は含まれません。Business Standard には月 15 件、Business Premium には週 50 件の Pro メッセージが含まれ、GPT-5.6 Sol Pro と共有されます。
 
 **Chat での画像と音声。** OpenAI の料金ページでは、画像の制限を件数ではなく段階で示しています。Chat での音声は、直近 24 時間の移動枠で計測されます。
 
@@ -113,10 +113,10 @@ Codex は Responses API を通じて Capriole AI にカスタム モデル プ�
 
 <AccordionGroup>
   <Accordion title="ChatGPT と Codex は使用制限を共有しますか？">
-    Codex は ChatGPT Work と 1 つの利用枠を共有し、Plus と Pro では ChatGPT for Excel、Word、PowerPoint とも共有します。通常の Chat には独自の制限があり、Chat での画像生成、音声、ファイル アップロードには Codex に適用されない別枠の制限があります。アカウントの制限は **Settings** → **Usage** で確認してください。
+    はい。2026 年 12 月から、Plus、Pro、Business で共有されます。OpenAI によると、利用枠は ChatGPT と Codex で共有されてトークンで計測され、Instant のチャットはこの枠を消費しません。この変更がアカウントに適用されるまでは、Codex は ChatGPT Work と 1 つの利用枠を共有し、Plus と Pro では ChatGPT for Excel、Word、PowerPoint とも共有します。合算した残りの使用量とリセット時刻は **Settings** → **Usage** で確認してください。
   </Accordion>
   <Accordion title="ChatGPT Plus の制限は？">
-    日常的なテキスト チャットは無制限（乱用防止のガードレールの範囲内）で、Thinking には独自の制限があります。Work と Codex は、5 時間の枠と週間制限がある利用枠を共有します。OpenAI は 5 時間あたりのローカル メッセージを GPT-6.2 Astra で 6〜50 件、GPT-6 Astra で 5〜45 件と見積もっています。Chat での音声は、直近 24 時間あたり 3 時間使えます。
+    日常的なテキスト チャットは無制限（乱用防止のガードレールの範囲内）で、Thinking には独自の制限があります。Work と Codex は、5 時間の枠と週間制限がある利用枠を共有し、2026 年 12 月からは Instant のチャットを除いて ChatGPT もこの枠を使います。OpenAI は 5 時間あたりのローカル メッセージを GPT-6.2 Astra で 6〜50 件、GPT-6 Astra で 5〜45 件と見積もっています。Chat での音声は、直近 24 時間あたり 3 時間使えます。
   </Accordion>
   <Accordion title="ChatGPT の使用制限はいつリセットされますか？">
     Work と Codex の 5 時間の枠は、前の枠が終わったあとの最初のメッセージから始まり、週間制限は週に 1 回リセットされます。Chat での音声は、直近 24 時間の移動枠で計測されます。リセット時刻は **Settings** → **Usage** で確認できます。
@@ -151,6 +151,7 @@ Capriole AI は、OpenAI から独立して運営されているワークスペ�
 
 これらのページは 2026 年 12 月 4 日に確認しました。
 
+- [Understanding ChatGPT and Codex usage limits](https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits)
 - [ChatGPT Work and Codex pricing](https://learn.chatgpt.com/docs/pricing)
 - [ChatGPT plans and pricing](https://chatgpt.com/pricing)
 - [What is ChatGPT Plus?](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus)

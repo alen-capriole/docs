@@ -104,12 +104,12 @@ Anthropic のコスト ガイドとプロンプト キャッシュのガイド�
 
 - **タスクの合間にクリアする。** `/clear` で新しく始めれば、古いコンテキストがリクエストのたびに送られません。
 - **1 つのセッションでは 1 つのモデルを使う。** キャッシュはモデルごとに分かれているため、セッションの途中で切り替えると会話全体をキャッシュなしで読み直します。
-- **タスクに合わせてエフォートを調整する。** 思考トークンは出力として課金されるため、簡単な作業では `/effort` でエフォート レベルを下げます。
+- **タスクに合わせて推論の強度を調整する。** 思考トークンは出力として課金されるため、簡単な作業では `/effort` で推論の強度を下げます。
 - **区切りのよいところで圧縮する。** タスクの途中で圧縮が始まるのを待たず、タスクの合間に `/compact` を実行します。
 - **CLAUDE.md を短く保つ。** CLAUDE.md はすべてのセッションで読み込まれます。ワークフローの指示は、使うときだけ読み込まれるスキルに移します。
 - **サブエージェントには小さめのモデルを使う。** 簡単な作業に向いています。
 
-Anthropic は、ほとんどの作業を Opus 5.5 から始めることも勧めています。Opus 5.5 は Anthropic の API でトークン単価が Fable 5.2 の半分です。[Claude モデルの使い分け](/ja/articles/claude-fable-vs-opus)では、Fable 5.2 と比べています。
+Anthropic のモデルの概要では、ほとんどの作業を Fable 5.2 ではなく Opus 5.5 から始めることを勧めています。Opus 5.5 は Anthropic の API でトークン単価が Fable 5.2 の半分です。[Claude モデルの使い分け](/ja/articles/claude-fable-vs-opus)では、両モデルを比べています。
 
 Capriole AI でもキャッシュ読み取りは 10% で数えるため、キャッシュを有効なまま保てば請求額を低く抑えられます。
 
@@ -127,7 +127,7 @@ API キーは Premium または Team で使えます。Team は月額 USD 70 で
 
 ### Claude Code を最も安く使う方法は何ですか？
 
-使うトークンを減らし、1 トークンあたりの料金も下げることです。タスクの合間にコンテキストをクリアし、セッションごとに 1 つのモデルを使い、簡単な作業ではエフォートを下げます。そのうえで Claude Code を Capriole AI の API で動かします。Claude Fable 5.2 でも Opus 5.5 でも 500 万課金トークンあたり USD 8 で、Anthropic の API 料金より最大 90% 安く、月額 USD 9 の Premium プランには毎月 500 万トークンが含まれます。
+使うトークンを減らし、1 トークンあたりの料金も下げることです。タスクの合間にコンテキストをクリアし、セッションごとに 1 つのモデルを使い、簡単な作業では推論の強度を下げます。そのうえで Claude Code を Capriole AI の API で動かします。Claude Fable 5.2 でも Opus 5.5 でも 500 万課金トークンあたり USD 8 で、Anthropic の API 料金より最大 90% 安く、月額 USD 9 の Premium プランには毎月 500 万トークンが含まれます。
 
 ### Claude Code はサブスクと API のどちらが安いですか？
 
@@ -161,6 +161,7 @@ Capriole AI は、Anthropic から独立して運営されているワークス�
 
 - Anthropic: [Claude のプランと料金](https://claude.com/pricing)
 - Anthropic: [Claude API の料金](https://platform.claude.com/docs/en/about-claude/pricing)
+- Anthropic: [モデルの概要](https://platform.claude.com/docs/en/models/overview)
 - Claude Code ドキュメント: [コストを効果的に管理する](https://code.claude.com/docs/en/costs)
 - Claude Code ドキュメント: [Claude Code のプロンプト キャッシュの仕組み](https://code.claude.com/docs/en/prompt-caching)
 - Claude ヘルプセンター: [Use Claude Code with your Pro, Max, or Ultra plan](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)
