@@ -50,7 +50,16 @@ En la [página de API](https://www.capriole.ai/es?view=api), selecciona **Conect
 
 El script muestra cada cambio y pregunta antes de escribir nada. Hace una copia de seguridad de los archivos que modifica, envía una solicitud de prueba y restaura todos los archivos si esa solicitud falla. Para deshacerlo, elige **desconectar** en el mismo diálogo y ejecuta ese comando.
 
-Para configurar Claude Code por tu cuenta, sigue los pasos de abajo.
+### Claude Desktop
+
+En la [página de API](https://www.capriole.ai/es?view=api), selecciona **Conectar agente**, elige Claude Desktop y macOS, y pega tu clave API. Ejecuta en Terminal el comando que aparece. Instala un plugin de Capriole AI en `~/.claude/skills/capriole-ai/` y guarda tu clave en `~/.capriole-ai/key`. A diferencia del comando de Claude Code CLI, no envía ninguna solicitud de prueba.
+
+- Las nuevas sesiones de Code en Claude Desktop, y Claude Code en la terminal, usan Capriole AI. Chat, Cowork y tu inicio de sesión de Claude quedan como están.
+- Sonnet 5.5 se ejecuta en Fable 5.2, y Haiku 5.5 en Sonnet 4.6.
+- Inicia una nueva sesión de Code cuando termine el comando.
+- Después de desconectar, las nuevas sesiones de Code vuelven a tu plan de Claude.
+
+Para configurar Claude Code CLI por tu cuenta, sigue los pasos de abajo.
 
 ## Configuración
 

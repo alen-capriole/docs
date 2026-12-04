@@ -50,7 +50,16 @@ claude --version
 
 脚本会列出每一项改动，写入任何内容前都会先询问你。它会备份要修改的文件，发送一个测试请求；如果请求失败，会把所有文件恢复原样。如需撤销，在同一个对话框中选择 **断开**，然后运行对应的命令。
 
-如果想自己配置 Claude Code，请按以下步骤操作。
+### Claude Desktop
+
+在 [API 页面](https://www.capriole.ai/zh?view=api)选择 **连接智能体**，选择 Claude Desktop 和 macOS，然后粘贴 API Key。在终端中运行它显示的命令。这条命令会在 `~/.claude/skills/capriole-ai/` 安装一个 Capriole AI 插件，并把 API Key 保存在 `~/.capriole-ai/key`。和 Claude Code CLI 的命令不同，它不发送测试请求。
+
+- Claude Desktop 里新建的 Code 会话，以及终端里的 Claude Code，都会使用 Capriole AI。Chat、Cowork 和你的 Claude 登录保持不变。
+- 选 Sonnet 5.5 时实际用 Fable 5.2，选 Haiku 5.5 时实际用 Sonnet 4.6。
+- 命令完成后，请新建一个 Code 会话。
+- 断开后，新建的 Code 会话会改回使用你的 Claude 方案。
+
+如果想自己配置 Claude Code CLI，请按以下步骤操作。
 
 ## 配置
 

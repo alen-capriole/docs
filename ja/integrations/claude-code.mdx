@@ -50,7 +50,16 @@ claude --version
 
 スクリプトはすべての変更を一覧表示し、何かを書き込む前に確認を求めます。変更するファイルをバックアップし、テスト リクエストを 1 回送り、そのリクエストが失敗した場合はすべてのファイルを元に戻します。取り消すには、同じダイアログで **接続を解除する** を選び、そのコマンドを実行します。
 
-Claude Code を自分で設定する場合は、以下の手順に従ってください。
+### Claude Desktop
+
+[API ページ](https://www.capriole.ai/ja?view=api)で **エージェントを接続** を選び、Claude Desktop と macOS を選んで、API キーを貼り付けます。表示されたコマンドをターミナルで実行します。このコマンドは `~/.claude/skills/capriole-ai/` に Capriole AI プラグインをインストールし、キーを `~/.capriole-ai/key` に保存します。Claude Code CLI のコマンドとは違い、テスト リクエストは送りません。
+
+- Claude Desktop の新しい Code セッションと、ターミナルの Claude Code が Capriole AI を使います。Chat、Cowork、Claude のサインインはそのままです。
+- Sonnet 5.5 は Fable 5.2 で、Haiku 5.5 は Sonnet 4.6 で動きます。
+- コマンドが終わったら、新しい Code セッションを開始してください。
+- 接続を解除すると、新しい Code セッションは Claude のプランに戻ります。
+
+Claude Code CLI を自分で設定する場合は、以下の手順に従ってください。
 
 ## 設定
 

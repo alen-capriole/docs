@@ -50,7 +50,16 @@ On the [API page](https://www.capriole.ai/?view=api), select **Connect agent**, 
 
 The script lists every change and asks before it writes anything. It backs up the files it changes, sends one test request, and puts every file back if that request fails. To undo it, choose **disconnect** in the same dialog and run that command.
 
-To set up Claude Code yourself, follow the steps below.
+### Claude Desktop
+
+On the [API page](https://www.capriole.ai/?view=api), select **Connect agent**, choose Claude Desktop and macOS, and paste your API key. Run the command it shows in Terminal. It installs a Capriole AI plugin in `~/.claude/skills/capriole-ai/` and saves your key in `~/.capriole-ai/key`. Unlike the Claude Code CLI command, it sends no test request.
+
+- New Code sessions in Claude Desktop, and Claude Code in the terminal, use Capriole AI. Chat, Cowork, and your Claude sign-in stay as they are.
+- Sonnet 5.5 runs on Fable 5.2, and Haiku 5.5 runs on Sonnet 4.6.
+- Start a new Code session after the command finishes.
+- After you disconnect, new Code sessions go back to your Claude plan.
+
+To set up Claude Code CLI yourself, follow the steps below.
 
 ## Configuration
 

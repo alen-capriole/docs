@@ -50,7 +50,16 @@ Wählen Sie auf der [API-Seite](https://www.capriole.ai/de?view=api) **Agent ver
 
 Das Skript listet jede Änderung auf und fragt nach, bevor es etwas schreibt. Es sichert die Dateien, die es ändert, sendet eine Testanfrage und stellt alle Dateien wieder her, wenn diese Anfrage fehlschlägt. Zum Rückgängigmachen wählen Sie im selben Dialog **trennen** und führen diesen Befehl aus.
 
-Wenn Sie Claude Code selbst einrichten möchten, folgen Sie den Schritten unten.
+### Claude Desktop
+
+Wählen Sie auf der [API-Seite](https://www.capriole.ai/de?view=api) **Agent verbinden**, wählen Sie Claude Desktop und macOS aus und fügen Sie Ihren API-Schlüssel ein. Führen Sie den angezeigten Befehl im Terminal aus. Er installiert ein Capriole-AI-Plugin in `~/.claude/skills/capriole-ai/` und speichert Ihren Schlüssel in `~/.capriole-ai/key`. Anders als der Befehl für Claude Code CLI sendet er keine Testanfrage.
+
+- Neue Code-Sitzungen in Claude Desktop und Claude Code im Terminal nutzen Capriole AI. Chat, Cowork und Ihre Claude-Anmeldung bleiben, wie sie sind.
+- Sonnet 5.5 läuft auf Fable 5.2 und Haiku 5.5 auf Sonnet 4.6.
+- Starten Sie eine neue Code-Sitzung, sobald der Befehl fertig ist.
+- Nach dem Trennen nutzen neue Code-Sitzungen wieder Ihren Claude-Plan.
+
+Wenn Sie Claude Code CLI selbst einrichten möchten, folgen Sie den Schritten unten.
 
 ## Konfiguration
 
