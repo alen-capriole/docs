@@ -109,7 +109,7 @@ Anthropic 的费用指南和提示缓存指南建议养成以下习惯：
 - **保持 CLAUDE.md 简短。** 它会加载到每个会话中；把工作流指令移到 skills 里，skills 只在用到时才加载。
 - **给子智能体用更小的模型**，处理简单的工作。
 
-Anthropic 的模型概览建议大多数工作先用 Opus 5.5 而不是 Fable 5.2，而且 Opus 5.5 在 Anthropic API 上的每 token 价格只有 Fable 5.2 的一半；[什么时候该用哪个 Claude 模型](/zh/articles/claude-fable-vs-opus)对比了这两个模型。
+Anthropic 的模型概览建议大多数工作先用 Opus 5.5 而不是 Fable 5.2，而且在 Anthropic API 上，Opus 5.5 的输入、输出和缓存写入价格只有 Fable 5.2 的一半；[什么时候该用哪个 Claude 模型](/zh/articles/claude-fable-vs-opus)对比了这两个模型。
 
 在 Capriole AI 上，保持缓存命中同样能压低费用，因为缓存读取只按 10% 计算。
 
