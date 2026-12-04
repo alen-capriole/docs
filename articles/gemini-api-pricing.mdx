@@ -1,12 +1,12 @@
 ---
 title: "Gemini API Pricing: Gemini 4 Carbon and Argon per 1M Tokens"
 sidebarTitle: "Gemini API Pricing"
-description: "Gemini 4 Carbon and Argon cost USD 2 input and USD 10 output per 1M tokens through November 30, then USD 4 and USD 20. See how to pay 60% to 80% less."
+description: "Gemini 4 Carbon and Argon cost USD 4 input and USD 20 output per 1M tokens from December 1, and Neon USD 3 and USD 15. See how to pay 73% to 80% less."
 ---
 
-Google's Gemini API charges **USD 2 per 1M input tokens and USD 10 per 1M output tokens for Gemini 4 Carbon and Gemini 4 Argon** at its introductory price through November 30, 2026. From December 1, 2026, both cost **USD 4 and USD 20**. With three input tokens for every output token, 5M tokens cost USD 20 at the introductory price and USD 40 from December 1 at Google's standard rates.
+Google's Gemini API charges **USD 4 per 1M input tokens and USD 20 per 1M output tokens for Gemini 4 Carbon and Gemini 4 Argon**, the standard price since December 1, 2026, when the introductory USD 2 and USD 10 ended. With three input tokens for every output token, 5M tokens cost USD 40 at Google's standard rates.
 
-Capriole AI Premium costs USD 9 per month for unlimited web chat with GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5, and Gemini 4 Carbon. Its API serves Gemini 4 Carbon, Gemini 4 Argon, and Gemini 4 Neon through OpenAI Chat Completions. Personal Premium includes 5M API tokens a month. A top-up of 5M more costs USD 8 for any supported model, up to 90% below official API prices. For the Carbon and Argon workload below, the saving is 60% at Google's introductory price and 80% from December 1. One API key works in your own apps and in coding agents.
+Capriole AI Premium costs USD 9 per month for unlimited web chat with GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5, and Gemini 4 Carbon. Its API serves Gemini 4 Carbon, Gemini 4 Argon, and Gemini 4 Neon through OpenAI Chat Completions. Personal Premium includes 5M API tokens a month. A top-up of 5M more costs USD 8 for any supported model, up to 90% below official API prices. For the workload below, the saving is 80% on Carbon and Argon and 73% on Neon. One API key works in your own apps and in coding agents.
 
 ## Gemini API prices per 1M tokens
 
@@ -14,9 +14,7 @@ Google publishes these paid-tier rates on its [Gemini Developer API pricing page
 
 | Model | API model ID | Period | Input | Cached input | Output |
 |---|---|---|---:|---:|---:|
-| Gemini 4 Carbon | `gemini-4-carbon` | Through November 30, 2026 | USD 2 | USD 0.10 | USD 10 |
 | Gemini 4 Carbon | `gemini-4-carbon` | From December 1, 2026 | USD 4 | USD 0.20 | USD 20 |
-| Gemini 4 Argon | `gemini-4-argon` | Through November 30, 2026 | USD 2 | USD 0.10 | USD 10 |
 | Gemini 4 Argon | `gemini-4-argon` | From December 1, 2026 | USD 4 | USD 0.20 | USD 20 |
 | Gemini 4 Neon | `gemini-4-neon` | No end date | USD 3 | USD 0.15 | USD 15 |
 | Gemini 3.8 Flash | `gemini-3.8-flash` | Through December 31, 2026 | USD 0.75 | USD 0.075 | USD 3.75 |
@@ -24,8 +22,8 @@ Google publishes these paid-tier rates on its [Gemini Developer API pricing page
 
 The same page lists the rules that change these rates:
 
-- **Batch and Flex**: Both cost half of standard rates. Gemini 4 Carbon and Gemini 4 Argon each cost USD 1 input and USD 5 output through November 30, then USD 2 and USD 10. For Gemini 4 Neon, the rates are USD 1.50 input, USD 7.50 output, and USD 0.075 cached input.
-- **Priority**: Gemini 4 Carbon and Gemini 4 Argon each cost USD 3.60 input and USD 18 output through November 30, then USD 7.20 and USD 36. For Gemini 4 Neon, the rates are USD 5.40 input, USD 27 output, and USD 0.27 cached input.
+- **Batch and Flex**: Both cost half of standard rates. Gemini 4 Carbon and Gemini 4 Argon each cost USD 2 input, USD 10 output, and USD 0.10 cached input. For Gemini 4 Neon, the rates are USD 1.50 input, USD 7.50 output, and USD 0.075 cached input.
+- **Priority**: Gemini 4 Carbon and Gemini 4 Argon each cost USD 7.20 input, USD 36 output, and USD 0.36 cached input. For Gemini 4 Neon, the rates are USD 5.40 input, USD 27 output, and USD 0.27 cached input.
 - **Caching**: Gemini 4 Carbon and Gemini 4 Argon support implicit caching only, on by default for prompts of at least 4,096 tokens. Explicit caching is not supported. Gemini 4 Neon also supports implicit caching only.
 - **Free tier**: Gemini 3.8 Flash has a free tier. Gemini 4 Carbon, Gemini 4 Argon, and Gemini 4 Neon require the paid tier.
 - **Grounding with Google Search**: 5,000 search requests a month are free, shared across Gemini 3 and newer models, then USD 14 per 1,000 requests.
@@ -40,23 +38,23 @@ These examples use standard rates, no caching, and three input tokens for every 
 official_cost = input_millions × input_price + output_millions × output_price
 ```
 
-| Tokens | Input / output | Gemini 4 Carbon or Argon through Nov 30 | Gemini 4 Carbon or Argon from Dec 1 | Gemini 4 Neon | Capriole AI personal API top-up |
-|---|---|---:|---:|---:|---:|
-| 1M | 750K / 250K | USD 4 | USD 8 | USD 6 | USD 1.60 |
-| 5M | 3.75M / 1.25M | USD 20 | USD 40 | USD 30 | **USD 8** |
+| Tokens | Input / output | Gemini 4 Carbon or Argon | Gemini 4 Neon | Capriole AI personal API top-up |
+|---|---|---:|---:|---:|
+| 1M | 750K / 250K | USD 8 | USD 6 | USD 1.60 |
+| 5M | 3.75M / 1.25M | USD 40 | USD 30 | **USD 8** |
 
-At the introductory price, 5M tokens on Gemini 4 Carbon or Argon cost 3.75 × USD 2 + 1.25 × USD 10 = USD 20, so the USD 8 personal Premium top-up is 60% less. From December 1, the same workload costs USD 40, and USD 8 is 80% less. On Gemini 4 Neon, the same workload costs 3.75 × USD 3 + 1.25 × USD 15 = USD 30, so the USD 8 top-up is 73% less. The 90% figure applies to models priced at USD 8 and USD 40, such as [GPT-6.2 Astra](/articles/openai-api-pricing) and [Claude Fable 5.2](/articles/claude-api-pricing). Capriole sells API tokens in 5M packs; the 1M figure is one fifth of a pack, shown for comparison.
+On Gemini 4 Carbon or Argon, 5M tokens cost 3.75 × USD 4 + 1.25 × USD 20 = USD 40, so the USD 8 personal Premium top-up is 80% less. On Gemini 4 Neon, the same workload costs 3.75 × USD 3 + 1.25 × USD 15 = USD 30, so the USD 8 top-up is 73% less. The 90% figure applies to models priced at USD 8 and USD 40, such as [GPT-6.2 Astra](/articles/openai-api-pricing) and [Claude Fable 5.2](/articles/claude-api-pricing). Capriole sells API tokens in 5M packs; the 1M figure is one fifth of a pack, shown for comparison.
 
 Google charges USD 7.50 for the same 5M tokens with Gemini 3.8 Flash through December 31, 2026. From January 1, 2027, Google charges USD 15, making the USD 8 personal Premium top-up price 47% lower.
 
-Google prices output, including thinking tokens, at five times input. Capriole counts input and output at one rate, so your own mix decides the saving. For example, 5M input tokens alone cost USD 10 on Carbon or Argon at the introductory price and USD 20 from December 1.
+Google prices output, including thinking tokens, at five times input. Capriole counts input and output at one rate, so your own mix decides the saving. For example, 5M input tokens alone cost USD 20 on Carbon or Argon.
 
 [Start chatting free](https://www.capriole.ai/) or [get an API key](https://www.capriole.ai/?view=api).
 
 ## How caching and batch change the comparison
 
-- **Cached input**: Google charges USD 0.10 per 1M cached tokens on Carbon and Argon through November 30 and USD 0.20 from December 1. Capriole counts reported cached input at 10%, which works out to USD 0.16 per 1M cached tokens at the personal Premium top-up price. [Charged tokens explained](/articles/charged-tokens) shows the formula.
-- **Batch and Flex**: At half price, the 5M-token Carbon or Argon example costs USD 10 through November 30 and USD 20 from December 1. A personal Premium top-up of 5M tokens costs USD 8, a saving of 20% through November 30 and 60% from December 1.
+- **Cached input**: Google charges USD 0.20 per 1M cached tokens on Carbon and Argon. Capriole counts reported cached input at 10%, which works out to USD 0.16 per 1M cached tokens at the personal Premium top-up price. [Charged tokens explained](/articles/charged-tokens) shows the formula.
+- **Batch and Flex**: At half price, the 5M-token Carbon or Argon example costs USD 20. A personal Premium top-up of 5M tokens costs USD 8, a saving of 60%.
 
 For a 5M-token test that also includes OpenRouter's credit fee, see the [AI API cost comparison](/articles/ai-api-cost-comparison).
 
@@ -94,11 +92,11 @@ Besides [unlimited web chat](/guides/plans-and-limits#what-unlimited-means) with
 
 ### How much does the Gemini API cost?
 
-Gemini 4 Carbon and Gemini 4 Argon each cost USD 2 per 1M input tokens and USD 10 per 1M output tokens through November 30, 2026, then USD 4 and USD 20. Gemini 4 Neon costs USD 3 per 1M input tokens and USD 15 per 1M output tokens. Gemini 3.8 Flash costs USD 0.75 and USD 3.75 through December 31, 2026, then USD 1.50 and USD 7.50. Batch requests cost half.
+Gemini 4 Carbon and Gemini 4 Argon each cost USD 4 per 1M input tokens and USD 20 per 1M output tokens. Gemini 4 Neon costs USD 3 per 1M input tokens and USD 15 per 1M output tokens. Gemini 3.8 Flash costs USD 0.75 and USD 3.75 through December 31, 2026, then USD 1.50 and USD 7.50. Batch requests cost half.
 
 ### How much does Gemini 4 Neon cost?
 
-Gemini 4 Neon costs USD 3 per 1M input tokens, USD 0.15 per 1M cached input tokens, and USD 15 per 1M output tokens at Google's standard rates, and output includes thinking tokens. Google lists no end date for this price, unlike the introductory Carbon and Argon rates. On the 5M-token example above, Neon costs USD 30 at Google and USD 8 with a personal Premium top-up.
+Gemini 4 Neon costs USD 3 per 1M input tokens, USD 0.15 per 1M cached input tokens, and USD 15 per 1M output tokens at Google's standard rates, and output includes thinking tokens. Google lists no end date for this price. On the 5M-token example above, Neon costs USD 30 at Google and USD 8 with a personal Premium top-up.
 
 ### Can I use Gemini 4 Carbon or Argon for free?
 
@@ -120,7 +118,7 @@ Capriole AI is an independent workspace, not affiliated with Google.
 
 ## Official sources
 
-We checked Google's pricing page and the Gemini 4 Neon pages on November 26, 2026, and the other pages on November 17, 2026.
+We checked Google's pricing page and the Gemini 4 Carbon, Argon, and Neon model pages on December 4, 2026, and the Gemini 4 Neon announcement on November 26, 2026.
 
 - Google: [Gemini Developer API pricing](https://ai.google.dev/gemini-api/docs/pricing), including [Gemini 4 Neon](https://aistudio.google.com/docs/pricing#gemini-4-neon)
 - Google: [Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon)

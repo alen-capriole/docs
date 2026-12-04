@@ -8,7 +8,7 @@ O OpenRouter cobra o preço de lista de cada provedor e adiciona uma taxa de 5.5
 
 Com o Gemini 3.8 Flash, essa carga custa USD 6.75 na API direta ou USD 7.55 no OpenRouter, incluindo a taxa de compra de créditos. A assinatura Premium de USD 9 também inclui chat na web ilimitado.
 
-Esta é uma comparação reproduzível, não uma promessa universal de preço. Ela mantém a mistura de tokens constante e usa os preços públicos citados. Preços verificados em 24 de novembro de 2026. Preços do Gemini 4 Neon verificados em 26 de novembro de 2026.
+Esta é uma comparação reproduzível, não uma promessa universal de preço. Ela mantém a mistura de tokens constante e usa os preços públicos citados. Preços verificados em 4 de dezembro de 2026.
 
 ## Quanto custam 5M de tokens em cada API?
 
@@ -23,8 +23,8 @@ A tabela mantém constantes as contagens de tokens cobrados, não o texto-fonte 
 | `claude-fable-5-2` | **USD 9.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 |
 | `claude-fable-5-1` | **USD 9.00*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 |
 | `claude-opus-5-5` | **USD 9.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
-| `gemini-4-carbon` | **USD 9.00*** | USD 18.00 | USD 18.00 | USD 18.99 | USD 2 / USD 10 |
-| `gemini-4-argon` | **USD 9.00*** | USD 18.00 | USD 18.00 | USD 18.99 | USD 2 / USD 10 |
+| `gemini-4-carbon` | **USD 9.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
+| `gemini-4-argon` | **USD 9.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
 | `gemini-4-neon` | **USD 9.00*** | USD 27.00 | USD 27.00 | USD 28.49 | USD 3 / USD 15 |
 | `gpt-6.2-sol` | **USD 9.00*** | USD 18.00 | USD 18.00 | USD 18.99 | USD 2 / USD 10 |
 | `gemini-3.8-flash` | **USD 9.00*** | USD 6.75 | USD 6.75 | USD 7.55 | USD 0.75 / USD 3.75 |
@@ -32,7 +32,7 @@ A tabela mantém constantes as contagens de tokens cobrados, não o texto-fonte 
 
 \* O Premium custa USD 9 por mês e inclui Browser Chat ilimitado no conjunto de modelos Premium suportado mais os primeiros 5 milhões de tokens cobrados mensais. Este é o preço público de compra do cliente novo para esse pacote completo de espaço de trabalho, não uma taxa de token por modelo nem um custo marginal de inferência. Um membro Premium existente com saldo incluído suficiente não paga dinheiro adicional por este uso. Depois que a cota incluída é usada, um pacote adicional de 5 milhões de tokens cobrados tem preço-base de USD 8. Recargas pessoais exigem acesso Premium pessoal ativo.
 
-O Gemini 4 Carbon e o Gemini 4 Argon usam os preços do Google válidos até 30 de novembro de 2026. A partir de 1º de dezembro, ambos custam USD 4 / USD 20, o que deixa esta carga de trabalho em USD 36 na API direta e USD 37.98 pelo OpenRouter com a taxa de cartão.
+O Gemini 4 Carbon e o Gemini 4 Argon usam o preço do Google válido desde 1º de dezembro de 2026, USD 4 / USD 20, que substituiu o preço de lançamento de USD 2 / USD 10.
 
 [Experimente a Capriole AI no Browser Chat gratuito](https://www.capriole.ai/pt-br) antes de [assinar o Premium para o espaço de trabalho completo e o acesso à API](https://www.capriole.ai/pt-br?view=api).
 
@@ -57,7 +57,7 @@ openrouter_cash = inference_cost + max(USD 0.80, inference_cost × 0.055)
 USD 90 + max(USD 0.80, USD 4.95) = USD 94.95
 ```
 
-A mesma aritmética produz USD 75.96 para GPT-6.2 Astra e Claude Fable 5.2 (4 × USD 8 + 1 × USD 40 = USD 72 direto), USD 37.98 para Claude Opus 5.5, USD 18.99 para Gemini 4 Carbon, Gemini 4 Argon e GPT-6.2 Sol, e USD 21.10 para Gemini 3.1 Pro Preview. O Gemini 4 Neon custa USD 27 tanto na API direta do Google quanto pela tarifa de inferência do OpenRouter (4 × USD 3 + 1 × USD 15), ou USD 28.49 com a taxa de 5.5% do OpenRouter para pagamento com cartão. O Gemini 3.8 Flash custa USD 6.75 pela tarifa Standard de lançamento do Google até 31 de dezembro de 2026 (4 × USD 0.75 + 1 × USD 3.75). Com a taxa mínima de cartão de USD 0.80, o OpenRouter custa USD 7.55 no total.
+A mesma aritmética produz USD 75.96 para GPT-6.2 Astra e Claude Fable 5.2 (4 × USD 8 + 1 × USD 40 = USD 72 direto), USD 37.98 para Claude Opus 5.5, Gemini 4 Carbon e Gemini 4 Argon, USD 18.99 para GPT-6.2 Sol, e USD 21.10 para Gemini 3.1 Pro Preview. O Gemini 4 Neon custa USD 27 tanto na API direta do Google quanto pela tarifa de inferência do OpenRouter (4 × USD 3 + 1 × USD 15), ou USD 28.49 com a taxa de 5.5% do OpenRouter para pagamento com cartão. O Gemini 3.8 Flash custa USD 6.75 pela tarifa Standard de lançamento do Google até 31 de dezembro de 2026 (4 × USD 0.75 + 1 × USD 3.75). Com a taxa mínima de cartão de USD 0.80, o OpenRouter custa USD 7.55 no total.
 
 Para o Gemini 3.1 Pro Preview, as tarifas por 1M de tokens de entrada e saída resultam em um custo direto de 4 × USD 2 + 1 × USD 12 = USD 20. No OpenRouter, a mesma inferência custa USD 20, com mais USD 1.10 pela compra de créditos com cartão.
 
