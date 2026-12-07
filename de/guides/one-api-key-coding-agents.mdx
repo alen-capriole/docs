@@ -73,7 +73,7 @@ Unter macOS oder Linux können Sie diesen Schritt für jeden Agent in der Tabell
 
 Öffnen Sie die Integrationsseite aus der Tabelle und kopieren Sie ihre gepflegte Konfiguration. Verwenden Sie denselben Wert aus `CAPRIOLE_AI_API_KEY` überall dort, wo dieser Client ein Token verlangt.
 
-- Codex liest den Schlüssel über den `auth`-Befehl seines Anbieters aus `~/.capriole-ai/key`, sodass ihn auch Codex in der ChatGPT-App findet. Wie das geht, zeigt [API-Schlüssel speichern](/de/integrations/codex#api-schlüssel-speichern).
+- Codex liest den Schlüssel über den `auth`-Befehl seines Anbieters aus `~/.capriole-ai/key`, sodass ihn auch Codex in ChatGPT Desktop findet. Wie das geht, zeigt [API-Schlüssel speichern](/de/integrations/codex#api-schlüssel-speichern).
 - Claude Code verwendet `ANTHROPIC_AUTH_TOKEN`. Setzen Sie ihn vor dem Start aus der gemeinsamen Variable.
 - Kilo Code referenziert `{env:CAPRIOLE_AI_API_KEY}` in `apiKey` und in einem `Authorization`-Header. Sein einziger Capriole-Anbieter sendet jede Modellfamilie an Responses, Messages oder Chat Completions.
 - GitHub Copilot CLI verwendet `COPILOT_PROVIDER_API_KEY` auf OpenAI-kompatiblen Pfaden und `COPILOT_PROVIDER_BEARER_TOKEN` auf Anthropic Messages.

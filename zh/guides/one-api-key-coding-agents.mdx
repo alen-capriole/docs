@@ -73,7 +73,7 @@ test -n "$CAPRIOLE_AI_API_KEY" && echo "Capriole API key is set"
 
 打开表格中的集成页面，复制其中持续维护的配置。客户端要求提供 Token 时，统一使用 `CAPRIOLE_AI_API_KEY` 的值。
 
-- Codex 通过其提供商的 `auth` 命令从 `~/.capriole-ai/key` 读取 Key，因此 ChatGPT 应用里的 Codex 也能找到它。做法见[保存 API Key](/zh/integrations/codex#保存-api-key)。
+- Codex 通过其提供商的 `auth` 命令从 `~/.capriole-ai/key` 读取 Key，因此 ChatGPT Desktop 里的 Codex 也能找到它。做法见[保存 API Key](/zh/integrations/codex#保存-api-key)。
 - Claude Code 使用 `ANTHROPIC_AUTH_TOKEN`。启动前从共用变量设置该值。
 - Kilo Code 在 `apiKey` 和 `Authorization` 请求头中引用 `{env:CAPRIOLE_AI_API_KEY}`。它的一个 Capriole 提供商会按模型家族把请求发送到 Responses、Messages 或 Chat Completions。
 - GitHub Copilot CLI 在 OpenAI 兼容路径中使用 `COPILOT_PROVIDER_API_KEY`，在 Anthropic Messages 路径中使用 `COPILOT_PROVIDER_BEARER_TOKEN`。

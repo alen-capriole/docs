@@ -40,13 +40,13 @@ Verifique a instalação:
 codex --version
 ```
 
-### App do ChatGPT (Codex)
+### ChatGPT Desktop
 
-Baixe o [app de desktop do ChatGPT](https://learn.chatgpt.com/docs/app). O Codex já vem integrado.
+Baixe o [ChatGPT Desktop](https://learn.chatgpt.com/docs/app). O Codex já vem integrado.
 
 ## Conectar com um comando
 
-Na [página da API](https://www.capriole.ai/pt-br?view=api), selecione **Conectar agente**, escolha Codex CLI e macOS ou Linux, ou ChatGPT Desktop e macOS, e cole sua API key. Execute no Terminal o comando exibido. No app do ChatGPT, reinicie o app quando o comando terminar.
+Na [página da API](https://www.capriole.ai/pt-br?view=api), selecione **Conectar agente**, escolha Codex CLI e macOS ou Linux, ou ChatGPT Desktop e macOS, e cole sua API key. Execute no Terminal o comando exibido. No ChatGPT Desktop, reinicie o app quando o comando terminar.
 
 O script lista cada mudança e pergunta antes de gravar qualquer coisa. Ele faz backup dos arquivos que altera, envia uma solicitação de teste e restaura todos os arquivos se essa solicitação falhar. Para desfazer, escolha **desconectar** na mesma caixa de diálogo e execute esse comando. Isso remove o provedor da Capriole AI e restaura as configurações que o script alterou, exceto as que você alterou depois, então o Codex só retoma um chat iniciado na Capriole AI depois que você conectar de novo.
 
@@ -56,7 +56,7 @@ Para configurar o Codex por conta própria, siga as etapas abaixo.
 
 ### Validação dos modelos
 
-O Codex CLI 0.173.0 e o Codex no app de desktop do ChatGPT 26.1120 passam nas verificações de leitura de arquivo, escrita de arquivo e resposta final pela Capriole AI com a configuração abaixo.
+O Codex CLI 0.173.0 e o Codex no ChatGPT Desktop 26.1120 passam nas verificações de leitura de arquivo, escrita de arquivo e resposta final pela Capriole AI com a configuração abaixo.
 
 ### Salvar sua API key
 
@@ -103,7 +103,7 @@ Inicie o Codex no diretório do projeto:
 codex
 ```
 
-O Codex no app do ChatGPT lê o mesmo `config.toml`. Reinicie o app depois de alterar o arquivo.
+O Codex no ChatGPT Desktop lê o mesmo `config.toml`. Reinicie o app depois de alterar o arquivo.
 
 Para uma execução não interativa, use `codex exec`:
 
@@ -162,6 +162,6 @@ Confirme que `~/.codex/config.toml` é o arquivo de configuração ativo do usu�
 
 ## Observações
 
-- Sua API key fica em um arquivo próprio, fora do `config.toml`, e o Codex CLI e o Codex no app do ChatGPT a leem de lá.
+- Sua API key fica em um arquivo próprio, fora do `config.toml`, e o Codex CLI e o Codex no ChatGPT Desktop a leem de lá.
 - Para usar a mesma key nos seus outros agentes de programação, veja [Usar uma API key com agentes de programação](/pt-br/guides/one-api-key-coding-agents).
 - Referências oficiais: [Codex CLI](https://developers.openai.com/codex/cli), [Fundamentos de configuração do Codex](https://developers.openai.com/codex/config-basic), [Referência de configuração do Codex](https://developers.openai.com/codex/config-reference) e [configuração de exemplo](https://developers.openai.com/codex/config-sample).

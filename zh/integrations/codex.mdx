@@ -40,13 +40,13 @@ npm install -g @openai/codex
 codex --version
 ```
 
-### ChatGPT 应用（Codex）
+### ChatGPT Desktop
 
-下载 [ChatGPT 桌面应用](https://learn.chatgpt.com/docs/app)，Codex 已内置其中。
+下载 [ChatGPT Desktop](https://learn.chatgpt.com/docs/app)，Codex 已内置其中。
 
 ## 用一条命令连接
 
-在 [API 页面](https://www.capriole.ai/zh?view=api)选择 **连接智能体**，选择 Codex CLI 和 macOS 或 Linux，或者 ChatGPT Desktop 和 macOS，然后粘贴 API Key。在终端中运行它显示的命令。如果是 ChatGPT 应用，命令完成后请重启应用。
+在 [API 页面](https://www.capriole.ai/zh?view=api)选择 **连接智能体**，选择 Codex CLI 和 macOS 或 Linux，或者 ChatGPT Desktop 和 macOS，然后粘贴 API Key。在终端中运行它显示的命令。如果是 ChatGPT Desktop，命令完成后请重启应用。
 
 脚本会列出每一项改动，写入任何内容前都会先询问你。它会备份要修改的文件，发送一个测试请求；如果请求失败，会把所有文件恢复原样。如需撤销，在同一个对话框中选择 **断开**，然后运行对应的命令。断开会移除 Capriole AI 提供商，并恢复脚本改动过的设置（你之后自己改过的除外）。之后，在 Capriole AI 上开始的对话要重新连接后 Codex 才能继续。
 
@@ -56,7 +56,7 @@ codex --version
 
 ### 模型验证
 
-使用下方配置，Codex CLI 0.173.0 和 ChatGPT 桌面应用 26.1120 里的 Codex 经 Capriole AI 通过了文件读取、文件写入和最终答案检查。
+使用下方配置，Codex CLI 0.173.0 和 ChatGPT Desktop 26.1120 里的 Codex 经 Capriole AI 通过了文件读取、文件写入和最终答案检查。
 
 ### 保存 API Key
 
@@ -103,7 +103,7 @@ args = ["/Users/you/.capriole-ai/key"]
 codex
 ```
 
-ChatGPT 应用里的 Codex 也读取同一个 `config.toml`。修改该文件后，请重启 ChatGPT 应用。
+ChatGPT Desktop 里的 Codex 也读取同一个 `config.toml`。修改该文件后，请重启 ChatGPT Desktop。
 
 如需非交互式运行，请使用 `codex exec`。
 
@@ -162,6 +162,6 @@ Codex 只内置了 OpenAI 原生模型 ID 的元数据。对于 `openai-latest` 
 
 ## 说明
 
-- API Key 保存在单独的文件中，不在 `config.toml` 里，Codex CLI 和 ChatGPT 应用里的 Codex 都从这个文件读取。
+- API Key 保存在单独的文件中，不在 `config.toml` 里，Codex CLI 和 ChatGPT Desktop 里的 Codex 都从这个文件读取。
 - 想在其他编程智能体中使用同一个 API Key，请参阅[使用一个 API Key 配置编程智能体](/zh/guides/one-api-key-coding-agents)。
 - 官方参考资料包括 [Codex CLI](https://developers.openai.com/codex/cli)、[Codex 配置基础](https://developers.openai.com/codex/config-basic)、[Codex 配置参考](https://developers.openai.com/codex/config-reference)和[配置示例](https://developers.openai.com/codex/config-sample)。

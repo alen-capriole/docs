@@ -73,7 +73,7 @@ macOS나 Linux에서는 표에 있는 모든 에이전트에서 이 단계를 �
 
 표의 통합 페이지를 열고 유지 중인 구성을 복사하세요. 해당 클라이언트가 토큰을 요청하는 곳마다 `CAPRIOLE_AI_API_KEY`의 같은 값을 사용하세요.
 
-- Codex는 제공자의 `auth` 명령으로 `~/.capriole-ai/key`에서 키를 읽으므로 ChatGPT 앱의 Codex에서도 키를 찾을 수 있습니다. 방법은 [API 키 저장](/ko/integrations/codex#api-키-저장)을 참고하세요.
+- Codex는 제공자의 `auth` 명령으로 `~/.capriole-ai/key`에서 키를 읽으므로 ChatGPT Desktop의 Codex에서도 키를 찾을 수 있습니다. 방법은 [API 키 저장](/ko/integrations/codex#api-키-저장)을 참고하세요.
 - Claude Code는 `ANTHROPIC_AUTH_TOKEN`을 사용합니다. 시작 전에 공유 변수에서 설정하세요.
 - Kilo Code는 `apiKey`와 `Authorization` 헤더에서 `{env:CAPRIOLE_AI_API_KEY}`를 참조합니다. 하나의 Capriole 제공자가 모델 계열별로 Responses, Messages 또는 Chat Completions로 요청을 보냅니다.
 - GitHub Copilot CLI는 OpenAI 호환 경로에서 `COPILOT_PROVIDER_API_KEY`를, Anthropic Messages에서 `COPILOT_PROVIDER_BEARER_TOKEN`을 사용합니다.
