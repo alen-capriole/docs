@@ -32,8 +32,12 @@ Capriole AI 为已登录并使用 **Server Storage** 的 Free、Premium 和 Team
 | 文本和结构化文件 | TXT、Markdown、JSON、JSONL、HTML | 4 MB |
 | Office 文档 | DOCX 和 PPTX | 4 MB |
 | 电子表格 | CSV、XLS、XLSX | 4 MB |
+| 代码和配置文件 | PY、JS、TS、GO、JAVA、SQL、SH、YAML 等 | 4 MB |
+| ZIP 文件 | 以上类型的文件，在浏览器里解压 | 按里面每个文件自己的限制 |
 
 每条消息最多可以附加 10 个文件。合并后的大段上下文仍可能超过所选模型的输入限制。
+
+ZIP 会把里面的文件附加上，文件名是它在 ZIP 里的路径，这些文件计入 10 个文件的上限。里面的文件夹、嵌套的 ZIP 和不支持的文件会被跳过。加密的 ZIP，或文件数超过这条消息或这个项目剩余名额的 ZIP，整个不接收。
 
 更改对话的存储边界前，请阅读[聊天存储指南](/zh/guides/chat-storage)。
 

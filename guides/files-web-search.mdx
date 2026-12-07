@@ -32,8 +32,12 @@ For each model's official capabilities, see [OpenAI's model documentation](https
 | Text and structured files | TXT, Markdown, JSON, JSONL, HTML | 4 MB |
 | Office documents | DOCX and PPTX | 4 MB |
 | Spreadsheets | CSV, XLS, XLSX | 4 MB |
+| Code and config files | PY, JS, TS, GO, JAVA, SQL, SH, YAML, and more | 4 MB |
+| ZIP files | Files of the types above, unpacked in your browser | Each file's own limit |
 
 You can attach up to 10 files to one message. Large combined context can still exceed the selected model's input limits.
+
+A ZIP adds the files it holds, each named by its path in the ZIP, and they count toward the 10-file limit. Folders, nested ZIPs, and unsupported files inside are skipped. An encrypted ZIP, or one holding more files than the message or project has room for, is refused whole.
 
 Use the [chat storage guide](/guides/chat-storage) before changing a conversation's storage boundary.
 

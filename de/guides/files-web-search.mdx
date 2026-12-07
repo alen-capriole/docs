@@ -32,8 +32,12 @@ Die offiziellen Modellfunktionen finden Sie in der [Modelldokumentation von Open
 | Text und strukturierte Dateien | TXT, Markdown, JSON, JSONL, HTML | 4 MB |
 | Office-Dokumente | DOCX und PPTX | 4 MB |
 | Tabellen | CSV, XLS, XLSX | 4 MB |
+| Code- und Konfigurationsdateien | PY, JS, TS, GO, JAVA, SQL, SH, YAML und mehr | 4 MB |
+| ZIP-Dateien | Dateien der obigen Typen, im Browser entpackt | Limit der jeweiligen Datei |
 
 Sie können bis zu 10 Dateien an eine Nachricht anhängen. Großer kombinierter Kontext kann die Eingabelimits des gewählten Modells trotzdem überschreiten.
+
+Eine ZIP-Datei fügt die enthaltenen Dateien hinzu, jeweils benannt nach ihrem Pfad in der ZIP-Datei, und sie zählen zum Limit von 10 Dateien. Ordner, verschachtelte ZIP-Dateien und nicht unterstützte Dateien darin werden übersprungen. Eine verschlüsselte ZIP-Datei oder eine mit mehr Dateien, als in der Nachricht oder im Projekt Platz haben, wird ganz abgelehnt.
 
 Lesen Sie die [Anleitung zur Chat-Speicherung](/de/guides/chat-storage), bevor Sie die Speichergrenze einer Unterhaltung ändern.
 

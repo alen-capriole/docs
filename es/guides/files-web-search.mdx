@@ -32,8 +32,12 @@ Consulta las capacidades oficiales de cada modelo en la [documentación de OpenA
 | Texto y archivos estructurados | TXT, Markdown, JSON, JSONL, HTML | 4 MB |
 | Documentos de Office | DOCX y PPTX | 4 MB |
 | Hojas de cálculo | CSV, XLS, XLSX | 4 MB |
+| Archivos de código y configuración | PY, JS, TS, GO, JAVA, SQL, SH, YAML y más | 4 MB |
+| Archivos ZIP | Archivos de los tipos anteriores, descomprimidos en tu navegador | El límite de cada archivo |
 
 Puedes adjuntar hasta 10 archivos por mensaje. Un contexto combinado grande aún puede superar los límites de entrada del modelo seleccionado.
+
+Un ZIP añade los archivos que contiene, cada uno con el nombre de su ruta dentro del ZIP, y cuentan para el límite de 10 archivos. Las carpetas, los ZIP anidados y los archivos no compatibles que contenga se omiten. Un ZIP cifrado, o uno con más archivos de los que caben en el mensaje o el proyecto, se rechaza entero.
 
 Usa la [guía de almacenamiento del chat](/es/guides/chat-storage) antes de cambiar el límite de almacenamiento de una conversación.
 

@@ -32,8 +32,12 @@ Veja as capacidades oficiais de cada modelo na [documentação da OpenAI](https:
 | Texto e arquivos estruturados | TXT, Markdown, JSON, JSONL, HTML | 4 MB |
 | Documentos Office | DOCX e PPTX | 4 MB |
 | Planilhas | CSV, XLS, XLSX | 4 MB |
+| Arquivos de código e configuração | PY, JS, TS, GO, JAVA, SQL, SH, YAML e mais | 4 MB |
+| Arquivos ZIP | Arquivos dos tipos acima, descompactados no navegador | O limite de cada arquivo |
 
 Você pode anexar até 10 arquivos a uma mensagem. Um contexto combinado grande ainda pode exceder os limites de entrada do modelo selecionado.
+
+Um ZIP adiciona os arquivos que contém, cada um com o nome do seu caminho dentro do ZIP, e eles contam para o limite de 10 arquivos. Pastas, ZIPs aninhados e arquivos não suportados dentro dele são ignorados. Um ZIP criptografado, ou com mais arquivos do que cabem na mensagem ou no projeto, é recusado inteiro.
 
 Leia o [guia de armazenamento do chat](/pt-br/guides/chat-storage) antes de alterar o limite de armazenamento de uma conversa.
 
