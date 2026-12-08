@@ -4,17 +4,17 @@ sidebarTitle: "文件、生图与网页搜索"
 description: "在网页聊天中用 GPT Image 2.6、Nano Banana 2.1 和 Seedream 5.5 免费生图、上传文件和搜索网页，了解登录及 Server Storage 要求。"
 ---
 
-在 Capriole AI 网页聊天中，问题需要最新信息时，模型会搜索网页。已登录并使用 **Server Storage** 的账户还可以用 GPT Image 2.6、Nano Banana 2.1 和 Seedream 5.5 免费生成图片，并附加文件（图片和 PDF 不超过 10 MB，其他文档和代码文件不超过 4 MB）。
+在 Capriole AI 网页聊天中，问题需要最新信息时，模型会搜索网页。已登录并使用 **Server Storage** 的账户还可以用 GPT Image 2.6、Nano Banana 2.1 和 Seedream 5.5 生成图片，并附加文件（图片和 PDF 不超过 10 MB，其他文档和代码文件不超过 4 MB）。
 
 同一个工作区可以使用 GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5 或 Gemini 4 Carbon 继续处理任务，无需把材料复制到不同产品中。Premium 每月 USD 9，在所有受支持的模型上都能无限网页聊天。
 
 ## 用 GPT Image 2.6、Nano Banana 2.1 和 Seedream 5.5 生成图片
 
-Capriole AI 为已登录并使用 **Server Storage** 的 Free、Premium 和 Team 用户提供免费的 **GPT Image 2.6**、**Nano Banana 2.1** 和 **Seedream 5.5** 网页生图。可以在 **图片** 模式中任选一个模型，也可以在聊天中让 **Text Agent** 生成图片。生图本身不消耗 API token 额度；Text Agent 的消息按普通网页聊天计算，Premium 和 Team 不限量。
+Capriole AI 为使用 **Server Storage** 的 Premium 和 Team 用户提供免费的 **GPT Image 2.6**、**Nano Banana 2.1** 和 **Seedream 5.5** 网页生图。可以在 **图片** 模式中任选一个模型，也可以在聊天中让 **Text Agent** 生成图片。生图本身不消耗 API token 额度；Text Agent 的消息按普通网页聊天计算，Premium 和 Team 不限量。Free 账户每天可生成 1 张图片，额度在 UTC 00:00 重置。访客需要注册后才能生图。
 
 1. 登录并使用 **Server Storage**：在 **账户** → **设置** 中关闭 **启用本地存储** 和 **启用 No Storage**。
 2. 打开模型菜单，切换到 **图片** 标签页，选择 **GPT Image 2.6**、**Nano Banana 2.1** 或 **Seedream 5.5**（**GPT Image 2.5** 位于 OpenAI 页面的 **显示更多** 下），输入想要的画面。
-3. 选择比例、**分辨率** 和每批 **1–4 张**，然后发送。比例可选默认的 **自动**，以及 **1:1、21:9、16:9、3:2、4:3、9:16、2:3、3:4** 八种；分辨率有 **1K、2K、4K** 三档，Seedream 5.5 只有 **1K、2K** 两档。选 **自动** 时，编辑会保持被编辑图片的形状。生成新图时，GPT Image 在 1K 下会按提示词选择合适的形状，在 2K 和 4K 下生成方图；Nano Banana 2.1 生成方图。
+3. 选择比例、**分辨率** 和每批 **1–4 张**（Free 账户为 1 张），然后发送。比例可选默认的 **自动**，以及 **1:1、21:9、16:9、3:2、4:3、9:16、2:3、3:4** 八种；分辨率有 **1K、2K、4K** 三档，Seedream 5.5 只有 **1K、2K** 两档。选 **自动** 时，编辑会保持被编辑图片的形状。生成新图时，GPT Image 在 1K 下会按提示词选择合适的形状，在 2K 和 4K 下生成方图；Nano Banana 2.1 生成方图。
 4. 等待对话中的任务完成。之后可以重新打开已保存的对话，查看图片、打开 **Info** 或下载。回答只有一张图时，**复制图片** 会直接复制这张图。回答里还有文字或有几张图时，**复制** 会打开菜单：**复制文字**（有文字时）、每一张图，以及把全部内容一起复制的 **全部复制**。
 
 要编辑图片，先在 **图片** 模式下通过回形针按钮、粘贴或拖入来添加图片：每条消息最多 10 张，PNG 或 JPEG，每张不超过 10 MB。然后描述要怎么改。输入 **@** 会列出已添加的图片，图片按顺序命名为 `@image1`、`@image2`，依此类推。鼠标悬停在生成的图片上时会显示 **编辑** 按钮，选择后图片会立即进入输入框，可以接着描述下一步修改。在触屏设备上，图片的 **…** 菜单里有 **编辑图片** 和 **下载图片**。GPT Image 2.6、GPT Image 2.5、Nano Banana 2.1 和 Seedream 5.5 都能编辑图片，Capriole AI 使用你选中的模型。
