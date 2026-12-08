@@ -178,7 +178,7 @@ Residents of California and Australia may have additional rights under their res
 
 ## CAPRIOLE AI
 
-_Last updated: 4 December 2026_
+_Last updated: 8 December 2026_
 
 Capriole AI, which consists of the capriole.ai website, the Capriole AI API and the Capriole AI apps for iPhone and Android, is operated by Capriole Australia PTY LTD, the data controller for personal information collected through Capriole AI. The rest of this Privacy Policy was written for capriole.com, Capriole Quant and the Capriole funds. It also applies to Capriole AI, and in it the “Website” includes Capriole AI. Where this section differs from the rest of this Privacy Policy, this section applies to Capriole AI.
 
@@ -189,6 +189,7 @@ Capriole AI, which consists of the capriole.ai website, the Capriole AI API and 
 - **Personalization:** the name, work and instructions you add to your account.
 - **Voice input:** recordings you make for dictation, which we send for transcription without storing the audio or the text. The apps use your camera, photos or microphone only when you attach a picture, save an image or dictate.
 - **Usage records:** for each chat and API request, the time, model, token counts, status, latency, cost and your IP address, plus the key used for API requests. These records do not contain your messages.
+- **Blocked messages:** an automated check reads each chat message, with its chat context and files, before a model answers it. When a blocked message counts toward a warning or a suspension, we keep that message and the names of its files, in every storage mode, to review warnings and suspensions and answer appeals.
 - **API:** the API keys you create. We do not keep API request or response content.
 - **Payments:** Stripe, Apple or Google process your payment. We receive your subscription status and billing identifiers, not your card number.
 - **Campaign details:** if you arrive through an ad or a tagged link, we save its campaign details, landing page and referrer to your account when you sign up.
@@ -203,7 +204,7 @@ In every mode, your messages pass through our servers to the AI model that answe
 
 **Who receives information from Capriole AI**
 
-- **AI model providers** (OpenAI, Anthropic, Google, xAI, Z.ai, Moonshot AI, ByteDance and Alibaba, or cloud platforms that host their models) receive what each request needs: your messages, files, voice recordings and chat context, plus your time zone and an approximate location based on it. They handle it under their own terms.
+- **AI model providers** (OpenAI, Anthropic, Google, xAI, Z.ai, Moonshot AI, ByteDance and Alibaba, or cloud platforms that host their models) receive what each request needs: your messages, files, voice recordings and chat context, plus your time zone and an approximate location based on it. A model from one of them also runs the check on each chat message. They handle it under their own terms.
 - **Infrastructure and routing providers** carry requests to the model providers.
 - **Search providers**, such as Tavily, receive the search queries a model makes. A weather provider receives the place you ask about, or your IP address if you do not name one.
 - **Service providers:** Amazon Web Services (servers, database and files), Vercel (website hosting and analytics), Clerk (sign-in), Stripe (web payments), Apple, Google Play and RevenueCat (app purchases), Resend and Brevo (email), Trustpilot (your name and email address, to invite you to review us after a support conversation), and monitoring tools that help us find and fix errors.
@@ -218,6 +219,7 @@ We do not use your chats, files or API content to train AI models, and we do not
 - **Chat exports** can be downloaded for 24 hours.
 - **Local Storage chats** stay in your browser or device until you clear them.
 - **Voice recordings** are not kept.
+- **Blocked messages** that count toward a warning or a suspension are kept for 90 days. A record of each, without the message, stays with your account.
 - **Usage and billing records** are kept as long as needed for billing, tax, security and legal reasons.
 
 The 5-year retention described under “YOUR RIGHTS” and “DATA RETENTION” does not apply to information collected only through Capriole AI.
