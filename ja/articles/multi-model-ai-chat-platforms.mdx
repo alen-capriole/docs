@@ -16,7 +16,7 @@ Capriole AI には、公式 API 価格より最大 90% 安い API も含まれ�
 | 旗艦モデルとのチャットの計量方法 | すべての対応モデルで[無制限](/ja/guides/plans-and-limits#「無制限」の意味)。トークンのメーターなし | 毎月プラン料金と同額分の使用量。チャージあり | 4 時間ごとに補充される Base バケットと、毎月の更新日に補充される Burst overage バケット | Pro は毎月 100 クレジット（USD 1 相当） | リクエストごとにクレジットから差し引き |
 | 掲載されている現在の旗艦モデル | GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon | GPT-6.2 Astra、GPT-6 Astra、Claude Opus 5.5、Gemini 4 Carbon。Claude Fable モデルはモデル ページに掲載なし | 確認したページには記載なし | Venice のプロキシ経由の GPT、Claude、Gemini | カタログ内のプロバイダーによる |
 | モデルを並べて比較 | 1 つのメッセージを 2〜3 個のモデルに送り、いちばん気に入った回答で会話を続けられる | 機能ページに記載なし | 記載なし。フィードバック ボードでは複数モデルでのチャットのリクエストがクローズ済み | 機能ページに記載なし。フィードバック ボードで要望が出ている | Chatroom で対応 |
-| 無料で始める | アカウントなしで 1 日 5 メッセージ。無料アカウントでは毎月 50 万トークン | 無料プランなし。30 日間の返金保証 | FAQ に記載なし | ベース モデルと 1 日 10 回のテキスト プロンプトを使える無料プラン | レート制限付きの無料モデル |
+| 無料で始める | アカウントの有無にかかわらず、ほとんどのモデルで 48 時間ごとに 5 メッセージ | 無料プランなし。30 日間の返金保証 | FAQ に記載なし | ベース モデルと 1 日 10 回のテキスト プロンプトを使える無料プラン | レート制限付きの無料モデル |
 | デベロッパー API | OpenAI Chat Completions、OpenAI Responses、Anthropic Messages。毎月 500 万トークンを含む | 記載なし | 記載なし | 公開されたモデル料金での従量課金 | 従量課金、OpenAI 互換 |
 | コーディング エージェント | Claude Code や Codex を含む 10 種類のセットアップ ガイド | 記載なし | 記載なし | Codex CLI、Cline、Kilo Code、OpenCode、Claude Code（アドオンのルーターが必要）などのガイド | カスタム プロバイダーを設定できるクライアントで動作 |
 
@@ -68,7 +68,7 @@ Premium にはアプリやコーディングエージェントで使える API �
     はい。Capriole AI Premium には、OpenAI と Anthropic の API クライアントと、ドキュメントのある 10 種類のコーディング エージェントで使える API トークンが毎月 500 万含まれます。Venice と OpenRouter は API を従量課金で提供しています。
   </Accordion>
   <Accordion title="Capriole AI は無料で試せますか？">
-    はい。ゲストはアカウントなしで 1 日 5 メッセージまで送れます。無料アカウントでは、さらに毎月 50 万トークン分のウェブチャットを使えます。[ログイン不要の AI チャット](/ja/articles/ai-chat-without-login)をご覧ください。
+    はい。ゲストと無料アカウントは、GPT-6.2 Astra や Claude Opus 5.5 を含むほとんどのモデルで 48 時間ごとに 5 メッセージまで送れます。[ログイン不要の AI チャット](/ja/articles/ai-chat-without-login)をご覧ください。
   </Accordion>
 </AccordionGroup>
 
@@ -76,7 +76,7 @@ Premium にはアプリやコーディングエージェントで使える API �
 
 <CardGroup cols={2}>
   <Card title="チャットを始める" icon="message" href="https://www.capriole.ai/ja">
-    GPT-6.2 Astra、Claude、Gemini をアカウントなしで試せます。
+    GPT-6.2 Astra、Claude、Grok をアカウントなしで試せます。
   </Card>
   <Card title="Premium にアップグレード" icon="crown" href="https://www.capriole.ai/ja?view=api">
     無制限のウェブチャットと API キーが月額 USD 9。

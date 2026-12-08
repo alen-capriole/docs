@@ -4,7 +4,7 @@ sidebarTitle: "ログイン不要の AI チャット"
 description: "アカウントなしで GPT-6.2 Astra、Claude Opus 5.5 とチャット。48 時間ごとに 5 メッセージまで無料、月額 USD 9 でウェブチャットが無制限に。"
 ---
 
-はい、アカウントを作らなくても **GPT-6.2 Astra**、**Claude Fable 5.2**、**Claude Opus 5.5**、**Gemini 4 Carbon** とチャットできます。[Capriole AI](https://www.capriole.ai/ja) を開いてモデルを選べば、ゲストとして 1 日 5 メッセージまで送れます。無料アカウントでは毎月 50 万トークン分のウェブチャットが加わり、Premium は **月額 USD 9** でウェブチャットが無制限です。
+はい、アカウントを作らなくても **GPT-6.2 Astra**、**Claude Opus 5.5**、**Grok 4.7** とチャットできます。[Capriole AI](https://www.capriole.ai/ja) を開いてモデルを選べば、ゲストとして 48 時間ごとに 5 メッセージまで送れます。無料アカウントでも 48 時間ごとに 5 メッセージまで使え、チャットも保存できます。Premium は **月額 USD 9** で、**Claude Fable 5.2** や **Gemini 4 Carbon** を含むすべてのモデルでウェブチャットが無制限です。
 
 Premium には公式 API 価格より最大 90% 安い API も含まれるため、同じアカウントでアプリやコーディング エージェントも動かせます。
 
@@ -13,11 +13,11 @@ Premium には公式 API 価格より最大 90% 安い API も含まれるため
 | | ゲスト（アカウントなし） | 無料アカウント | Premium |
 |---|---|---|---|
 | 料金 | 無料 | 無料 | 月額 USD 9 |
-| ウェブチャット | 1 日 5 メッセージ | 毎月 50 万トークン | [無制限](/ja/guides/plans-and-limits#「無制限」の意味) |
-| モデル | すべての対応ウェブチャットモデル | すべての対応ウェブチャットモデル | すべての対応ウェブチャットモデル |
+| ウェブチャット | 48 時間ごとに 5 メッセージ | 48 時間ごとに 5 メッセージ、毎月 50 万トークンまで | [無制限](/ja/guides/plans-and-limits#「無制限」の意味) |
+| モデル | GPT-6.2 Astra や Claude Opus 5.5 を含むほとんどのモデル | GPT-6.2 Astra や Claude Opus 5.5 を含むほとんどのモデル | すべての対応ウェブチャットモデル |
 | チャットの保存 | 同じタブでログインするとチャットを残せる | はい | はい |
 
-ゲストでもウェブチャットのモデルメニュー全体を利用できます。GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon に加え、xAI、Z.ai、Moonshot AI、Alibaba のモデルも含みます。
+すべての Claude Fable モデル、Gemini 4 Carbon、Gemini 4 Argon、Gemini 4 Neon、Gemini 3.8 Flash、Kimi K3.1 Pro、Qwen4-Max、GLM 5.4、GLM 5.3 Flash には Premium が必要です。Premium では、ウェブチャットのモデルメニュー全体を利用できます。GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon に加え、xAI、Z.ai、Moonshot AI、Alibaba のモデルも含みます。
 
 ## アカウントなしでチャットを始める
 
@@ -30,7 +30,7 @@ Premium には公式 API 価格より最大 90% 安い API も含まれるため
 
 ## 無料アカウントで加わるもの
 
-無料アカウントでは、1 日のゲスト上限の代わりに、すべての対応モデルで毎月 50 万トークン分のウェブチャットを使えます。トークンの使用量はモデルと会話によって変わり、思考モデルや長いチャットほど多く使います。
+無料アカウントでも、同じモデルで 48 時間ごとに 5 メッセージまで送れます。ウェブチャットは毎月 50 万トークンまで使えます。トークンの使用量はモデルと会話によって変わり、思考モデルや長いチャットほど多く使います。
 
 ログインすると、ファイルのアップロード、GPT Image 2.6・Nano Banana 2.1・Seedream 5.5 による無料の画像生成、[プロジェクト](/ja/guides/projects)、[チャットをまたぐメモリ](/ja/guides/personalization-and-memory)も使えるようになります。4 つとも、デフォルトの **Server Storage** が必要です。ほかのストレージ モードは[チャット ストレージ ガイド](/ja/guides/chat-storage)で説明しています。
 
@@ -43,9 +43,9 @@ Premium は月額 USD 9 です。
 
 ゲスト、Free、Premium、Team の違いは[プランと制限](/ja/guides/plans-and-limits)で一覧できます。
 
-## ゲストチャットと 1 日の利用枠
+## ゲストチャットと利用枠
 
-- **モデルを比較すると、モデルごとに 1 メッセージを使います。** 最初のメッセージを 3 つのモデルに送って並べて比較すると、1 日 5 メッセージのうち 3 件を使います。[モデルを比較する方法](/ja/guides/choose-a-model#モデルを並べて比較する)。
+- **モデルを比較すると、モデルごとに 1 メッセージを使います。** 最初のメッセージを 3 つのモデルに送って並べて比較すると、5 メッセージのうち 3 件を使います。[モデルを比較する方法](/ja/guides/choose-a-model#モデルを並べて比較する)。
 - **各リクエストは、選択したモデルのプロバイダーか、そのモデルをホストするクラウド プラットフォームに送られます。** Capriole AI があなたのチャットを AI モデルの学習に使うことはありません。何が保存されるかは[プライバシーとデータ管理](/ja/guides/privacy-and-security)で説明しています。
 
 ## ほかの AI チャット アプリのログアウト時の扱い
@@ -54,19 +54,19 @@ Premium は月額 USD 9 です。
 - **Gemini：** Google によると、Gemini ウェブアプリの一部の機能はログインなしで使えます。その他の機能やアクティビティの保存には、Google アカウントが必要です。
 - **Claude：** Anthropic のヘルプセンターによると、新しい Claude アカウントは対応地域の電話番号で認証する必要があり、この手順は省略できません。
 
-Capriole AI なら、アカウントなしでも 1 つのブラウザ タブで GPT、Claude、Gemini のモデルを使えます。
+Capriole AI なら、アカウントなしでも 1 つのブラウザ タブで GPT、Claude、Grok のモデルを使えます。
 
 ## よくある質問
 
 <AccordionGroup>
   <Accordion title="アカウントなしで GPT-6.2 Astra を使えますか？">
-    はい。Capriole AI では、ゲストも GPT-6.2 Astra を選んで 1 日 5 メッセージまで送れます。無料アカウントでは毎月 50 万トークン分のウェブチャットが加わり、Premium なら月額 USD 9 でウェブチャットが無制限になります。
+    はい。Capriole AI では、ゲストも GPT-6.2 Astra を選んで 48 時間ごとに 5 メッセージまで送れます。無料アカウントでも 48 時間ごとに 5 メッセージまで使え、Premium なら月額 USD 9 でウェブチャットが無制限になります。
   </Accordion>
   <Accordion title="登録せずに Claude とチャットできますか？">
-    はい、Capriole AI ならできます。ゲストも Claude Fable 5.2 または Claude Opus 5.5 を選べます。Anthropic 自身の Claude アプリには、電話番号を認証したアカウントが必要です。
+    はい、Capriole AI ならできます。ゲストも Claude Opus 5.5 を選べ、Claude Fable 5.2 は Premium で使えます。Anthropic 自身の Claude アプリには、電話番号を認証したアカウントが必要です。
   </Accordion>
   <Accordion title="ゲストの 5 メッセージを使い切ったらどうなりますか？">
-    無料アカウントに登録すると、毎月 50 万トークン分のウェブチャットを使えます。無制限のウェブチャットが必要なら Premium を選んでください。ゲストの利用枠は UTC の午前 0 時にリセットされます。
+    最初のメッセージから 48 時間後に、5 メッセージがまとめて戻ります。チャットを残すなら無料アカウントに登録し、無制限のウェブチャットが必要なら Premium を選んでください。
   </Accordion>
   <Accordion title="ゲストのチャットは保存されますか？">
     同じタブでログインまたは新規登録すると、すべてのメッセージがそのまま残った保存済みチャットとして開きます。
