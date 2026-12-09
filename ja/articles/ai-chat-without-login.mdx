@@ -1,10 +1,10 @@
 ---
 title: "ログイン不要の AI チャット：GPT-6.2 Astra を試す"
 sidebarTitle: "ログイン不要の AI チャット"
-description: "アカウントなしで GPT-6.2 Astra、Claude Opus 5.5 とチャット。48 時間ごとに 5 メッセージまで無料、月額 USD 14 でウェブチャットが無制限に。"
+description: "アカウントなしで GPT-6.2 Astra、Grok 4.7、Gemini 3.8 Flash とチャット。24 時間ごとに 5 メッセージと無料画像 1 枚、月額 USD 14 でウェブチャットが無制限に。"
 ---
 
-はい、アカウントを作らなくても **GPT-6.2 Astra**、**Claude Opus 5.5**、**Grok 4.7** とチャットできます。[Capriole AI](https://www.capriole.ai/ja) を開いてモデルを選べば、ゲストとして 48 時間ごとに 5 メッセージまで送れます。無料アカウントでも 48 時間ごとに 5 メッセージまで使え、チャットも保存できます。Premium は **月額 USD 14** で、**Claude Fable 5.2** や **Gemini 4 Carbon** を含むすべてのモデルでウェブチャットが無制限です。
+はい、アカウントを作らなくても **GPT-6.2 Astra**、**Grok 4.7**、**Gemini 3.8 Flash** や以前の Claude モデルとチャットできます。[Capriole AI](https://www.capriole.ai/ja) を開いてモデルを選べば、ゲストとしてローリング 24 時間ごとに最大 5 メッセージ（モデルの比較は 1 メッセージとしてカウント）と、ウェブ上で 24 時間ごとに無料の画像 1 枚を使えます。無料アカウントでも同じローリング 24 時間枠が適用され、チャットも保存できます。Premium は **月額 USD 14** で、**Claude Fable 5.2**、**Claude Opus 5.5**、**Gemini 4 Carbon** を含むすべてのモデルでウェブチャットが無制限です。
 
 Premium には公式 API 価格より最大 90% 安い API も含まれるため、同じアカウントでアプリやコーディング エージェントも動かせます。
 
@@ -13,11 +13,12 @@ Premium には公式 API 価格より最大 90% 安い API も含まれるため
 | | ゲスト（アカウントなし） | 無料アカウント | Premium |
 |---|---|---|---|
 | 料金 | 無料 | 無料 | 月額 USD 14 |
-| ウェブチャット | 48 時間ごとに 5 メッセージ | 48 時間ごとに 5 メッセージ、毎月 50 万トークンまで | [無制限](/ja/guides/plans-and-limits#「無制限」の意味) |
-| モデル | GPT-6.2 Astra や Claude Opus 5.5 を含むほとんどのモデル | GPT-6.2 Astra や Claude Opus 5.5 を含むほとんどのモデル | すべての対応ウェブチャットモデル |
+| ウェブチャット | 24 時間ごとに 5 メッセージ（比較は 1 件扱い） | 24 時間ごとに 5 メッセージ（比較は 1 件扱い、月間トークン上限なし） | [無制限](/ja/guides/plans-and-limits#「無制限」の意味) |
+| 画像生成 | ウェブ上で 24 時間ごとに無料 1 枚（1 回 1 枚） | 24 時間ごとに無料 1 枚（1 回 1 枚、Server Storage） | 無料（1 回最大 4 枚、Server Storage） |
+| モデル | GPT-6.2 Astra、Grok 4.7、Gemini 3.8 Flash、Kimi K3.1 Pro、Qwen4-Max、GLM 5.4、以前の Claude モデルを含むほとんどのモデル | GPT-6.2 Astra、Grok 4.7、Gemini 3.8 Flash、Kimi K3.1 Pro、Qwen4-Max、GLM 5.4、以前の Claude モデルを含むほとんどのモデル | すべての対応ウェブチャットモデル |
 | チャットの保存 | 同じタブでログインするとチャットを残せる | はい | はい |
 
-すべての Claude Fable モデル、Gemini 4 Carbon、Gemini 4 Argon、Gemini 4 Neon、Gemini 3.8 Flash、Kimi K3.1 Pro、Qwen4-Max、GLM 5.4、GLM 5.3 Flash には Premium が必要です。Premium では、ウェブチャットのモデルメニュー全体を利用できます。GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon に加え、xAI、Z.ai、Moonshot AI、Alibaba のモデルも含みます。
+Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon、Gemini 4 Argon、Gemini 4 Neon には Premium が必要です。Premium では、ウェブチャットのモデルメニュー全体を利用できます。GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon に加え、xAI、Z.ai、Moonshot AI、Alibaba のモデルも含みます。
 
 ## アカウントなしでチャットを始める
 
@@ -30,9 +31,9 @@ Premium には公式 API 価格より最大 90% 安い API も含まれるため
 
 ## 無料アカウントで加わるもの
 
-無料アカウントでも、同じモデルで 48 時間ごとに 5 メッセージまで送れます。ウェブチャットは毎月 50 万トークンまで使えます。トークンの使用量はモデルと会話によって変わり、思考モデルや長いチャットほど多く使います。
+無料アカウントでも同じローリング 24 時間枠が適用されます。同じモデルで 24 時間ごとに 5 メッセージ（月間トークン上限なし）と、24 時間ごとに無料の画像 1 枚を使えます。
 
-ログインすると、ファイルのアップロード、GPT Image 2.6・Nano Banana 2.1・Seedream 5.5 による画像生成（1 日 1 枚）、[プロジェクト](/ja/guides/projects)、[チャットをまたぐメモリ](/ja/guides/personalization-and-memory)も使えるようになります。4 つとも、デフォルトの **Server Storage** が必要です。ほかのストレージ モードは[チャット ストレージ ガイド](/ja/guides/chat-storage)で説明しています。
+ログインすると、デバイス間でのチャット履歴の保存、ファイルのアップロード、GPT Image 2.6・Nano Banana 2.1・Seedream 5.5 による画像の編集と Text Agent での画像作成、[プロジェクト](/ja/guides/projects)、[チャットをまたぐメモリ](/ja/guides/personalization-and-memory)も使えるようになります。ファイルのアップロード、画像の編集、プロジェクト、メモリにはデフォルトの **Server Storage** が必要です。ほかのストレージ モードは[チャット ストレージ ガイド](/ja/guides/chat-storage)で説明しています。
 
 ## Premium で加わるもの
 
@@ -45,7 +46,7 @@ Premium は月額 USD 14 です。
 
 ## ゲストチャットと利用枠
 
-- **モデルを比較すると、モデルごとに 1 メッセージを使います。** 最初のメッセージを 3 つのモデルに送って並べて比較すると、5 メッセージのうち 3 件を使います。[モデルを比較する方法](/ja/guides/choose-a-model#モデルを並べて比較する)。
+- **モデルを比較しても 1 メッセージとして数えられます。** 2 つまたは 3 つのモデルに並べて送信しても、5 メッセージのうち使うのは 1 件だけです。[モデルを比較する方法](/ja/guides/choose-a-model#モデルを並べて比較する)。
 - **各リクエストは、選択したモデルのプロバイダーか、そのモデルをホストするクラウド プラットフォームに送られます。** Capriole AI があなたのチャットを AI モデルの学習に使うことはありません。何が保存されるかは[プライバシーとデータ管理](/ja/guides/privacy-and-security)で説明しています。
 
 ## ほかの AI チャット アプリのログアウト時の扱い
@@ -60,13 +61,13 @@ Capriole AI なら、アカウントなしでも 1 つのブラウザ タブで 
 
 <AccordionGroup>
   <Accordion title="アカウントなしで GPT-6.2 Astra を使えますか？">
-    はい。Capriole AI では、ゲストも GPT-6.2 Astra を選んで 48 時間ごとに 5 メッセージまで送れます。無料アカウントでも 48 時間ごとに 5 メッセージまで使え、Premium なら月額 USD 14 でウェブチャットが無制限になります。
+    はい。Capriole AI では、ゲストも GPT-6.2 Astra を選んで 24 時間ごとに 5 メッセージまで送れます（ウェブ上で 24 時間ごとに無料の画像 1 枚も作成できます）。無料アカウントでも同じローリング 24 時間枠が適用され、Premium なら月額 USD 14 でウェブチャットが無制限になります。
   </Accordion>
   <Accordion title="登録せずに Claude とチャットできますか？">
-    はい、Capriole AI ならできます。ゲストも Claude Opus 5.5 を選べ、Claude Fable 5.2 は Premium で使えます。Anthropic 自身の Claude アプリには、電話番号を認証したアカウントが必要です。
+    はい、Capriole AI ならできます。ゲストは **さらに表示** にある Claude Fable 5.1 などの以前の Claude モデルを選べます。Claude Fable 5.2 と Claude Opus 5.5 は Premium で使えます。Anthropic 自身の Claude アプリには、電話番号を認証したアカウントが必要です。
   </Accordion>
   <Accordion title="ゲストの 5 メッセージを使い切ったらどうなりますか？">
-    最初のメッセージから 48 時間後に、5 メッセージがまとめて戻ります。チャットを残すなら無料アカウントに登録し、無制限のウェブチャットが必要なら Premium を選んでください。
+    ローリング 24 時間枠は、5 件目のメッセージを送ってから 24 時間後にリセットされます。チャットを残すなら無料アカウントに登録し、無制限のウェブチャットが必要なら Premium を選んでください。
   </Accordion>
   <Accordion title="ゲストのチャットは保存されますか？">
     同じタブでログインまたは新規登録すると、すべてのメッセージがそのまま残った保存済みチャットとして開きます。

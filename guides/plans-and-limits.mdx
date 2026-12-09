@@ -4,7 +4,7 @@ sidebarTitle: "Plans and Limits"
 description: "Premium is USD 14 a month for unlimited chat with GPT-6.2 Astra, Claude Fable 5.2, Opus 5.5 and Gemini 4 Carbon, plus 5M monthly API tokens."
 ---
 
-Capriole AI Premium costs USD 14 a month for unlimited web chat with GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon, and every other supported model. It also includes 5M API tokens each month for your apps and coding agents. You can try web chat for free first, with or without an account: 5 messages every 48 hours on most models, including GPT-6.2 Astra and Claude Opus 5.5. Team costs USD 70 a month for 5 seats and a shared pool of API tokens.
+Capriole AI Premium costs USD 14 a month for unlimited web chat with GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon, and every other supported model. It also includes 5M API tokens each month for your apps and coding agents. You can try web chat for free first, with or without an account: 5 messages every 24 hours (comparing models counts as 1 message) and 1 free image every 24 hours on the web across most models, including GPT-6.2 Astra, Grok 4.7, Gemini 3.8 Flash, Kimi K3.1 Pro, Qwen4-Max, GLM 5.4, and GLM 5.3 Flash. Team costs USD 70 a month for 5 seats and a shared pool of API tokens.
 
 USD 14 is the monthly price for new web subscriptions. Existing USD 8 and USD 9 web subscriptions renew at their original price while they stay active.
 
@@ -14,13 +14,14 @@ USD 14 is the monthly price for new web subscriptions. Existing USD 8 and USD 9 
 |---|---|---|---|---|
 | Price | USD 0 | USD 0 | USD 14 a month | USD 70 a month for 5 seats |
 | Account | Not needed | Required | Required | One for each member |
-| Web chat | 5 messages every 48 hours | 5 messages every 48 hours | Unlimited | Unlimited for every member |
+| Web chat | 5 messages every 24 hours | 5 messages every 24 hours | Unlimited | Unlimited for every member |
 | Web chat models | Most models, including GPT-6.2 Astra | Most models, including GPT-6.2 Astra | Every supported model | Every supported model |
+| Image generation | 1 free image every 24 hours on the web (batch of 1) | 1 free image every 24 hours (batch of 1, Server Storage) | Free (up to 4 per batch, Server Storage) | Free for every member (up to 4 per batch, Server Storage) |
 | Chat history | Kept in your browser tab only | Your choice of storage | Your choice of storage | Your choice of storage |
 
-All Claude Fable models, Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon, Gemini 3.8 Flash, Kimi K3.1 Pro, Qwen4-Max, GLM 5.4, and GLM 5.3 Flash need a paid plan.
+Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon, Gemini 4 Argon, and Gemini 4 Neon need a paid plan. All other supported web chat models — including GPT-6.2 Astra, Grok 4.7, Gemini 3.8 Flash, Kimi K3.1 Pro, Qwen4-Max, GLM 5.4, GLM 5.3 Flash, and earlier Claude models under **Show more** — are open to guests and Free accounts.
 
-Premium and Team accounts can generate images for free with GPT Image 2.6, Nano Banana 2.1, and Seedream 5.5 using **Server Storage**. A Free account can generate 1 image a day, reset daily at 00:00 UTC. A failed image doesn't count. Guests need to sign up to generate images. [See the image generation guide](/guides/files-web-search). The [chat storage guide](/guides/chat-storage) explains the three storage modes.
+Premium and Team accounts can generate images for free with GPT Image 2.6, Nano Banana 2.1, and Seedream 5.5 using **Server Storage**. Guests (on the web) and Free accounts can generate 1 free image every rolling 24 hours (batch of 1; resets 24 hours after a successful image). A failed image doesn't count. Editing images and saving history require signing in with **Server Storage**. [See the image generation guide](/guides/files-web-search). The [chat storage guide](/guides/chat-storage) explains the three storage modes.
 
 | Plan | Included API tokens per month | Top-up price |
 |---|---|---|
@@ -31,7 +32,7 @@ Premium and Team accounts can generate images for free with GPT Image 2.6, Nano 
 
 Premium and Team web chat has no token meter on any [supported model](/guides/choose-a-model), including the **Thinking** presets, and no five-hour or weekly limit.
 
-The ring in the message box shows how much of the model's context the chat has used. Select it to see **Context (before compaction applies)** and, on Free, what is left of your free messages and this month's tokens. To hide the ring, turn off **Show usage** in **Account** → **Settings**.
+The ring in the message box shows how much of the model's context the chat has used. Select it to see **Context (before compaction applies)**. To hide the ring, turn off **Show usage** in **Account** → **Settings**.
 
 Claude's own Pro and Max plans work differently, with a five-hour session limit and a weekly limit. [Claude usage limits explained](/articles/claude-usage-limits) compares them with Capriole AI.
 
@@ -42,9 +43,9 @@ Web chat and the API are counted separately.
 | Activity | What it uses |
 |---|---|
 | Web chat on Premium or Team | Nothing. It is unlimited. |
-| Web chat on Free | Your free messages: 5 every 48 hours, up to 500,000 tokens a month |
+| Web chat on Free | Your free messages: 5 every rolling 24 hours (Compare counts as 1 message; no monthly token cap) |
 | Image generation on Premium or Team | Nothing. It is free. |
-| Image generation on Free | Your free image: 1 a day, reset at 00:00 UTC |
+| Image generation on Free or Guest | Your free image: 1 every rolling 24 hours (resets 24 hours after a successful image; failed images are refunded) |
 | API requests, including the **Playground** on the API page | API tokens |
 | Coding agents such as Codex and Claude Code | API tokens |
 
@@ -77,7 +78,7 @@ We may limit free accounts, for example to prevent abuse.
 
 Capriole AI is made by Capriole Investments. Its market-data platform, [Capriole Quant](https://quant.capriole.com/) (formerly Capriole Charts), is a separate product.
 
-Eligible paid Capriole Quant plans include Capriole AI access at no extra cost, so you do not need a separate subscription. The access stays active while your Quant plan is active. The free 3-day Capriole Quant trial covers web chat as on Free: 5 messages every 48 hours on the same models. Unlimited web chat and API access start with an eligible paid plan.
+Eligible paid Capriole Quant plans include Capriole AI access at no extra cost, so you do not need a separate subscription. The access stays active while your Quant plan is active. The free 3-day Capriole Quant trial covers web chat as on Free: 5 messages every 24 hours and 1 free image every 24 hours on the same models. Unlimited web chat and API access start with an eligible paid plan.
 
 ## Pay for a plan
 
@@ -125,7 +126,7 @@ Yes. Paid plans include unlimited web chat on every supported model, with no fiv
 
 ### Can I use Capriole AI for free?
 
-Yes. You can send 5 messages every 48 hours on most models, including GPT-6.2 Astra, [without an account](/articles/ai-chat-without-login) or with a free account. A free account can also generate 1 image a day with Server Storage.
+Yes. You can send 5 messages every 24 hours (Compare counts as 1 message) and generate 1 free image every 24 hours on the web across most models, including GPT-6.2 Astra, Grok 4.7, and Gemini 3.8 Flash, [without an account](/articles/ai-chat-without-login) or with a free account.
 
 ### Does Premium include the API?
 

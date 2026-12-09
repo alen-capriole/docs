@@ -14,13 +14,13 @@ description: "Capriole AI は月額 USD 14 で GPT-6.2 Astra、Claude Fable 5.2�
 
 | 項目 | Capriole AI | Magai |
 |---|---|---|
-| 無料で始める | アカウントなしでも無料アカウントでも、GPT-6.2 Astra や Claude Opus 5.5 を含むほとんどのモデルでウェブチャットを 48 時間ごとに 5 メッセージ | 無料プランやトライアルはなし。30 日間の返金保証 |
+| 無料で始める | アカウントなしでも無料アカウントでも、GPT-6.2 Astra や Grok 4.7 を含むほとんどのモデルでウェブチャットを 24 時間ごとに 5 メッセージ、ウェブ上で 24 時間ごとに無料の画像 1 枚 | 無料プランやトライアルはなし。30 日間の返金保証 |
 | GPT と Claude の最上位モデルの価格 | 月額 USD 14（Premium） | 月額 USD 40（Pro）または月額 USD 200（Ultra） |
 | チャットの計量方法 | すべての対応モデルで無制限 | プラン料金と同じ月 USD 20、40、200 分の使用量。チャージは USD 5、10、20 |
 | 現在の旗艦モデル | GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon | GPT-6.2 Astra、GPT-6 Astra、Claude Opus 5.5、Gemini 4 Carbon。Claude Fable モデルはモデル ページに掲載なし |
 | デベロッパー API | OpenAI Chat Completions、OpenAI Responses、Anthropic Messages。公式 API 価格より最大 90% 安い | 料金、モデル、FAQ の各ページに記載なし |
 | コーディング エージェント | Claude Code や Codex を含む 10 種類のセットアップをドキュメント化 | 記載なし |
-| 画像と動画 | GPT Image 2.6、Nano Banana 2.1、Seedream 5.5 による画像生成。Premium と Team は無料、Free アカウントは 1 日 1 枚 | 多数のプロバイダーの画像・動画モデル。プランの使用量から消費 |
+| 画像と動画 | GPT Image 2.6、Nano Banana 2.1、Seedream 5.5 による画像生成。Premium と Team は無料、ゲストと Free アカウントは 24 時間ごとに 1 枚無料 | 多数のプロバイダーの画像・動画モデル。プランの使用量から消費 |
 | モデルの比較 | 1 つのメッセージを 2〜3 個のモデルに送って回答を並べて読み、いちばん気に入った回答で会話を続けられる | 機能ページに記載なし。チャットの中でモデルを切り替えて使う |
 | エージェントと自動化 | 関連するチャットで共通の指示を使えるプロジェクト | 無制限のエージェント、100 回から無制限までのスケジュール タスク実行、150 以上の連携、MCP 接続 |
 | チーム | Team: 月額 USD 70 で 5 シートと 5,000 万 API トークン | Standard では追加ユーザー 1 人あたり USD 20。Pro と Ultra は個別料金 |
@@ -34,7 +34,7 @@ Magai はすべてのプランを金額ベースの使用量で計ります。St
 
 Magai の Standard プランで使えるのは標準モデルだけです。プレミアム モデルには Pro または Ultra が必要です。Magai はプレミアム モデルを、GPT と Claude の最上位モデルと、実行コストが標準モデルの 3 倍以上かかるモデルと説明しています。
 
-Capriole Premium は月額 USD 14 で、ウェブチャットに使用量のメーターはありません。GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon をはじめ、すべての対応モデルが無制限です。支払いの前に、アカウントなしでも無料アカウントでも、GPT-6.2 Astra や Claude Opus 5.5 を含むほとんどのモデルで 48 時間ごとに 5 メッセージまでチャットできます。
+Capriole Premium は月額 USD 14 で、ウェブチャットに使用量のメーターはありません。GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon をはじめ、すべての対応モデルが無制限です。支払いの前に、アカウントなしでも無料アカウントでも、GPT-6.2 Astra や Grok 4.7 を含むほとんどのモデルで 24 時間ごとに 5 メッセージ、ウェブ上で 24 時間ごとに無料の画像 1 枚を試せます。
 
 ## モデル
 
@@ -54,7 +54,7 @@ Capriole には API が含まれています。1 つの API キーで OpenAI Cha
 
 Magai はエージェントと自動化を中心に作られています。組み込みエージェントとカスタム エージェント、スケジュール タスクの実行（Standard は月 100 回、Pro は 1,000 回、Ultra は無制限）、150 以上の連携、MCP 接続、Canvas ドキュメント エディター、ChatGPT と Claude からのインポートを備えています。
 
-Capriole はチャットと API に重点を置いています。ログイン中のアカウントは、Server Storage モードで GPT Image 2.6、Nano Banana 2.1、Seedream 5.5 による[画像生成](/ja/guides/files-web-search)（Premium と Team は無料、Free アカウントは 1 日 1 枚）を使えるほか、ファイルとウェブ検索、[モデルを並べて比較する機能](/ja/guides/choose-a-model#モデルを並べて比較する)、[プロジェクト](/ja/guides/projects)、チャットのエクスポート、パーソナライズ、メモリも利用できます。
+Capriole はチャットと API に重点を置いています。GPT Image 2.6、Nano Banana 2.1、Seedream 5.5 による[画像生成](/ja/guides/files-web-search)（Server Storage を使う Premium と Team は無料、ウェブ上のゲストと Free アカウントは 24 時間ごとに 1 枚無料）が含まれるほか、ファイルとウェブ検索、[モデルを並べて比較する機能](/ja/guides/choose-a-model#モデルを並べて比較する)、[プロジェクト](/ja/guides/projects)、チャットのエクスポート、パーソナライズ、メモリも利用できます。
 
 ## プライバシーとストレージ
 
@@ -66,7 +66,7 @@ Magai の FAQ によると、プロンプト、ファイル、入力、出力が
 
 - Claude Fable 5.2 を含む現在の旗艦モデル 4 つすべてと、月額 USD 14 で無制限にチャットしたい
 - 公式 API 価格より最大 90% 安い、API とコーディング エージェント用のキーが欲しい
-- 支払う前に GPT-6.2 Astra と Claude Opus 5.5 を無料で試したい
+- 支払う前に GPT-6.2 Astra、Grok 4.7、Gemini 3.8 Flash を無料で試したい
 
 ## よくある質問
 
