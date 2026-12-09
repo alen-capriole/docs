@@ -1,12 +1,12 @@
 ---
 title: "Claude Code 费用：订阅与 API 对比，最多省 90%"
 sidebarTitle: "Claude Code 费用"
-description: "Claude Code 用 Claude 方案每月 USD 20 至 USD 200，用 API 则按 token 计费。Capriole AI：每月 USD 9 无限聊天，API 最多比官方低 90%。"
+description: "Claude Code 用 Claude 方案每月 USD 20 至 USD 200，用 API 则按 token 计费。Capriole AI：每月 USD 14 无限聊天，API 最多比官方低 90%。"
 ---
 
 Claude Code 的费用是：**Claude Pro 每月 USD 20，Max 每月 USD 100，Ultra 每月 USD 200**。如果走 Claude API，则改为按 token 付费：Claude Fable 5.2 每 100 万输入 token USD 8、每 100 万输出 token USD 40，Claude Opus 5.5 分别为 USD 4 和 USD 20。Anthropic 称，在企业部署中，Claude Code 平均每位开发者每个活跃日约 USD 13，每月 USD 150 至 USD 250。
 
-Capriole AI Premium 每月 USD 9，可无限使用 GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon 的网页聊天；用它的 API 运行 Claude Code，价格最多比官方 API 低 90%。Premium 每月包含 500 万 API token，超出部分在任意 Claude 模型上都是每 500 万 token USD 8。在[下面的月度示例](#一个月-claude-code-费用的计算示例)中，按 Anthropic 标价，Claude Code 在 Fable 5.2 上要 USD 378，在 Capriole AI 上连同 Premium 只要 USD 81。
+Capriole AI Premium 每月 USD 14，可无限使用 GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon 的网页聊天；用它的 API 运行 Claude Code，价格最多比官方 API 低 90%。Premium 每月包含 500 万 API token，超出部分在任意 Claude 模型上都是每 500 万 token USD 8。在[下面的月度示例](#一个月-claude-code-费用的计算示例)中，按 Anthropic 标价，Claude Code 在 Fable 5.2 上要 USD 378，在 Capriole AI 上连同 Premium 只要 USD 86。
 
 ## Claude Code 每月要花多少钱？
 
@@ -19,7 +19,7 @@ Anthropic 通过付费 Claude 方案和 API 计费两种方式提供 Claude Code
 | Claude Ultra | 每月 USD 200 | 每周用量为 Pro 的 10 倍，已验证账户没有五小时限制 |
 | Claude Team | Standard 席位每席每月 USD 25，Premium 席位 USD 125；按年付费分别为 USD 20 和 USD 100 | 每个席位的额度与 Claude 聊天和 Cowork 共用，按五小时和每周两个窗口计算。Premium 席位的用量是 Standard 席位的 5 倍 |
 | Claude API | 按标价逐 token 计费 | 每个输入、缓存和输出 token 都计费 |
-| Capriole AI Premium | 每月 USD 9，含无限网页聊天 | 每月含 500 万计费 token，之后在任意 Claude 模型上每 500 万 USD 8。缓存读取按 10% 计算 |
+| Capriole AI Premium | 每月 USD 14，含无限网页聊天 | 每月含 500 万计费 token，之后在任意 Claude 模型上每 500 万 USD 8。缓存读取按 10% 计算 |
 
 Claude Code 也可以在 Amazon Bedrock、Google Cloud 的 Agent Platform 和 Microsoft Foundry 上运行，由你的云账户按 token 计费。
 
@@ -71,7 +71,7 @@ Claude Code 每次请求都会重新发送整段对话，其中大部分从提�
 
 按 Anthropic 标价，这个月在 Fable 5.2 上要 USD 378，在 Opus 5.5 上要 USD 219；Opus 的数字落在 Anthropic 公布的企业部署每月 USD 150 至 USD 250 区间内。
 
-在 Capriole AI 上，这 5,000 万计费 token 无论用哪个模型，价格都一样。Premium 的 USD 9 包含 500 万，再买 9 包每包 USD 8 的 500 万充值，覆盖其余 4,500 万。这个月总共 **USD 81**，还包含无限网页聊天。如果一次买下这 9 包，12% 的多包折扣会把总价降到 USD 72.36，比 Fable 5.2 低 81%。
+在 Capriole AI 上，这 5,000 万计费 token 无论用哪个模型，价格都一样。Premium 的 USD 14 包含 500 万，再买 9 包每包 USD 8 的 500 万充值，覆盖其余 4,500 万。这个月总共 **USD 86**，还包含无限网页聊天。如果一次买下这 9 包，12% 的多包折扣会把总价降到 USD 77.36，比 Fable 5.2 低 80%。
 
 ### 计算你自己一个月的费用
 
@@ -113,7 +113,7 @@ Anthropic 的模型概览建议大多数工作先用 Opus 5.5 而不是 Fable 5.
 
 在 Capriole AI 上，保持缓存命中同样能压低费用，因为缓存读取只按 10% 计算。
 
-## 每月 USD 9 包含什么
+## 每月 USD 14 包含什么
 
 - GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon 及其他所有受支持模型的[无限网页聊天](/zh/guides/plans-and-limits#“无限”是什么意思)。
 - 每月 500 万 API token，用于 Claude Code 和你的其他编程智能体。
@@ -127,11 +127,11 @@ Premium 和 Team 都包含 API Key。Team 每月 USD 70，包含 5 个席位和 
 
 ### 使用 Claude Code 最便宜的方式是什么？
 
-少用 token，并让每个 token 更便宜。在任务之间清空上下文，每个会话只用一个模型，简单工作降低推理强度。然后在 Capriole AI 的 API 上运行 Claude Code：Claude Fable 5.2 或 Opus 5.5 都是每 500 万计费 token USD 8，最多比 Anthropic 的 API 价格低 90%，USD 9 的 Premium 方案每月还包含 500 万 token。
+少用 token，并让每个 token 更便宜。在任务之间清空上下文，每个会话只用一个模型，简单工作降低推理强度。然后在 Capriole AI 的 API 上运行 Claude Code：Claude Fable 5.2 或 Opus 5.5 都是每 500 万计费 token USD 8，最多比 Anthropic 的 API 价格低 90%，USD 14 的 Premium 方案每月还包含 500 万 token。
 
 ### Claude Code 用订阅更便宜还是用 API 更便宜？
 
-取决于你用多少 token。Claude 方案价格固定但有用量限制，API 则对每个 token 收费。从 `/usage` 取得你的 token 数，再用[上面的公式](#计算你自己一个月的费用)计算。示例月份通过 Anthropic API 在 Fable 5.2 上要 USD 378，在 Capriole AI 上要 USD 81。
+取决于你用多少 token。Claude 方案价格固定但有用量限制，API 则对每个 token 收费。从 `/usage` 取得你的 token 数，再用[上面的公式](#计算你自己一个月的费用)计算。示例月份通过 Anthropic API 在 Fable 5.2 上要 USD 378，在 Capriole AI 上要 USD 86。
 
 ### Claude Pro 包含 Claude Code 吗？
 

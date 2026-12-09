@@ -1,12 +1,12 @@
 ---
 title: "OpenRouter の料金と直接 API の比較：500 万トークン コスト テスト"
 sidebarTitle: "AI API コスト比較"
-description: "GPT-6 Astra 入力 400 万＋出力 100 万トークン：直接 API USD 90、OpenRouter USD 94.95（カード手数料 5.5% 込み）、Capriole AI の USD 9 プランと比較。"
+description: "GPT-6 Astra 入力 400 万＋出力 100 万トークン：直接 API USD 90、OpenRouter USD 94.95（カード手数料 5.5% 込み）、Capriole AI の USD 14 プランと比較。"
 ---
 
-OpenRouter は各プロバイダーの公開価格で課金し、Standard のクレジットをカードで購入すると 5.5% の手数料がかかります。Capriole AI の個人向け Premium は**月額 USD 9** で、以下の例に使う 5,000,000 API トークンが含まれます。同じモデルは有料 Standard のリスト価格で **USD 6.75 から USD 90**、計算した OpenRouter の現金合計は公開のクレジット購入手数料後に **USD 7.55 から USD 94.95** です。月額 USD 9 の Premium プランには、4 つの旗艦モデル（GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon）との無制限のウェブチャットも含まれます。
+OpenRouter は各プロバイダーの公開価格で課金し、Standard のクレジットをカードで購入すると 5.5% の手数料がかかります。Capriole AI の個人向け Premium は**月額 USD 14** で、以下の例に使う 5,000,000 API トークンが含まれます。同じモデルは有料 Standard のリスト価格で **USD 6.75 から USD 90**、計算した OpenRouter の現金合計は公開のクレジット購入手数料後に **USD 7.55 から USD 94.95** です。月額 USD 14 の Premium プランには、4 つの旗艦モデル（GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon）との無制限のウェブチャットも含まれます。
 
-Gemini 3.8 Flash で同じ量を使うと、公式 API では USD 6.75、OpenRouter ではクレジット購入手数料込みで USD 7.55 です。USD 9 の Premium には無制限のウェブチャットも含まれます。
+Gemini 3.8 Flash で同じ量を使うと、公式 API では USD 6.75、OpenRouter ではクレジット購入手数料込みで USD 7.55 です。USD 14 の Premium には無制限のウェブチャットも含まれます。
 
 これは再現可能な比較であり、どんな使い方でもこの価格になると約束するものではありません。トークン構成を一定に保ち、引用した公開価格を使います。料金、手数料、制限の確認日：2026 年 12 月 4 日。
 
@@ -18,19 +18,19 @@ Gemini 3.8 Flash で同じ量を使うと、公式 API では USD 6.75、OpenRou
 
 | 正確なモデル | 新規個人 Capriole Premium | 直接有料 Standard | 同じ表示推論レートの OpenRouter | OpenRouter クレジット（カード手数料込み） | 公開 Standard 入力 / 出力価格（100 万トークンあたり） |
 |---|---:|---:|---:|---:|---:|
-| `gpt-6.2-astra` | **USD 9.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 |
-| `gpt-6-astra` | **USD 9.00*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 |
-| `claude-fable-5-2` | **USD 9.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 |
-| `claude-fable-5-1` | **USD 9.00*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 |
-| `claude-opus-5-5` | **USD 9.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
-| `gemini-4-carbon` | **USD 9.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
-| `gemini-4-argon` | **USD 9.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
-| `gemini-4-neon` | **USD 9.00*** | USD 27.00 | USD 27.00 | USD 28.49 | USD 3 / USD 15 |
-| `gpt-6.2-sol` | **USD 9.00*** | USD 18.00 | USD 18.00 | USD 18.99 | USD 2 / USD 10 |
-| `gemini-3.8-flash` | **USD 9.00*** | USD 6.75 | USD 6.75 | USD 7.55 | USD 0.75 / USD 3.75 |
-| `claude-fable-5` | **USD 9.00*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 |
+| `gpt-6.2-astra` | **USD 14.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 |
+| `gpt-6-astra` | **USD 14.00*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 |
+| `claude-fable-5-2` | **USD 14.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 |
+| `claude-fable-5-1` | **USD 14.00*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 |
+| `claude-opus-5-5` | **USD 14.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
+| `gemini-4-carbon` | **USD 14.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
+| `gemini-4-argon` | **USD 14.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
+| `gemini-4-neon` | **USD 14.00*** | USD 27.00 | USD 27.00 | USD 28.49 | USD 3 / USD 15 |
+| `gpt-6.2-sol` | **USD 14.00*** | USD 18.00 | USD 18.00 | USD 18.99 | USD 2 / USD 10 |
+| `gemini-3.8-flash` | **USD 14.00*** | USD 6.75 | USD 6.75 | USD 7.55 | USD 0.75 / USD 3.75 |
+| `claude-fable-5` | **USD 14.00*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 |
 
-\* Premium は月額 USD 9 で、対応する Premium モデル群との無制限のウェブチャットと、毎月最初の 500 万課金トークンを含みます。これはワークスペース一式に対する新規顧客向けの公開価格であり、モデルごとのトークン単価や推論の限界コストではありません。含まれる残高が十分にある既存の Premium メンバーは、この使用量に追加で支払う必要はありません。含まれる利用枠を使い切ったあとは、500 万課金トークンの追加パック 1 つが基本価格 USD 8 です。個人チャージには、有効な個人 Premium アクセスが必要です。
+\* Premium は月額 USD 14 で、対応する Premium モデル群との無制限のウェブチャットと、毎月最初の 500 万課金トークンを含みます。これはワークスペース一式に対する新規顧客向けの公開価格であり、モデルごとのトークン単価や推論の限界コストではありません。含まれる残高が十分にある既存の Premium メンバーは、この使用量に追加で支払う必要はありません。含まれる利用枠を使い切ったあとは、500 万課金トークンの追加パック 1 つが基本価格 USD 8 です。個人チャージには、有効な個人 Premium アクセスが必要です。
 
 Gemini 4 Carbon と Gemini 4 Argon は、2026 年 12 月 1 日からの Google の価格 USD 4 / USD 20 を使っています。それまでの導入価格は USD 2 / USD 10 でした。
 
@@ -78,7 +78,7 @@ BYOK を除き、OpenRouter の手数料はリクエストごとではなく、�
 
 Standard ではカード、AliPay、USDC で支払えます。未使用のクレジットは、暗号資産での支払いを除き、購入から 24 時間以内なら返金を申請できますが、手数料は返金されません。OpenRouter は、未使用のクレジットを購入から 1 年後に失効させる権利を留保しています。`:free` モデルから有料モデルにフォールバックしたリクエストは、有料モデルの料金で請求されます。
 
-Capriole AI Premium は月額 USD 9 で、GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon とのウェブチャットが無制限になり、500 万 API トークンも含まれます。追加の 500 万トークンは USD 8 です。
+Capriole AI Premium は月額 USD 14 で、GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon とのウェブチャットが無制限になり、500 万 API トークンも含まれます。追加の 500 万トークンは USD 8 です。
 
 ## Capriole が異なる単位を使う理由
 
@@ -92,11 +92,11 @@ charged_tokens = uncached_input + ceil(cached_input × 0.1) + output
 
 Capriole では、利用分の課金トークンが残高から差し引かれます。表には個人向け Premium の新規契約料金と、この例で公式 API または OpenRouter を利用した場合の料金を示しています。[Capriole AI の課金トークンの説明](/ja/articles/charged-tokens)では、さらに 3 つの例、端数処理、Premium のクォータの境界を説明しています。
 
-## USD 9 が API 残高以外に含むもの
+## USD 14 が API 残高以外に含むもの
 
-月額 USD 9 の Capriole AI Premium には、ウェブワークスペースと毎月 5M の API トークンが含まれます。Team メンバーは共有の API 残高を使います。
+月額 USD 14 の Capriole AI Premium には、ウェブワークスペースと毎月 5M の API トークンが含まれます。Team メンバーは共有の API 残高を使います。
 
-USD 9 の Premium プランには次が含まれます。
+USD 14 の Premium プランには次が含まれます。
 
 - 対応する Premium モデル群の[無制限のウェブチャット](/ja/guides/plans-and-limits#「無制限」の意味)
 - 毎月最初の 500 万 API 課金トークン
@@ -105,7 +105,7 @@ USD 9 の Premium プランには次が含まれます。
 
 サブスクライブ前に、サインアウト中の訪問者と Free ユーザーは、無料のウェブチャットで GPT-6.2 Astra と Claude Opus 5.5 を試せます。その無料旗艦トライアルは、上の API コスト表とは別です。
 
-最先端モデルとのチャットと API アクセスを両方使いたいなら、USD 9 でブラウザ ワークスペースと毎月 500 万 API トークンをまかなえます。同じアカウントは [ドキュメントのある 10 種類のコーディング エージェント連携](/ja/articles/coding-agent-compatibility) でも動きます。
+最先端モデルとのチャットと API アクセスを両方使いたいなら、USD 14 でブラウザ ワークスペースと毎月 500 万 API トークンをまかなえます。同じアカウントは [ドキュメントのある 10 種類のコーディング エージェント連携](/ja/articles/coding-agent-compatibility) でも動きます。
 
 別の 5,000,000 課金トークンが必要な有効な個人 Premium メンバーは、USD 8 のチャージ パック 1 つを購入できます。
 
@@ -125,9 +125,9 @@ USD 9 の Premium プランには次が含まれます。
 
 ## 実務的な選択
 
-月額 USD 9 の契約には、無制限のウェブチャット、ブラウザーのワークスペース、毎月 5,000,000 API トークン、コーディング エージェント連携が含まれます。
+月額 USD 14 の契約には、無制限のウェブチャット、ブラウザーのワークスペース、毎月 5,000,000 API トークン、コーディング エージェント連携が含まれます。
 
-[無料ウェブチャットで Capriole AI を試す](https://www.capriole.ai/ja) ことも、[USD 9 の Premium にアップグレードして無制限チャットと API キーを入手する](https://www.capriole.ai/ja?view=api) こともできます。より広い製品比較は [Capriole AI と OpenRouter](/ja/articles/capriole-ai-vs-openrouter) を読んでください。現在の旗艦モデルの公式トークン料金は、[Claude API の料金](/ja/articles/claude-api-pricing)、[OpenAI API の料金](/ja/articles/openai-api-pricing)、[Gemini API の料金](/ja/articles/gemini-api-pricing) で確認できます。開発者は [API クイックスタート](/ja/quickstart) で続けられます。
+[無料ウェブチャットで Capriole AI を試す](https://www.capriole.ai/ja) ことも、[USD 14 の Premium にアップグレードして無制限チャットと API キーを入手する](https://www.capriole.ai/ja?view=api) こともできます。より広い製品比較は [Capriole AI と OpenRouter](/ja/articles/capriole-ai-vs-openrouter) を読んでください。現在の旗艦モデルの公式トークン料金は、[Claude API の料金](/ja/articles/claude-api-pricing)、[OpenAI API の料金](/ja/articles/openai-api-pricing)、[Gemini API の料金](/ja/articles/gemini-api-pricing) で確認できます。開発者は [API クイックスタート](/ja/quickstart) で続けられます。
 
 Capriole AI は、OpenRouter から独立して運営されているワークスペースです。
 
