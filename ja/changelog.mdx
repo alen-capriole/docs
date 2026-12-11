@@ -5,6 +5,20 @@ rss: true
 ---
 
 <Update label="2026年12月11日">
+## GPT-6.3 Astra
+
+<Frame>
+  <img src="/images/changelog/2026-12-11-gpt-6-3-card.jpg" alt="OpenAI × Capriole: GPT-6.3 Astra" />
+</Frame>
+
+OpenAI の新しい旗艦モデル GPT-6.3 Astra が GPT-6.2 Astra に代わりました。[OpenAI は](https://openai.com/index/introducing-gpt-6-3-astra/) GPT-6.3 Astra を「TODO-6.3」と呼んでいます。
+
+ウェブチャットのモデルメニューでは、GPT-6.3 Astra が OpenAI のページの一番上に並び、**モード** で **Thinking** と **Fast** を選べます。ゲストと新規アカウントは **GPT-6.3 Astra Thinking** で始まります。GPT-6.2 Astra は OpenAI のページの **さらに表示** に移り、引き続きそこで利用できます。API では、[Responses](/ja/api-reference/endpoint/responses) または [Chat Completions](/ja/api-reference/endpoint/chat-completions) で `openai/gpt-6.3-astra` を呼び出してください。`openai-latest` は GPT-6.3 Astra を指すようになりました。OpenAI の API 価格は 100 万トークンあたり入力 USD 8・出力 USD 40 で、GPT-6.2 Astra と同じです。[モデルの選び方](/ja/guides/choose-a-model)で、ほかの旗艦モデルと比較しています。
+
+<Frame>
+  <img src="/images/changelog/2026-12-11-gpt-6-3-light.png" alt="ウェブチャットのモデルメニューの OpenAI のページで、一番上に GPT-6.3 Astra があり、モードで Thinking が選ばれている様子" />
+</Frame>
+
 ## Gemini 4 Argon の提供終了
 
 Capriole AI は Gemini 4 Argon（`google/gemini-4-argon`）の提供を終了しました。既存の Argon チャットはそのまま閲覧でき、現在のモデルで続けられます。API では `google/gemini-4-carbon`、`google-latest`、または `google/gemini-4-neon` を使用してください。

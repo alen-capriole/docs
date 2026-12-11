@@ -4,7 +4,7 @@ sidebarTitle: "AI API 비용 비교"
 description: "GPT-6 Astra 입력 400만·출력 100만 토큰: 직접 API USD 90, OpenRouter USD 94.95(카드 수수료 5.5% 포함), Capriole AI의 USD 14 플랜과 비교."
 ---
 
-OpenRouter는 각 제공자의 정가로 과금하고 카드로 Standard 크레딧을 구매할 때 5.5% 수수료를 더합니다. Capriole AI 개인 Premium 구독료는 **월 USD 14**이며 아래 예시에 필요한 API 토큰 5,000,000개가 포함됩니다. 같은 모델은 유료 Standard 정가에서 **USD 6.75에서 USD 90**이고, 계산된 OpenRouter 현금 합계는 게시된 크레딧 구매 수수료 후 **USD 7.55에서 USD 94.95**입니다. USD 14 플랜인 Premium에는 네 가지 플래그십 모델인 GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon과의 무제한 웹 채팅도 포함됩니다.
+OpenRouter는 각 제공자의 정가로 과금하고 카드로 Standard 크레딧을 구매할 때 5.5% 수수료를 더합니다. Capriole AI 개인 Premium 구독료는 **월 USD 14**이며 아래 예시에 필요한 API 토큰 5,000,000개가 포함됩니다. 같은 모델은 유료 Standard 정가에서 **USD 6.75에서 USD 90**이고, 계산된 OpenRouter 현금 합계는 게시된 크레딧 구매 수수료 후 **USD 7.55에서 USD 94.95**입니다. USD 14 플랜인 Premium에는 네 가지 플래그십 모델인 GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon과의 무제한 웹 채팅도 포함됩니다.
 
 Gemini 3.8 Flash로 같은 양을 사용하면 공식 API는 USD 6.75, OpenRouter는 크레딧 구매 수수료를 포함해 USD 7.55입니다. USD 14 Premium 구독에는 무제한 웹 채팅도 포함됩니다.
 
@@ -12,12 +12,13 @@ Gemini 3.8 Flash로 같은 양을 사용하면 공식 API는 USD 6.75, OpenRoute
 
 ## 500만 토큰 비용은 API마다 얼마인가요?
 
-입력 400만·출력 100만 토큰 기준으로 GPT-6 Astra와 Claude Fable 5.1은 공식 API에서 USD 90, OpenRouter에서 USD 94.95이고, GPT-6.2 Astra와 Claude Fable 5.2는 각각 USD 72와 USD 75.96입니다. Capriole AI의 API 토큰 잔액이 충분하면 예시의 사용량은 추가 결제 없이 잔액에서 차감됩니다. 개인 Premium에서 토큰 5,000,000개를 추가로 충전하는 가격은 USD 8입니다.
+입력 400만·출력 100만 토큰 기준으로 GPT-6 Astra와 Claude Fable 5.1은 공식 API에서 USD 90, OpenRouter에서 USD 94.95이고, GPT-6.3 Astra, GPT-6.2 Astra, Claude Fable 5.2는 각각 USD 72와 USD 75.96입니다. Capriole AI의 API 토큰 잔액이 충분하면 예시의 사용량은 추가 결제 없이 잔액에서 차감됩니다. 개인 Premium에서 토큰 5,000,000개를 추가로 충전하는 가격은 USD 8입니다.
 
 표는 청구되는 토큰 수를 같게 맞춘 것이며, 원문 텍스트나 실제 작업 내용이 같다는 뜻은 아닙니다. 토크나이저는 모델 계열마다 다릅니다. 시나리오는 요청 100개이며, 각각 캐시되지 않은 입력 토큰 40,000개와 출력 토큰 10,000개를 사용해 모든 프롬프트를 OpenAI와 Google의 긴 프롬프트 가격 임계값 아래로 유지합니다. [Claude](/ko/articles/claude-api-pricing), [OpenAI](/ko/articles/openai-api-pricing), [Gemini](/ko/articles/gemini-api-pricing) API 가격 페이지는 이와 달리 출력 토큰 1개당 입력 토큰 3개 비율로 계산하므로 500만 토큰 합계가 더 높게 나옵니다. 예를 들어 GPT-6 Astra는 USD 100입니다. 캐시 읽기 및 쓰기, 도구, 무료 티어, 대체 서비스 티어, 배치 처리, 세금, 계정별 할인은 제외합니다.
 
 | 정확한 모델 | 신규 개인 Capriole Premium | 직접 유료 Standard | 같은 표시 추론 요율의 OpenRouter | OpenRouter 크레딧과 카드 수수료 | 게시된 Standard 입력 / 출력 가격, 토큰 100만당 |
 |---|---:|---:|---:|---:|---:|
+| `gpt-6.3-astra` | **USD 14.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 |
 | `gpt-6.2-astra` | **USD 14.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 |
 | `gpt-6-astra` | **USD 14.00*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 |
 | `claude-fable-5-2` | **USD 14.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 |
@@ -56,7 +57,7 @@ openrouter_cash = inference_cost + max(USD 0.80, inference_cost × 0.055)
 USD 90 + max(USD 0.80, USD 4.95) = USD 94.95
 ```
 
-같은 계산으로 GPT-6.2 Astra와 Claude Fable 5.2는 USD 75.96(직접 API는 4 × USD 8 + 1 × USD 40 = USD 72), Claude Opus 5.5와 Gemini 4 Carbon은 USD 37.98, GPT-6.2 Sol은 USD 18.99, Gemini 3.1 Pro Preview는 USD 21.10이 나옵니다. Gemini 4 Neon은 Google 직접 API와 OpenRouter의 추론 요금이 모두 USD 27(4 × USD 3 + 1 × USD 15)이며, OpenRouter의 카드 결제 수수료 5.5%를 포함하면 USD 28.49입니다. Gemini 3.8 Flash는 2026년 12월 31일까지 적용되는 Google Standard 출시 요금으로 USD 6.75입니다(4 × USD 0.75 + 1 × USD 3.75). 카드 결제 최소 수수료 USD 0.80을 더하면 OpenRouter는 총 USD 7.55입니다.
+같은 계산으로 GPT-6.3 Astra, GPT-6.2 Astra, Claude Fable 5.2는 USD 75.96(직접 API는 4 × USD 8 + 1 × USD 40 = USD 72), Claude Opus 5.5와 Gemini 4 Carbon은 USD 37.98, GPT-6.2 Sol은 USD 18.99, Gemini 3.1 Pro Preview는 USD 21.10이 나옵니다. Gemini 4 Neon은 Google 직접 API와 OpenRouter의 추론 요금이 모두 USD 27(4 × USD 3 + 1 × USD 15)이며, OpenRouter의 카드 결제 수수료 5.5%를 포함하면 USD 28.49입니다. Gemini 3.8 Flash는 2026년 12월 31일까지 적용되는 Google Standard 출시 요금으로 USD 6.75입니다(4 × USD 0.75 + 1 × USD 3.75). 카드 결제 최소 수수료 USD 0.80을 더하면 OpenRouter는 총 USD 7.55입니다.
 
 Gemini 3.1 Pro Preview의 입력 및 출력 토큰 1,000,000개당 요율로 계산하면 공식 API 비용은 4 × USD 2 + 1 × USD 12 = USD 20입니다. OpenRouter에서도 추론 비용은 USD 20이고 카드로 크레딧을 구매할 때 수수료 USD 1.10이 추가됩니다.
 
@@ -77,7 +78,7 @@ BYOK를 제외하면 OpenRouter는 요청마다가 아니라 크레딧을 구매
 
 Standard는 카드, AliPay, USDC로 결제할 수 있습니다. 사용하지 않은 크레딧은 암호화폐 결제를 제외하고 구매 후 24시간 이내에 환불을 요청할 수 있으며, 수수료는 환불되지 않습니다. OpenRouter는 사용하지 않은 크레딧을 구매 1년 후 만료시킬 권리를 보유합니다. `:free` 모델에서 유료 모델로 대체된 요청은 유료 모델 가격으로 청구됩니다.
 
-Capriole AI Premium은 월 USD 14에 GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon과의 무제한 웹 채팅과 API 토큰 500만을 제공하며, 추가 500만 토큰은 USD 8입니다.
+Capriole AI Premium은 월 USD 14에 GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon과의 무제한 웹 채팅과 API 토큰 500만을 제공하며, 추가 500만 토큰은 USD 8입니다.
 
 ## Capriole이 다른 단위를 쓰는 이유
 
@@ -102,7 +103,7 @@ USD 14 Premium 플랜에는 다음이 포함됩니다.
 - 공개 API와 유지 중인 코딩 에이전트 통합 접근
 - 모델 전환, 파일, 웹 검색, 채팅 저장 컨트롤이 있는 하나의 브라우저 작업 공간
 
-구독 전에 로그인하지 않은 방문자와 Free 사용자는 무료 웹 채팅에서 GPT-6.2 Astra, Grok 4.7, Gemini 3.8 Flash를 써 볼 수 있습니다. 그 무료 체험은 위의 API 비용 표와 별개입니다.
+구독 전에 로그인하지 않은 방문자와 Free 사용자는 무료 웹 채팅에서 GPT-6.3 Astra, Grok 4.7, Gemini 3.8 Flash를 써 볼 수 있습니다. 그 무료 체험은 위의 API 비용 표와 별개입니다.
 
 최첨단 모델 채팅과 API 접근을 함께 원한다면 USD 14로 브라우저 작업 공간과 매월 500만 API 토큰을 모두 이용할 수 있습니다. 같은 계정은 [문서화된 코딩 에이전트 통합 10개](/ko/articles/coding-agent-compatibility)와도 동작합니다.
 

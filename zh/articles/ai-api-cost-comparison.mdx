@@ -4,7 +4,7 @@ sidebarTitle: "AI API 成本对比"
 description: "GPT-6 Astra 400 万输入 + 100 万输出 token：官方 USD 90，OpenRouter USD 94.95（含 5.5% 刷卡费），对比 Capriole AI 的 USD 14 方案。"
 ---
 
-OpenRouter 按各提供商的公开价格计费，Standard 用户用银行卡充值时另收 5.5% 手续费。Capriole AI 个人 Premium 订阅为**每月 USD 14**，内含 5,000,000 个 API token，足以覆盖下方示例。按照付费 Standard 公开价格，使用相同模型需要 **USD 6.75 至 USD 90**。计入 OpenRouter 公开的充值手续费后，计算所得现金总额为 **USD 7.55 至 USD 94.95**。USD 14 的 Premium 方案还包含四个旗舰模型的无限网页聊天：GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon。
+OpenRouter 按各提供商的公开价格计费，Standard 用户用银行卡充值时另收 5.5% 手续费。Capriole AI 个人 Premium 订阅为**每月 USD 14**，内含 5,000,000 个 API token，足以覆盖下方示例。按照付费 Standard 公开价格，使用相同模型需要 **USD 6.75 至 USD 90**。计入 OpenRouter 公开的充值手续费后，计算所得现金总额为 **USD 7.55 至 USD 94.95**。USD 14 的 Premium 方案还包含四个旗舰模型的无限网页聊天：GPT-6.3 Astra、Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon。
 
 以 Gemini 3.8 Flash 运行这组请求，直连官方 API 为 USD 6.75，通过 OpenRouter 为 USD 7.55（含充值手续费）。USD 14 的 Premium 订阅还包含无限网页聊天。
 
@@ -12,12 +12,13 @@ OpenRouter 按各提供商的公开价格计费，Standard 用户用银行卡充
 
 ## 500 万 token 在各家 API 上要多少钱？
 
-按 400 万输入、100 万输出 token 计算，GPT-6 Astra 和 Claude Fable 5.1 通过官方 API 需要 USD 90，通过 OpenRouter 需要 USD 94.95；GPT-6.2 Astra 和 Claude Fable 5.2 分别为 USD 72 和 USD 75.96。Capriole AI 的 API token 余额足够时，示例用量直接从余额中扣除，无需额外付款。个人 Premium 加购 5,000,000 个 token 的单包价格为 USD 8。
+按 400 万输入、100 万输出 token 计算，GPT-6 Astra 和 Claude Fable 5.1 通过官方 API 需要 USD 90，通过 OpenRouter 需要 USD 94.95；GPT-6.3 Astra、GPT-6.2 Astra 和 Claude Fable 5.2 分别为 USD 72 和 USD 75.96。Capriole AI 的 API token 余额足够时，示例用量直接从余额中扣除，无需额外付款。个人 Premium 加购 5,000,000 个 token 的单包价格为 USD 8。
 
 表格固定的是计费 token 数量，并非源文本或语义工作负载。不同模型家族使用不同的 tokenizer。测试场景包含 100 个请求，每个请求使用 40,000 个未缓存输入 token 和 10,000 个输出 token，同时确保每条提示词都低于 OpenAI 和 Google 的长提示词价格阈值。[Claude](/zh/articles/claude-api-pricing)、[OpenAI](/zh/articles/openai-api-pricing) 和 [Gemini](/zh/articles/gemini-api-pricing) 的 API 价格页面则按输入与输出 token 3:1 的比例计算，因此 500 万 token 的总额更高，例如 GPT-6 Astra 为 USD 100。测试不包含缓存读取与写入、工具、免费层、其他服务层级、批处理、税费和账户专属折扣。
 
 | 精确模型 | 新个人用户购买 Capriole Premium | 官方直连付费 Standard | OpenRouter 使用相同展示推理价格 | OpenRouter 充值额度（含刷卡手续费） | 公开的 Standard 输入 / 输出价格，每 100 万 token |
 |---|---:|---:|---:|---:|---:|
+| `gpt-6.3-astra` | **USD 14.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 |
 | `gpt-6.2-astra` | **USD 14.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 |
 | `gpt-6-astra` | **USD 14.00*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 |
 | `claude-fable-5-2` | **USD 14.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 |
@@ -56,7 +57,7 @@ openrouter_cash = inference_cost + max(USD 0.80, inference_cost × 0.055)
 USD 90 + max(USD 0.80, USD 4.95) = USD 94.95
 ```
 
-按同样的方法计算，GPT-6.2 Astra 和 Claude Fable 5.2 的结果为 USD 75.96（官方直连为 4 × USD 8 + 1 × USD 40 = USD 72），Claude Opus 5.5 和 Gemini 4 Carbon 为 USD 37.98，GPT-6.2 Sol 为 USD 18.99，Gemini 3.1 Pro Preview 为 USD 21.10。Gemini 4 Neon 的官方直连和 OpenRouter 推理费用均为 USD 27（4 × USD 3 + 1 × USD 15），加上 OpenRouter 5.5% 的刷卡手续费后为 USD 28.49。按 Google 截至 2026 年 12 月 31 日的 Standard 推广价，Gemini 3.8 Flash 为 USD 6.75（4 × USD 0.75 + 1 × USD 3.75）。加上 OpenRouter USD 0.80 的最低刷卡手续费，合计 USD 7.55。
+按同样的方法计算，GPT-6.3 Astra、GPT-6.2 Astra 和 Claude Fable 5.2 的结果为 USD 75.96（官方直连为 4 × USD 8 + 1 × USD 40 = USD 72），Claude Opus 5.5 和 Gemini 4 Carbon 为 USD 37.98，GPT-6.2 Sol 为 USD 18.99，Gemini 3.1 Pro Preview 为 USD 21.10。Gemini 4 Neon 的官方直连和 OpenRouter 推理费用均为 USD 27（4 × USD 3 + 1 × USD 15），加上 OpenRouter 5.5% 的刷卡手续费后为 USD 28.49。按 Google 截至 2026 年 12 月 31 日的 Standard 推广价，Gemini 3.8 Flash 为 USD 6.75（4 × USD 0.75 + 1 × USD 3.75）。加上 OpenRouter USD 0.80 的最低刷卡手续费，合计 USD 7.55。
 
 Gemini 3.1 Pro Preview 每 1,000,000 个输入和输出 token 的费率分别为 USD 2 和 USD 12。这组用量的官方直连费用为 4 × USD 2 + 1 × USD 12 = USD 20。通过 OpenRouter 也收取 USD 20 推理费用，刷卡充值另收 USD 1.10。
 
@@ -77,7 +78,7 @@ OpenRouter 可以把同一个模型路由到不同的提供商或服务层级，
 
 Standard 支持银行卡、AliPay 和 USDC。未使用的额度可在购买后 24 小时内申请退款（加密货币付款除外），手续费不退。OpenRouter 保留在购买一年后让未使用额度过期的权利。从 `:free` 模型回退到付费模型的请求，按付费模型的价格计费。
 
-Capriole AI Premium 每月 USD 14，可在网页聊天中无限使用 GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon，并含 500 万 API token；额外 500 万 token 售价 USD 8。
+Capriole AI Premium 每月 USD 14，可在网页聊天中无限使用 GPT-6.3 Astra、Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon，并含 500 万 API token；额外 500 万 token 售价 USD 8。
 
 ## Capriole 为什么采用不同的计量单位
 
@@ -102,7 +103,7 @@ USD 14 的 Premium 方案包含以下内容。
 - 公共 API 和持续维护的编程智能体集成访问权限
 - 提供模型切换、文件、网页搜索和聊天存储控制的统一浏览器工作区
 
-订阅前，未登录访客和 Free 用户可以在免费网页聊天中试用 GPT-6.2 Astra、Grok 4.7 和 Gemini 3.8 Flash。该免费试用与上面的 API 成本对比表彼此独立。
+订阅前，未登录访客和 Free 用户可以在免费网页聊天中试用 GPT-6.3 Astra、Grok 4.7 和 Gemini 3.8 Flash。该免费试用与上面的 API 成本对比表彼此独立。
 
 如果你既想和前沿模型聊天，又需要 API 访问，USD 14 即可涵盖浏览器工作区和每月 500 万 API token。同一个账户还可用于 [10 项有文档说明的编程智能体集成](/zh/articles/coding-agent-compatibility)。
 

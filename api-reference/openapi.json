@@ -32,6 +32,9 @@
                           "id": "openai-latest"
                         },
                         {
+                          "id": "openai/gpt-6.3-astra"
+                        },
+                        {
                           "id": "openai/gpt-6.2-astra"
                         },
                         {
@@ -272,7 +275,7 @@
                       "id": "chatcmpl_123",
                       "object": "chat.completion",
                       "created": 1764547200,
-                      "model": "gpt-6.2-astra",
+                      "model": "gpt-6.3-astra",
                       "choices": [
                         {
                           "index": 0,
@@ -602,6 +605,7 @@
             "type": "string",
             "description": "Native OpenAI ID, public Responses-compatible model key, or OpenAI latest alias",
             "enum": [
+              "gpt-6.3-astra",
               "gpt-6.2-astra",
               "gpt-6.2-sol",
               "gpt-6-astra",
@@ -611,6 +615,7 @@
               "gpt-5.6-terra",
               "gpt-5.6-luna",
               "openai-latest",
+              "openai/gpt-6.3-astra",
               "openai/gpt-6.2-astra",
               "openai/gpt-6.2-sol",
               "openai/gpt-6-astra",
@@ -707,6 +712,7 @@
             "description": "Public model identifier or latest alias returned by GET /v1/models",
             "enum": [
               "openai-latest",
+              "openai/gpt-6.3-astra",
               "openai/gpt-6.2-astra",
               "openai/gpt-6.2-sol",
               "openai/gpt-6-astra",
