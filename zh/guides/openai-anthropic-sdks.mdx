@@ -210,7 +210,7 @@ completion = openai_client.chat.completions.create(
 print(completion.choices[0].message.content)
 ```
 
-`google-latest` 使用 Gemini 4 Carbon，它在 Chat Completions 上按 Google 的默认思考等级 `medium` 思考。如需减少 token 用量，可以添加 `extra_body={"extra_body": {"google": {"thinking_config": {"thinking_level": "low"}}}}`，或调用 `google/gemini-4-argon`。详见[选择模型](/zh/guides/choose-a-model#api-模型-id)。
+`google-latest` 使用 Gemini 4 Carbon，它在 Chat Completions 上按 Google 的默认思考等级 `medium` 思考。如需减少 token 用量，可以添加 `extra_body={"extra_body": {"google": {"thinking_config": {"thinking_level": "low"}}}}`。详见[选择模型](/zh/guides/choose-a-model#api-模型-id)。
 
 使用 `google/gemini-4-neon` 可直接选择 Gemini 4 Neon。
 

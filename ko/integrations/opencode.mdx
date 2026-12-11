@@ -131,13 +131,6 @@ OpenCode 2.2.5 버전은 OpenCode 2 구성으로 지원 모델 섹션의 모든 
             "output": 65536
           }
         },
-        "google/gemini-4-argon": {
-          "name": "Gemini 4 Argon",
-          "limit": {
-            "context": 1048576,
-            "output": 65536
-          }
-        },
         "google/gemini-4-neon": {
           "name": "Gemini 4 Neon",
           "limit": {
@@ -290,13 +283,6 @@ OpenCode 1은 OpenCode 2 형식을 읽지 않지만, OpenCode 2는 이 형식도
             "output": 65536
           }
         },
-        "google/gemini-4-argon": {
-          "name": "Gemini 4 Argon",
-          "limit": {
-            "context": 1048576,
-            "output": 65536
-          }
-        },
         "google/gemini-4-neon": {
           "name": "Gemini 4 Neon",
           "limit": {
@@ -398,7 +384,6 @@ opencode run -m capriole-ai/claude-latest "Explain this repository."
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
-| Gemini 4 Argon | `google/gemini-4-argon` | Chat Completions |
 | Gemini 4 Neon | `google/gemini-4-neon` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | Chat Completions |
@@ -440,7 +425,7 @@ Anthropic 패키지를 사용하는 Claude 모델에는 `claude-opus-5-5` 같은
 
 - 키는 환경 변수에 두세요. `opencode.json`에 붙여 넣지 마세요.
 - 다른 Capriole AI 모델을 추가하려면 같은 계열 모델의 항목을 복사하고 ID를 바꾸세요. `GET https://api.caprioletech.com/v1/models`는 모든 모델 ID를 나열합니다.
-- Gemini 4 Carbon은 Gemini 4 Argon보다 오래 추론하므로 턴마다 시간이 더 걸리고 토큰도 더 쓸 수 있습니다. 더 빠른 응답이 필요하면 `google/gemini-4-argon`을 사용하세요.
+- Gemini 4 Carbon은 턴마다 시간이 더 걸리고 토큰도 더 쓸 수 있습니다. 더 빠른 응답이 필요하면 `google/gemini-4-neon` 또는 `google/gemini-3.8-flash`를 사용하세요.
 - 같은 키를 다른 코딩 에이전트에서도 쓰려면 [코딩 에이전트에 API 키 하나 사용하기](/ko/guides/one-api-key-coding-agents) 가이드를 참고하세요.
 - OpenCode 2 참고: [설치](https://opencode.ai/v2/docs/), [OpenCode 1에서 마이그레이션](https://opencode.ai/v2/docs/migrate-v1/), [제공자](https://opencode.ai/v2/docs/providers/), [모델](https://opencode.ai/v2/docs/models/), [백그라운드 서비스](https://opencode.ai/v2/docs/cli/), [릴리스](https://github.com/anomalyco/opencode/releases).
 - OpenCode 1 참고: [설치](https://opencode.ai/docs), [구성](https://opencode.ai/docs/config), [제공자](https://opencode.ai/docs/providers), [모델](https://opencode.ai/docs/models), [문제 해결](https://opencode.ai/docs/troubleshooting).

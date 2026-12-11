@@ -165,15 +165,6 @@ CAPRIOLE_AI_API_KEY=YOUR_CAPRIOLE_AI_API_KEY
         }
       },
       {
-        "id": "google/gemini-4-argon",
-        "name": "google/gemini-4-argon",
-        "baseUrl": "https://api.caprioletech.com/v1",
-        "envKey": "CAPRIOLE_AI_API_KEY",
-        "generationConfig": {
-          "contextWindowSize": 1048576
-        }
-      },
-      {
         "id": "google/gemini-4-neon",
         "name": "google/gemini-4-neon",
         "baseUrl": "https://api.caprioletech.com/v1",
@@ -256,7 +247,6 @@ qwen "Explain this repository." -m claude-latest --auth-type anthropic
 | Opus 5.5 | `claude-opus-5-5` | `anthropic` | Anthropic Messages |
 | Google latest | `google-latest` | `openai` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | `openai` | Chat Completions |
-| Gemini 4 Argon | `google/gemini-4-argon` | `openai` | Chat Completions |
 | Gemini 4 Neon | `google/gemini-4-neon` | `openai` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | `openai` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | `openai` | Chat Completions |
@@ -286,6 +276,6 @@ qwen "Explain this repository." -m claude-latest --auth-type anthropic
 
 - 把 API Key 保存在 `~/.qwen/.env` 中，不要写入 `settings.json`。
 - 如需添加其他 Capriole AI 模型，请复制同一系列中某个模型的条目并修改 ID。`GET https://api.caprioletech.com/v1/models` 会列出所有模型 ID。
-- Gemini 4 Carbon 的思考时间比 Gemini 4 Argon 长，每一轮可能更慢、用的 token 更多。想要更快的回应，请使用 `google/gemini-4-argon`。
+- Gemini 4 Carbon 每一轮可能更慢、用的 token 更多。想要更快的回应，请使用 `google/gemini-4-neon` 或 `google/gemini-3.8-flash`。
 - 想在其他编程智能体中使用同一个 API Key，请参阅[使用一个 API Key 配置编程智能体](/zh/guides/one-api-key-coding-agents)。
 - 官方参考资料包括 [Qwen Code](https://github.com/QwenLM/qwen-code)和 [Qwen Code 模型提供商](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/)。

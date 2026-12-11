@@ -131,13 +131,6 @@ Create or update `~/.config/opencode/opencode.json`:
             "output": 65536
           }
         },
-        "google/gemini-4-argon": {
-          "name": "Gemini 4 Argon",
-          "limit": {
-            "context": 1048576,
-            "output": 65536
-          }
-        },
         "google/gemini-4-neon": {
           "name": "Gemini 4 Neon",
           "limit": {
@@ -290,13 +283,6 @@ OpenCode 1 does not read the OpenCode 2 form, but OpenCode 2 reads this one, so 
             "output": 65536
           }
         },
-        "google/gemini-4-argon": {
-          "name": "Gemini 4 Argon",
-          "limit": {
-            "context": 1048576,
-            "output": 65536
-          }
-        },
         "google/gemini-4-neon": {
           "name": "Gemini 4 Neon",
           "limit": {
@@ -398,7 +384,6 @@ Model references use the form `capriole-ai/<model-id>`.
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
-| Gemini 4 Argon | `google/gemini-4-argon` | Chat Completions |
 | Gemini 4 Neon | `google/gemini-4-neon` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | Chat Completions |
@@ -440,7 +425,7 @@ Clear `~/.cache/opencode` and restart OpenCode so it reinstalls the provider pac
 
 - Keep your key in the environment. Do not paste it into `opencode.json`.
 - To add another Capriole AI model, copy the entry of a model from the same family and change the ID. `GET https://api.caprioletech.com/v1/models` lists every model ID.
-- Gemini 4 Carbon thinks longer than Gemini 4 Argon, so its turns can take longer and use more tokens. For quicker turns, use `google/gemini-4-argon`.
+- Gemini 4 Carbon can take longer and use more tokens per turn. For quicker turns, use `google/gemini-4-neon` or `google/gemini-3.8-flash`.
 - To use the same key with your other coding agents, see [Use one API key with coding agents](/guides/one-api-key-coding-agents).
 - OpenCode 2 references: [install](https://opencode.ai/v2/docs/), [migrate from OpenCode 1](https://opencode.ai/v2/docs/migrate-v1/), [providers](https://opencode.ai/v2/docs/providers/), [models](https://opencode.ai/v2/docs/models/), [background service](https://opencode.ai/v2/docs/cli/), and [releases](https://github.com/anomalyco/opencode/releases).
 - OpenCode 1 references: [install](https://opencode.ai/docs), [config](https://opencode.ai/docs/config), [providers](https://opencode.ai/docs/providers), [models](https://opencode.ai/docs/models), and [troubleshooting](https://opencode.ai/docs/troubleshooting).

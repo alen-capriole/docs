@@ -1,12 +1,12 @@
 ---
-title: "Gemini API 料金：Gemini 4 Carbon・Argon"
+title: "Gemini API 料金：Gemini 4 Carbon・Neon"
 sidebarTitle: "Gemini API の料金"
-description: "Gemini 4 Carbon と Argon は 12 月 1 日から 100 万トークンあたり入力 USD 4・出力 USD 20、Neon は USD 3・USD 15。73〜80% 安く使う方法を紹介します。"
+description: "Gemini 4 Carbon は 12 月 1 日から 100 万トークンあたり入力 USD 4・出力 USD 20、Neon は USD 3・USD 15。73〜80% 安く使う方法を紹介します。"
 ---
 
-Google の Gemini API の料金は、**Gemini 4 Carbon と Gemini 4 Argon が入力 100 万トークンあたり USD 4、出力 100 万トークンあたり USD 20** です。これは 2026 年 12 月 1 日からの標準料金で、それまでの導入価格 USD 2 と USD 10 は終了しました。出力 1 トークンにつき入力 3 トークンの比率では、Google の標準料金で 500 万トークンのコストは USD 40 です。
+Google の Gemini API の料金は、**Gemini 4 Carbon が入力 100 万トークンあたり USD 4、出力 100 万トークンあたり USD 20**（2026 年 12 月 1 日からの標準料金で、導入価格 USD 2 と USD 10 は終了）、**Gemini 4 Neon が入力 USD 3、出力 USD 15** です。出力 1 トークンにつき入力 3 トークンの比率では、Google の標準料金で 500 万トークンのコストは Carbon で USD 40、Neon で USD 30 です。
 
-Capriole AI Premium は月額 USD 14 で、GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon とのウェブチャットが無制限です。API は OpenAI Chat Completions で Gemini 4 Carbon、Gemini 4 Argon、Gemini 4 Neon を提供します。個人向け Premium には月に 5,000,000 API トークンが含まれます。どの対応モデルにも使える 5,000,000 トークンの追加パックは USD 8 で、公式 API 料金より最大 90% 割安です。以下の計算例では、Carbon と Argon で 80%、Neon で 73% 安くなります。1 つの API キーで、自分のアプリでもコーディング エージェントでも使えます。
+Capriole AI Premium は月額 USD 14 で、GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon とのウェブチャットが無制限です。API は OpenAI Chat Completions で Gemini 4 Carbon と Gemini 4 Neon を提供します。個人向け Premium には月に 5,000,000 API トークンが含まれます。どの対応モデルにも使える 5,000,000 トークンの追加パックは USD 8 で、公式 API 料金より最大 90% 割安です。以下の計算例では、Carbon で 80%、Neon で 73% 安くなります。1 つの API キーで、自分のアプリでもコーディング エージェントでも使えます。
 
 ## 100 万トークンあたりの Gemini API 料金
 
@@ -15,17 +15,16 @@ Google は次の有料枠の料金を [Gemini Developer API の料金ページ](
 | モデル | API モデル ID | 期間 | 入力 | キャッシュ入力 | 出力 |
 |---|---|---|---:|---:|---:|
 | Gemini 4 Carbon | `gemini-4-carbon` | 2026 年 12 月 1 日から | USD 4 | USD 0.20 | USD 20 |
-| Gemini 4 Argon | `gemini-4-argon` | 2026 年 12 月 1 日から | USD 4 | USD 0.20 | USD 20 |
 | Gemini 4 Neon | `gemini-4-neon` | 期限なし | USD 3 | USD 0.15 | USD 15 |
 | Gemini 3.8 Flash | `gemini-3.8-flash` | 2026 年 12 月 31 日まで | USD 0.75 | USD 0.075 | USD 3.75 |
 | Gemini 3.8 Flash | `gemini-3.8-flash` | 2027 年 1 月 1 日から | USD 1.50 | USD 0.15 | USD 7.50 |
 
 同じページには、これらの料金が変わる条件も記載されています。
 
-- **Batch と Flex**: どちらも標準料金の半額です。Gemini 4 Carbon と Gemini 4 Argon はそれぞれ入力 USD 2、出力 USD 10、キャッシュ入力 USD 0.10 です。Gemini 4 Neon は入力 USD 1.50、出力 USD 7.50、キャッシュ入力 USD 0.075 です。
-- **Priority**: Gemini 4 Carbon と Gemini 4 Argon はそれぞれ入力 USD 7.20、出力 USD 36、キャッシュ入力 USD 0.36 です。Gemini 4 Neon は入力 USD 5.40、出力 USD 27、キャッシュ入力 USD 0.27 です。
-- **キャッシュ**: Gemini 4 Carbon と Gemini 4 Argon は暗黙的キャッシュのみに対応し、4,096 トークン以上のプロンプトでは既定で有効です。明示的キャッシュには対応していません。Gemini 4 Neon も暗黙的キャッシュのみに対応します。
-- **無料枠**: Gemini 3.8 Flash には無料枠がありますが、Gemini 4 Carbon と Gemini 4 Argon にはありません。Gemini 4 Neon にも無料枠はありません。
+- **Batch と Flex**: どちらも標準料金の半額です。Gemini 4 Carbon は入力 USD 2、出力 USD 10、キャッシュ入力 USD 0.10 です。Gemini 4 Neon は入力 USD 1.50、出力 USD 7.50、キャッシュ入力 USD 0.075 です。
+- **Priority**: Gemini 4 Carbon は入力 USD 7.20、出力 USD 36、キャッシュ入力 USD 0.36 です。Gemini 4 Neon は入力 USD 5.40、出力 USD 27、キャッシュ入力 USD 0.27 です。
+- **キャッシュ**: Gemini 4 Carbon は暗黙的キャッシュのみに対応し、4,096 トークン以上のプロンプトでは既定で有効です。明示的キャッシュには対応していません。Gemini 4 Neon も暗黙的キャッシュのみに対応します。
+- **無料枠**: Gemini 3.8 Flash には無料枠がありますが、Gemini 4 Carbon と Gemini 4 Neon には有料枠が必要です。
 - **Google 検索によるグラウンディング**: 月 5,000 件の検索リクエストまで無料で、Gemini 3 以降のモデルで共有されます。それを超えると 1,000 件あたり USD 14 です。
 
 これらのモデルには、長いプロンプト向けの別料金は記載されていません。
@@ -38,32 +37,32 @@ Google は次の有料枠の料金を [Gemini Developer API の料金ページ](
 official_cost = input_millions × input_price + output_millions × output_price
 ```
 
-| トークン数 | 入力 / 出力 | Gemini 4 Carbon または Argon | Gemini 4 Neon | Capriole AI の個人向け API チャージ |
+| トークン数 | 入力 / 出力 | Gemini 4 Carbon | Gemini 4 Neon | Capriole AI の個人向け API チャージ |
 |---|---|---:|---:|---:|
 | 100 万 | 75 万 / 25 万 | USD 8 | USD 6 | USD 1.60 |
 | 500 万 | 375 万 / 125 万 | USD 40 | USD 30 | **USD 8** |
 
-Gemini 4 Carbon または Argon で 500 万トークンのコストは 3.75 × USD 4 + 1.25 × USD 20 = USD 40 なので、個人向け Premium の追加パック料金 USD 8 は 80% 安くなります。同じワークロードは Gemini 4 Neon で USD 30（3.75 × USD 3 + 1.25 × USD 15）となり、個人向け Premium の追加パック料金 USD 8 は 73% 安くなります。90% という数字は、[GPT-6.2 Astra](/ja/articles/openai-api-pricing) や [Claude Fable 5.2](/ja/articles/claude-api-pricing) のように USD 8 と USD 40 の価格のモデルに当てはまります。Capriole は API トークンを 500 万単位のパックで販売しています。100 万の行はパックの 5 分の 1 にあたり、比較のために示しています。
+Gemini 4 Carbon で 500 万トークンのコストは 3.75 × USD 4 + 1.25 × USD 20 = USD 40 なので、個人向け Premium の追加パック料金 USD 8 は 80% 安くなります。同じワークロードは Gemini 4 Neon で USD 30（3.75 × USD 3 + 1.25 × USD 15）となり、個人向け Premium の追加パック料金 USD 8 は 73% 安くなります。90% という数字は、[GPT-6.2 Astra](/ja/articles/openai-api-pricing) や [Claude Fable 5.2](/ja/articles/claude-api-pricing) のように USD 8 と USD 40 の価格のモデルに当てはまります。Capriole は API トークンを 500 万単位のパックで販売しています。100 万の行はパックの 5 分の 1 にあたり、比較のために示しています。
 
 Gemini 3.8 Flash で同じ 5M トークンを使う場合、Google の料金は 2026 年 12 月 31 日まで USD 7.50 です。2027 年 1 月 1 日からは USD 15 になり、個人向け Premium の追加パック料金 USD 8 のほうが 47% 安くなります。
 
-Google は、思考トークンを含む出力を入力の 5 倍の価格に設定しています。Capriole は入力と出力を同じレートで数えるため、どれだけ安くなるかは実際の入出力の比率で決まります。たとえば、入力だけの 500 万トークンは、Carbon または Argon で USD 20 です。
+Google は、思考トークンを含む出力を入力の 5 倍の価格に設定しています。Capriole は入力と出力を同じレートで数えるため、どれだけ安くなるかは実際の入出力の比率で決まります。たとえば、入力だけの 500 万トークンは、Carbon で USD 20 です。
 
 [無料でチャットを始める](https://www.capriole.ai/ja)ことも、[API キーを取得する](https://www.capriole.ai/ja?view=api)こともできます。
 
 ## キャッシュとバッチで比較はどう変わるか
 
-- **キャッシュ入力**: Google は、Carbon と Argon のキャッシュされた 1,000,000 トークンあたり USD 0.20 を請求します。Capriole はレスポンスで報告されたキャッシュ入力を 10% で数えるため、個人向け Premium の追加パック料金では、キャッシュされた 1,000,000 トークンあたり USD 0.16 に相当します。計算式は [Capriole AI の課金トークンの説明](/ja/articles/charged-tokens)で確認できます。
-- **Batch と Flex**: 半額の場合、Carbon または Argon の 5,000,000 トークンの例は USD 20 です。個人向け Premium の追加パックは 5,000,000 トークンで USD 8 です。このパック価格で比較すると 60% 割安です。
+- **キャッシュ入力**: Google は、Carbon のキャッシュされた 1,000,000 トークンあたり USD 0.20 を請求します。Capriole はレスポンスで報告されたキャッシュ入力を 10% で数えるため、個人向け Premium の追加パック料金では、キャッシュされた 1,000,000 トークンあたり USD 0.16 に相当します。計算式は [Capriole AI の課金トークンの説明](/ja/articles/charged-tokens)で確認できます。
+- **Batch と Flex**: 半額の場合、Carbon の 5,000,000 トークンの例は USD 20 です。個人向け Premium の追加パックは 5,000,000 トークンで USD 8 です。このパック価格で比較すると 60% 割安です。
 
 OpenRouter のクレジット手数料も含めた 500 万トークンのテストは、[AI API コスト比較](/ja/articles/ai-api-cost-comparison)をご覧ください。
 
-## Capriole の API で Gemini 4 Carbon と Argon を呼び出す
+## Capriole の API で Gemini 4 Carbon と Neon を呼び出す
 
 Capriole は Gemini モデルを `POST /v1/chat/completions` の OpenAI Chat Completions で提供しています。OpenAI SDK の base URL を `https://api.caprioletech.com/v1` に設定してください。
 
-- `google/gemini-4-carbon` は Gemini 4 Carbon を選択します。`google/gemini-4-argon`、`google/gemini-4-neon`、`google/gemini-3.8-flash` は、それぞれのモデルを選択します。
-- `google-latest` は、Google で最も強力なモデルである Gemini 4 Carbon を選択します。Carbon は 1 ターンあたりの思考トークンが Argon より多くなります。Chat Completions では Google の既定の思考レベル `medium` で思考します。`low` に設定する方法は[モデル選びのガイド](/ja/guides/choose-a-model#api-のモデル-id)で説明しています。
+- `google/gemini-4-carbon` は Gemini 4 Carbon を選択します。`google/gemini-4-neon` と `google/gemini-3.8-flash` は、それぞれのモデルを選択します。
+- `google-latest` は、Google で最も強力なモデルである Gemini 4 Carbon を選択します。Chat Completions では Google の既定の思考レベル `medium` で思考します。`low` に設定する方法は[モデル選びのガイド](/ja/guides/choose-a-model#api-のモデル-id)で説明しています。
 
 ```python
 import os
@@ -82,29 +81,29 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message.content)
 ```
 
-長い推論では `stream=True` でレスポンスをストリーミングしてください。ストリーミングしない場合、リクエストは約 2 分でタイムアウトすることがあります。各キーは 1 分あたり 300 リクエストまで送信できます。使用できるモデル ID の一覧は [Chat Completions リファレンス](/ja/api-reference/endpoint/chat-completions)、Gemini 4 Carbon・Argon と GPT-6.2 Astra や Claude との比較は [GPT-6.2 Astra・Claude・Gemini の選び方](/ja/guides/choose-a-model)をご覧ください。
+長い推論では `stream=True` でレスポンスをストリーミングしてください。ストリーミングしない場合、リクエストは約 2 分でタイムアウトすることがあります。各キーは 1 分あたり 300 リクエストまで送信できます。使用できるモデル ID の一覧は [Chat Completions リファレンス](/ja/api-reference/endpoint/chat-completions)、Gemini 4 Carbon・Neon と GPT-6.2 Astra や Claude との比較は [GPT-6.2 Astra・Claude・Gemini の選び方](/ja/guides/choose-a-model)をご覧ください。
 
 ## 月額 USD 14 に含まれるもの
 
-Premium には、Gemini 4 Carbon、Gemini 4 Argon をはじめすべての対応モデルでの[無制限のウェブチャット](/ja/guides/plans-and-limits#「無制限」の意味)に加えて、アプリとコーディング エージェント向けに毎月 500 万 API トークンが含まれます。チャージ、Team、無料のウェブチャットについては[プランと制限](/ja/guides/plans-and-limits)をご覧ください。
+Premium には、Gemini 4 Carbon、Gemini 4 Neon をはじめすべての対応モデルでの[無制限のウェブチャット](/ja/guides/plans-and-limits#「無制限」の意味)に加えて、アプリとコーディング エージェント向けに毎月 500 万 API トークンが含まれます。チャージ、Team、無料のウェブチャットについては[プランと制限](/ja/guides/plans-and-limits)をご覧ください。
 
 ## よくある質問
 
 ### Gemini API の料金はいくらですか？
 
-Gemini 4 Carbon と Gemini 4 Argon はそれぞれ入力 100 万トークンあたり USD 4、出力 100 万トークンあたり USD 20 です。Gemini 4 Neon は入力 100 万トークンあたり USD 3、出力 100 万トークンあたり USD 15 です。Gemini 3.8 Flash は 2026 年 12 月 31 日まで USD 0.75 と USD 3.75 で、以降は USD 1.50 と USD 7.50 です。バッチ リクエストは半額です。
+Gemini 4 Carbon は入力 100 万トークンあたり USD 4、出力 100 万トークンあたり USD 20 です。Gemini 4 Neon は入力 100 万トークンあたり USD 3、出力 100 万トークンあたり USD 15 です。Gemini 3.8 Flash は 2026 年 12 月 31 日まで USD 0.75 と USD 3.75 で、以降は USD 1.50 と USD 7.50 です。バッチ リクエストは半額です。
 
 ### Gemini 4 Neon の料金はいくらですか？
 
 Gemini 4 Neon は Google の標準料金で、100 万トークンあたり入力 USD 3、キャッシュ入力 USD 0.15、出力 USD 15 です。出力には思考トークンが含まれます。この料金に適用期限はありません。上の 500 万トークンの例では、Gemini 4 Neon は Google で USD 30、個人向け Premium の追加パックで USD 8 です。
 
-### Gemini 4 Carbon や Argon は無料で使えますか？
+### Gemini 4 Carbon や Neon は無料で使えますか？
 
-Google の無料枠に Gemini 4 Carbon、Gemini 4 Argon、Gemini 4 Neon は含まれていません。Capriole AI では、3 モデルとも Premium で使え、ウェブチャットが月額 USD 14 で無制限になります。アカウントなしでも、GPT-6.2 Astra、Grok 4.7、Gemini 3.8 Flash などほかのモデルを 24 時間ごとに 5 メッセージまで試せます（さらにウェブ上で 24 時間ごとに無料の画像 1 枚）。
+Google の無料枠に Gemini 4 Carbon と Gemini 4 Neon は含まれていません。Capriole AI では、両モデルとも Premium で使え、ウェブチャットが月額 USD 14 で無制限になります。アカウントなしでも、GPT-6.2 Astra、Grok 4.7、Gemini 3.8 Flash などほかのモデルを 24 時間ごとに 5 メッセージまで試せます（さらにウェブ上で 24 時間ごとに無料の画像 1 枚）。
 
 ### Capriole AI の `google-latest` とは何ですか？
 
-`google-latest` は、2026 年 11 月 17 日から Google で最も強力なモデルである Gemini 4 Carbon を指します。Gemini モデルを提供するエンドポイントである `/v1/chat/completions` で使えます。Argon を引き続き使うには、`google/gemini-4-argon` を呼び出してください。
+`google-latest` は、2026 年 11 月 17 日から Google で最も強力なモデルである Gemini 4 Carbon を指します。Gemini モデルを提供するエンドポイントである `/v1/chat/completions` で使えます。
 
 ### Premium では API やコーディングエージェントの利用量をどう計算しますか？
 
@@ -118,11 +117,10 @@ Capriole AI は、Google から独立して運営されているワークスペ�
 
 ## 公式ソース
 
-Google の料金ページと Gemini 4 Carbon、Argon、Neon のモデルページは 2026 年 12 月 4 日に、Gemini 4 Neon の発表は 2026 年 11 月 26 日に確認しました。
+Google の料金ページと Gemini 4 Carbon、Neon のモデルページは 2026 年 12 月 4 日に、Gemini 4 Neon の発表は 2026 年 11 月 26 日に確認しました。
 
 - Google: [Gemini Developer API の料金](https://ai.google.dev/gemini-api/docs/pricing)（[Gemini 4 Neon](https://aistudio.google.com/docs/pricing#gemini-4-neon)を含む）
 - Google: [Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon)
-- Google: [Gemini 4 Argon](https://aistudio.google.com/docs/models/gemini-4-argon)
 - Google: [Gemini 4 Neon](https://aistudio.google.com/docs/models/gemini-4-neon)
 - Google: [Gemini 4 Neon の発表](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
 

@@ -92,7 +92,6 @@ cline -m moonshot/kimi-k3 "Explain this repository."
 | Opus 5.5 | `anthropic/claude-opus-5-5` |
 | Google latest | `google-latest` |
 | Gemini 4 Carbon | `google/gemini-4-carbon` |
-| Gemini 4 Argon | `google/gemini-4-argon` |
 | Gemini 4 Neon | `google/gemini-4-neon` |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` |
 | Grok 4.7 | `xai/grok-4.7` |
@@ -121,6 +120,6 @@ Chat Completions では、`anthropic/claude-opus-5-5` などの `anthropic/` プ
 ## 注意事項
 
 - Clineはローカルでコーディングツールを実行し、Capriole AI がモデルへのリクエストを処理します。
-- Gemini 4 Carbon は Gemini 4 Argon より長く思考するため、各ターンに時間がかかり、使うトークンも多くなることがあります。速さを重視する場合は `google/gemini-4-argon` を使ってください。
+- Gemini 4 Carbon は各ターンに時間がかかり、使うトークンも多くなることがあります。速さを重視する場合は `google/gemini-4-neon` または `google/gemini-3.8-flash` を使ってください。
 - 同じキーを他のコーディング エージェントでも使うには、[1 つの API キーでコーディング エージェントを使う](/ja/guides/one-api-key-coding-agents)を参照してください。
 - 公式リファレンス：[Cline CLI](https://docs.cline.bot/cline-cli/overview)、[Cline の OpenAI Compatible プロバイダー](https://docs.cline.bot/provider-config/openai-compatible)。

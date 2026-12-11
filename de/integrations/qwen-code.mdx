@@ -165,15 +165,6 @@ Erstellen oder aktualisieren Sie `~/.qwen/settings.json`:
         }
       },
       {
-        "id": "google/gemini-4-argon",
-        "name": "google/gemini-4-argon",
-        "baseUrl": "https://api.caprioletech.com/v1",
-        "envKey": "CAPRIOLE_AI_API_KEY",
-        "generationConfig": {
-          "contextWindowSize": 1048576
-        }
-      },
-      {
         "id": "google/gemini-4-neon",
         "name": "google/gemini-4-neon",
         "baseUrl": "https://api.caprioletech.com/v1",
@@ -256,7 +247,6 @@ qwen "Explain this repository." -m claude-latest --auth-type anthropic
 | Opus 5.5 | `claude-opus-5-5` | `anthropic` | Anthropic Messages |
 | Google latest | `google-latest` | `openai` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | `openai` | Chat Completions |
-| Gemini 4 Argon | `google/gemini-4-argon` | `openai` | Chat Completions |
 | Gemini 4 Neon | `google/gemini-4-neon` | `openai` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | `openai` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | `openai` | Chat Completions |
@@ -286,6 +276,6 @@ Claude-Modelle unter `anthropic` benötigen die Claude-IDs ohne Präfix, etwa `c
 
 - Bewahren Sie Ihren Schlüssel in `~/.qwen/.env` auf, nicht in `settings.json`.
 - Um ein weiteres Capriole-AI-Modell hinzuzufügen, kopieren Sie den Eintrag eines Modells derselben Familie und ändern Sie die ID. `GET https://api.caprioletech.com/v1/models` listet alle Modell-IDs auf.
-- Gemini 4 Carbon denkt länger nach als Gemini 4 Argon, daher können Durchläufe länger dauern und mehr Tokens verbrauchen. Für schnellere Durchläufe nutzen Sie `google/gemini-4-argon`.
+- Bei Gemini 4 Carbon können Durchläufe länger dauern und mehr Tokens verbrauchen. Für schnellere Durchläufe nutzen Sie `google/gemini-4-neon` oder `google/gemini-3.8-flash`.
 - Wie Sie denselben Schlüssel mit Ihren anderen Coding-Agents nutzen, zeigt [Einen API-Schlüssel mit Coding-Agents nutzen](/de/guides/one-api-key-coding-agents).
 - Offizielle Referenzen: [Qwen Code](https://github.com/QwenLM/qwen-code) und [Modellanbieter in Qwen Code](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/).

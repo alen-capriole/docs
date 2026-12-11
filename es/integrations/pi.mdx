@@ -103,12 +103,6 @@ Crea o actualiza `~/.pi/agent/models.json`:
           "reasoning": true
         },
         {
-          "id": "google/gemini-4-argon",
-          "contextWindow": 1048576,
-          "maxTokens": 65536,
-          "reasoning": true
-        },
-        {
           "id": "google/gemini-4-neon",
           "contextWindow": 1048576,
           "maxTokens": 65536,
@@ -200,7 +194,6 @@ pi -p --model xai/grok-4.7 "Explain this repository."
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
-| Gemini 4 Argon | `google/gemini-4-argon` | Chat Completions |
 | Gemini 4 Neon | `google/gemini-4-neon` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | Chat Completions |
 | GLM 5.4 | `zai/glm-5.4` | Chat Completions |
@@ -232,6 +225,6 @@ Los modelos Claude en `anthropic-messages` necesitan los IDs de Claude sin prefi
 ## Notas
 
 - Para añadir otro modelo de Capriole AI, copia la entrada de un modelo de la misma familia y cambia el ID. `GET https://api.caprioletech.com/v1/models` devuelve la lista de todos los IDs de modelo.
-- Gemini 4 Carbon razona más tiempo que Gemini 4 Argon, así que cada turno puede tardar más y usar más tokens. Para turnos más rápidos, usa `google/gemini-4-argon`.
+- Con Gemini 4 Carbon, cada turno puede tardar más y usar más tokens. Para turnos más rápidos, usa `google/gemini-4-neon`.
 - Para usar la misma clave en tus otros agentes de programación, consulta [Usa una sola clave API con agentes de programación](/es/guides/one-api-key-coding-agents).
 - Referencias oficiales: [Pi](https://pi.dev), [documentación de Pi](https://pi.dev/docs), [Elegir un modelo](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md) y [configuración de Pi](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/configuration.md).

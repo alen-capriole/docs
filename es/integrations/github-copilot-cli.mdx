@@ -102,7 +102,7 @@ export COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"
 export COPILOT_PROVIDER_WIRE_MODEL="moonshot/kimi-k3"
 ```
 
-Para los demás modelos, cambia `COPILOT_PROVIDER_WIRE_MODEL` a `google-latest`, `google/gemini-4-carbon`, `google/gemini-4-argon`, `google/gemini-4-neon`, `google/gemini-3.8-flash`, `xai/grok-4.7`, `zai/glm-5.4`, `zai/glm-5.3-flash` o `qwen/qwen4-max`.
+Para los demás modelos, cambia `COPILOT_PROVIDER_WIRE_MODEL` a `google-latest`, `google/gemini-4-carbon`, `google/gemini-4-neon`, `google/gemini-3.8-flash`, `xai/grok-4.7`, `zai/glm-5.4`, `zai/glm-5.3-flash` o `qwen/qwen4-max`.
 
 Mantén `COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"`. Con un perfil GPT como `gpt-5.4`, Copilot envía tipos de herramienta que estos modelos rechazan.
 
@@ -134,7 +134,6 @@ copilot -p "Explain this repository." --allow-all-tools
 | Opus 5.5 | `claude-opus-5-5` | `claude-opus-4.6` | Anthropic Messages |
 | Google latest | `google-latest` | `claude-sonnet-4` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | `claude-sonnet-4` | Chat Completions |
-| Gemini 4 Argon | `google/gemini-4-argon` | `claude-sonnet-4` | Chat Completions |
 | Gemini 4 Neon | `google/gemini-4-neon` | `claude-sonnet-4` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | `claude-sonnet-4` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | `claude-sonnet-4` | Chat Completions |
@@ -168,6 +167,6 @@ Define `COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"`, o `"claude-opus-4.6"` para
 
 - Copilot CLI ejecuta las herramientas de programación en tu equipo. Capriole AI procesa las solicitudes al modelo.
 - Ejecuta `copilot help providers` para ver todas las variables de entorno de BYOK.
-- Gemini 4 Carbon razona más tiempo que Gemini 4 Argon, así que cada turno puede tardar más y usar más tokens. Para turnos más rápidos, usa `google/gemini-4-argon`.
+- Con Gemini 4 Carbon, cada turno puede tardar más y usar más tokens. Para turnos más rápidos, usa `google/gemini-4-neon` o `google/gemini-3.8-flash`.
 - Para usar la misma clave en tus otros agentes de programación, consulta [Usa una sola clave API con agentes de programación](/es/guides/one-api-key-coding-agents).
 - Referencias oficiales: [Instalar GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli) y [Usar modelos BYOK en Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/use-byok-models).

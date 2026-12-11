@@ -131,13 +131,6 @@ opencode --version
             "output": 65536
           }
         },
-        "google/gemini-4-argon": {
-          "name": "Gemini 4 Argon",
-          "limit": {
-            "context": 1048576,
-            "output": 65536
-          }
-        },
         "google/gemini-4-neon": {
           "name": "Gemini 4 Neon",
           "limit": {
@@ -290,13 +283,6 @@ OpenCode 1 不读取 OpenCode 2 的写法，但 OpenCode 2 能读取下面的写
             "output": 65536
           }
         },
-        "google/gemini-4-argon": {
-          "name": "Gemini 4 Argon",
-          "limit": {
-            "context": 1048576,
-            "output": 65536
-          }
-        },
         "google/gemini-4-neon": {
           "name": "Gemini 4 Neon",
           "limit": {
@@ -398,7 +384,6 @@ opencode run -m capriole-ai/claude-latest "Explain this repository."
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
-| Gemini 4 Argon | `google/gemini-4-argon` | Chat Completions |
 | Gemini 4 Neon | `google/gemini-4-neon` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | Chat Completions |
@@ -440,7 +425,7 @@ opencode run -m capriole-ai/claude-latest "Explain this repository."
 
 - 把 API Key 保存在环境变量中，不要粘贴到 `opencode.json`。
 - 如需添加其他 Capriole AI 模型，请复制同一系列中某个模型的条目并修改 ID。`GET https://api.caprioletech.com/v1/models` 会列出所有模型 ID。
-- Gemini 4 Carbon 的思考时间比 Gemini 4 Argon 长，每一轮可能更慢、用的 token 更多。想要更快的回应，请使用 `google/gemini-4-argon`。
+- Gemini 4 Carbon 每一轮可能更慢、用的 token 更多。想要更快的回应，请使用 `google/gemini-4-neon` 或 `google/gemini-3.8-flash`。
 - 想在其他编程智能体中使用同一个 API Key，请参阅[使用一个 API Key 配置编程智能体](/zh/guides/one-api-key-coding-agents)。
 - OpenCode 2 参考资料包括[安装](https://opencode.ai/v2/docs/)、[从 OpenCode 1 迁移](https://opencode.ai/v2/docs/migrate-v1/)、[提供商](https://opencode.ai/v2/docs/providers/)、[模型](https://opencode.ai/v2/docs/models/)、[后台服务](https://opencode.ai/v2/docs/cli/)和[版本发布](https://github.com/anomalyco/opencode/releases)。
 - OpenCode 1 参考资料包括[安装](https://opencode.ai/docs)、[配置](https://opencode.ai/docs/config)、[提供商](https://opencode.ai/docs/providers)、[模型](https://opencode.ai/docs/models)和[故障排除](https://opencode.ai/docs/troubleshooting)。

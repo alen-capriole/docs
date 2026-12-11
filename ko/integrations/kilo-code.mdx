@@ -135,14 +135,6 @@ Kilo CLI 7.8.15 버전은 아래 구성으로 지원 모델 섹션의 모든 모
           },
           "tool_call": true
         },
-        "google/gemini-4-argon": {
-          "name": "Gemini 4 Argon",
-          "limit": {
-            "context": 1048576,
-            "output": 65536
-          },
-          "tool_call": true
-        },
         "google/gemini-4-neon": {
           "name": "Gemini 4 Neon",
           "limit": {
@@ -258,7 +250,6 @@ kilo run -m capriole-ai/claude-latest "Explain this repository."
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
-| Gemini 4 Argon | `google/gemini-4-argon` | Chat Completions |
 | Gemini 4 Neon | `google/gemini-4-neon` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | Chat Completions |
@@ -292,6 +283,6 @@ kilo run -m capriole-ai/claude-latest "Explain this repository."
 
 - Kilo Code는 로컬에서 코딩 도구를 실행하며, 모델 요청은 Capriole AI가 처리합니다.
 - 다른 Capriole AI 모델을 추가하려면 같은 계열 모델의 항목을 복사하고 ID를 바꾸세요. `GET https://api.caprioletech.com/v1/models`는 모든 모델 ID를 나열합니다.
-- Gemini 4 Carbon은 Gemini 4 Argon보다 오래 추론하므로 턴마다 시간이 더 걸리고 토큰도 더 쓸 수 있습니다. 더 빠른 응답이 필요하면 `google/gemini-4-argon`을 사용하세요.
+- Gemini 4 Carbon은 턴마다 시간이 더 걸리고 토큰도 더 쓸 수 있습니다. 더 빠른 응답이 필요하면 `google/gemini-4-neon` 또는 `google/gemini-3.8-flash`를 사용하세요.
 - 같은 키를 다른 코딩 에이전트에서도 쓰려면 [코딩 에이전트에 API 키 하나 사용하기](/ko/guides/one-api-key-coding-agents) 가이드를 참고하세요.
 - 공식 참고: [Kilo CLI](https://kilo.ai/docs/cli), [Kilo 사용자 지정 모델](https://kilo.ai/docs/code-with-ai/agents/custom-models), [Kilo 설정](https://kilo.ai/docs/getting-started/settings), [OpenCode 제공자](https://opencode.ai/docs/providers).

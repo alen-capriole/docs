@@ -68,7 +68,6 @@ OpenClaw 2026.4.21 は、下記の設定を使い、「対応モデル」のす�
         "capriole-ai-compatible/xai/grok-4.7": {},
         "capriole-ai-compatible/google-latest": {},
         "capriole-ai-compatible/google/gemini-4-carbon": {},
-        "capriole-ai-compatible/google/gemini-4-argon": {},
         "capriole-ai-compatible/google/gemini-4-neon": {},
         "capriole-ai-compatible/google/gemini-3.8-flash": {}
       }
@@ -215,15 +214,6 @@ OpenClaw 2026.4.21 は、下記の設定を使い、「対応モデル」のす�
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
           },
           {
-            "id": "google/gemini-4-argon",
-            "name": "Gemini 4 Argon",
-            "reasoning": true,
-            "input": ["text", "image"],
-            "contextWindow": 1048576,
-            "maxTokens": 65536,
-            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
-          },
-          {
             "id": "google/gemini-4-neon",
             "name": "Gemini 4 Neon",
             "reasoning": true,
@@ -297,7 +287,6 @@ openclaw agent --local --session-id capriole-test --message "Summarize the files
 | Opus 5.5 | `capriole-ai-anthropic/claude-opus-5-5` | Anthropic Messages |
 | Google latest | `capriole-ai-compatible/google-latest` | Chat Completions |
 | Gemini 4 Carbon | `capriole-ai-compatible/google/gemini-4-carbon` | Chat Completions |
-| Gemini 4 Argon | `capriole-ai-compatible/google/gemini-4-argon` | Chat Completions |
 | Gemini 4 Neon | `capriole-ai-compatible/google/gemini-4-neon` | Chat Completions |
 | Gemini 3.8 Flash | `capriole-ai-compatible/google/gemini-3.8-flash` | Chat Completions |
 | Grok 4.7 | `capriole-ai-compatible/xai/grok-4.7` | Chat Completions |
@@ -334,6 +323,6 @@ openclaw agent --local --session-id capriole-test --message "Summarize the files
 ## 注意事項
 
 - Capriole AI の別のモデルを追加するには、同じファミリーのモデルのエントリーをコピーして ID を変更し、その参照を `agents.defaults.models` に追加します。`GET https://api.caprioletech.com/v1/models` ですべてのモデル ID を一覧できます。
-- Gemini 4 Carbon は Gemini 4 Argon より長く思考するため、各ターンに時間がかかり、使うトークンも多くなることがあります。速さを重視する場合は `google/gemini-4-argon` を使ってください。
+- Gemini 4 Carbon は各ターンに時間がかかり、使うトークンも多くなることがあります。速さを重視する場合は `google/gemini-4-neon` または `google/gemini-3.8-flash` を使ってください。
 - 同じキーを他のコーディング エージェントでも使うには、[1 つの API キーでコーディング エージェントを使う](/ja/guides/one-api-key-coding-agents)を参照してください。
 - 公式リファレンス：[OpenClaw のインストール](https://docs.openclaw.ai/install)、[OpenClaw のカスタム プロバイダー](https://docs.openclaw.ai/gateway/config-tools)、[OpenClaw のモデル プロバイダー](https://documentation.openclaw.ai/concepts/model-providers)、[OpenClaw のトラブルシューティング](https://docs.openclaw.ai/gateway/troubleshooting)。

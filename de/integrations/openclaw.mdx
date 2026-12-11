@@ -68,7 +68,6 @@ Fügen Sie den folgenden `models`-Block und die Modelleinstellungen unter `agent
         "capriole-ai-compatible/xai/grok-4.7": {},
         "capriole-ai-compatible/google-latest": {},
         "capriole-ai-compatible/google/gemini-4-carbon": {},
-        "capriole-ai-compatible/google/gemini-4-argon": {},
         "capriole-ai-compatible/google/gemini-4-neon": {},
         "capriole-ai-compatible/google/gemini-3.8-flash": {}
       }
@@ -215,15 +214,6 @@ Fügen Sie den folgenden `models`-Block und die Modelleinstellungen unter `agent
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
           },
           {
-            "id": "google/gemini-4-argon",
-            "name": "Gemini 4 Argon",
-            "reasoning": true,
-            "input": ["text", "image"],
-            "contextWindow": 1048576,
-            "maxTokens": 65536,
-            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
-          },
-          {
             "id": "google/gemini-4-neon",
             "name": "Gemini 4 Neon",
             "reasoning": true,
@@ -297,7 +287,6 @@ Modellreferenzen haben die Form `<provider-id>/<model-id>`.
 | Opus 5.5 | `capriole-ai-anthropic/claude-opus-5-5` | Anthropic Messages |
 | Google latest | `capriole-ai-compatible/google-latest` | Chat Completions |
 | Gemini 4 Carbon | `capriole-ai-compatible/google/gemini-4-carbon` | Chat Completions |
-| Gemini 4 Argon | `capriole-ai-compatible/google/gemini-4-argon` | Chat Completions |
 | Gemini 4 Neon | `capriole-ai-compatible/google/gemini-4-neon` | Chat Completions |
 | Gemini 3.8 Flash | `capriole-ai-compatible/google/gemini-3.8-flash` | Chat Completions |
 | Grok 4.7 | `capriole-ai-compatible/xai/grok-4.7` | Chat Completions |
@@ -334,6 +323,6 @@ Führen Sie `openclaw status`, `openclaw gateway status`, `openclaw logs --follo
 ## Hinweise
 
 - Um ein weiteres Capriole-AI-Modell hinzuzufügen, kopieren Sie den Eintrag eines Modells derselben Familie, ändern Sie die ID und fügen Sie seine Referenz zu `agents.defaults.models` hinzu. `GET https://api.caprioletech.com/v1/models` listet alle Modell-IDs auf.
-- Gemini 4 Carbon denkt länger nach als Gemini 4 Argon, daher können Durchläufe länger dauern und mehr Tokens verbrauchen. Für schnellere Durchläufe nutzen Sie `google/gemini-4-argon`.
+- Bei Gemini 4 Carbon können Durchläufe länger dauern und mehr Tokens verbrauchen. Für schnellere Durchläufe nutzen Sie `google/gemini-4-neon` oder `google/gemini-3.8-flash`.
 - Wie Sie denselben Schlüssel mit Ihren anderen Coding-Agents nutzen, zeigt [Einen API-Schlüssel mit Coding-Agents nutzen](/de/guides/one-api-key-coding-agents).
 - Offizielle Referenzen: [OpenClaw-Installation](https://docs.openclaw.ai/install), [Benutzerdefinierte Anbieter in OpenClaw](https://docs.openclaw.ai/gateway/config-tools), [OpenClaw-Modellanbieter](https://documentation.openclaw.ai/concepts/model-providers) und [OpenClaw-Fehlerbehebung](https://docs.openclaw.ai/gateway/troubleshooting).

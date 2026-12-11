@@ -66,7 +66,6 @@ model add capriole/claude-latest --name "Claude latest" --context-window 1000000
 model add capriole/anthropic/claude-opus-5-5 --name "Opus 5.5" --context-window 1000000 --default-max-tokens 32000 --can-reason true
 model add capriole/google-latest --name "Google latest" --context-window 1048576 --default-max-tokens 32000 --can-reason true
 model add capriole/google/gemini-4-carbon --name "Gemini 4 Carbon" --context-window 1048576 --default-max-tokens 32000 --can-reason true
-model add capriole/google/gemini-4-argon --name "Gemini 4 Argon" --context-window 1048576 --default-max-tokens 32000 --can-reason true
 model add capriole/google/gemini-4-neon --name "Gemini 4 Neon" --context-window 1048576 --default-max-tokens 32000 --can-reason true
 model add capriole/google/gemini-3.8-flash --name "Gemini 3.8 Flash" --context-window 1048576 --default-max-tokens 32000 --can-reason true
 model add capriole/xai/grok-4.7 --name "Grok 4.7" --context-window 500000 --default-max-tokens 32000 --can-reason true
@@ -114,7 +113,6 @@ Modellreferenzen haben die Form `capriole/<model-id>`.
 | Opus 5.5 | `anthropic/claude-opus-5-5` |
 | Google latest | `google-latest` |
 | Gemini 4 Carbon | `google/gemini-4-carbon` |
-| Gemini 4 Argon | `google/gemini-4-argon` |
 | Gemini 4 Neon | `google/gemini-4-neon` |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` |
 | Grok 4.7 | `xai/grok-4.7` |
@@ -144,6 +142,6 @@ Eine `.crushrc`- oder `crushrc`-Datei im Projektverzeichnis hat Vorrang vor `~/.
 
 - `crushrc` wird als Shell-Skript ausgeführt. Fügen Sie Ihren Schlüssel nicht in diese Datei ein.
 - Um ein weiteres Capriole-AI-Modell hinzuzufügen, ergänzen Sie eine weitere `model add`-Zeile. `GET https://api.caprioletech.com/v1/models` listet alle Modell-IDs auf.
-- Gemini 4 Carbon denkt länger nach als Gemini 4 Argon, daher können Durchläufe länger dauern und mehr Tokens verbrauchen. Für schnellere Durchläufe nutzen Sie `google/gemini-4-argon`.
+- Bei Gemini 4 Carbon können Durchläufe länger dauern und mehr Tokens verbrauchen. Für schnellere Durchläufe nutzen Sie `google/gemini-4-neon` oder `google/gemini-3.8-flash`.
 - Wie Sie denselben Schlüssel mit Ihren anderen Coding-Agents nutzen, zeigt [Einen API-Schlüssel mit Coding-Agents nutzen](/de/guides/one-api-key-coding-agents).
 - Offizielle Referenzen: [Crush](https://github.com/charmbracelet/crush) und [Crush-Konfiguration](https://github.com/charmbracelet/crush#configuration).

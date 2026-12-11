@@ -135,14 +135,6 @@ Crie ou atualize `~/.config/kilo/kilo.jsonc`:
           },
           "tool_call": true
         },
-        "google/gemini-4-argon": {
-          "name": "Gemini 4 Argon",
-          "limit": {
-            "context": 1048576,
-            "output": 65536
-          },
-          "tool_call": true
-        },
         "google/gemini-4-neon": {
           "name": "Gemini 4 Neon",
           "limit": {
@@ -258,7 +250,6 @@ As referências de modelo usam o formato `capriole-ai/<model-id>`.
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
-| Gemini 4 Argon | `google/gemini-4-argon` | Chat Completions |
 | Gemini 4 Neon | `google/gemini-4-neon` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | Chat Completions |
@@ -292,6 +283,6 @@ Confirme que a entrada do modelo inclui `"tool_call": true`.
 
 - Kilo Code executa as ferramentas de programação no seu computador. A Capriole AI processa as solicitações ao modelo.
 - Para adicionar outro modelo da Capriole AI, copie a entrada de um modelo da mesma família e altere o ID. `GET https://api.caprioletech.com/v1/models` lista todos os IDs de modelo.
-- O Gemini 4 Carbon raciocina por mais tempo que o Gemini 4 Argon, então cada turno pode demorar mais e usar mais tokens. Para turnos mais rápidos, use `google/gemini-4-argon`.
+- No Gemini 4 Carbon, cada turno pode demorar mais e usar mais tokens. Para turnos mais rápidos, use `google/gemini-4-neon` ou `google/gemini-3.8-flash`.
 - Para usar a mesma key nos seus outros agentes de programação, veja [Usar uma API key com agentes de programação](/pt-br/guides/one-api-key-coding-agents).
 - Referências oficiais: [Kilo CLI](https://kilo.ai/docs/cli), [Modelos personalizados do Kilo](https://kilo.ai/docs/code-with-ai/agents/custom-models), [Configurações do Kilo](https://kilo.ai/docs/getting-started/settings) e [Provedores do OpenCode](https://opencode.ai/docs/providers).

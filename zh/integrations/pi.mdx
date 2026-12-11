@@ -103,12 +103,6 @@ npm install -g --ignore-scripts @earendil-works/pi-coding-agent
           "reasoning": true
         },
         {
-          "id": "google/gemini-4-argon",
-          "contextWindow": 1048576,
-          "maxTokens": 65536,
-          "reasoning": true
-        },
-        {
           "id": "google/gemini-4-neon",
           "contextWindow": 1048576,
           "maxTokens": 65536,
@@ -200,7 +194,6 @@ pi -p --model xai/grok-4.7 "Explain this repository."
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
-| Gemini 4 Argon | `google/gemini-4-argon` | Chat Completions |
 | Gemini 4 Neon | `google/gemini-4-neon` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | Chat Completions |
 | GLM 5.4 | `zai/glm-5.4` | Chat Completions |
@@ -232,6 +225,6 @@ Pi 在能解析自定义模型的 API Key 之前会隐藏该模型。启动 Pi �
 ## 说明
 
 - 如需添加其他 Capriole AI 模型，请复制同一系列中某个模型的条目并修改 ID。`GET https://api.caprioletech.com/v1/models` 会列出所有模型 ID。
-- Gemini 4 Carbon 的思考时间比 Gemini 4 Argon 长，每一轮可能更慢、用的 token 更多。想要更快的回应，请使用 `google/gemini-4-argon`。
+- Gemini 4 Carbon 每一轮可能更慢、用的 token 更多。想要更快的回应，请使用 `google/gemini-4-neon`。
 - 想在其他编程智能体中使用同一个 API Key，请参阅[使用一个 API Key 配置编程智能体](/zh/guides/one-api-key-coding-agents)。
 - 官方参考资料包括 [Pi](https://pi.dev)、[Pi 文档](https://pi.dev/docs)、[选择模型](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md)和 [Pi 配置](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/configuration.md)。

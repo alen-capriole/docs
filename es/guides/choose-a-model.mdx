@@ -31,7 +31,7 @@ Anthropic creó Claude Opus 5.5 para la programación agéntica de larga duraci�
 
 ### Gemini 4 Carbon
 
-Google presenta Gemini 4 Carbon como su modelo más potente, creado para tareas que ponen a prueba los límites de la inteligencia de un modelo, como la programación y la depuración complejas de varios pasos, el trabajo agéntico de largo horizonte y el razonamiento científico. Carbon gasta más tokens de razonamiento por turno que Gemini 4 Argon, así que es más lento y usa más tokens, y Google advierte que los prompts difíciles pueden tardar varios minutos. Según Google, Argon sigue siendo la opción ideal para la mayor parte de la ingeniería de software y el trabajo del conocimiento. La ventana de contexto de 1M de tokens de Carbon se comparte entre la entrada, el razonamiento y la salida. `google-latest` usa Gemini 4 Carbon.
+Google presenta Gemini 4 Carbon como su modelo más potente, creado para tareas que ponen a prueba los límites de la inteligencia de un modelo, como la programación y la depuración complejas de varios pasos, el trabajo agéntico de largo horizonte y el razonamiento científico. Google advierte que los prompts difíciles pueden tardar varios minutos. La ventana de contexto de 1M de tokens de Carbon se comparte entre la entrada, el razonamiento y la salida. `google-latest` usa Gemini 4 Carbon.
 
 ## Otros modelos
 
@@ -45,7 +45,6 @@ Estos modelos también están disponibles en el chat web y en la API.
 | GPT-6 Sol (OpenAI) | Programación compleja y flujos de trabajo agénticos | 1.05M de tokens (872K en Capriole AI) | USD 2 / USD 10 | `openai/gpt-6-sol` |
 | GPT-6 Luna (OpenAI) | Tareas acotadas y de gran volumen, como el modelo más eficiente de OpenAI | 1.05M de tokens (872K en Capriole AI) | USD 0.10 / USD 0.50 | `openai/gpt-6-luna` |
 | Claude Fable 5.1 (Anthropic) | Razonamiento exigente y trabajo agéntico de largo horizonte | 1M de tokens | USD 10 / USD 50 | `anthropic/claude-fable-5-1` |
-| Gemini 4 Argon (Google) | La mayor parte de la ingeniería de software y el trabajo del conocimiento, con respuestas más rápidas y menos tokens por turno que Gemini 4 Carbon | 1M de tokens | USD 4 / USD 20 | `google/gemini-4-argon` |
 | Gemini 4 Neon (Google) | Ingeniería de software compleja, análisis y razonamiento científico | 1M de tokens | USD 3 / USD 15 | `google/gemini-4-neon` |
 | Gemini 3.8 Flash (Google) | El modelo Flash más inteligente de Google, para ingeniería de software de largo horizonte, agentes autónomos y flujos de trabajo empresariales complejos | No indicado | USD 0.75 / USD 3.75 hasta el 31 de diciembre de 2026; después, USD 1.50 / USD 7.50 | `google/gemini-3.8-flash` |
 | Grok 4.7 (xAI) | Programación, tareas agénticas y trabajo del conocimiento | 500K tokens | USD 2 / USD 6 para prompts de menos de 200K tokens | `xai/grok-4.7` |
@@ -79,7 +78,7 @@ Thinking consume más tokens. En Premium y Team, el chat web sigue siendo ilimit
 | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5 | El razonamiento está siempre activado. **Thinking** usa esfuerzo medio y **Fast**, esfuerzo bajo. |
 | Kimi K3.1 Pro | El modelo siempre razona. **Thinking** usa esfuerzo alto y **Fast**, esfuerzo bajo. |
 | Qwen4-Max | **Thinking** usa esfuerzo alto y **Fast**, esfuerzo bajo. |
-| Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon, GLM 5.4, Grok 4.7 | Solo **Thinking** |
+| Gemini 4 Carbon, Gemini 4 Neon, GLM 5.4, Grok 4.7 | Solo **Thinking** |
 | Gemini 3.8 Flash, GLM 5.3 Flash | Solo **Fast** |
 
 Elige un ajuste Thinking en el chat web. En la API, llama al ID del modelo y define la opción de razonamiento en tu solicitud cuando necesites más razonamiento.
@@ -126,7 +125,7 @@ Desde el 18 de noviembre de 2026, `openai-latest` usa GPT-6.2 Astra en lugar de 
 </Note>
 
 <Note>
-Desde el 17 de noviembre de 2026, `google-latest` usa Gemini 4 Carbon en lugar de Gemini 4 Argon. En Chat Completions, Carbon razona con el nivel predeterminado de Google, `medium`, que en nuestra prueba usó entre 3 y 4 veces los tokens de salida de Argon con el mismo prompt. Para llamadas más ligeras, establece el `thinking_level` de Google en `low` (`medium` y `high` también funcionan), o llama a `google/gemini-4-argon`.
+En Chat Completions, `google-latest` (`google/gemini-4-carbon`) razona con el nivel predeterminado de Google, `medium`. Para llamadas más ligeras, establece el `thinking_level` de Google en `low` (`medium` y `high` también funcionan), o llama a `google/gemini-4-neon`.
 
 <CodeGroup>
 ```bash curl
@@ -182,7 +181,7 @@ Anthropic recomienda empezar la mayor parte del trabajo con Claude Opus 5.5 y pa
 
 - [OpenAI: GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra), [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) y [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)
 - [Anthropic: Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview) y [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview)
-- [Google: Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon), [Gemini 4 Argon](https://aistudio.google.com/docs/models/gemini-4-argon) y [precios de la API de Gemini](https://ai.google.dev/gemini-api/docs/pricing)
+- [Google: Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon), [Gemini 4 Neon](https://aistudio.google.com/docs/models/gemini-4-neon) y [precios de la API de Gemini](https://ai.google.dev/gemini-api/docs/pricing)
 - [xAI: Grok 4.7](https://docs.x.ai/developers/models/grok-4.7)
 - [Z.ai: GLM 5.4](https://docs.z.ai/guides/llm/glm-5.4), [GLM 5.3 Flash](https://docs.z.ai/guides/llm/glm-5.3-flash) y [precios de Z.ai](https://docs.z.ai/guides/overview/pricing)
 - [Moonshot AI: Kimi K3.1 Pro](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart) y [precios de Kimi](https://platform.kimi.ai/docs/pricing/chat)

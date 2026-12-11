@@ -31,7 +31,7 @@ Anthropic 为长时间运行的智能体编程和知识工作打造了 Claude Op
 
 ### Gemini 4 Carbon
 
-Google 称 Gemini 4 Carbon 是其最强的模型，专为考验模型智能极限的任务打造，例如复杂的多步骤编程和调试、长周期智能体任务和科学推理。Carbon 每轮消耗的思考 token 比 Gemini 4 Argon 多，因此速度更慢、消耗的 token 也更多；Google 还提到，较难的提示可能需要几分钟。Google 表示，对大多数软件工程和知识工作来说，Argon 仍是理想选择。Carbon 的 100 万 token 上下文窗口由输入、思考和输出共用。`google-latest` 使用 Gemini 4 Carbon。
+Google 称 Gemini 4 Carbon 是其最强的模型，专为考验模型智能极限的任务打造，例如复杂的多步骤编程和调试、长周期智能体任务和科学推理。Google 提到，较难的提示可能需要几分钟。Carbon 的 100 万 token 上下文窗口由输入、思考和输出共用。`google-latest` 使用 Gemini 4 Carbon。
 
 ## 其他模型
 
@@ -45,7 +45,6 @@ Google 称 Gemini 4 Carbon 是其最强的模型，专为考验模型智能极�
 | GPT-6 Sol（OpenAI） | 复杂编程和智能体工作流 | 105 万 token（在 Capriole AI 中为 87.2 万） | USD 2 / USD 10 | `openai/gpt-6-sol` |
 | GPT-6 Luna（OpenAI） | OpenAI 效率最高的模型，适合目标明确的大批量任务 | 105 万 token（在 Capriole AI 中为 87.2 万） | USD 0.10 / USD 0.50 | `openai/gpt-6-luna` |
 | Claude Fable 5.1（Anthropic） | 高要求推理和长周期智能体任务 | 100 万 token | USD 10 / USD 50 | `anthropic/claude-fable-5-1` |
-| Gemini 4 Argon（Google） | 大多数软件工程和知识工作，比 Gemini 4 Carbon 回复更快、每轮消耗的 token 更少 | 100 万 token | USD 4 / USD 20 | `google/gemini-4-argon` |
 | Gemini 4 Neon（Google） | 复杂软件工程、分析和科学推理 | 100 万 token | USD 3 / USD 15 | `google/gemini-4-neon` |
 | Gemini 3.8 Flash（Google） | Google 最智能的 Flash 模型，适合长周期软件工程、自主智能体和复杂的企业工作流 | 未公布 | 截至 2026 年 12 月 31 日为 USD 0.75 / USD 3.75，之后为 USD 1.50 / USD 7.50 | `google/gemini-3.8-flash` |
 | Grok 4.7（xAI） | 编程、智能体任务和知识工作 | 50 万 token | 提示词少于 20 万 token 时为 USD 2 / USD 6 | `xai/grok-4.7` |
@@ -79,7 +78,7 @@ Thinking 会消耗更多 token。在 Premium 和 Team 中，无论选哪个，�
 | Claude Fable 5.2、Claude Fable 5.1、Claude Opus 5.5 | 始终开启思考。**Thinking** 使用中等推理强度，**Fast** 使用低推理强度。 |
 | Kimi K3.1 Pro | 模型始终会思考。**Thinking** 使用高推理强度，**Fast** 使用低推理强度。 |
 | Qwen4-Max | **Thinking** 使用高推理强度，**Fast** 使用低推理强度。 |
-| Gemini 4 Carbon、Gemini 4 Argon、Gemini 4 Neon、GLM 5.4、Grok 4.7 | 只有 **Thinking** |
+| Gemini 4 Carbon、Gemini 4 Neon、GLM 5.4、Grok 4.7 | 只有 **Thinking** |
 | Gemini 3.8 Flash、GLM 5.3 Flash | 只有 **Fast** |
 
 在网页聊天中选择 Thinking 预设。在 API 上需要更多推理时，调用模型的 ID，并在请求中设置推理选项。
@@ -126,7 +125,7 @@ API 基础 URL 是 `https://api.caprioletech.com`。使用具体的模型 ID 可
 </Note>
 
 <Note>
-自 2026 年 11 月 17 日起，`google-latest` 使用 Gemini 4 Carbon，不再使用 Gemini 4 Argon。在 Chat Completions 上，Carbon 按 Google 的默认思考等级 `medium` 思考；在我们的测试中，同一提示下它的输出 token 约为 Argon 的 3 到 4 倍。如需更轻量的调用，可以把 Google 的 `thinking_level` 设为 `low`（`medium` 和 `high` 也可以），或调用 `google/gemini-4-argon`。
+在 Chat Completions 上，`google-latest`（`google/gemini-4-carbon`）按 Google 的默认思考等级 `medium` 思考。如需更轻量的调用，可以把 Google 的 `thinking_level` 设为 `low`（`medium` 和 `high` 也可以），或调用 `google/gemini-4-neon`。
 
 <CodeGroup>
 ```bash curl
@@ -182,7 +181,7 @@ Anthropic 建议大多数工作先从 Claude Opus 5.5 开始，遇到高要求�
 
 - [OpenAI：GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra)、[GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)、[GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra)、[GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol)、[GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) 和 [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)
 - [Anthropic：Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview)、[Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview) 和 [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview)
-- [Google：Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon)、[Gemini 4 Argon](https://aistudio.google.com/docs/models/gemini-4-argon)、[Gemini 4 Neon](https://aistudio.google.com/docs/models/gemini-4-neon) 和 [Gemini API 价格](https://ai.google.dev/gemini-api/docs/pricing)
+- [Google：Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon)、[Gemini 4 Neon](https://aistudio.google.com/docs/models/gemini-4-neon) 和 [Gemini API 价格](https://ai.google.dev/gemini-api/docs/pricing)
 - [xAI：Grok 4.7](https://docs.x.ai/developers/models/grok-4.7)
 - [Z.ai：GLM 5.4](https://docs.z.ai/guides/llm/glm-5.4)、[GLM 5.3 Flash](https://docs.z.ai/guides/llm/glm-5.3-flash) 和 [Z.ai 价格](https://docs.z.ai/guides/overview/pricing)
 - [Moonshot AI：Kimi K3.1 Pro](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart) 和 [Kimi 价格](https://platform.kimi.ai/docs/pricing/chat)

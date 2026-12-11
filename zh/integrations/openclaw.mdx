@@ -68,7 +68,6 @@ openclaw onboard
         "capriole-ai-compatible/xai/grok-4.7": {},
         "capriole-ai-compatible/google-latest": {},
         "capriole-ai-compatible/google/gemini-4-carbon": {},
-        "capriole-ai-compatible/google/gemini-4-argon": {},
         "capriole-ai-compatible/google/gemini-4-neon": {},
         "capriole-ai-compatible/google/gemini-3.8-flash": {}
       }
@@ -215,15 +214,6 @@ openclaw onboard
             "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
           },
           {
-            "id": "google/gemini-4-argon",
-            "name": "Gemini 4 Argon",
-            "reasoning": true,
-            "input": ["text", "image"],
-            "contextWindow": 1048576,
-            "maxTokens": 65536,
-            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
-          },
-          {
             "id": "google/gemini-4-neon",
             "name": "Gemini 4 Neon",
             "reasoning": true,
@@ -297,7 +287,6 @@ openclaw agent --local --session-id capriole-test --message "Summarize the files
 | Opus 5.5 | `capriole-ai-anthropic/claude-opus-5-5` | Anthropic Messages |
 | Google latest | `capriole-ai-compatible/google-latest` | Chat Completions |
 | Gemini 4 Carbon | `capriole-ai-compatible/google/gemini-4-carbon` | Chat Completions |
-| Gemini 4 Argon | `capriole-ai-compatible/google/gemini-4-argon` | Chat Completions |
 | Gemini 4 Neon | `capriole-ai-compatible/google/gemini-4-neon` | Chat Completions |
 | Gemini 3.8 Flash | `capriole-ai-compatible/google/gemini-3.8-flash` | Chat Completions |
 | Grok 4.7 | `capriole-ai-compatible/xai/grok-4.7` | Chat Completions |
@@ -334,6 +323,6 @@ openclaw agent --local --session-id capriole-test --message "Summarize the files
 ## 说明
 
 - 如需添加其他 Capriole AI 模型，请复制同一系列中某个模型的条目，修改 ID，并把它的模型引用添加到 `agents.defaults.models`。`GET https://api.caprioletech.com/v1/models` 会列出所有模型 ID。
-- Gemini 4 Carbon 的思考时间比 Gemini 4 Argon 长，每一轮可能更慢、用的 token 更多。想要更快的回应，请使用 `google/gemini-4-argon`。
+- Gemini 4 Carbon 每一轮可能更慢、用的 token 更多。想要更快的回应，请使用 `google/gemini-4-neon` 或 `google/gemini-3.8-flash`。
 - 想在其他编程智能体中使用同一个 API Key，请参阅[使用一个 API Key 配置编程智能体](/zh/guides/one-api-key-coding-agents)。
 - 官方参考资料包括 [OpenClaw 安装](https://docs.openclaw.ai/install)、[OpenClaw 自定义提供商](https://docs.openclaw.ai/gateway/config-tools)、[OpenClaw 模型提供商](https://documentation.openclaw.ai/concepts/model-providers)和 [OpenClaw 故障排除](https://docs.openclaw.ai/gateway/troubleshooting)。

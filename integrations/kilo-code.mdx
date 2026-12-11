@@ -135,14 +135,6 @@ Create or update `~/.config/kilo/kilo.jsonc`:
           },
           "tool_call": true
         },
-        "google/gemini-4-argon": {
-          "name": "Gemini 4 Argon",
-          "limit": {
-            "context": 1048576,
-            "output": 65536
-          },
-          "tool_call": true
-        },
         "google/gemini-4-neon": {
           "name": "Gemini 4 Neon",
           "limit": {
@@ -258,7 +250,6 @@ Model references use the form `capriole-ai/<model-id>`.
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
-| Gemini 4 Argon | `google/gemini-4-argon` | Chat Completions |
 | Gemini 4 Neon | `google/gemini-4-neon` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | Chat Completions |
@@ -292,6 +283,6 @@ Confirm that the model entry includes `"tool_call": true`.
 
 - Kilo Code runs coding tools on your computer. Capriole AI processes the model requests.
 - To add another Capriole AI model, copy the entry of a model from the same family and change the ID. `GET https://api.caprioletech.com/v1/models` lists every model ID.
-- Gemini 4 Carbon thinks longer than Gemini 4 Argon, so its turns can take longer and use more tokens. For quicker turns, use `google/gemini-4-argon`.
+- Gemini 4 Carbon can take longer and use more tokens per turn. For quicker turns, use `google/gemini-4-neon` or `google/gemini-3.8-flash`.
 - To use the same key with your other coding agents, see [Use one API key with coding agents](/guides/one-api-key-coding-agents).
 - Official references: [Kilo CLI](https://kilo.ai/docs/cli), [Kilo custom models](https://kilo.ai/docs/code-with-ai/agents/custom-models), [Kilo settings](https://kilo.ai/docs/getting-started/settings), and [OpenCode providers](https://opencode.ai/docs/providers).

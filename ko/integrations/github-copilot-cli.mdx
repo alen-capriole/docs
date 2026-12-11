@@ -102,7 +102,7 @@ export COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"
 export COPILOT_PROVIDER_WIRE_MODEL="moonshot/kimi-k3"
 ```
 
-다른 모델은 `COPILOT_PROVIDER_WIRE_MODEL`을 `google-latest`, `google/gemini-4-carbon`, `google/gemini-4-argon`, `google/gemini-4-neon`, `google/gemini-3.8-flash`, `xai/grok-4.7`, `zai/glm-5.4`, `zai/glm-5.3-flash` 또는 `qwen/qwen4-max`로 바꾸세요.
+다른 모델은 `COPILOT_PROVIDER_WIRE_MODEL`을 `google-latest`, `google/gemini-4-carbon`, `google/gemini-4-neon`, `google/gemini-3.8-flash`, `xai/grok-4.7`, `zai/glm-5.4`, `zai/glm-5.3-flash` 또는 `qwen/qwen4-max`로 바꾸세요.
 
 `COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"`를 유지하세요. `gpt-5.4` 같은 GPT 프로필을 쓰면 Copilot이 이 모델들이 거부하는 도구 유형을 보냅니다.
 
@@ -134,7 +134,6 @@ copilot -p "Explain this repository." --allow-all-tools
 | Opus 5.5 | `claude-opus-5-5` | `claude-opus-4.6` | Anthropic Messages |
 | Google latest | `google-latest` | `claude-sonnet-4` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | `claude-sonnet-4` | Chat Completions |
-| Gemini 4 Argon | `google/gemini-4-argon` | `claude-sonnet-4` | Chat Completions |
 | Gemini 4 Neon | `google/gemini-4-neon` | `claude-sonnet-4` | Chat Completions |
 | Gemini 3.8 Flash | `google/gemini-3.8-flash` | `claude-sonnet-4` | Chat Completions |
 | Grok 4.7 | `xai/grok-4.7` | `claude-sonnet-4` | Chat Completions |
@@ -168,6 +167,6 @@ GPT, Gemini, Grok, GLM, Kimi, Qwen 모델에서 `COPILOT_PROVIDER_BASE_URL`은 `
 
 - Copilot CLI는 로컬에서 코딩 도구를 실행하며, 모델 요청은 Capriole AI가 처리합니다.
 - 모든 BYOK 환경 변수를 보려면 `copilot help providers`를 실행하세요.
-- Gemini 4 Carbon은 Gemini 4 Argon보다 오래 추론하므로 턴마다 시간이 더 걸리고 토큰도 더 쓸 수 있습니다. 더 빠른 응답이 필요하면 `google/gemini-4-argon`을 사용하세요.
+- Gemini 4 Carbon은 턴마다 시간이 더 걸리고 토큰도 더 쓸 수 있습니다. 더 빠른 응답이 필요하면 `google/gemini-4-neon` 또는 `google/gemini-3.8-flash`를 사용하세요.
 - 같은 키를 다른 코딩 에이전트에서도 쓰려면 [코딩 에이전트에 API 키 하나 사용하기](/ko/guides/one-api-key-coding-agents) 가이드를 참고하세요.
 - 공식 참고: [GitHub Copilot CLI 설치](https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli), [Copilot CLI에서 BYOK 모델 사용하기](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/use-byok-models).

@@ -31,7 +31,7 @@ Anthropic은 Claude Opus 5.5를 오래 실행되는 에이전트 코딩과 지�
 
 ### Gemini 4 Carbon
 
-Google은 Gemini 4 Carbon을 복잡한 여러 단계의 코딩과 디버깅, 장기 에이전트 작업, 과학적 추론처럼 모델 지능의 한계를 시험하는 작업을 위해 만든 가장 강력한 모델이라고 부릅니다. Carbon은 Gemini 4 Argon보다 턴마다 추론 토큰을 더 많이 쓰므로 더 느리고 토큰도 더 많이 쓰며, Google은 어려운 프롬프트는 몇 분이 걸릴 수 있다고 안내합니다. Google에 따르면 대부분의 소프트웨어 엔지니어링과 지식 작업에는 여전히 Argon이 가장 적합합니다. Carbon의 100만 토큰 컨텍스트 창은 입력, 추론, 출력이 함께 씁니다. `google-latest`는 Gemini 4 Carbon을 사용합니다.
+Google은 Gemini 4 Carbon을 복잡한 여러 단계의 코딩과 디버깅, 장기 에이전트 작업, 과학적 추론처럼 모델 지능의 한계를 시험하는 작업을 위해 만든 가장 강력한 모델이라고 부릅니다. Google은 어려운 프롬프트는 몇 분이 걸릴 수 있다고 안내합니다. Carbon의 100만 토큰 컨텍스트 창은 입력, 추론, 출력이 함께 씁니다. `google-latest`는 Gemini 4 Carbon을 사용합니다.
 
 ## 기타 모델
 
@@ -45,7 +45,6 @@ Google은 Gemini 4 Carbon을 복잡한 여러 단계의 코딩과 디버깅, 장
 | GPT-6 Sol (OpenAI) | 복잡한 코딩과 에이전트 워크플로 | 105만 토큰 (Capriole AI에서는 87.2만) | USD 2 / USD 10 | `openai/gpt-6-sol` |
 | GPT-6 Luna (OpenAI) | OpenAI의 가장 효율적인 모델로, 범위가 명확한 대량 작업용 | 105만 토큰 (Capriole AI에서는 87.2만) | USD 0.10 / USD 0.50 | `openai/gpt-6-luna` |
 | Claude Fable 5.1 (Anthropic) | 까다로운 추론과 장기 에이전트 작업 | 100만 토큰 | USD 10 / USD 50 | `anthropic/claude-fable-5-1` |
-| Gemini 4 Argon (Google) | 대부분의 소프트웨어 엔지니어링과 지식 작업. Gemini 4 Carbon보다 응답이 빠르고 턴당 토큰 사용량이 적음 | 100만 토큰 | USD 4 / USD 20 | `google/gemini-4-argon` |
 | Gemini 4 Neon (Google) | 복잡한 소프트웨어 엔지니어링, 분석 및 과학적 추론 | 100만 토큰 | USD 3 / USD 15 | `google/gemini-4-neon` |
 | Gemini 3.8 Flash (Google) | Google의 가장 지능적인 Flash 모델. 장기 소프트웨어 엔지니어링, 자율 에이전트, 복잡한 기업 워크플로용 | 명시되지 않음 | 2026년 12월 31일까지 USD 0.75 / USD 3.75, 이후 USD 1.50 / USD 7.50 | `google/gemini-3.8-flash` |
 | Grok 4.7 (xAI) | 코딩, 에이전트 작업, 지식 작업 | 50만 토큰 | 20만 토큰 미만 프롬프트 기준 USD 2 / USD 6 | `xai/grok-4.7` |
@@ -79,7 +78,7 @@ Thinking은 토큰을 더 많이 씁니다. Premium과 Team에서는 어느 쪽�
 | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5 | 추론이 항상 켜져 있습니다. **Thinking**은 추론 강도 중간, **Fast**는 낮음입니다. |
 | Kimi K3.1 Pro | 항상 추론합니다. **Thinking**은 높은 추론 강도, **Fast**는 낮은 추론 강도를 씁니다. |
 | Qwen4-Max | **Thinking**은 높은 추론 강도, **Fast**는 낮은 추론 강도를 씁니다. |
-| Gemini 4 Carbon, Gemini 4 Argon, Gemini 4 Neon, GLM 5.4, Grok 4.7 | **Thinking**만 |
+| Gemini 4 Carbon, Gemini 4 Neon, GLM 5.4, Grok 4.7 | **Thinking**만 |
 | Gemini 3.8 Flash, GLM 5.3 Flash | **Fast**만 |
 
 웹 채팅에서 Thinking 프리셋을 선택하세요. API에서 더 많은 추론이 필요하면 모델 ID를 호출하고 요청에서 추론 옵션을 설정하세요.
@@ -126,7 +125,7 @@ API 기본 URL은 `https://api.caprioletech.com`입니다. 모델 하나를 고�
 </Note>
 
 <Note>
-2026년 11월 17일부터 `google-latest`는 Gemini 4 Argon 대신 Gemini 4 Carbon을 사용합니다. Chat Completions에서 Carbon은 Google의 기본 수준인 `medium`으로 추론하며, 우리 테스트에서는 같은 프롬프트에 Argon보다 출력 토큰을 약 3~4배 썼습니다. 더 가볍게 호출하려면 Google의 `thinking_level`을 `low`로 설정하거나(`medium`과 `high`도 쓸 수 있습니다), `google/gemini-4-argon`을 호출하세요.
+Chat Completions에서 `google-latest`(`google/gemini-4-carbon`)는 Google의 기본 수준인 `medium`으로 추론합니다. 더 가볍게 호출하려면 Google의 `thinking_level`을 `low`로 설정하거나(`medium`과 `high`도 쓸 수 있습니다), `google/gemini-4-neon`을 호출하세요.
 
 <CodeGroup>
 ```bash curl
@@ -182,7 +181,7 @@ Anthropic은 대부분의 작업을 Claude Opus 5.5로 시작하고, 까다로�
 
 - [OpenAI: GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra), [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol), [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)
 - [Anthropic: Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview), [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview)
-- [Google: Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon), [Gemini 4 Argon](https://aistudio.google.com/docs/models/gemini-4-argon), [Gemini 4 Neon](https://aistudio.google.com/docs/models/gemini-4-neon), [Gemini API 가격](https://ai.google.dev/gemini-api/docs/pricing)
+- [Google: Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon), [Gemini 4 Neon](https://aistudio.google.com/docs/models/gemini-4-neon), [Gemini API 가격](https://ai.google.dev/gemini-api/docs/pricing)
 - [xAI: Grok 4.7](https://docs.x.ai/developers/models/grok-4.7)
 - [Z.ai: GLM 5.4](https://docs.z.ai/guides/llm/glm-5.4), [GLM 5.3 Flash](https://docs.z.ai/guides/llm/glm-5.3-flash), [Z.ai 가격](https://docs.z.ai/guides/overview/pricing)
 - [Moonshot AI: Kimi K3.1 Pro](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart), [Kimi 가격](https://platform.kimi.ai/docs/pricing/chat)
