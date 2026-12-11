@@ -26,6 +26,7 @@ A tabela mantém constantes as contagens de tokens cobrados, não o texto-fonte 
 | `claude-opus-5-5` | **USD 14.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
 | `gemini-4-carbon` | **USD 14.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
 | `gemini-4-neon` | **USD 14.00*** | USD 27.00 | USD 27.00 | USD 28.49 | USD 3 / USD 15 |
+| `gpt-6.3-sol` | **USD 14.00*** | USD 18.00 | USD 18.00 | USD 18.99 | USD 2 / USD 10 |
 | `gpt-6.2-sol` | **USD 14.00*** | USD 18.00 | USD 18.00 | USD 18.99 | USD 2 / USD 10 |
 | `gemini-3.8-flash` | **USD 14.00*** | USD 6.75 | USD 6.75 | USD 7.55 | USD 0.75 / USD 3.75 |
 | `claude-fable-5` | **USD 14.00*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 |
@@ -57,7 +58,7 @@ openrouter_cash = inference_cost + max(USD 0.80, inference_cost × 0.055)
 USD 90 + max(USD 0.80, USD 4.95) = USD 94.95
 ```
 
-A mesma aritmética produz USD 75.96 para GPT-6.3 Astra, GPT-6.2 Astra e Claude Fable 5.2 (4 × USD 8 + 1 × USD 40 = USD 72 direto), USD 37.98 para Claude Opus 5.5 e Gemini 4 Carbon, USD 18.99 para GPT-6.2 Sol, e USD 21.10 para Gemini 3.1 Pro Preview. O Gemini 4 Neon custa USD 27 tanto na API direta do Google quanto pela tarifa de inferência do OpenRouter (4 × USD 3 + 1 × USD 15), ou USD 28.49 com a taxa de 5.5% do OpenRouter para pagamento com cartão. O Gemini 3.8 Flash custa USD 6.75 pela tarifa Standard de lançamento do Google até 31 de dezembro de 2026 (4 × USD 0.75 + 1 × USD 3.75). Com a taxa mínima de cartão de USD 0.80, o OpenRouter custa USD 7.55 no total.
+A mesma aritmética produz USD 75.96 para GPT-6.3 Astra, GPT-6.2 Astra e Claude Fable 5.2 (4 × USD 8 + 1 × USD 40 = USD 72 direto), USD 37.98 para Claude Opus 5.5 e Gemini 4 Carbon, USD 18.99 para GPT-6.3 Sol e GPT-6.2 Sol, e USD 21.10 para Gemini 3.1 Pro Preview. O Gemini 4 Neon custa USD 27 tanto na API direta do Google quanto pela tarifa de inferência do OpenRouter (4 × USD 3 + 1 × USD 15), ou USD 28.49 com a taxa de 5.5% do OpenRouter para pagamento com cartão. O Gemini 3.8 Flash custa USD 6.75 pela tarifa Standard de lançamento do Google até 31 de dezembro de 2026 (4 × USD 0.75 + 1 × USD 3.75). Com a taxa mínima de cartão de USD 0.80, o OpenRouter custa USD 7.55 no total.
 
 Para o Gemini 3.1 Pro Preview, as tarifas por 1M de tokens de entrada e saída resultam em um custo direto de 4 × USD 2 + 1 × USD 12 = USD 20. No OpenRouter, a mesma inferência custa USD 20, com mais USD 1.10 pela compra de créditos com cartão.
 

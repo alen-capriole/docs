@@ -39,8 +39,9 @@ Google 称 Gemini 4 Carbon 是其最强的模型，专为考验模型智能极�
 
 | 模型 | 厂商的定位 | 上下文窗口 | 官方 API 价格，每 100 万 token（输入 / 输出） | API ID |
 |---|---|---|---|---|
-| GPT-6.2 Sol（OpenAI） | 日常工作，从编程到大规模驱动智能体，比 GPT-6.1 Sol 更智能、更高效 | 105 万 token（在 Capriole AI 中为 87.2 万） | USD 2 / USD 10 | `openai/gpt-6.2-sol` |
+| GPT-6.3 Sol（OpenAI） | TODO-6.3 | 105 万 token（在 Capriole AI 中为 87.2 万） | USD 2 / USD 10 | `openai/gpt-6.3-sol` |
 | GPT-6.2 Astra（OpenAI） | 从头到尾完成你最艰巨的项目，专业文档、编程和计算机操作表现更好 | 105 万 token（在 Capriole AI 中为 87.2 万） | USD 8 / USD 40 | `openai/gpt-6.2-astra` |
+| GPT-6.2 Sol（OpenAI） | 日常工作，从编程到大规模驱动智能体，比 GPT-6.1 Sol 更智能、更高效 | 105 万 token（在 Capriole AI 中为 87.2 万） | USD 2 / USD 10 | `openai/gpt-6.2-sol` |
 | GPT-6 Astra（OpenAI） | 复杂推理、编程、计算机操作、研究和文档创作 | 105 万 token（在 Capriole AI 中为 87.2 万） | USD 10 / USD 50 | `openai/gpt-6-astra` |
 | GPT-6.1 Sol（OpenAI） | 以更低成本接近 Astra 的表现，适合复杂编程、计算机操作和专业工作 | 105 万 token（在 Capriole AI 中为 87.2 万） | USD 2 / USD 10 | `openai/gpt-6.1-sol` |
 | GPT-6 Sol（OpenAI） | 复杂编程和智能体工作流 | 105 万 token（在 Capriole AI 中为 87.2 万） | USD 2 / USD 10 | `openai/gpt-6-sol` |
@@ -54,7 +55,7 @@ Google 称 Gemini 4 Carbon 是其最强的模型，专为考验模型智能极�
 | Kimi K3.1 Pro（Moonshot AI） | Moonshot 能力最强的 Kimi 模型，在编程、3D 创作和金融研究上有所提升 | 100 万 token | USD 2 / USD 10 | `moonshot/kimi-k3.1-pro` |
 | Qwen4-Max（阿里巴巴） | 阿里巴巴新一代旗舰多模态模型，适合编程、办公、前端设计和复杂智能体任务 | 100 万 token | USD 1.50 / USD 4.50 | `qwen/qwen4-max` |
 
-在网页聊天的模型菜单中，GPT-6.2 Sol 是 OpenAI 的当前模型之一，和 GPT-6.3 Astra 列在一起。GPT-6.2 Astra、GPT-6 Astra、GPT-6.1 Sol、GPT-6 Sol、GPT-6 Luna、Claude Fable 5.1、GLM 5.2，以及 Claude Fable 5 等早期版本位于各自提供商页面的 **显示更多** 下。早期版本会继续提供，供已有对话和 API 配置使用。
+在网页聊天的模型菜单中，GPT-6.3 Sol 是 OpenAI 的当前模型之一，和 GPT-6.3 Astra 列在一起。GPT-6.2 Astra、GPT-6.2 Sol、GPT-6 Astra、GPT-6.1 Sol、GPT-6 Sol、GPT-6 Luna、Claude Fable 5.1、GLM 5.2，以及 Claude Fable 5 等早期版本位于各自提供商页面的 **显示更多** 下。早期版本会继续提供，供已有对话和 API 配置使用。
 
 ## 在菜单中找到模型
 
@@ -75,7 +76,7 @@ Thinking 会消耗更多 token。在 Premium 和 Team 中，无论选哪个，�
 
 | 模型 | 网页聊天中的预设 |
 |---|---|
-| GPT-6.3 Astra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6 Astra、GPT-6.1 Sol、GPT-6 Sol、GPT-6 Luna | **Thinking**（中等推理强度）和 **Fast**（低推理强度） |
+| GPT-6.3 Astra、GPT-6.3 Sol、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6 Astra、GPT-6.1 Sol、GPT-6 Sol、GPT-6 Luna | **Thinking**（中等推理强度）和 **Fast**（低推理强度） |
 | Claude Fable 5.2、Claude Fable 5.1、Claude Opus 5.5 | 始终开启思考。**Thinking** 使用中等推理强度，**Fast** 使用低推理强度。 |
 | Kimi K3.1 Pro | 模型始终会思考。**Thinking** 使用高推理强度，**Fast** 使用低推理强度。 |
 | Qwen4-Max | **Thinking** 使用高推理强度，**Fast** 使用低推理强度。 |
@@ -184,7 +185,7 @@ Anthropic 建议大多数工作先从 Claude Opus 5.5 开始，遇到高要求�
 
 ## 官方来源
 
-- [OpenAI：GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)、[GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra)、[GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)、[GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra)、[GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol)、[GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) 和 [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)
+- [OpenAI：GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)、[GPT-6.3 Sol](https://developers.openai.com/api/docs/models/gpt-6.3-sol)、[GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra)、[GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)、[GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra)、[GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol)、[GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) 和 [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)
 - [Anthropic：Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview)、[Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview) 和 [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview)
 - [Google：Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon)、[Gemini 4 Neon](https://aistudio.google.com/docs/models/gemini-4-neon) 和 [Gemini API 价格](https://ai.google.dev/gemini-api/docs/pricing)
 - [xAI：Grok 4.7](https://docs.x.ai/developers/models/grok-4.7)

@@ -4,7 +4,7 @@ sidebarTitle: "OpenAI API の料金"
 description: "OpenAI API の GPT-6.3 Astra は 100 万トークンあたり入力 USD 8・出力 USD 40。GPT-6.2 Astra・Sol・Luna との比較と計算例に加え、最大 90% 安く使う方法を紹介します。"
 ---
 
-OpenAI の API の料金は、新しい旗艦モデルの **GPT-6.3 Astra が入力 100 万トークンあたり USD 8、出力 100 万トークンあたり USD 40** で、キャッシュ入力は USD 0.40 です。いずれも GPT-6.2 Astra と同じです。GPT-6 Astra の USD 10 と USD 50 より 20% 安くなっています。GPT-6.2 Sol、GPT-6.1 Sol、GPT-6 Sol は USD 2 と USD 10、GPT-6 Luna は USD 0.10 と USD 0.50 です。出力 1 トークンにつき入力 3 トークンの比率では、OpenAI の標準料金で 500 万トークンは GPT-6.3 Astra または GPT-6.2 Astra で USD 80、GPT-6 Astra で USD 100 になります。
+OpenAI の API の料金は、新しい旗艦モデルの **GPT-6.3 Astra が入力 100 万トークンあたり USD 8、出力 100 万トークンあたり USD 40** で、キャッシュ入力は USD 0.40 です。いずれも GPT-6.2 Astra と同じです。GPT-6 Astra の USD 10 と USD 50 より 20% 安くなっています。GPT-6.3 Sol、GPT-6.2 Sol、GPT-6.1 Sol、GPT-6 Sol は USD 2 と USD 10、GPT-6 Luna は USD 0.10 と USD 0.50 です。出力 1 トークンにつき入力 3 トークンの比率では、OpenAI の標準料金で 500 万トークンは GPT-6.3 Astra または GPT-6.2 Astra で USD 80、GPT-6 Astra で USD 100 になります。
 
 Capriole AI Premium は月額 USD 14 で、GPT-6.3 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon とのウェブチャットが無制限です。API は OpenAI Responses と Chat Completions で GPT-6.3 Astra を提供します。個人向け Premium には月に 5,000,000 API トークンが含まれます。どの対応モデルにも使える 5,000,000 トークンの追加パックは USD 8 で、公式 API 料金より最大 90% 割安です。1 つの API キーで、自分のアプリでも Codex などのコーディング エージェントでも使えます。
 
@@ -16,6 +16,7 @@ OpenAI は次の標準料金を [API の料金ページ](https://developers.open
 |---|---|---:|---:|---:|---:|---:|
 | GPT-6.3 Astra | `gpt-6.3-astra` | USD 8 | USD 0.40 | USD 10 | USD 20 | USD 40 |
 | GPT-6.2 Astra | `gpt-6.2-astra` | USD 8 | USD 0.40 | USD 10 | USD 20 | USD 40 |
+| GPT-6.3 Sol | `gpt-6.3-sol` | USD 2 | USD 0.10 | USD 2.50 | USD 5 | USD 10 |
 | GPT-6.2 Sol | `gpt-6.2-sol` | USD 2 | USD 0.10 | USD 2.50 | USD 5 | USD 10 |
 | GPT-6 Astra | `gpt-6-astra` | USD 10 | USD 1 | USD 12.50 | USD 25 | USD 50 |
 | GPT-6.1 Sol | `gpt-6.1-sol` | USD 2 | USD 0.10 | USD 2.50 | USD 5 | USD 10 |
@@ -37,7 +38,7 @@ OpenAI の料金ページとモデル ページには、これらの料金が変
 official_cost = input_millions × input_price + output_millions × output_price
 ```
 
-| トークン数 | 入力 / 出力 | GPT-6.3 Astra または GPT-6.2 Astra | GPT-6 Astra | GPT-6.2 Sol、GPT-6.1 Sol、または GPT-6 Sol | GPT-6 Luna | Capriole AI の個人向け API チャージ |
+| トークン数 | 入力 / 出力 | GPT-6.3 Astra または GPT-6.2 Astra | GPT-6 Astra | GPT-6.3 Sol、GPT-6.2 Sol、GPT-6.1 Sol、または GPT-6 Sol | GPT-6 Luna | Capriole AI の個人向け API チャージ |
 |---|---|---:|---:|---:|---:|---:|
 | 100 万 | 75 万 / 25 万 | USD 16 | USD 20 | USD 4 | USD 0.20 | USD 1.60 |
 | 500 万 | 375 万 / 125 万 | USD 80 | USD 100 | USD 20 | USD 1 | **USD 8** |
@@ -121,6 +122,6 @@ Capriole AI は、OpenAI から独立して運営されているワークスペ�
 
 - OpenAI: [API 料金](https://developers.openai.com/api/docs/pricing)
 - OpenAI: [GPT-6.2 Astra と Sol の発表](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
-- OpenAI: [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)、[GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra)、[GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)、[GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra)、[GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol)、[GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol)、[GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) のモデル ページ
+- OpenAI: [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)、[GPT-6.3 Sol](https://developers.openai.com/api/docs/models/gpt-6.3-sol)、[GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra)、[GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)、[GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra)、[GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol)、[GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol)、[GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) のモデル ページ
 
 このページの Capriole AI のプラン、チャージ、課金トークンに関する情報は、当社が公式ドキュメントとして管理しています。

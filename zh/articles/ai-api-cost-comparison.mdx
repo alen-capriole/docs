@@ -26,6 +26,7 @@ OpenRouter 按各提供商的公开价格计费，Standard 用户用银行卡充
 | `claude-opus-5-5` | **USD 14.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
 | `gemini-4-carbon` | **USD 14.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
 | `gemini-4-neon` | **USD 14.00*** | USD 27.00 | USD 27.00 | USD 28.49 | USD 3 / USD 15 |
+| `gpt-6.3-sol` | **USD 14.00*** | USD 18.00 | USD 18.00 | USD 18.99 | USD 2 / USD 10 |
 | `gpt-6.2-sol` | **USD 14.00*** | USD 18.00 | USD 18.00 | USD 18.99 | USD 2 / USD 10 |
 | `gemini-3.8-flash` | **USD 14.00*** | USD 6.75 | USD 6.75 | USD 7.55 | USD 0.75 / USD 3.75 |
 | `claude-fable-5` | **USD 14.00*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 |
@@ -57,7 +58,7 @@ openrouter_cash = inference_cost + max(USD 0.80, inference_cost × 0.055)
 USD 90 + max(USD 0.80, USD 4.95) = USD 94.95
 ```
 
-按同样的方法计算，GPT-6.3 Astra、GPT-6.2 Astra 和 Claude Fable 5.2 的结果为 USD 75.96（官方直连为 4 × USD 8 + 1 × USD 40 = USD 72），Claude Opus 5.5 和 Gemini 4 Carbon 为 USD 37.98，GPT-6.2 Sol 为 USD 18.99，Gemini 3.1 Pro Preview 为 USD 21.10。Gemini 4 Neon 的官方直连和 OpenRouter 推理费用均为 USD 27（4 × USD 3 + 1 × USD 15），加上 OpenRouter 5.5% 的刷卡手续费后为 USD 28.49。按 Google 截至 2026 年 12 月 31 日的 Standard 推广价，Gemini 3.8 Flash 为 USD 6.75（4 × USD 0.75 + 1 × USD 3.75）。加上 OpenRouter USD 0.80 的最低刷卡手续费，合计 USD 7.55。
+按同样的方法计算，GPT-6.3 Astra、GPT-6.2 Astra 和 Claude Fable 5.2 的结果为 USD 75.96（官方直连为 4 × USD 8 + 1 × USD 40 = USD 72），Claude Opus 5.5 和 Gemini 4 Carbon 为 USD 37.98，GPT-6.3 Sol 和 GPT-6.2 Sol 为 USD 18.99，Gemini 3.1 Pro Preview 为 USD 21.10。Gemini 4 Neon 的官方直连和 OpenRouter 推理费用均为 USD 27（4 × USD 3 + 1 × USD 15），加上 OpenRouter 5.5% 的刷卡手续费后为 USD 28.49。按 Google 截至 2026 年 12 月 31 日的 Standard 推广价，Gemini 3.8 Flash 为 USD 6.75（4 × USD 0.75 + 1 × USD 3.75）。加上 OpenRouter USD 0.80 的最低刷卡手续费，合计 USD 7.55。
 
 Gemini 3.1 Pro Preview 每 1,000,000 个输入和输出 token 的费率分别为 USD 2 和 USD 12。这组用量的官方直连费用为 4 × USD 2 + 1 × USD 12 = USD 20。通过 OpenRouter 也收取 USD 20 推理费用，刷卡充值另收 USD 1.10。
 

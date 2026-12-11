@@ -4,7 +4,7 @@ sidebarTitle: "OpenAI API 가격"
 description: "OpenAI API의 GPT-6.3 Astra는 100만 토큰당 입력 USD 8·출력 USD 40입니다. GPT-6.2 Astra·Sol·Luna 비교, 계산 예시, 공식 가격보다 최대 90% 저렴한 API를 보세요."
 ---
 
-OpenAI API는 새 플래그십인 **GPT-6.3 Astra에 입력 토큰 100만당 USD 8, 출력 토큰 100만당 USD 40**을 청구하며, 캐시된 입력은 USD 0.40입니다. 모두 GPT-6.2 Astra와 같습니다. GPT-6 Astra의 USD 10과 USD 50보다 20% 낮은 가격입니다. GPT-6.2 Sol, GPT-6.1 Sol, GPT-6 Sol은 USD 2와 USD 10, GPT-6 Luna는 USD 0.10과 USD 0.50입니다. 출력 토큰 1개당 입력 토큰 3개 비율로 계산하면, OpenAI 표준 요율에서 500만 토큰 비용은 GPT-6.3 Astra 또는 GPT-6.2 Astra가 USD 80, GPT-6 Astra가 USD 100입니다.
+OpenAI API는 새 플래그십인 **GPT-6.3 Astra에 입력 토큰 100만당 USD 8, 출력 토큰 100만당 USD 40**을 청구하며, 캐시된 입력은 USD 0.40입니다. 모두 GPT-6.2 Astra와 같습니다. GPT-6 Astra의 USD 10과 USD 50보다 20% 낮은 가격입니다. GPT-6.3 Sol, GPT-6.2 Sol, GPT-6.1 Sol, GPT-6 Sol은 USD 2와 USD 10, GPT-6 Luna는 USD 0.10과 USD 0.50입니다. 출력 토큰 1개당 입력 토큰 3개 비율로 계산하면, OpenAI 표준 요율에서 500만 토큰 비용은 GPT-6.3 Astra 또는 GPT-6.2 Astra가 USD 80, GPT-6 Astra가 USD 100입니다.
 
 Capriole AI Premium은 월 USD 14에 GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon과의 웹 채팅을 무제한으로 제공합니다. API는 OpenAI Responses와 Chat Completions로 GPT-6.3 Astra를 제공합니다. 개인 Premium에는 매월 API 토큰 5,000,000개가 포함됩니다. 추가 토큰 5,000,000개는 USD 8이며 모든 지원 모델에 사용할 수 있습니다. 공식 API 가격 대비 최대 90% 저렴합니다. API 키 하나로 직접 만든 앱과 Codex 같은 코딩 에이전트를 모두 사용할 수 있습니다.
 
@@ -16,6 +16,7 @@ OpenAI는 [API 가격 페이지](https://developers.openai.com/api/docs/pricing)
 |---|---|---:|---:|---:|---:|---:|
 | GPT-6.3 Astra | `gpt-6.3-astra` | USD 8 | USD 0.40 | USD 10 | USD 20 | USD 40 |
 | GPT-6.2 Astra | `gpt-6.2-astra` | USD 8 | USD 0.40 | USD 10 | USD 20 | USD 40 |
+| GPT-6.3 Sol | `gpt-6.3-sol` | USD 2 | USD 0.10 | USD 2.50 | USD 5 | USD 10 |
 | GPT-6.2 Sol | `gpt-6.2-sol` | USD 2 | USD 0.10 | USD 2.50 | USD 5 | USD 10 |
 | GPT-6 Astra | `gpt-6-astra` | USD 10 | USD 1 | USD 12.50 | USD 25 | USD 50 |
 | GPT-6.1 Sol | `gpt-6.1-sol` | USD 2 | USD 0.10 | USD 2.50 | USD 5 | USD 10 |
@@ -37,7 +38,7 @@ OpenAI의 가격 페이지와 모델 페이지에는 이 요율을 바꾸는 규
 official_cost = input_millions × input_price + output_millions × output_price
 ```
 
-| 토큰 | 입력 / 출력 | GPT-6.3 Astra 또는 GPT-6.2 Astra | GPT-6 Astra | GPT-6.2 Sol, GPT-6.1 Sol 또는 GPT-6 Sol | GPT-6 Luna | Capriole AI 개인용 API 충전 |
+| 토큰 | 입력 / 출력 | GPT-6.3 Astra 또는 GPT-6.2 Astra | GPT-6 Astra | GPT-6.3 Sol, GPT-6.2 Sol, GPT-6.1 Sol 또는 GPT-6 Sol | GPT-6 Luna | Capriole AI 개인용 API 충전 |
 |---|---|---:|---:|---:|---:|---:|
 | 100만 | 75만 / 25만 | USD 16 | USD 20 | USD 4 | USD 0.20 | USD 1.60 |
 | 500만 | 375만 / 125만 | USD 80 | USD 100 | USD 20 | USD 1 | **USD 8** |
@@ -121,6 +122,6 @@ Capriole AI는 독립적인 워크스페이스이며 OpenAI 소속이 아닙니�
 
 - OpenAI: [API 요금](https://developers.openai.com/api/docs/pricing)
 - OpenAI: [GPT-6.2 Astra와 Sol 발표](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
-- OpenAI: [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra), [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol), [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) 모델 페이지
+- OpenAI: [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [GPT-6.3 Sol](https://developers.openai.com/api/docs/models/gpt-6.3-sol), [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra), [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol), [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) 모델 페이지
 
 이 페이지의 Capriole AI 플랜, 충전, 과금 토큰 관련 정보는 Capriole이 직접 관리하는 문서를 기준으로 합니다.

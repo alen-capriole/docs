@@ -35,6 +35,9 @@
                           "id": "openai/gpt-6.3-astra"
                         },
                         {
+                          "id": "openai/gpt-6.3-sol"
+                        },
+                        {
                           "id": "openai/gpt-6.2-astra"
                         },
                         {
@@ -606,6 +609,7 @@
             "description": "Native OpenAI ID, public Responses-compatible model key, or OpenAI latest alias",
             "enum": [
               "gpt-6.3-astra",
+              "gpt-6.3-sol",
               "gpt-6.2-astra",
               "gpt-6.2-sol",
               "gpt-6-astra",
@@ -616,6 +620,7 @@
               "gpt-5.6-luna",
               "openai-latest",
               "openai/gpt-6.3-astra",
+              "openai/gpt-6.3-sol",
               "openai/gpt-6.2-astra",
               "openai/gpt-6.2-sol",
               "openai/gpt-6-astra",
@@ -713,6 +718,7 @@
             "enum": [
               "openai-latest",
               "openai/gpt-6.3-astra",
+              "openai/gpt-6.3-sol",
               "openai/gpt-6.2-astra",
               "openai/gpt-6.2-sol",
               "openai/gpt-6-astra",

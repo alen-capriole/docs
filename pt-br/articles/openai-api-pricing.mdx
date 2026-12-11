@@ -4,7 +4,7 @@ sidebarTitle: "Preços da API da OpenAI"
 description: "GPT-6.3 Astra custa USD 8 de entrada e USD 40 de saída por 1M de tokens. Compare GPT-6.2 Astra, Sol e Luna, veja exemplos e pague até 90% menos."
 ---
 
-A API da OpenAI cobra **USD 8 por 1M de tokens de entrada e USD 40 por 1M de tokens de saída pelo GPT-6.3 Astra**, seu novo modelo principal, com entrada em cache a USD 0.40, o mesmo que o GPT-6.2 Astra. Isso é 20% abaixo dos USD 10 e USD 50 do GPT-6 Astra. O GPT-6.2 Sol, o GPT-6.1 Sol e o GPT-6 Sol custam USD 2 e USD 10, e o GPT-6 Luna custa USD 0.10 e USD 0.50. Com três tokens de entrada para cada token de saída, 5M de tokens custam USD 80 no GPT-6.3 Astra ou no GPT-6.2 Astra e USD 100 no GPT-6 Astra nas tarifas padrão da OpenAI.
+A API da OpenAI cobra **USD 8 por 1M de tokens de entrada e USD 40 por 1M de tokens de saída pelo GPT-6.3 Astra**, seu novo modelo principal, com entrada em cache a USD 0.40, o mesmo que o GPT-6.2 Astra. Isso é 20% abaixo dos USD 10 e USD 50 do GPT-6 Astra. O GPT-6.3 Sol, o GPT-6.2 Sol, o GPT-6.1 Sol e o GPT-6 Sol custam USD 2 e USD 10, e o GPT-6 Luna custa USD 0.10 e USD 0.50. Com três tokens de entrada para cada token de saída, 5M de tokens custam USD 80 no GPT-6.3 Astra ou no GPT-6.2 Astra e USD 100 no GPT-6 Astra nas tarifas padrão da OpenAI.
 
 O Premium da Capriole AI custa USD 14 por mês e oferece chat web ilimitado com GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5.5 e Gemini 4 Carbon. A API da Capriole atende o GPT-6.3 Astra por OpenAI Responses e Chat Completions. O Premium pessoal inclui 5M de tokens de API por mês. Uma recarga de 5M custa USD 8 e vale para qualquer modelo compatível, com economia de até 90% em relação aos preços oficiais das APIs. Uma única API key funciona nos seus próprios apps e em agentes de programação como o Codex.
 
@@ -16,6 +16,7 @@ A OpenAI publica estas tarifas padrão na [página de preços da API](https://de
 |---|---|---:|---:|---:|---:|---:|
 | GPT-6.3 Astra | `gpt-6.3-astra` | USD 8 | USD 0.40 | USD 10 | USD 20 | USD 40 |
 | GPT-6.2 Astra | `gpt-6.2-astra` | USD 8 | USD 0.40 | USD 10 | USD 20 | USD 40 |
+| GPT-6.3 Sol | `gpt-6.3-sol` | USD 2 | USD 0.10 | USD 2.50 | USD 5 | USD 10 |
 | GPT-6.2 Sol | `gpt-6.2-sol` | USD 2 | USD 0.10 | USD 2.50 | USD 5 | USD 10 |
 | GPT-6 Astra | `gpt-6-astra` | USD 10 | USD 1 | USD 12.50 | USD 25 | USD 50 |
 | GPT-6.1 Sol | `gpt-6.1-sol` | USD 2 | USD 0.10 | USD 2.50 | USD 5 | USD 10 |
@@ -37,7 +38,7 @@ Estes exemplos usam tarifas padrão, sem cache, prompts abaixo de 272K tokens e 
 official_cost = input_millions × input_price + output_millions × output_price
 ```
 
-| Tokens | Entrada / saída | GPT-6.3 Astra ou GPT-6.2 Astra | GPT-6 Astra | GPT-6.2 Sol, GPT-6.1 Sol ou GPT-6 Sol | GPT-6 Luna | Recarga pessoal de API da Capriole AI |
+| Tokens | Entrada / saída | GPT-6.3 Astra ou GPT-6.2 Astra | GPT-6 Astra | GPT-6.3 Sol, GPT-6.2 Sol, GPT-6.1 Sol ou GPT-6 Sol | GPT-6 Luna | Recarga pessoal de API da Capriole AI |
 |---|---|---:|---:|---:|---:|---:|
 | 1M | 750K / 250K | USD 16 | USD 20 | USD 4 | USD 0.20 | USD 1.60 |
 | 5M | 3.75M / 1.25M | USD 80 | USD 100 | USD 20 | USD 1 | **USD 8** |
@@ -121,6 +122,6 @@ Conferimos estas páginas em 18 de novembro de 2026.
 
 - OpenAI: [Preços da API](https://developers.openai.com/api/docs/pricing)
 - OpenAI: [Anúncio do GPT-6.2 Astra e Sol](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
-- OpenAI: páginas dos modelos [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra), [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) e [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)
+- OpenAI: páginas dos modelos [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [GPT-6.3 Sol](https://developers.openai.com/api/docs/models/gpt-6.3-sol), [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra), [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) e [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)
 
 As informações sobre planos, recargas e tokens cobrados da Capriole AI nesta página são documentação própria da Capriole AI.

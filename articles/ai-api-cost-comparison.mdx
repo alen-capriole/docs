@@ -26,6 +26,7 @@ The table holds billed token counts constant, not source text or semantic worklo
 | `claude-opus-5-5` | **USD 14.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
 | `gemini-4-carbon` | **USD 14.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
 | `gemini-4-neon` | **USD 14.00*** | USD 27.00 | USD 27.00 | USD 28.49 | USD 3 / USD 15 |
+| `gpt-6.3-sol` | **USD 14.00*** | USD 18.00 | USD 18.00 | USD 18.99 | USD 2 / USD 10 |
 | `gpt-6.2-sol` | **USD 14.00*** | USD 18.00 | USD 18.00 | USD 18.99 | USD 2 / USD 10 |
 | `gemini-3.8-flash` | **USD 14.00*** | USD 6.75 | USD 6.75 | USD 7.55 | USD 0.75 / USD 3.75 |
 | `claude-fable-5` | **USD 14.00*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 |
@@ -57,7 +58,7 @@ openrouter_cash = inference_cost + max(USD 0.80, inference_cost × 0.055)
 USD 90 + max(USD 0.80, USD 4.95) = USD 94.95
 ```
 
-The same arithmetic produces USD 75.96 for GPT-6.3 Astra, GPT-6.2 Astra, and Claude Fable 5.2 (4 × USD 8 + 1 × USD 40 = USD 72 direct), USD 37.98 for Claude Opus 5.5 and Gemini 4 Carbon, USD 18.99 for GPT-6.2 Sol, and USD 21.10 for Gemini 3.1 Pro Preview. Gemini 4 Neon costs USD 27 at Google and at OpenRouter's inference rate (4 × USD 3 + 1 × USD 15), or USD 28.49 with OpenRouter's 5.5% card fee. Gemini 3.8 Flash costs USD 6.75 at Google's introductory Standard rates through December 31, 2026 (4 × USD 0.75 + 1 × USD 3.75). OpenRouter's USD 0.80 minimum card fee brings the total to USD 7.55.
+The same arithmetic produces USD 75.96 for GPT-6.3 Astra, GPT-6.2 Astra, and Claude Fable 5.2 (4 × USD 8 + 1 × USD 40 = USD 72 direct), USD 37.98 for Claude Opus 5.5 and Gemini 4 Carbon, USD 18.99 for GPT-6.3 Sol and GPT-6.2 Sol, and USD 21.10 for Gemini 3.1 Pro Preview. Gemini 4 Neon costs USD 27 at Google and at OpenRouter's inference rate (4 × USD 3 + 1 × USD 15), or USD 28.49 with OpenRouter's 5.5% card fee. Gemini 3.8 Flash costs USD 6.75 at Google's introductory Standard rates through December 31, 2026 (4 × USD 0.75 + 1 × USD 3.75). OpenRouter's USD 0.80 minimum card fee brings the total to USD 7.55.
 
 For Gemini 3.1 Pro Preview, the input and output rates per 1M tokens give a direct cost of 4 × USD 2 + 1 × USD 12 = USD 20. On OpenRouter, the same inference costs USD 20 and the card fee adds USD 1.10.
 

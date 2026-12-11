@@ -39,8 +39,9 @@ Google は Gemini 4 Carbon を最も強力なモデルと呼び、複雑な多�
 
 | モデル | 開発元が想定する用途 | コンテキスト ウィンドウ | 公式 API 価格（100 万トークンあたり、入力 / 出力） | API ID |
 |---|---|---|---|---|
-| GPT-6.2 Sol（OpenAI） | コーディングから大規模なエージェントの実行まで、日常の作業向け。GPT-6.1 Sol より賢く、効率的 | 105 万トークン（Capriole AI では 87.2 万） | USD 2 / USD 10 | `openai/gpt-6.2-sol` |
+| GPT-6.3 Sol（OpenAI） | TODO-6.3 | 105 万トークン（Capriole AI では 87.2 万） | USD 2 / USD 10 | `openai/gpt-6.3-sol` |
 | GPT-6.2 Astra（OpenAI） | 最も難しいプロジェクトを最初から最後まで。専門的なドキュメント、コーディング、コンピューター操作が向上 | 105 万トークン（Capriole AI では 87.2 万） | USD 8 / USD 40 | `openai/gpt-6.2-astra` |
+| GPT-6.2 Sol（OpenAI） | コーディングから大規模なエージェントの実行まで、日常の作業向け。GPT-6.1 Sol より賢く、効率的 | 105 万トークン（Capriole AI では 87.2 万） | USD 2 / USD 10 | `openai/gpt-6.2-sol` |
 | GPT-6 Astra（OpenAI） | 複雑な推論、コーディング、コンピューター操作、リサーチ、ドキュメント作成 | 105 万トークン（Capriole AI では 87.2 万） | USD 10 / USD 50 | `openai/gpt-6-astra` |
 | GPT-6.1 Sol（OpenAI） | 低コストで Astra に近い性能。複雑なコーディング、コンピューター操作、専門業務向け | 105 万トークン（Capriole AI では 87.2 万） | USD 2 / USD 10 | `openai/gpt-6.1-sol` |
 | GPT-6 Sol（OpenAI） | 複雑なコーディングとエージェント型ワークフロー | 105 万トークン（Capriole AI では 87.2 万） | USD 2 / USD 10 | `openai/gpt-6-sol` |
@@ -54,7 +55,7 @@ Google は Gemini 4 Carbon を最も強力なモデルと呼び、複雑な多�
 | Kimi K3.1 Pro（Moonshot AI） | Moonshot で最も高性能な Kimi モデル。コーディング、3D 制作、金融リサーチが向上 | 100 万トークン | USD 2 / USD 10 | `moonshot/kimi-k3.1-pro` |
 | Qwen4-Max（Alibaba） | Alibaba の次世代旗艦マルチモーダル モデル。コーディング、オフィス業務、フロントエンド デザイン、複雑なエージェント タスク向け | 100 万トークン | USD 1.50 / USD 4.50 | `qwen/qwen4-max` |
 
-ウェブチャットのモデル メニューでは、GPT-6.2 Sol は OpenAI の現在のモデルの 1 つで、GPT-6.3 Astra と並んで表示されます。GPT-6.2 Astra、GPT-6 Astra、GPT-6.1 Sol、GPT-6 Sol、GPT-6 Luna、Claude Fable 5.1、GLM 5.2 と、Claude Fable 5 などの以前のバージョンは、各プロバイダーのページの **さらに表示** にあります。以前のバージョンは、既存のチャットや API の設定のために引き続き利用できます。
+ウェブチャットのモデル メニューでは、GPT-6.3 Sol は OpenAI の現在のモデルの 1 つで、GPT-6.3 Astra と並んで表示されます。GPT-6.2 Astra、GPT-6.2 Sol、GPT-6 Astra、GPT-6.1 Sol、GPT-6 Sol、GPT-6 Luna、Claude Fable 5.1、GLM 5.2 と、Claude Fable 5 などの以前のバージョンは、各プロバイダーのページの **さらに表示** にあります。以前のバージョンは、既存のチャットや API の設定のために引き続き利用できます。
 
 ## メニューでモデルを探す
 
@@ -75,7 +76,7 @@ Thinking はより多くのトークンを使います。Premium と Team では
 
 | モデル | ウェブチャットのプリセット |
 |---|---|
-| GPT-6.3 Astra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6 Astra、GPT-6.1 Sol、GPT-6 Sol、GPT-6 Luna | **Thinking**（推論レベル中）と **Fast**（推論レベル低） |
+| GPT-6.3 Astra、GPT-6.3 Sol、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6 Astra、GPT-6.1 Sol、GPT-6 Sol、GPT-6 Luna | **Thinking**（推論レベル中）と **Fast**（推論レベル低） |
 | Claude Fable 5.2、Claude Fable 5.1、Claude Opus 5.5 | 思考は常にオン。**Thinking** は推論レベル中、**Fast** は推論レベル低です。 |
 | Kimi K3.1 Pro | 常に思考するモデルです。**Thinking** は推論レベル高、**Fast** は推論レベル低を使います。 |
 | Qwen4-Max | **Thinking** は推論レベル高、**Fast** は推論レベル低を使います。 |
@@ -184,7 +185,7 @@ Anthropic は、ほとんどの作業を Claude Opus 5.5 から始め、高度�
 
 ## 公式情報
 
-- [OpenAI：GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)、[GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra)、[GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)、[GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra)、[GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol)、[GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol)、[GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)
+- [OpenAI：GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)、[GPT-6.3 Sol](https://developers.openai.com/api/docs/models/gpt-6.3-sol)、[GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra)、[GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)、[GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra)、[GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol)、[GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol)、[GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)
 - [Anthropic：Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview)、[Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview)、[Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview)
 - [Google：Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon)、[Gemini 4 Neon](https://aistudio.google.com/docs/models/gemini-4-neon)、[Gemini API の料金](https://ai.google.dev/gemini-api/docs/pricing)
 - [xAI：Grok 4.7](https://docs.x.ai/developers/models/grok-4.7)
