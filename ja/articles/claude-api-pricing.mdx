@@ -6,7 +6,7 @@ description: "Claude Fable 5.2 は 100 万トークンあたり入力 USD 8・�
 
 Anthropic の Claude API の料金は、最も高度な技術的作業のための新しいモデル **Claude Fable 5.2 が入力 100 万トークンあたり USD 8、出力 100 万トークンあたり USD 40**、**Claude Opus 5.5 が USD 4 と USD 20** です。Fable 5.2 は Fable 5.1 の USD 10 と USD 50 より 20% 安くなっています。出力 1 トークンにつき入力 3 トークンの比率では、Anthropic の標準料金で 500 万トークンのコストは Fable 5.2 で USD 80、Fable 5.1 で USD 100、Opus 5.5 で USD 40 です。
 
-Capriole AI Premium は月額 USD 14 で、GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon とのウェブチャットが無制限です。API は Anthropic Messages 互換のエンドポイントで Claude Fable 5.2、Fable 5.1、Opus 5.5 を提供します。個人向け Premium には月に 5,000,000 API トークンが含まれます。どの対応モデルにも使える 5,000,000 トークンの追加パックは USD 8 で、Fable 5.2 の公式 API 料金より 90% 割安です。1 つの API キーで、自分のアプリでも Claude Code などのコーディング エージェントでも使えます。
+Capriole AI Premium は月額 USD 14 で、GPT-6.3 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon とのウェブチャットが無制限です。API は Anthropic Messages 互換のエンドポイントで Claude Fable 5.2、Fable 5.1、Opus 5.5 を提供します。個人向け Premium には月に 5,000,000 API トークンが含まれます。どの対応モデルにも使える 5,000,000 トークンの追加パックは USD 8 で、Fable 5.2 の公式 API 料金より 90% 割安です。1 つの API キーで、自分のアプリでも Claude Code などのコーディング エージェントでも使えます。
 
 ## 100 万トークンあたりの Claude API 料金
 
@@ -50,7 +50,7 @@ Anthropic は出力を入力の 5 倍の価格に設定しています。Capriol
 - **キャッシュ書き込み**: Anthropic は、5 分の書き込みに入力の 1.25 倍、1 時間の書き込みに入力の 2 倍を請求します。Capriole はキャッシュ書き込みを通常の入力として数えます。
 - **バッチ**: Anthropic のバッチ料金では、5,000,000 トークンの例は Fable 5.2 で USD 40、Fable 5.1 で USD 50、Opus 5.5 で USD 20 です。個人向け Premium の追加パックは 5,000,000 トークンで USD 8 です。このパック価格で比較するとそれぞれ 80%、84%、60% 割安です。
 
-OpenRouter のクレジット手数料も含めた 500 万トークンのテストは、[AI API コスト比較](/ja/articles/ai-api-cost-comparison)をご覧ください。GPT-6.2 Astra、Sol、Luna は [OpenAI API の料金](/ja/articles/openai-api-pricing)、Gemini 4 Carbon と Neon は [Gemini API の料金](/ja/articles/gemini-api-pricing)で確認できます。
+OpenRouter のクレジット手数料も含めた 500 万トークンのテストは、[AI API コスト比較](/ja/articles/ai-api-cost-comparison)をご覧ください。GPT-6.3 Astra、Sol、Luna は [OpenAI API の料金](/ja/articles/openai-api-pricing)、Gemini 4 Carbon と Neon は [Gemini API の料金](/ja/articles/gemini-api-pricing)で確認できます。
 
 ## Capriole の Messages API で Claude を呼び出す
 
@@ -82,7 +82,7 @@ print(message.content[0].text)
 
 ## 月額 USD 14 に含まれるもの
 
-- GPT-6.2 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon をはじめ、すべての対応モデルで[ウェブチャットが無制限](/ja/guides/plans-and-limits#「無制限」の意味)です。
+- GPT-6.3 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon をはじめ、すべての対応モデルで[ウェブチャットが無制限](/ja/guides/plans-and-limits#「無制限」の意味)です。
 - アプリとコーディング エージェント向けに、毎月 500 万 API トークンが含まれます。
 - 追加の API トークンは 500 万あたり USD 8 で、1 回の購入で 1 から 11 パックまで購入でき、複数パックの割引は最大 15% です。
 - Nano Banana 3・GPT Image 2.6・Nano Banana 2.1・Seedream 5.5 による無料の画像生成、ファイルとウェブ検索、[モデルを並べて比較する機能](/ja/guides/choose-a-model#モデルを並べて比較する)、プロジェクト、チャットのエクスポート、[ドキュメントのある 10 種類のコーディング エージェント](/ja/articles/coding-agent-compatibility)も利用できます。

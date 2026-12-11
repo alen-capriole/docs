@@ -6,7 +6,7 @@ description: "Gemini 4 Carbon costs USD 4 input and USD 20 output per 1M tokens 
 
 Google's Gemini API charges **USD 4 per 1M input tokens and USD 20 per 1M output tokens for Gemini 4 Carbon**, the standard price since December 1, 2026, when the introductory USD 2 and USD 10 ended, and **USD 3 input and USD 15 output for Gemini 4 Neon**. With three input tokens for every output token, 5M tokens cost USD 40 on Carbon and USD 30 on Neon at Google's standard rates.
 
-Capriole AI Premium costs USD 14 per month for unlimited web chat with GPT-6.2 Astra, Claude Fable 5.2, Claude Opus 5.5, and Gemini 4 Carbon. Its API serves Gemini 4 Carbon and Gemini 4 Neon through OpenAI Chat Completions. Personal Premium includes 5M API tokens a month. A top-up of 5M more costs USD 8 for any supported model, up to 90% below official API prices. For the workload below, the saving is 80% on Carbon and 73% on Neon. One API key works in your own apps and in coding agents.
+Capriole AI Premium costs USD 14 per month for unlimited web chat with GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5.5, and Gemini 4 Carbon. Its API serves Gemini 4 Carbon and Gemini 4 Neon through OpenAI Chat Completions. Personal Premium includes 5M API tokens a month. A top-up of 5M more costs USD 8 for any supported model, up to 90% below official API prices. For the workload below, the saving is 80% on Carbon and 73% on Neon. One API key works in your own apps and in coding agents.
 
 ## Gemini API prices per 1M tokens
 
@@ -42,7 +42,7 @@ official_cost = input_millions × input_price + output_millions × output_price
 | 1M | 750K / 250K | USD 8 | USD 6 | USD 1.60 |
 | 5M | 3.75M / 1.25M | USD 40 | USD 30 | **USD 8** |
 
-On Gemini 4 Carbon, 5M tokens cost 3.75 × USD 4 + 1.25 × USD 20 = USD 40, so the USD 8 personal Premium top-up is 80% less. On Gemini 4 Neon, the same workload costs 3.75 × USD 3 + 1.25 × USD 15 = USD 30, so the USD 8 top-up is 73% less. The 90% figure applies to models priced at USD 8 and USD 40, such as [GPT-6.2 Astra](/articles/openai-api-pricing) and [Claude Fable 5.2](/articles/claude-api-pricing). Capriole sells API tokens in 5M packs; the 1M figure is one fifth of a pack, shown for comparison.
+On Gemini 4 Carbon, 5M tokens cost 3.75 × USD 4 + 1.25 × USD 20 = USD 40, so the USD 8 personal Premium top-up is 80% less. On Gemini 4 Neon, the same workload costs 3.75 × USD 3 + 1.25 × USD 15 = USD 30, so the USD 8 top-up is 73% less. The 90% figure applies to models priced at USD 8 and USD 40, such as [GPT-6.3 Astra](/articles/openai-api-pricing) and [Claude Fable 5.2](/articles/claude-api-pricing). Capriole sells API tokens in 5M packs; the 1M figure is one fifth of a pack, shown for comparison.
 
 Google charges USD 7.50 for the same 5M tokens with Gemini 3.8 Flash through December 31, 2026. From January 1, 2027, Google charges USD 15, making the USD 8 personal Premium top-up price 47% lower.
 
@@ -81,7 +81,7 @@ completion = client.chat.completions.create(
 print(completion.choices[0].message.content)
 ```
 
-For long reasoning, stream the response with `stream=True`; without streaming, a request can time out after about 2 minutes. Each key allows 300 requests per minute. See the [Chat Completions reference](/api-reference/endpoint/chat-completions) for every accepted model ID, and [Which AI model to use](/guides/choose-a-model) to compare Gemini 4 Carbon and Neon with GPT-6.2 Astra and Claude.
+For long reasoning, stream the response with `stream=True`; without streaming, a request can time out after about 2 minutes. Each key allows 300 requests per minute. See the [Chat Completions reference](/api-reference/endpoint/chat-completions) for every accepted model ID, and [Which AI model to use](/guides/choose-a-model) to compare Gemini 4 Carbon and Neon with GPT-6.3 Astra and Claude.
 
 ## What USD 14 a month includes
 
@@ -99,7 +99,7 @@ Gemini 4 Neon costs USD 3 per 1M input tokens, USD 0.15 per 1M cached input toke
 
 ### Can I use Gemini 4 Carbon or Neon for free?
 
-Google requires the paid tier for Gemini 4 Carbon and Gemini 4 Neon. On Capriole AI, both come with Premium, which makes web chat unlimited for USD 14 a month. Without an account, you can try other models, such as GPT-6.2 Astra, Grok 4.7, and Gemini 3.8 Flash, with 5 messages every 24 hours (plus 1 free image every 24 hours on the web).
+Google requires the paid tier for Gemini 4 Carbon and Gemini 4 Neon. On Capriole AI, both come with Premium, which makes web chat unlimited for USD 14 a month. Without an account, you can try other models, such as GPT-6.3 Astra, Grok 4.7, and Gemini 3.8 Flash, with 5 messages every 24 hours (plus 1 free image every 24 hours on the web).
 
 ### What does `google-latest` mean on Capriole AI?
 
