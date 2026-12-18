@@ -1,10 +1,10 @@
 ---
 title: "Claude 用量限制详解：Pro、Max 与替代方案"
 sidebarTitle: "Claude 用量限制"
-description: "Claude Pro 和 Max 为何会触发五小时和每周限制、Fable 模型如何计费，以及每月 USD 14 无限畅聊 Claude Fable 5.2 和 Opus 5.5 的对比。"
+description: "Claude Pro 和 Max 为何会触发五小时和每周限制、Fable 模型如何计费，以及比 API 价格低 25%、没有会话限制的 Claude 有何不同。"
 ---
 
-Claude Pro 和 Max 用户会触发用量限制，是因为这两个方案都有五小时会话限制和每周限制，而 claude.ai、Claude Desktop 和 Claude Code 都从中消耗额度。长对话、工具、更高的推理强度和更大的模型都会更快用完额度。如果你主要用来聊天，Capriole AI Premium **每月 USD 14**，可在网页聊天中无限使用 **Claude Fable 5.2** 和 **Claude Opus 5.5**，外加 **GPT-6.3 Astra** 和 **Gemini 4 Carbon**。
+Claude Pro 和 Max 用户会触发用量限制，是因为这两个方案都有五小时会话限制和每周限制，而 claude.ai、Claude Desktop 和 Claude Code 都从中消耗额度。长对话、工具、更高的推理强度和更大的模型都会更快用完额度。在 Capriole AI 上，**Claude Fable 5.2** 和 **Claude Opus 5.5** 没有五小时或每周限制：它们消耗方案中的每月用量，按 token 计价，比 Anthropic 的 API 价格低 25%。**Unlimited Chat** 每月 **USD 14**，含 **每月 USD 15 用量**，另可无限使用 **GPT-6.3 Astra**、Grok 4.7 等模型进行网页聊天。
 
 如果你大量使用编程智能体，同一账户还包含 API，价格最多比官方 API 低 90%。
 
@@ -16,7 +16,9 @@ Claude Pro 和 Max 用户会触发用量限制，是因为这两个方案都有�
 | Claude Pro | 每月 USD 20，按年付费则每月 USD 17 | 每个五小时会话的用量多于 Free，另有每周限制 | 不在方案限制内；按 API 价格用用量积分支付 |
 | Claude Max | 每月 USD 100 | 每个五小时会话为 Pro 的 5 倍，另有每周限制 | 最多占每周限制的 50% |
 | Claude Ultra | 每月 USD 200 | 每周为 Pro 的 10 倍；已验证账户没有五小时限制 | 最多占每周限制的 50% |
-| Capriole AI Premium | 每月 USD 14 | 所有受支持的模型都能[无限网页聊天](/zh/guides/plans-and-limits#“无限”是什么意思) | 包含在无限网页聊天中 |
+| Capriole AI Unlimited Chat | 每月 USD 14 | 用 GPT、Grok、Kimi、GLM、Qwen 和 Gemini 3.8 Flash [无限网页聊天](/zh/guides/plans-and-limits#“无限”是什么意思)；含可用于 Claude 的每月 USD 15 用量，没有五小时或每周限制 | 按比 API 价格低 25% 的费率从每月用量扣费 |
+| Capriole AI Pro | 每月 USD 48 | 同上，每月用量为 USD 55 | 同上 |
+| Capriole AI Max | 每月 USD 88 | 同上，每月用量为 USD 100 | 同上 |
 
 ## Claude 的用量限制如何运作
 
@@ -51,28 +53,36 @@ Fable 模型还有自己的规则。在 Pro 上，Fable 5.2、Fable 5.1 和 Fabl
 
 如果你在 Claude Code 回复过程中触发五小时限制，Claude Code 可能会先完成当前步骤再停止。在 Pro 上，这种情况每个每周用量周期最多发生一次。
 
-## 每月 USD 14 无限使用 Claude 网页聊天
+## 按用量计费的 Claude，没有五小时限制
 
-Capriole AI Premium 每月 USD 14，可在网页聊天中无限使用所有受支持的模型，包括 Claude Fable 5.2、Claude Opus 5.5、GPT-6.3 Astra 和 Gemini 4 Carbon。[Claude Pro 替代方案](/zh/articles/claude-pro-alternative)逐个方案对比了它与 Pro、Max 和 Ultra。
+Capriole AI 对 Claude 没有五小时或每周限制。每个付费方案都包含以美元计的每月用量，Claude Fable 5.2、Claude Opus 5.5 和其他 Claude 模型按比 Anthropic 的输入和输出价格低 25% 的费率从中扣费，网页聊天和 API 都是如此。[Claude Pro 替代方案](/zh/articles/claude-pro-alternative)逐个方案对比了 Capriole AI 与 Pro、Max 和 Ultra。
 
-网页聊天没有五小时或每周上限。
+例如，一条读取 5,000 token 的对话、写出 1,000 token（含思考）的回复，在 Fable 5.2 上花 USD 0.06（5,000 × USD 6 + 1,000 × USD 30，按每 100 万 token 计），在 Opus 5.5 上花 USD 0.03（5,000 × USD 3 + 1,000 × USD 15）。按这个大小，各方案的每月用量可支付：
 
-所有模型都属于同一份无限网页聊天，你还可以[在对话中切换模型](/zh/articles/switch-models-mid-chat)，例如在遇到更难的步骤时从 Claude Opus 5.5 换到 Claude Fable 5.2，无需从头开始。
+| 方案 | 每月用量 | Claude Fable 5.2 回复数 | Claude Opus 5.5 回复数 |
+|---|---|---:|---:|
+| Unlimited Chat，每月 USD 14 | USD 15 | 250 | 500 |
+| Pro，每月 USD 48 | USD 55 | 约 920 | 约 1,830 |
+| Max，每月 USD 88 | USD 100 | 约 1,670 | 约 3,330 |
 
-Premium 还包括用 Nano Banana 3、GPT Image 2.6、Nano Banana 2.1 和 Seedream 5.5 免费生图、文件和网页搜索、[并排对比模型](/zh/guides/choose-a-model#并排对比模型)、项目、聊天导出、个性化、记忆以及存储控制。
+对话越长、文件越大、思考越多，每条回复的花费就越高。Pro 和 Max 可以充值 USD 10、USD 25 或 USD 50，充值余额永不过期。
+
+用标有 **无限** 的模型（如 GPT-6.3 Astra 和 Grok 4.7）进行网页聊天不消耗每月用量，用量用完后也能继续使用。你还可以[在对话中切换模型](/zh/articles/switch-models-mid-chat)，例如在遇到更难的步骤时从 Claude Opus 5.5 换到 Claude Fable 5.2，无需从头开始。
+
+每个付费方案还包括用 Nano Banana 3、GPT Image 2.6、Nano Banana 2.1 和 Seedream 5.5 生图（从每月用量扣费）、文件和网页搜索、[并排对比模型](/zh/guides/choose-a-model#并排对比模型)、项目、聊天导出、个性化、记忆以及存储控制。
 
 ## 大量使用编程智能体：走 API 路线
 
-Claude Code 和其他智能体请使用 Capriole AI API Key。智能体请求消耗按量计费的 API 余额，价格最多比官方 API 低 90%。
+Claude Code 和其他智能体请使用 Capriole AI API Key。智能体请求按各模型的费率消耗你的每月用量，价格最多比官方 API 低 90%。
 
-| 模型 | 官方 API 价格，每 100 万 token（输入 / 输出） | Capriole AI 个人 API 充值 |
+| 模型 | 官方 API 价格，每 100 万 token（输入 / 输出） | Capriole AI 价格，每 100 万 token（输入 / 缓存输入 / 输出） |
 |---|---|---|
-| Claude Fable 5.2 | USD 8 / USD 40 | 每 500 万 token USD 8 |
-| Claude Fable 5.1 | USD 10 / USD 50 | 每 500 万 token USD 8 |
-| Claude Opus 5.5 | USD 4 / USD 20 | 每 500 万 token USD 8 |
-| GPT-6.3 Astra | USD 8 / USD 40 | 每 500 万 token USD 8 |
+| Claude Fable 5.2 | USD 8 / USD 40 | USD 6.00 / USD 0.18 / USD 30.00 |
+| Claude Fable 5.1 | USD 10 / USD 50 | USD 7.50 / USD 0.75 / USD 37.50 |
+| Claude Opus 5.5 | USD 4 / USD 20 | USD 3.00 / USD 0.18 / USD 15.00 |
+| GPT-6.3 Astra | USD 8 / USD 40 | USD 1.50 / USD 0.15 / USD 0.69 |
 
-每 500 万 token USD 8，相当于每 100 万 token USD 1.60，输入和输出同价。Premium 每月含 500 万 API token，充值价格为每 500 万 token USD 8，可用于任意受支持的模型。缓存输入按 10% 计算，详见[计费 token](/zh/articles/charged-tokens)。
+Claude 模型比官方输入和输出价格低 25%。缓存输入指缓存读取 token，输出包含思考 token。请求消耗你的每月用量：Unlimited Chat 为 USD 15，Pro 为 USD 55，Max 为 USD 100，Pro 和 Max 还可以充值。[计费 token](/zh/articles/charged-tokens) 说明了每个请求如何计价。
 
 Claude Code 通过 Capriole AI 的 Anthropic Messages 端点连接。同一个 key 可用于 [10 个有文档说明的编程智能体](/zh/guides/one-api-key-coding-agents)，包括 Codex。从 [Claude Code 配置](/zh/integrations/claude-code)开始。[Claude Code 用方案还是用 API](/zh/articles/claude-code-cost)对比了两者的每月费用。
 
@@ -88,10 +98,10 @@ Claude Max 和 Ultra 包含每月 API 额度，但 [Anthropic 称](https://suppo
     会话限制每五小时重置一次。每周限制在为你的账户分配的固定时间重置。在 claude.ai 的 **Settings** → **Usage** 中查看你的重置时间。
   </Accordion>
   <Accordion title="Claude Pro 包含 Claude Fable 5.2 吗？">
-    不在 Pro 的用量限制内。在 Pro 上，Anthropic 通过用量积分按标准 API 价格对 Fable 5.2 计费，Fable 5.1 和 Fable 5 也一样。在 Max 和 Ultra 上，Fable 模型最多可使用每周限制的 50%。在 Capriole AI Premium 上，Fable 5.2 和 Fable 5.1 都属于每月 USD 14 的无限网页聊天。
+    不在 Pro 的用量限制内。在 Pro 上，Anthropic 通过用量积分按标准 API 价格对 Fable 5.2 计费，Fable 5.1 和 Fable 5 也一样。在 Max 和 Ultra 上，Fable 模型最多可使用每周限制的 50%。在 Capriole AI 上，Fable 5.2 和 Fable 5.1 按比 Anthropic 的 API 价格低 25% 的费率消耗方案的每月用量，没有五小时或每周限制。Unlimited Chat 每月 USD 14，含每月 USD 15 用量。
   </Accordion>
   <Accordion title="Capriole AI 能用 Claude Code 吗？">
-    可以，需要 Premium 或 Team 的 Capriole AI API Key。编程智能体使用你的 Capriole AI API 密钥，按用量从 API token 余额中扣费。参见 [Claude Code 配置](/zh/integrations/claude-code)。
+    可以，需要 Unlimited Chat、Pro 或 Max 的 Capriole AI API Key。编程智能体按各模型的费率消耗你的每月用量。参见 [Claude Code 配置](/zh/integrations/claude-code)。
   </Accordion>
 </AccordionGroup>
 
@@ -101,8 +111,8 @@ Claude Max 和 Ultra 包含每月 API 额度，但 [Anthropic 称](https://suppo
   <Card title="开始聊天" icon="message" href="https://www.capriole.ai/zh">
     无需账户即可试用 GPT-6.3 Astra、Grok 4.7 和 Gemini 3.8 Flash。
   </Card>
-  <Card title="获取 Premium" icon="crown" href="https://www.capriole.ai/zh?view=api">
-    每月 USD 14，享受无限网页聊天和可用于 Claude Code 的 API Key。
+  <Card title="获取 Unlimited Chat" icon="crown" href="https://www.capriole.ai/zh?view=api">
+    每月 USD 14，无限使用 GPT-6.3 Astra、Grok 4.7 等模型对话；API 比官方价格最多便宜 90%。
   </Card>
 </CardGroup>
 

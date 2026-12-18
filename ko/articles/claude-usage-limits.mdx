@@ -1,10 +1,10 @@
 ---
 title: "Claude 사용량 한도 정리: Pro, Max와 대안"
 sidebarTitle: "Claude 사용량 한도"
-description: "Claude Pro와 Max가 5시간·주간 한도에 걸리는 이유, Fable 모델 청구 방식, Claude Fable 5.2·Opus 5.5를 쓰는 USD 14 무제한 웹 채팅과 비교합니다."
+description: "Claude Pro와 Max가 5시간·주간 한도에 걸리는 이유, Fable 모델 청구 방식, API 가격보다 25% 저렴하고 세션 한도가 없는 Claude와 비교합니다."
 ---
 
-Claude Pro와 Max 사용자가 사용량 한도에 걸리는 이유는 두 플랜 모두에 5시간 세션 한도와 주간 한도가 있고, claude.ai, Claude Desktop, Claude Code가 모두 이 한도를 함께 쓰기 때문입니다. 긴 채팅, 도구, 높은 추론 강도, 큰 모델은 허용량을 더 빨리 소모합니다. 주로 채팅만 한다면 Capriole AI Premium이 **월 USD 14**에 **Claude Fable 5.2**, **Claude Opus 5.5**는 물론 **GPT-6.3 Astra**, **Gemini 4 Carbon**까지 웹 채팅을 무제한으로 제공합니다.
+Claude Pro와 Max 사용자가 사용량 한도에 걸리는 이유는 두 플랜 모두에 5시간 세션 한도와 주간 한도가 있고, claude.ai, Claude Desktop, Claude Code가 모두 이 한도를 함께 쓰기 때문입니다. 긴 채팅, 도구, 높은 추론 강도, 큰 모델은 허용량을 더 빨리 소모합니다. Capriole AI에서는 **Claude Fable 5.2**와 **Claude Opus 5.5**에 5시간 한도나 주간 한도가 없습니다. 플랜의 월별 이용 한도를 사용하며, Anthropic API 가격보다 25% 저렴한 토큰 요금으로 계산됩니다. **Unlimited Chat**은 **월 USD 14**에 **월별 이용 한도 USD 15**를 제공하며, **GPT-6.3 Astra**, Grok 4.7 등과의 무제한 웹 채팅도 포함됩니다.
 
 코딩 에이전트를 많이 쓴다면, 같은 계정에 공식 API 가격보다 최대 90% 저렴한 API도 포함되어 있습니다.
 
@@ -16,7 +16,9 @@ Claude Pro와 Max 사용자가 사용량 한도에 걸리는 이유는 두 플�
 | Claude Pro | 월 USD 20, 연간 결제 시 월 USD 17 | 5시간 세션당 Free보다 많은 사용량, 주간 한도 추가 | 플랜 한도 밖. API 요금의 사용량 크레딧으로 결제 |
 | Claude Max | 월 USD 100 | 5시간 세션당 Pro의 5배, 주간 한도 추가 | 주간 한도의 최대 50% |
 | Claude Ultra | 월 USD 200 | 주당 Pro의 10배, 인증된 계정은 5시간 한도 없음 | 주간 한도의 최대 50% |
-| Capriole AI Premium | 월 USD 14 | 모든 지원 모델에서 [웹 채팅 무제한](/ko/guides/plans-and-limits#무제한의-의미) | 무제한 웹 채팅에 포함 |
+| Capriole AI Unlimited Chat | 월 USD 14 | GPT, Grok, Kimi, GLM, Qwen, Gemini 3.8 Flash로 [웹 채팅 무제한](/ko/guides/plans-and-limits#무제한의-의미). Claude에는 월별 이용 한도 USD 15를 쓰며 5시간 한도나 주간 한도 없음 | API 가격보다 25% 저렴한 요금으로 월별 이용 한도에서 결제 |
+| Capriole AI Pro | 월 USD 48 | 위와 같음, 월별 이용 한도 USD 55 | 위와 같음 |
+| Capriole AI Max | 월 USD 88 | 위와 같음, 월별 이용 한도 USD 100 | 위와 같음 |
 
 ## Claude 사용량 한도의 작동 방식
 
@@ -51,28 +53,36 @@ Fable 모델에는 별도 규칙이 있습니다. Pro에서는 Fable 5.2, Fable 
 
 Claude Code 응답 도중 5시간 한도에 도달하면, Claude Code는 멈추기 전에 현재 단계를 마칠 수 있습니다. Pro에서는 이 동작이 주간 사용 기간마다 최대 한 번만 일어납니다.
 
-## USD 14에 Claude 웹 채팅 무제한
+## 사용한 만큼 내는 Claude, 5시간 한도 없음
 
-Capriole AI Premium은 월 USD 14로 Claude Fable 5.2, Claude Opus 5.5, GPT-6.3 Astra, Gemini 4 Carbon을 포함한 모든 지원 모델의 웹 채팅을 무제한 제공합니다. [Claude Pro 대안](/ko/articles/claude-pro-alternative)에서 Pro, Max, Ultra와 플랜별로 비교합니다.
+Capriole AI에는 Claude의 5시간 한도나 주간 한도가 없습니다. 모든 유료 플랜에는 미국 달러 기준 월별 이용 한도가 포함되며, Claude Fable 5.2, Claude Opus 5.5 등 Claude 모델은 웹 채팅과 API 모두에서 Anthropic의 입력·출력 가격보다 25% 저렴한 요금으로 이 한도를 사용합니다. [Claude Pro 대안](/ko/articles/claude-pro-alternative)에서 Capriole AI를 Pro, Max, Ultra와 플랜별로 비교합니다.
 
-웹 채팅에는 5시간 한도나 주간 한도가 없습니다.
+예를 들어 대화 5,000 토큰을 읽고 1,000 토큰을 쓰는(사고 토큰 포함) 답변 하나는 Fable 5.2에서 USD 0.06(100만 토큰당 요금으로 5,000 × USD 6 + 1,000 × USD 30), Opus 5.5에서 USD 0.03(5,000 × USD 3 + 1,000 × USD 15)입니다. 이 크기라면 플랜별 월별 이용 한도로 받을 수 있는 답변 수는 다음과 같습니다.
 
-모든 모델이 같은 무제한 웹 채팅에 포함되며, [대화 중 모델을 전환](/ko/articles/switch-models-mid-chat)할 수 있습니다. 예를 들어 더 어려운 단계에서 Claude Opus 5.5를 Claude Fable 5.2로 바꿔도 처음부터 다시 시작할 필요가 없습니다.
+| 플랜 | 월별 이용 한도 | Claude Fable 5.2 답변 | Claude Opus 5.5 답변 |
+|---|---|---:|---:|
+| Unlimited Chat, 월 USD 14 | USD 15 | 250개 | 500개 |
+| Pro, 월 USD 48 | USD 55 | 약 920개 | 약 1,830개 |
+| Max, 월 USD 88 | USD 100 | 약 1,670개 | 약 3,330개 |
 
-Premium에는 Nano Banana 3·GPT Image 2.6·Nano Banana 2.1·Seedream 5.5 무료 이미지 생성, 파일과 웹 검색, [모델을 나란히 비교하기](/ko/guides/choose-a-model#모델을-나란히-비교하기), 프로젝트, 채팅 내보내기, 개인화, 메모리, 저장 컨트롤도 포함됩니다.
+채팅이 길수록, 파일이 클수록, Thinking이 많을수록 답변당 비용이 커집니다. Pro와 Max에서는 USD 10, USD 25 또는 USD 50을 충전할 수 있으며, 충전 잔액은 만료되지 않습니다.
+
+GPT-6.3 Astra, Grok 4.7처럼 **무제한** 표시가 있는 모델로 하는 웹 채팅은 월별 이용 한도를 전혀 쓰지 않으며, 한도를 모두 쓴 뒤에도 계속 이용할 수 있습니다. [대화 중 모델을 전환](/ko/articles/switch-models-mid-chat)할 수도 있습니다. 예를 들어 더 어려운 단계에서 Claude Opus 5.5를 Claude Fable 5.2로 바꿔도 처음부터 다시 시작할 필요가 없습니다.
+
+모든 유료 플랜에는 월별 이용 한도에서 차감되는 Nano Banana 3·GPT Image 2.6·Nano Banana 2.1·Seedream 5.5 이미지 생성, 파일과 웹 검색, [모델을 나란히 비교하기](/ko/guides/choose-a-model#모델을-나란히-비교하기), 프로젝트, 채팅 내보내기, 개인화, 메모리, 저장 컨트롤도 포함됩니다.
 
 ## 코딩 에이전트를 많이 쓴다면: API 경로
 
-Claude Code와 다른 에이전트에는 Capriole AI API 키를 사용하세요. 에이전트 요청은 공식 API 가격보다 최대 90% 저렴한, 측정되는 API 잔액에서 차감됩니다.
+Claude Code와 다른 에이전트에는 Capriole AI API 키를 사용하세요. 에이전트 요청은 각 모델의 요금에 따라 월별 이용 한도에서 차감되며, 공식 API 가격보다 최대 90% 저렴합니다.
 
-| 모델 | 100만 토큰당 공식 API 가격 (입력 / 출력) | Capriole AI 개인용 API 충전 |
+| 모델 | 100만 토큰당 공식 API 가격 (입력 / 출력) | 100만 토큰당 Capriole AI 가격 (입력 / 캐시된 입력 / 출력) |
 |---|---|---|
-| Claude Fable 5.2 | USD 8 / USD 40 | 500만 토큰당 USD 8 |
-| Claude Fable 5.1 | USD 10 / USD 50 | 500만 토큰당 USD 8 |
-| Claude Opus 5.5 | USD 4 / USD 20 | 500만 토큰당 USD 8 |
-| GPT-6.3 Astra | USD 8 / USD 40 | 500만 토큰당 USD 8 |
+| Claude Fable 5.2 | USD 8 / USD 40 | USD 6.00 / USD 0.18 / USD 30.00 |
+| Claude Fable 5.1 | USD 10 / USD 50 | USD 7.50 / USD 0.75 / USD 37.50 |
+| Claude Opus 5.5 | USD 4 / USD 20 | USD 3.00 / USD 0.18 / USD 15.00 |
+| GPT-6.3 Astra | USD 8 / USD 40 | USD 1.50 / USD 0.15 / USD 0.69 |
 
-500만 토큰당 USD 8은 입력과 출력 모두 100만 토큰당 USD 1.60입니다. Premium에는 월 500만 API 토큰이 포함되고, 충전은 모든 지원 모델에서 500만 토큰당 USD 8입니다. [과금 토큰](/ko/articles/charged-tokens)에서 설명하듯 캐시된 입력은 10%로 계산됩니다.
+Claude 모델은 공식 입력·출력 가격보다 25% 저렴합니다. 캐시된 입력은 캐시에서 읽은 토큰이며, 출력에는 Thinking 토큰이 포함됩니다. 요청은 월별 이용 한도에서 차감됩니다. Unlimited Chat은 USD 15, Pro는 USD 55, Max는 USD 100이며, Pro와 Max에서는 충전도 할 수 있습니다. 요청별 요금 계산은 [과금 토큰](/ko/articles/charged-tokens)에서 설명합니다.
 
 Claude Code는 Capriole AI의 Anthropic Messages 엔드포인트로 연결됩니다. 같은 키로 Codex를 포함한 [문서화된 코딩 에이전트 10개](/ko/guides/one-api-key-coding-agents)를 사용할 수 있습니다. [Claude Code 설정](/ko/integrations/claude-code)부터 시작하세요. [Claude Code 플랜 vs API](/ko/articles/claude-code-cost)에서 월 비용을 비교합니다.
 
@@ -88,10 +98,10 @@ Claude Max와 Ultra에는 월간 API 크레딧이 포함되지만, [Anthropic에
     세션 한도는 5시간마다 초기화됩니다. 주간 한도는 계정에 지정된 고정 시각에 초기화됩니다. 초기화 시각은 claude.ai의 **Settings** → **Usage**에서 확인하세요.
   </Accordion>
   <Accordion title="Claude Pro에 Claude Fable 5.2가 포함되나요?">
-    Pro 사용량 한도에는 포함되지 않습니다. Anthropic은 Pro의 Fable 5.2를 Fable 5.1, Fable 5와 마찬가지로 표준 API 요금의 사용량 크레딧으로 청구합니다. Max와 Ultra에서는 Fable 모델이 주간 한도의 최대 50%까지 사용할 수 있습니다. Capriole AI Premium에서는 월 USD 14 무제한 웹 채팅에 Fable 5.2와 Fable 5.1이 포함됩니다.
+    Pro 사용량 한도에는 포함되지 않습니다. Anthropic은 Pro의 Fable 5.2를 Fable 5.1, Fable 5와 마찬가지로 표준 API 요금의 사용량 크레딧으로 청구합니다. Max와 Ultra에서는 Fable 모델이 주간 한도의 최대 50%까지 사용할 수 있습니다. Capriole AI에서는 Fable 5.2와 Fable 5.1이 Anthropic API 가격보다 25% 저렴한 요금으로 플랜의 월별 이용 한도를 사용하며, 5시간 한도나 주간 한도가 없습니다. Unlimited Chat은 월 USD 14이고 월별 이용 한도 USD 15가 포함됩니다.
   </Accordion>
   <Accordion title="Capriole AI에서 Claude Code를 쓸 수 있나요?">
-    예, Premium 또는 Team의 Capriole AI API 키로 쓸 수 있습니다. 코딩 에이전트는 Capriole AI API 키를 사용하며, 사용량만큼 API 토큰이 차감됩니다. [Claude Code 설정](/ko/integrations/claude-code)을 참고하세요.
+    예, Unlimited Chat, Pro 또는 Max의 Capriole AI API 키로 쓸 수 있습니다. 코딩 에이전트는 각 모델의 요금에 따라 월별 이용 한도를 사용합니다. [Claude Code 설정](/ko/integrations/claude-code)을 참고하세요.
   </Accordion>
 </AccordionGroup>
 
@@ -101,8 +111,8 @@ Claude Max와 Ultra에는 월간 API 크레딧이 포함되지만, [Anthropic에
   <Card title="채팅 시작하기" icon="message" href="https://www.capriole.ai/ko">
     계정 없이 GPT-6.3 Astra, Grok 4.7, Gemini 3.8 Flash를 써 보세요.
   </Card>
-  <Card title="Premium 가입하기" icon="crown" href="https://www.capriole.ai/ko?view=api">
-    월 USD 14에 무제한 웹 채팅과 Claude Code용 API 키를 받으세요.
+  <Card title="Unlimited Chat 가입하기" icon="crown" href="https://www.capriole.ai/ko?view=api">
+    월 USD 14로 GPT-6.3 Astra, Grok 4.7 등과 무제한 AI 채팅을 즐기고, 공식 가격보다 최대 90% 저렴한 API까지 사용하세요.
   </Card>
 </CardGroup>
 

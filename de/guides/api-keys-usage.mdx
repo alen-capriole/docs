@@ -1,12 +1,12 @@
 ---
 title: "API-Schlüssel verwalten und Nutzung in Capriole AI verfolgen"
 sidebarTitle: "API-Schlüssel und Nutzung"
-description: "Erstellen, benennen, deaktivieren und löschen Sie Capriole AI API-Schlüssel, filtern Sie Anfragen und verstehen Sie gecachte, abgerechnete und verbleibende Tokens."
+description: "Erstellen, benennen, deaktivieren und löschen Sie Capriole AI API-Schlüssel, filtern Sie Anfragen und sehen Sie Tokens und Kosten jeder Anfrage in US-Dollar."
 ---
 
-Die Capriole-AI-API-Seite hält Schlüsselverwaltung und Nutzungsabrechnung an einem Ort. Sie können benannte Schlüssel erstellen, sie deaktivieren oder löschen, Anfragen nach Zeit, Schlüssel, Modell oder Status filtern und die rohe Token-Nutzung mit den von Ihrem Guthaben abgezogenen abgerechneten Tokens vergleichen.
+Die Capriole-AI-API-Seite hält Schlüsselverwaltung und Nutzungsabrechnung an einem Ort. Sie können benannte Schlüssel erstellen, sie deaktivieren oder löschen, Anfragen nach Zeit, Schlüssel, Modell oder Status filtern und die Tokens und Kosten jeder Anfrage sehen.
 
-API-Zugang erfordert eine aktive Premium-Mitgliedschaft oder berechtigten Team-Zugang. Persönliches Premium kostet USD 14 pro Monat und umfasst 5 Millionen abgerechnete API-Tokens neben unbegrenztem Browser-Chat über die unterstützte Premium-Modellgruppe. Dasselbe Konto deckt daher Alltags-Chat, Anwendungscode und Coding-Agents ab, ohne getrennte Anbieterschlüssel oder Abrechnungsseiten.
+API-Zugang erfordert Unlimited Chat, Pro, Max oder Team. Unlimited Chat kostet USD 14 im Monat und umfasst USD 15 Monatsguthaben für die API, Claude, Gemini 4 und Bilder, neben unbegrenztem Web-Chat mit GPT-6.3 Astra, Grok 4.7 und weiteren Modellen. Dasselbe Konto deckt daher Alltags-Chat, Anwendungscode und Coding-Agents ab, ohne getrennte Anbieterschlüssel oder Abrechnungsseiten.
 
 ## Einen benannten API-Schlüssel erstellen
 
@@ -46,16 +46,18 @@ Eine Modellantwort ist nützlich, die Nutzungszeile ist die stärkere Bestätigu
 
 ## Das aktuelle Guthaben lesen
 
-Der Abschnitt **Nutzung** trennt das aktuelle enthaltene Kontingent von gekauften Tokens nach Bedarf.
+Bei Unlimited Chat, Pro und Max wird Ihr Guthaben in US-Dollar geführt. Die Kosten jeder API-Anfrage werden zum Preis des Modells für neue Eingabe, gecachte Eingabe und Ausgabe davon abgezogen. [Pläne und Limits](/de/guides/plans-and-limits#api-und-modellpreise) listet die Preise auf.
 
 | Zusammenfassung | Bedeutung |
 |---|---|
-| **Enthaltene Nutzung** | Aktuelles Mitgliedschaftskontingent, Abrechnungszyklus, verwendete Tokens und verbleibender Prozentsatz |
-| **Nutzung nach Bedarf** | Gekaufte Aufstockungs-Tokens, verwendete Menge und verbleibendes Guthaben |
+| **Guthaben** im **Konto** | Monatsguthaben, dann ein etwaiger Early-Supporter-Bonus und zuletzt Aufladungen, in US-Dollar |
 | **Anfragen gesamt** | Erfolgreiche und fehlgeschlagene Anfragen innerhalb der gewählten Nutzungsfilter |
-| **Abgerechnete Tokens** | Für die gefilterte erfolgreiche Nutzung abgezogenes Kontingent, neben Gesamt- und gecachten Tokens |
+| **Abgerechnete Tokens** | Nicht gecachte Eingabe plus 10% der gecachten Eingabe plus Ausgabe für die gefilterte erfolgreiche Nutzung, neben Gesamt- und gecachten Tokens |
+| **Kosten** | Was jede Anfrage in US-Dollar gekostet hat, in den Anfragezeilen |
 
-Der Filter **Zeit** ändert die Anfrageanalysen und Zeilen. Er ändert nicht den Abrechnungszyklus und berechnet die Kontingentübersicht nicht für dieses gewählte Fenster neu.
+Bei Team zeigt **Nutzung** außerdem die **Enthaltene Team-Nutzung** und die **Team-Nutzung nach Bedarf** in Tokens, und die Anfragezeilen zeigen abgerechnete Tokens statt Kosten. Ein bestehendes Premium-Abo zeigt **Enthaltene Nutzung** und **Nutzung nach Bedarf** ebenso in Tokens; siehe [Bestehende Premium-Abonnenten](/de/guides/plans-and-limits#bestehende-premium-abonnenten).
+
+Der Filter **Zeit** ändert die Anfrageanalysen und Zeilen. Er ändert weder Ihr Guthaben noch Ihren Abrechnungszyklus.
 
 Lesen Sie [Abgerechnete Tokens bei Capriole AI erklärt](/de/articles/charged-tokens) für die Formel zu gecachter Eingabe und die Rundungsregel.
 
@@ -71,7 +73,7 @@ Nutzen Sie die Filter, um jeweils eine Frage zu beantworten.
 | **Status** | **Alle Status**, **Erfolg** oder **Fehler** | Abgeschlossene Aufrufe von Fehlern trennen |
 | **Mitglied** | Teammitglieder, für Inhaber und Administratoren | Team-Traffic nach Person prüfen |
 
-Jede Anfragezeile kann Zeit, Schlüssel, Modell, Eingabe-Tokens, gecachte Tokens, Ausgabe-Tokens, abgerechnete Tokens, Gesamt-Tokens, Latenz, Status und eine Fehlermeldung zeigen.
+Jede Anfragezeile kann Zeit, Schlüssel, Modell, Eingabe-Tokens, gecachte Tokens, Ausgabe-Tokens, Kosten, Gesamt-Tokens, Latenz, Status und eine Fehlermeldung zeigen.
 
 ## Prüfen, ob ein Client den vorgesehenen Schlüssel verwendet hat
 
@@ -103,6 +105,6 @@ Team-Inhaber und -Administratoren können die Nutzung nach Mitglied filtern und 
 
 ## Von hier aus fortfahren
 
-Nutzen Sie [einen Schlüssel mit Coding-Agents](/de/guides/one-api-key-coding-agents) für einen ersten Kompatibilitätstest oder öffnen Sie die gepflegten [Integrationsanleitungen](/de/integrations/codex) für client-spezifische Konfiguration. Der [datierte API-Kostenvergleich](/de/articles/ai-api-cost-comparison) erklärt, wie sich die Kontingenteinheiten von Capriole von den Input- und Output-Preisen der Anbieter unterscheiden. Bevor Sie Quellcode über ein Gateway senden, lesen Sie [Sicherheitsrisiken von LLM-Gateways](/de/articles/llm-gateway-security).
+Nutzen Sie [einen Schlüssel mit Coding-Agents](/de/guides/one-api-key-coding-agents) für einen ersten Kompatibilitätstest oder öffnen Sie die gepflegten [Integrationsanleitungen](/de/integrations/codex) für client-spezifische Konfiguration. Der [datierte API-Kostenvergleich](/de/articles/ai-api-cost-comparison) vergleicht API-Kosten verschiedener Anbieter und Gateways. Bevor Sie Quellcode über ein Gateway senden, lesen Sie [Sicherheitsrisiken von LLM-Gateways](/de/articles/llm-gateway-security).
 
-[Probieren Sie GPT-6.3 Astra, Grok 4.7 oder Gemini 3.8 Flash im kostenlosen Browser-Chat](https://www.capriole.ai/de). Wechseln Sie zu Premium, wenn Sie einen Schlüssel erstellen und das enthaltene monatliche API-Guthaben nutzen möchten.
+[Probieren Sie GPT-6.3 Astra, Grok 4.7 oder Gemini 3.8 Flash im kostenlosen Browser-Chat](https://www.capriole.ai/de). Abonnieren Sie Unlimited Chat, Pro oder Max, wenn Sie einen Schlüssel erstellen und Ihr Monatsguthaben für die API nutzen möchten.

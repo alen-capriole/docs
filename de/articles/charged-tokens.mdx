@@ -1,27 +1,28 @@
 ---
-title: "Capriole AI abgerechnete Tokens erklärt"
+title: "Capriole AI: API-Kosten und abgerechnete Tokens erklärt"
 sidebarTitle: "Abgerechnete Tokens"
-description: "So zählt Capriole AI abgerechnete Tokens für eine API bis zu 90% unter offiziellen Preisen: ungecachte Eingabe, gecachte Eingabe zu 10%, Ausgabe und Rechenbeispiele."
+description: "So berechnet Capriole AI eine API-Anfrage in US-Dollar: ungecachte und gecachte Eingabe, Ausgabe mit Thinking, Rechenbeispiele und abgerechnete Team-Tokens."
 ---
 
-Abgerechnete Tokens sind die Einheiten, die von einem Capriole-AI-API-Guthaben abgezogen werden. Persönliches Premium umfasst 5 Millionen pro Monat als Teil der Mitgliedschaft für USD 14, die den ganzen Arbeitsbereich umfasst. Ungecachte Eingabe und Ausgabe zählen zu 100%. Gecachte Eingabe zählt zu 10%, aufgerundet auf das nächste ganze Token.
+Capriole AI berechnet jede API-Anfrage in US-Dollar. Für ungecachte Eingabe, gecachte Eingabe und Ausgabe gilt jeweils ein Preis pro 1M Tokens, und die Kosten jeder Anfrage werden von Ihrem Monatsguthaben bei Unlimited Chat, Pro oder Max abgezogen: USD 15, USD 55 oder USD 100 im Monat. Gecachte Eingabe kostet 10% des Eingabepreises, auf den Cent aufgerundet, bei einigen Modellen weniger. Die Ausgabe enthält Thinking-Tokens.
 
-Sie gelten für öffentlichen API- und Coding-Agent-Traffic, der bis zu 90% weniger kostet als die offiziellen API-Preise. Unbegrenzter Premium Browser-Chat verbraucht dieses API-Guthaben nicht.
+Das gilt für öffentlichen API- und Coding-Agent-Traffic, der bis zu 90% weniger kostet als die offiziellen API-Preise. Web-Chat mit Modellen, die als **Unbegrenzt** markiert sind, verbraucht nichts von Ihrem Monatsguthaben.
+
+Unlimited Chat, Pro und Max haben kein monatliches Token-Kontingent. Abgerechnete Tokens gibt es weiterhin in bestehenden Team-Plänen, die sie auf das gemeinsame monatliche Kontingent des Teams anrechnen. Wenn Sie ein Premium-Abo haben, lesen Sie [Bestehende Premium-Abonnenten](/de/guides/plans-and-limits#bestehende-premium-abonnenten).
 
 ## Die Formel
 
 Capriole normalisiert jedes unterstützte Protokoll zu einer Gesamtzahl Eingabe-Tokens und, wenn der gewählte Anbieter sie meldet, einer gecachten Eingabezahl. Gecachte Eingabe ist eine Teilmenge der gesamten Eingabe.
 
 ```text
-uncached_input = input_tokens - cached_input
+fresh_input = input_tokens - cached_input
 
-charged_tokens =
-  uncached_input
-  + ceil(cached_input × 0.1)
-  + output_tokens
+cost_usd = (fresh_input × input_rate
+            + cached_input × cached_input_rate
+            + output_tokens × output_rate) ÷ 1,000,000
 ```
 
-Wenn der Anbieter keine gecachte Eingabe meldet, zählen alle Eingabe-Tokens zu 100%.
+Die Preise sind in US-Dollar pro 1M Tokens angegeben. Wenn der Anbieter keine gecachte Eingabe meldet, werden alle Eingabe-Tokens zum Eingabepreis berechnet.
 
 | Protokoll | Normalisierte Eingabe | Gecachte Teilmenge |
 |---|---|---|
@@ -29,74 +30,91 @@ Wenn der Anbieter keine gecachte Eingabe meldet, zählen alle Eingabe-Tokens zu 
 | OpenAI Chat Completions | `prompt_tokens` | `prompt_tokens_details.cached_tokens` |
 | Anthropic Messages | `input_tokens + cache_creation_input_tokens + cache_read_input_tokens` | `cache_read_input_tokens` |
 
-Bei Anthropic Messages bleibt die Cache-Erstellung 100% Eingabe. Nur gemeldete Cache-Reads erhalten die 10%-Behandlung für abgerechnete Tokens.
+Bei Anthropic Messages werden Cache-Writes als ungecachte Eingabe zum Eingabepreis berechnet. Nur gemeldete Cache-Reads erhalten den Preis für gecachte Eingabe.
+
+| Modell | Eingabe | Gecachte Eingabe | Ausgabe |
+|---|---:|---:|---:|
+| GPT-6.3 Astra | USD 1.50 | USD 0.15 | USD 0.69 |
+| Claude Opus 5.5 | USD 3.00 | USD 0.18 | USD 15.00 |
+| Claude Fable 5.2 | USD 6.00 | USD 0.18 | USD 30.00 |
+
+Gecachte Eingabe kostet 10% des Eingabepreises, auf den Cent aufgerundet; aus dem Eingabepreis von USD 1.88 bei GPT-6 Astra ergibt sich so ein Preis von USD 0.19 für gecachte Eingabe. Claude Fable 5.2 und Claude Opus 5.5 berechnen USD 0.18 pro 1M gecachte Tokens, Gemini 4 Neon USD 0.14. Weitere Preise finden Sie unter [Pläne und Limits](/de/guides/plans-and-limits#api-und-modellpreise).
 
 ## Drei reproduzierbare Beispiele
 
-| Beispiel | Gesamteingabe | Gecachte Eingabe | Ausgabe | Berechnung | Abgerechnete Tokens |
-|---|---:|---:|---:|---|---:|
-| Kein Cache-Treffer | 800 | 0 | 200 | `800 + 0 + 200` | 1,000 |
-| Überwiegend gecachter Prompt | 10,000 | 8,000 | 500 | `2,000 + ceil(800) + 500` | 3,300 |
-| Großer gemeldeter Cache-Treffer | 228,807 | 228,224 | 90 | `583 + ceil(22,822.4) + 90` | 23,496 |
+| Beispiel | Modell | Gesamteingabe | Gecachte Eingabe | Ausgabe | Berechnung | Kosten |
+|---|---|---:|---:|---:|---|---:|
+| Kein Cache-Treffer | GPT-6.3 Astra | 800 | 0 | 200 | `(800 × 1.50 + 200 × 0.69) ÷ 1M` | USD 0.001338 |
+| Überwiegend gecachter Prompt | Claude Opus 5.5 | 10,000 | 8,000 | 500 | `(2,000 × 3.00 + 8,000 × 0.18 + 500 × 15.00) ÷ 1M` | USD 0.01494 |
+| Großer gemeldeter Cache-Treffer | Claude Fable 5.2 | 228,807 | 228,224 | 90 | `(583 × 6.00 + 228,224 × 0.18 + 90 × 30.00) ÷ 1M` | USD 0.047278 |
 
-Die dritte Anfrage hat 228,897 rohe Eingabe-plus-Ausgabe-Tokens. Sie zieht 23,496 abgerechnete Tokens ab, weil der Anbieter 228,224 Eingabe-Tokens als gecacht gemeldet hat.
+Ohne Cache-Treffer würde die dritte Anfrage USD 1.375542 kosten: `(228,807 × 6.00 + 90 × 30.00) ÷ 1M`. Sie kostet USD 0.047278, weil der Anbieter 228,224 Eingabe-Tokens als gecacht gemeldet hat.
 
-Die Rundung erfolgt auf dem gecachten Anteil jeder erfassten Anfrage. Ein einzelnes gecachtes Eingabe-Token wird daher nach `ceil(0.1)` als ein Token abgerechnet, zehn gecachte Eingabe-Tokens ebenfalls als ein Token.
+Token-Zahlen werden nicht gerundet. Die Spalte **Kosten** auf der API-Seite zeigt bis zu vier Nachkommastellen, daher erscheinen diese Anfragen als $0.0013, $0.0149 und $0.0473.
 
-## Schätzen, wie viele Anfragen in 5 Millionen abgerechnete Tokens passen
+## Schätzen, wie viele Anfragen Ihr Monatsguthaben abdeckt
 
-Verwenden Sie den durchschnittlichen Wert der abgerechneten Tokens aus Ihrer eigenen API-Nutzung, statt aus der rohen Kontextgröße zu raten.
+Verwenden Sie die durchschnittlichen Kosten pro Anfrage aus Ihrer eigenen API-Nutzung, statt aus der rohen Kontextgröße zu raten.
 
 ```text
-estimated_requests = floor(5,000,000 / average_charged_tokens_per_request)
+estimated_requests = floor(monthly_usage / average_cost_per_request)
 ```
 
-| Durchschnittliche abgerechnete Tokens pro Anfrage | Anfragen aus 5 Millionen abgerechneten Tokens |
-|---:|---:|
-| 1,000 | 5,000 |
-| 5,000 | 1,000 |
-| 25,000 | 200 |
-| 100,000 | 50 |
+| Durchschnittliche Kosten pro Anfrage | Unlimited Chat (USD 15) | Pro (USD 55) | Max (USD 100) |
+|---:|---:|---:|---:|
+| USD 0.001 | 15,000 | 55,000 | 100,000 |
+| USD 0.01 | 1,500 | 5,500 | 10,000 |
+| USD 0.05 | 300 | 1,100 | 2,000 |
+| USD 0.25 | 60 | 220 | 400 |
 
-Diese Zeilen sind Planungsarithmetik, keine typischen Arbeitslastbehauptungen. Ein kurzer Klassifikationsaufruf und ein langer Coding-Agent-Turn können um Größenordnungen voneinander abweichen. Ausgabelänge, wiederholter Kontext, vom Anbieter gemeldete Cache-Treffer und Tool-Ergebnisse ändern alle den ermittelten Durchschnitt.
+Diese Zeilen sind Planungsarithmetik, keine typischen Arbeitslastbehauptungen. Ein kurzer Klassifikationsaufruf und ein langer Coding-Agent-Turn können um Größenordnungen voneinander abweichen. Das Modell, die Ausgabelänge, wiederholter Kontext, vom Anbieter gemeldete Cache-Treffer und Tool-Ergebnisse ändern alle den ermittelten Durchschnitt. Web-Chat mit Claude oder Gemini 4 und die Bilderzeugung nutzen dasselbe Monatsguthaben.
 
-## Abgerechnete Tokens und Anbieterpreise verwenden unterschiedliche Einheiten
+## Capriole-AI-Preise und Anbieterpreise verwenden dieselbe Einheit
 
-Offizielle Anbieter können getrennte Preise für Eingabe, gecachte Eingabe, Cache-Writes, Ausgabe, Tools oder lange Kontexte veröffentlichen. Das Guthaben an abgerechneten Tokens von Capriole ist eine Kundenkontingenteinheit mit einer Formel über unterstützte öffentliche API-Routen. Für einen durchgerechneten Monat mit einem Coding-Agent lesen Sie, [wie viel Claude Code kostet](/de/articles/claude-code-cost).
+Offizielle Anbieter können getrennte Preise für Eingabe, gecachte Eingabe, Cache-Writes, Ausgabe, Tools oder lange Kontexte veröffentlichen. Capriole AI hat pro Modell drei Preise in US-Dollar pro 1M Tokens, über alle unterstützten öffentlichen API-Routen. Für einen durchgerechneten Monat mit einem Coding-Agent lesen Sie, [wie viel Claude Code kostet](/de/articles/claude-code-cost).
 
 | Einheit | Welche Frage sie beantwortet |
 |---|---|
 | Anbieter-Input- und Output-Preise | Was der Anbieter nach seiner eigenen Preistabelle berechnet |
 | Rohe API-Nutzungs-Tokens | Wie viele Eingabe-, Ausgabe- und gecachte Tokens die Antwort meldet |
-| Capriole abgerechnete Tokens | Wie viel Capriole vom API-Guthaben des Kontos abzieht |
+| Capriole-AI-Kosten | Was die Anfrage zu den Preisen von Capriole AI in US-Dollar gekostet hat |
+| Abgerechnete Team-Tokens | Wie viele Tokens eine Team-Anfrage vom gemeinsamen Kontingent abzieht |
 
-Multiplizieren Sie abgerechnete Tokens nicht mit einem veröffentlichten Input- oder Output-Satz eines Anbieters. Die Einheiten beschreiben unterschiedliche Abrechnungssysteme.
+Abgerechnete Team-Tokens sind eine Kontingenteinheit, keine Dollar. Multiplizieren Sie sie nicht mit einem veröffentlichten Input- oder Output-Satz eines Anbieters.
 
-Der [datierte API-Kostenvergleich](/de/articles/ai-api-cost-comparison) wendet diese Formel auf eine feste Arbeitslast von 5 Millionen Tokens an und vergleicht dann die Barkosten unter jedem Dienst. [Claude-API-Preise](/de/articles/claude-api-pricing), [OpenAI-API-Preise](/de/articles/openai-api-pricing) und [Gemini-API-Preise](/de/articles/gemini-api-pricing) vergleichen die aktuellen offiziellen Preise pro 1M Tokens mit den USD 8 pro 5M Tokens bei Capriole.
+Der [datierte API-Kostenvergleich](/de/articles/ai-api-cost-comparison) berechnet eine feste Arbeitslast von 5 Millionen Tokens und vergleicht die Barkosten unter jedem Dienst. [Claude-API-Preise](/de/articles/claude-api-pricing), [OpenAI-API-Preise](/de/articles/openai-api-pricing) und [Gemini-API-Preise](/de/articles/gemini-api-pricing) vergleichen die aktuellen offiziellen Preise pro 1M Tokens mit den Preisen von Capriole AI.
 
 ## Grenzen des persönlichen und des Team-Guthabens
 
-| Zugang | Enthaltenes API-Guthaben | Basispreis der Aufstockung | Aktuelle Regel |
-|---|---:|---:|---|
-| Persönliches Premium | 5 Millionen abgerechnete Tokens pro aktivem monatlichem Kontingentzeitraum | USD 8 pro 5 Millionen | Öffentliche API und persönliche Aufstockungen erfordern aktiven Premium-Zugang; Käufe mehrerer Pakete erhalten den angezeigten Mengenrabatt, bis zu 15% |
-| Team | 50 Millionen geteilte abgerechnete Tokens pro aktivem monatlichem Kontingentzeitraum | USD 80 pro 50 Millionen | USD 70/Monat umfasst [fünf Plätze](/de/guides/team-plan); Inhaber und Administratoren können ein bis fünf Pakete kaufen, mit dem angezeigten Mengenrabatt bis zu 10% |
+| Zugang | Monatlich enthalten | Aufladungen | Aktuelle Regel |
+|---|---|---|---|
+| Unlimited Chat | USD 15 Monatsguthaben | Nicht verfügbar | USD 14 im Monat. Mit einem Upgrade auf Pro erhalten Sie mehr Monatsguthaben und Aufladungen |
+| Pro | USD 55 Monatsguthaben | USD 10, USD 25 oder USD 50 | USD 48 im Monat |
+| Max | USD 100 Monatsguthaben | USD 10, USD 25 oder USD 50 | USD 88 im Monat |
+| Team | 50 Millionen geteilte abgerechnete Tokens pro aktivem monatlichem Kontingentzeitraum | USD 80 pro 50 Millionen | Für neue Teams geschlossen. Bestehende Teams behalten USD 70/Monat mit [fünf Plätzen](/de/guides/team-plan); Inhaber und Administratoren können ein bis fünf Pakete kaufen, mit dem angezeigten Mengenrabatt bis zu 10% |
 
-Das enthaltene Kontingent wird vor dem passenden persönlichen oder Team-Aufstockungsguthaben verbraucht. Gekaufte Aufstockungsguthaben bleiben über monatliche Kontingentzeiträume und Lücken im bezahlten Zugang bestehen; ihr Verbrauch erfordert weiterhin berechtigten aktiven bezahlten Zugang. Browser-Chat ist von der API-Abrechnung getrennt; Coding-Agents zählen als API-Traffic und ziehen abgerechnete Tokens ab.
+Zuerst wird Ihr Monatsguthaben verbraucht, dann ein etwaiger Early-Supporter-Bonus und zuletzt Ihre Aufladungen. Das Monatsguthaben wird bei jeder Verlängerung zurückgesetzt, und ein nicht genutzter Rest verfällt. Aufladungen verfallen nicht: Sie bleiben nach einem Downgrade oder einer Kündigung in Ihrem Konto, und Sie können sie nutzen, solange Sie Unlimited Chat, Pro oder Max haben. Coding-Agents zählen als API-Traffic.
 
-Das Premium-Abo für USD 14 umfasst monatlich 5 Millionen abrechenbare API-Tokens.
+In einem Team werden die enthaltenen Tokens vor den Team-Aufladungen verbraucht. Team-Aufladungen bleiben über monatliche Kontingentzeiträume und Lücken im bezahlten Zugang bestehen; ihr Verbrauch erfordert weiterhin ein aktives Team. Team-Anfragen ziehen abgerechnete Tokens ab:
+
+```text
+charged_tokens = uncached_input + ceil(cached_input × 0.1) + output_tokens
+```
+
+Die Rundung erfolgt auf dem gecachten Anteil jeder Anfrage. In einem Team zieht das zweite Beispiel oben 3,300 abgerechnete Tokens ab: `2,000 + ceil(800) + 500`.
 
 ## Was die API erfasst
 
-Capriole hält protokollnormalisierte Nutzung und abgerechnete Nutzung als getrennte Felder. Eine erfolgreiche öffentliche API-Anfrage kann erfassen:
+Capriole hält protokollnormalisierte Nutzung und die Belastung als getrennte Felder. Eine erfolgreiche öffentliche API-Anfrage kann erfassen:
 
 - normalisierte Eingabe-Tokens;
 - Ausgabe-Tokens;
 - normalisierte Eingabe-plus-Ausgabe-Tokens;
 - vom Anbieter gemeldete gecachte Eingabe-Tokens;
-- vom Kontingent abgezogene abgerechnete Tokens;
+- die Kosten in US-Dollar oder, in einem Team, die vom Kontingent abgezogenen abgerechneten Tokens;
 - das aufgelöste Modell und den Anfragestatus.
 
-Die Responses-, Chat-Completions- und Messages-Endpunkte bewahren ihre Upstream-Antwortformen und geben kein Feld `charged_tokens` zurück. Capriole erfasst den passenden Wert der abgerechneten Tokens für die Kontonutzung; Sie sehen ihn in der Spalte **Abgerechnete Tokens** der Nutzungstabelle auf der [API-Seite](https://www.capriole.ai/de?view=api).
+Die Responses-, Chat-Completions- und Messages-Endpunkte bewahren ihre Upstream-Antwortformen und geben kein Feld für Kosten oder `charged_tokens` zurück. Capriole erfasst die Belastung für die Kontonutzung; Sie sehen sie in der Spalte **Kosten** der Nutzungstabelle auf der [API-Seite](https://www.capriole.ai/de?view=api). In einem Team oder einem bestehenden Premium-Abo heißt die Spalte **Abgerechnete Tokens**.
 
 ## Bestätigen, ob gecachte Eingabe eine Belastung reduziert hat
 
@@ -106,7 +124,7 @@ Die Responses-, Chat-Completions- und Messages-Endpunkte bewahren ihre Upstream-
 |---|---|
 | **Input-Tokens** | Protokollnormalisierte Eingabe, bevor gecachte Eingabe getrennt wird |
 | **Gecachte Tokens** | Eingabe, die der Anbieter als gecacht gemeldet hat |
-| **Abgerechnete Tokens** | Nach Anwendung der Formel für gecachte Eingabe abgezogenes Kontingent |
+| **Kosten** | Was die Anfrage nach Anwendung des Preises für gecachte Eingabe gekostet hat. In einem Team zeigt stattdessen **Abgerechnete Tokens** die abgezogenen Tokens |
 | **Tokens gesamt** | Protokollnormalisierte Eingabe plus Ausgabe |
 
 Ein positiver Wert für gecachte Tokens bestätigt, dass kompatible Anbieternutzungsmetadaten einen Cache-Treffer gemeldet haben. Anbieterrouting, Cache-Lebensdauer, Anfragestruktur und Modellverhalten können das Ergebnis ändern.
@@ -115,20 +133,20 @@ API-Antworten behalten ihre Upstream-Schemata, daher ist die Kontonutzungstabell
 
 ## Häufige Fragen
 
-### Erhält gecachte Eingabe immer den 90%-Kontingentrabatt?
+### Erhält gecachte Eingabe immer den Preis für gecachte Eingabe?
 
-Der Rabatt von 90% gilt für Eingabetokens, die der Anbieter in seinen Nutzungsdaten als Cache-Treffer ausweist. Andere Eingabetokens zählen zum Standardsatz.
+Der Preis für gecachte Eingabe gilt für Eingabetokens, die der Anbieter in seinen Nutzungsdaten als Cache-Treffer ausweist. Andere Eingabetokens werden zum Eingabepreis berechnet.
 
 ### Werden Reasoning-Tokens ein zweites Mal addiert?
 
-Nein. Die vom Anbieter gemeldete Ausgabe-Nutzung enthält bereits die Ausgabeabrechnung der Route. Capriole addiert für diese Formel keine getrennte Reasoning-Token-Belastung zusätzlich zur Ausgabe.
+Nein. Die vom Anbieter gemeldete Ausgabe-Nutzung enthält bereits die Thinking-Tokens, und Capriole AI berechnet sie einmal zum Ausgabepreis. Eine getrennte Belastung für Reasoning-Tokens gibt es nicht.
 
-### Wie werden API- und Coding-Agent-Anfragen mit Premium abgerechnet?
+### Wie rechnen die kostenpflichtigen Pläne API- und Coding-Agent-Anfragen ab?
 
-Premium umfasst monatlich 5M API-Tokens für Anwendungen und Coding-Agents. Weitere 5M Tokens kosten USD 8.
+Jede Anfrage wird in US-Dollar zu den Preisen des Modells berechnet und von Ihrem Monatsguthaben abgezogen: USD 15 im Monat bei Unlimited Chat, USD 55 bei Pro und USD 100 bei Max. Bei Pro und Max können Sie Aufladungen von USD 10, USD 25 oder USD 50 hinzufügen, die nie verfallen.
 
 ### Wo sollte ich mit dem Programmieren beginnen?
 
 Nutzen Sie den [API-Schnellstart](/de/quickstart) für die kleinste Rohanfrage oder die [OpenAI- und Anthropic-SDK-Anleitung](/de/guides/openai-anthropic-sdks) für protokollnative Python- und TypeScript-Clients. Wenn Sie noch nicht abonniert haben, [probieren Sie GPT-6.3 Astra, Grok 4.7 und Gemini 3.8 Flash im kostenlosen Browser-Chat](https://www.capriole.ai/de), bevor Sie upgraden.
 
-Die Angaben zu Plänen, Kontingenten, Aufstockungen und abgerechneten Tokens von Capriole auf dieser Seite pflegt Capriole AI selbst.
+Die Angaben zu Plänen, Preisen, Aufladungen und abgerechneten Tokens von Capriole auf dieser Seite pflegt Capriole AI selbst.

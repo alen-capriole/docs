@@ -4,7 +4,7 @@ sidebarTitle: "모델 선택"
 description: "GPT-6.3 Astra, Claude Fable 5.2·Opus 5.5, Gemini 4 Carbon을 강점, 컨텍스트, 공식 가격으로 비교하고 Thinking과 Fast를 고르세요."
 ---
 
-Capriole AI에는 플래그십 모델 4개가 있습니다. OpenAI의 GPT-6.3 Astra, Anthropic의 Claude Fable 5.2와 Claude Opus 5.5, Google의 Gemini 4 Carbon입니다. Premium은 월 USD 14로 네 모델 모두와 웹 채팅을 무제한으로 할 수 있고, API는 공식 API 가격보다 최대 90% 저렴합니다. 다른 모델을 고르기 전까지 웹 채팅은 GPT-6.3 Astra Thinking으로 시작합니다. 아래 요약을 보고, 제공사가 내 작업에 맞게 만들었다고 설명하는 다른 모델이 있으면 그 모델로 전환하세요.
+Capriole AI에는 플래그십 모델 4개가 있습니다. OpenAI의 GPT-6.3 Astra, Anthropic의 Claude Fable 5.2와 Claude Opus 5.5, Google의 Gemini 4 Carbon입니다. 월 USD 14로 GPT-6.3 Astra, Grok 4.7 등과 무제한 AI 채팅을 즐길 수 있고, 공식 가격보다 최대 90% 저렴한 API도 사용할 수 있습니다. Claude와 Gemini 4 Carbon은 플랜의 월별 이용 한도를 씁니다. 다른 모델을 고르기 전까지 웹 채팅은 GPT-6.3 Astra Thinking으로 시작합니다. 아래 요약을 보고, 제공사가 내 작업에 맞게 만들었다고 설명하는 다른 모델이 있으면 그 모델로 전환하세요.
 
 ## 플래그십 모델 4개
 
@@ -15,7 +15,7 @@ Capriole AI에는 플래그십 모델 4개가 있습니다. OpenAI의 GPT-6.3 As
 | [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) (Anthropic) | 오래 실행되는 에이전트 코딩과 지식 작업 | 100만 토큰 | USD 4 / USD 20 |
 | [Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon) (Google) | 모델 지능의 한계를 시험하는 작업. 복잡한 여러 단계의 코딩과 디버깅, 장기 에이전트 작업, 과학적 추론 등 | 100만 토큰 | USD 4 / USD 20 |
 
-Capriole AI에서는 이 표의 모든 모델을 Premium과 Team 웹 채팅에서 무제한으로 쓸 수 있습니다. API에서는 토큰 가격이 모든 모델에서 같습니다. 500만 토큰당 USD 8입니다.
+Capriole AI 유료 플랜의 웹 채팅에서 GPT-6.3 Astra는 무제한이며, Claude Fable 5.2, Claude Opus 5.5, Gemini 4 Carbon은 월별 이용 한도를 씁니다. API에서는 모델마다 요금이 다르며, 공식 가격보다 최대 90% 저렴합니다. 모델별 요금은 [플랜과 한도](/ko/guides/plans-and-limits#api와-모델-요금)에 있습니다.
 
 ### GPT-6.3 Astra
 
@@ -71,7 +71,7 @@ Google은 Gemini 4 Carbon을 복잡한 여러 단계의 코딩과 디버깅, 장
 - **Thinking**은 답하기 전에 더 많이 추론하므로 복잡한 작업에 맞습니다. Claude Thinking 프리셋은 추론 요약을 보여 줍니다.
 - **Fast**는 추론 강도를 낮춰 더 빨리 답합니다.
 
-Thinking은 토큰을 더 많이 씁니다. Premium과 Team에서는 어느 쪽이든 웹 채팅이 무제한이며, Free에서도 웹 채팅의 월간 토큰 상한은 없습니다.
+Thinking은 토큰을 더 많이 씁니다. 유료 플랜에서 **무제한** 모델과의 웹 채팅은 어느 쪽이든 무제한이며, Claude와 Gemini 4는 Thinking에서 월별 이용 한도를 더 많이 씁니다. Free에서는 웹 채팅의 월간 토큰 상한이 없습니다.
 
 | 모델 | 웹 채팅 프리셋 |
 |---|---|
@@ -156,7 +156,7 @@ completion = client.chat.completions.create(
 
 플래그십 ID는 `openai/gpt-6.3-astra`, `anthropic/claude-fable-5-2`, `anthropic/claude-opus-5-5`, `google/gemini-4-carbon`입니다. Anthropic Messages에서는 `claude-opus-5-5`처럼 접두사 없는 Claude ID를 쓰세요. 최신 목록은 `GET /v1/models`를 호출하거나 [모델 목록](/ko/api-reference/endpoint/get)에서 확인하세요.
 
-Capriole AI는 모든 모델에서 과금 토큰을 같은 방식으로 계산합니다. 캐시되지 않은 입력, 캐시된 입력의 10%, 출력을 더한 값입니다. [과금 토큰 설명](/ko/articles/charged-tokens)에 예시가 있습니다.
+Capriole AI는 각 API 요청을 모델별 신규 입력, 캐시 입력, 출력 요금에 따라 미국 달러로 청구합니다. [과금 토큰 설명](/ko/articles/charged-tokens)에 예시가 있습니다.
 
 그림이 필요하면 모델 메뉴에서 **이미지**를 선택하고 Nano Banana 3, GPT Image 2.6, Nano Banana 2.1, Seedream 5.5 중 하나를 고르세요. [이미지 생성 가이드 보기](/ko/guides/files-web-search).
 
@@ -168,7 +168,7 @@ Capriole AI는 모든 모델에서 과금 토큰을 같은 방식으로 계산�
 
 ### Capriole AI에서 플래그십 모델은 더 비싼가요?
 
-웹 채팅에서는 아닙니다. Premium과 Team 채팅은 모든 지원 모델에서 무제한입니다. API에서는 모든 모델의 토큰 가격이 500만 토큰당 USD 8로 같으므로, 공식 가격 대비 절감 폭은 플래그십에서 가장 큽니다. 자세한 계산은 [Claude API 가격](/ko/articles/claude-api-pricing), [OpenAI API 가격](/ko/articles/openai-api-pricing), [Gemini API 가격](/ko/articles/gemini-api-pricing)에서 볼 수 있습니다.
+모델마다 요금이 다르며, 공식 가격보다 최대 90% 저렴합니다. 이 요금은 API와 웹 채팅의 Claude, Gemini 4에 적용됩니다. 유료 플랜에서 GPT-6.3 Astra 등 **무제한** 모델과의 웹 채팅은 비용이 들지 않습니다. 자세한 계산은 [Claude API 가격](/ko/articles/claude-api-pricing), [OpenAI API 가격](/ko/articles/openai-api-pricing), [Gemini API 가격](/ko/articles/gemini-api-pricing)에서 볼 수 있습니다.
 
 ### OpenAI SDK로 Claude나 Gemini를 쓸 수 있나요?
 

@@ -1,12 +1,12 @@
 ---
 title: "Gestiona claves API y sigue el uso en Capriole AI"
 sidebarTitle: "Claves API y uso"
-description: "Crea, nombra, desactiva y elimina claves API de Capriole AI, filtra solicitudes y entiende los tokens en caché, cobrados y restantes."
+description: "Crea, nombra, desactiva y elimina claves API de Capriole AI, filtra solicitudes y consulta los tokens y el costo en dólares de cada solicitud."
 ---
 
-La página de API de Capriole AI reúne la gestión de claves y la contabilidad de uso en un solo lugar. Puedes crear claves con nombre, deshabilitarlas o eliminarlas, filtrar solicitudes por tiempo, clave, modelo o estado, y comparar el uso bruto de tokens con los tokens cobrados descontados de tu saldo.
+La página de API de Capriole AI reúne la gestión de claves y la contabilidad de uso en un solo lugar. Puedes crear claves con nombre, deshabilitarlas o eliminarlas, filtrar solicitudes por tiempo, clave, modelo o estado, y ver los tokens y el costo de cada solicitud.
 
-El acceso a la API requiere una membresía Premium activa o acceso Team elegible. Premium personal cuesta USD 14 al mes e incluye 5 millones de tokens cobrados de API junto con chat ilimitado del navegador con todos los modelos compatibles de Premium. La misma cuenta cubre por tanto el chat cotidiano, el código de aplicación y los agentes de programación sin claves de proveedor ni páginas de facturación separadas.
+El acceso a la API requiere Unlimited Chat, Pro, Max o Team. Unlimited Chat cuesta USD 14 al mes e incluye USD 15 de saldo mensual para la API, Claude, Gemini 4 e imágenes, junto con chat web ilimitado con GPT-6.3 Astra, Grok 4.7 y más. La misma cuenta cubre por tanto el chat cotidiano, el código de aplicación y los agentes de programación sin claves de proveedor ni páginas de facturación separadas.
 
 ## Crea una clave API con nombre
 
@@ -46,16 +46,18 @@ Una respuesta del modelo es útil, pero la fila de uso es la confirmación más 
 
 ## Lee el saldo actual
 
-La sección **Uso** separa la cuota incluida actual de los tokens comprados bajo demanda.
+En Unlimited Chat, Pro y Max, tu saldo está en dólares estadounidenses. Cada solicitud a la API lo consume a la tarifa del modelo para la entrada nueva, la entrada en caché y la salida. [Planes y límites](/es/guides/plans-and-limits#tarifas-de-la-api-y-de-los-modelos) muestra las tarifas.
 
 | Resumen | Qué significa |
 |---|---|
-| **Uso incluido** | Cuota de membresía actual, ciclo de facturación, tokens usados y porcentaje restante |
-| **Uso bajo demanda** | Tokens de recarga comprados, cantidad usada y saldo restante |
+| **Saldo** en **Cuenta** | Saldo mensual, luego el bono Early Supporter si lo tienes y después las recargas, en dólares estadounidenses |
 | **Solicitudes totales** | Solicitudes exitosas y fallidas dentro de los filtros de uso seleccionados |
-| **Tokens cobrados** | Cuota descontada por el uso exitoso filtrado, junto con los tokens totales y en caché |
+| **Tokens cobrados** | Entrada sin caché, más el 10% de la entrada en caché, más la salida del uso exitoso filtrado, junto con los tokens totales y en caché |
+| **Costo** | Lo que costó cada solicitud en dólares estadounidenses, en las filas de solicitudes |
 
-El filtro **Tiempo** cambia el análisis y las filas de solicitudes. No cambia el ciclo de facturación ni recalcula el resumen de cuota para esa ventana seleccionada.
+En Team, **Uso** también muestra **Uso incluido del equipo** y **Uso bajo demanda del equipo** en tokens, y las filas de solicitudes muestran tokens cobrados en lugar del costo. Una suscripción Premium actual muestra **Uso incluido** y **Uso bajo demanda** en tokens de la misma forma; consulta [Suscriptores actuales de Premium](/es/guides/plans-and-limits#suscriptores-actuales-de-premium).
+
+El filtro **Tiempo** cambia el análisis y las filas de solicitudes. No cambia tu saldo ni tu ciclo de facturación.
 
 Lee [Tokens cobrados de Capriole AI explicados](/es/articles/charged-tokens) para la fórmula de entrada en caché y la regla de redondeo.
 
@@ -71,7 +73,7 @@ Usa los filtros para responder una pregunta a la vez.
 | **Estado** | Todos los estados, éxito o error | Separar llamadas completadas de fallos |
 | **Miembro** | Miembros del equipo, para propietarios y administradores | Revisar el tráfico del equipo por persona |
 
-Cada fila de solicitud puede mostrar la hora, la clave, el modelo, los tokens de entrada, los tokens en caché, los tokens de salida, los tokens cobrados, los tokens totales, la latencia, el estado y un mensaje de error.
+Cada fila de solicitud puede mostrar la hora, la clave, el modelo, los tokens de entrada, los tokens en caché, los tokens de salida, el costo, los tokens totales, la latencia, el estado y un mensaje de error.
 
 ## Verifica que un cliente usó la clave prevista
 
@@ -103,6 +105,6 @@ Los propietarios y administradores de Team pueden filtrar el uso por miembro y c
 
 ## Continúa desde aquí
 
-Usa [una clave con agentes de programación](/es/guides/one-api-key-coding-agents) para una prueba inicial de compatibilidad, o abre las [guías de integración](/es/integrations/codex) mantenidas para la configuración específica de cada cliente. La [comparación fechada de costos de API](/es/articles/ai-api-cost-comparison) explica cómo las unidades de cuota de Capriole difieren de los precios de entrada y salida del proveedor. Antes de enviar código fuente a través de cualquier gateway, lee [Riesgos de seguridad de un gateway LLM](/es/articles/llm-gateway-security).
+Usa [una clave con agentes de programación](/es/guides/one-api-key-coding-agents) para una prueba inicial de compatibilidad, o abre las [guías de integración](/es/integrations/codex) mantenidas para la configuración específica de cada cliente. La [comparación fechada de costos de API](/es/articles/ai-api-cost-comparison) compara los costos de API entre proveedores y gateways. Antes de enviar código fuente a través de cualquier gateway, lee [Riesgos de seguridad de un gateway LLM](/es/articles/llm-gateway-security).
 
-[Prueba GPT-6.3 Astra, Grok 4.7 o Gemini 3.8 Flash en el chat gratuito del navegador](https://www.capriole.ai/es). Pasa a Premium cuando quieras crear una clave y usar el saldo mensual de API incluido.
+[Prueba GPT-6.3 Astra, Grok 4.7 o Gemini 3.8 Flash en el chat gratuito del navegador](https://www.capriole.ai/es). Suscríbete a Unlimited Chat, Pro o Max cuando quieras crear una clave y usar tu saldo mensual en la API.

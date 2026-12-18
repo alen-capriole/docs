@@ -1,27 +1,28 @@
 ---
-title: "Tokens cobrados da Capriole AI explicados"
+title: "Custos da API e tokens cobrados da Capriole AI explicados"
 sidebarTitle: "Tokens cobrados"
-description: "Como a Capriole AI conta os tokens cobrados em uma API até 90% abaixo dos preços oficiais: entrada sem cache, entrada em cache a 10%, saída e exemplos."
+description: "Como a Capriole AI cobra uma solicitação de API em dólares: entrada sem cache, entrada em cache, saída com raciocínio, exemplos e tokens cobrados do Team."
 ---
 
-Tokens cobrados são as unidades deduzidas de um saldo de API da Capriole AI. O Premium pessoal inclui 5 milhões por mês como parte da assinatura de espaço de trabalho de USD 14. Entrada sem cache e saída contam 100%. Entrada em cache conta 10%, arredondada para cima até o próximo token inteiro.
+A Capriole AI cobra cada solicitação de API em dólares americanos. Entrada sem cache, entrada em cache e saída têm cada uma a sua tarifa por 1M de tokens, e o custo de cada solicitação sai do seu saldo mensal no Unlimited Chat, no Pro ou no Max: USD 15, USD 55 ou USD 100 por mês. A entrada em cache custa 10% da tarifa de entrada, arredondada para cima ao centavo, ou menos em alguns modelos. A saída inclui os tokens de raciocínio.
 
-Eles se aplicam ao tráfego da API pública e de agentes de programação, que custa até 90% menos que os preços oficiais das APIs. O Browser Chat ilimitado do Premium não consome este saldo de API.
+Isso se aplica ao tráfego da API pública e de agentes de programação, que custa até 90% menos que os preços oficiais das APIs. O chat web com modelos marcados como **Ilimitado** não usa nada do seu saldo mensal.
+
+O Unlimited Chat, o Pro e o Max não têm franquia mensal de tokens. Os tokens cobrados continuam nos planos Team existentes, que os descontam da cota mensal compartilhada da equipe. Se você tem uma assinatura Premium, veja [Assinantes Premium atuais](/pt-br/guides/plans-and-limits#assinantes-premium-atuais).
 
 ## A fórmula
 
 A Capriole normaliza cada protocolo suportado em uma contagem total de tokens de entrada e, quando o provedor selecionado a informa, uma contagem de entrada em cache. A entrada em cache é um subconjunto da entrada total.
 
 ```text
-uncached_input = input_tokens - cached_input
+fresh_input = input_tokens - cached_input
 
-charged_tokens =
-  uncached_input
-  + ceil(cached_input × 0.1)
-  + output_tokens
+cost_usd = (fresh_input × input_rate
+            + cached_input × cached_input_rate
+            + output_tokens × output_rate) ÷ 1,000,000
 ```
 
-Se o provedor não informar entrada em cache, todos os tokens de entrada contam 100%.
+As tarifas estão em dólares americanos por 1M de tokens. Se o provedor não informar entrada em cache, todos os tokens de entrada são cobrados pela tarifa de entrada.
 
 | Protocolo | Entrada normalizada | Subconjunto em cache |
 |---|---|---|
@@ -29,74 +30,91 @@ Se o provedor não informar entrada em cache, todos os tokens de entrada contam 
 | OpenAI Chat Completions | `prompt_tokens` | `prompt_tokens_details.cached_tokens` |
 | Anthropic Messages | `input_tokens + cache_creation_input_tokens + cache_read_input_tokens` | `cache_read_input_tokens` |
 
-No Anthropic Messages, a criação de cache continua sendo entrada a 100%. Só as leituras de cache informadas recebem o tratamento de tokens cobrados a 10%.
+No Anthropic Messages, as gravações de cache são cobradas como entrada sem cache, pela tarifa de entrada. Só as leituras de cache informadas recebem a tarifa de entrada em cache.
+
+| Modelo | Entrada | Entrada em cache | Saída |
+|---|---:|---:|---:|
+| GPT-6.3 Astra | USD 1.50 | USD 0.15 | USD 0.69 |
+| Claude Opus 5.5 | USD 3.00 | USD 0.18 | USD 15.00 |
+| Claude Fable 5.2 | USD 6.00 | USD 0.18 | USD 30.00 |
+
+A entrada em cache custa 10% da tarifa de entrada, arredondada para cima ao centavo, então a tarifa de entrada de USD 1.88 do GPT-6 Astra dá uma tarifa em cache de USD 0.19. O Claude Fable 5.2 e o Claude Opus 5.5 cobram USD 0.18 por 1M de tokens em cache, e o Gemini 4 Neon, USD 0.14. [Planos e limites](/pt-br/guides/plans-and-limits#api-e-tarifas-dos-modelos) traz mais tarifas.
 
 ## Três exemplos reproduzíveis
 
-| Exemplo | Entrada total | Entrada em cache | Saída | Cálculo | Tokens cobrados |
-|---|---:|---:|---:|---|---:|
-| Sem acerto de cache | 800 | 0 | 200 | `800 + 0 + 200` | 1,000 |
-| Prompt em grande parte em cache | 10,000 | 8,000 | 500 | `2,000 + ceil(800) + 500` | 3,300 |
-| Grande acerto de cache informado | 228,807 | 228,224 | 90 | `583 + ceil(22,822.4) + 90` | 23,496 |
+| Exemplo | Modelo | Entrada total | Entrada em cache | Saída | Cálculo | Custo |
+|---|---|---:|---:|---:|---|---:|
+| Sem acerto de cache | GPT-6.3 Astra | 800 | 0 | 200 | `(800 × 1.50 + 200 × 0.69) ÷ 1M` | USD 0.001338 |
+| Prompt em grande parte em cache | Claude Opus 5.5 | 10,000 | 8,000 | 500 | `(2,000 × 3.00 + 8,000 × 0.18 + 500 × 15.00) ÷ 1M` | USD 0.01494 |
+| Grande acerto de cache informado | Claude Fable 5.2 | 228,807 | 228,224 | 90 | `(583 × 6.00 + 228,224 × 0.18 + 90 × 30.00) ÷ 1M` | USD 0.047278 |
 
-A terceira solicitação tem 228,897 tokens brutos de entrada mais saída. Ela deduz 23,496 tokens cobrados porque o provedor informou 228,224 tokens de entrada como em cache.
+Sem acerto de cache, a terceira solicitação custaria USD 1.375542: `(228,807 × 6.00 + 90 × 30.00) ÷ 1M`. Ela custa USD 0.047278 porque o provedor informou 228,224 tokens de entrada como em cache.
 
-O arredondamento acontece na porção em cache de cada solicitação registrada. Um token de entrada em cache, portanto, cobra um token depois de `ceil(0.1)`, enquanto dez tokens de entrada em cache também cobram um token.
+As contagens de tokens não são arredondadas. A coluna **Custo** da página da API mostra até quatro casas decimais, então essas solicitações aparecem como $0.0013, $0.0149 e $0.0473.
 
-## Estime quantas solicitações cabem em 5 milhões de tokens cobrados
+## Estime quantas solicitações o seu saldo mensal cobre
 
-Use o valor médio de tokens cobrados do seu próprio uso da API, em vez de chutar a partir do tamanho bruto do contexto.
+Use o custo médio por solicitação do seu próprio uso da API, em vez de chutar a partir do tamanho bruto do contexto.
 
 ```text
-estimated_requests = floor(5,000,000 / average_charged_tokens_per_request)
+estimated_requests = floor(monthly_usage / average_cost_per_request)
 ```
 
-| Média de tokens cobrados por solicitação | Solicitações com 5 milhões de tokens cobrados |
-|---:|---:|
-| 1,000 | 5,000 |
-| 5,000 | 1,000 |
-| 25,000 | 200 |
-| 100,000 | 50 |
+| Custo médio por solicitação | Unlimited Chat (USD 15) | Pro (USD 55) | Max (USD 100) |
+|---:|---:|---:|---:|
+| USD 0.001 | 15,000 | 55,000 | 100,000 |
+| USD 0.01 | 1,500 | 5,500 | 10,000 |
+| USD 0.05 | 300 | 1,100 | 2,000 |
+| USD 0.25 | 60 | 220 | 400 |
 
-Essas linhas são aritmética de planejamento, não afirmações de carga de trabalho típica. Uma chamada curta de classificação e um turno longo de agente de programação podem diferir por ordens de magnitude. Comprimento da saída, contexto repetido, acertos de cache informados pelo provedor e resultados de ferramenta alteram a média medida.
+Essas linhas são aritmética de planejamento, não afirmações de carga de trabalho típica. Uma chamada curta de classificação e um turno longo de agente de programação podem diferir por ordens de magnitude. O modelo, o comprimento da saída, o contexto repetido, os acertos de cache informados pelo provedor e os resultados de ferramenta alteram a média medida. O chat web com Claude ou Gemini 4 e a geração de imagens usam o mesmo saldo mensal.
 
-## Tokens cobrados e preços do provedor usam unidades diferentes
+## Tarifas da Capriole AI e preços do provedor usam a mesma unidade
 
-Os provedores oficiais podem publicar preços separados para entrada, entrada em cache, gravações de cache, saída, ferramentas ou contextos longos. O saldo de tokens cobrados da Capriole é uma unidade de cota do cliente, com uma fórmula em todas as rotas públicas da API suportadas. Para um mês de uso de um agente de programação calculado passo a passo, veja [quanto custa o Claude Code](/pt-br/articles/claude-code-cost).
+Os provedores oficiais podem publicar preços separados para entrada, entrada em cache, gravações de cache, saída, ferramentas ou contextos longos. A Capriole AI tem três tarifas por modelo, em dólares americanos por 1M de tokens, em todas as rotas públicas da API suportadas. Para um mês de uso de um agente de programação calculado passo a passo, veja [quanto custa o Claude Code](/pt-br/articles/claude-code-cost).
 
 | Unidade | O que ela responde |
 |---|---|
 | Preços de entrada e saída do provedor | O que o provedor cobra pela própria tabela de preços |
 | Tokens brutos de uso da API | Quantos tokens de entrada, saída e em cache a resposta informa |
-| Tokens cobrados da Capriole | Quanto a Capriole deduz do saldo de API da conta |
+| Custo na Capriole AI | Quanto a solicitação custou em dólares americanos pelas tarifas da Capriole AI |
+| Tokens cobrados do Team | Quantos tokens uma solicitação do Team deduz da cota compartilhada |
 
-Não multiplique tokens cobrados pela taxa publicada de entrada ou saída de um provedor. As unidades descrevem sistemas de cobrança diferentes.
+Os tokens cobrados do Team são uma unidade de cota, não dólares. Não os multiplique pela taxa publicada de entrada ou saída de um provedor.
 
-A [comparação datada de custo da API](/pt-br/articles/ai-api-cost-comparison) aplica esta fórmula a uma carga de trabalho fixa de 5 milhões de tokens e depois compara o custo em dinheiro em cada serviço. [Preços da API do Claude](/pt-br/articles/claude-api-pricing), [Preços da API da OpenAI](/pt-br/articles/openai-api-pricing) e [Preços da API do Gemini](/pt-br/articles/gemini-api-pricing) comparam as tarifas oficiais atuais por 1M de tokens com os USD 8 por 5M de tokens da Capriole.
+A [comparação datada de custo da API](/pt-br/articles/ai-api-cost-comparison) calcula o preço de uma carga de trabalho fixa de 5 milhões de tokens e compara o custo em dinheiro em cada serviço. [Preços da API do Claude](/pt-br/articles/claude-api-pricing), [Preços da API da OpenAI](/pt-br/articles/openai-api-pricing) e [Preços da API do Gemini](/pt-br/articles/gemini-api-pricing) comparam as tarifas oficiais atuais por 1M de tokens com as tarifas da Capriole AI.
 
 ## Limites de saldo pessoal e Team
 
-| Acesso | Saldo de API incluído | Preço-base da recarga | Regra atual |
-|---|---:|---:|---|
-| Premium pessoal | 5 milhões de tokens cobrados por período ativo de cota mensal | USD 8 por 5 milhões | A API pública e as recargas pessoais exigem acesso Premium ativo; compras de vários pacotes recebem o desconto de volume exibido, de até 15% |
-| Team | 50 milhões de tokens cobrados compartilhados por período ativo de cota mensal | USD 80 por 50 milhões | USD 70/mês inclui [cinco assentos](/pt-br/guides/team-plan); proprietários e administradores podem comprar de um a cinco pacotes, com o desconto de volume exibido de até 10% |
+| Acesso | Incluído por mês | Recargas | Regra atual |
+|---|---|---|---|
+| Unlimited Chat | USD 15 de saldo mensal | Não disponível | USD 14 por mês. Faça upgrade para o Pro para ter mais saldo mensal e recargas |
+| Pro | USD 55 de saldo mensal | USD 10, USD 25 ou USD 50 | USD 48 por mês |
+| Max | USD 100 de saldo mensal | USD 10, USD 25 ou USD 50 | USD 88 por mês |
+| Team | 50 milhões de tokens cobrados compartilhados por período ativo de cota mensal | USD 80 por 50 milhões | Fechado para novas equipes. As equipes existentes mantêm USD 70/mês com [cinco assentos](/pt-br/guides/team-plan); proprietários e administradores podem comprar de um a cinco pacotes, com o desconto de volume exibido de até 10% |
 
-A cota incluída é consumida antes da carteira de recarga pessoal ou Team correspondente. Saldos de recarga comprados persistem entre períodos de cota mensal e intervalos de acesso pago; consumi-los ainda exige acesso pago ativo elegível. O Browser Chat é separado da contabilidade da API; agentes de programação contam como tráfego de API e deduzem tokens cobrados.
+O saldo mensal é usado primeiro, depois o bônus Early Supporter, se houver, e por último as recargas. O saldo mensal reinicia a cada renovação, e o valor que sobrar expira. As recargas não expiram: elas continuam na sua conta depois de um downgrade ou cancelamento, e você pode usá-las enquanto tiver Unlimited Chat, Pro ou Max. Agentes de programação contam como tráfego de API.
 
-A assinatura Premium de USD 14 inclui 5 milhões de tokens de API contabilizados por mês.
+No Team, os tokens incluídos são consumidos antes da carteira de recarga do Team. Os saldos de recarga do Team persistem entre períodos de cota mensal e intervalos de acesso pago; consumi-los ainda exige um Team ativo. As solicitações do Team deduzem tokens cobrados:
+
+```text
+charged_tokens = uncached_input + ceil(cached_input × 0.1) + output_tokens
+```
+
+O arredondamento acontece na porção em cache de cada solicitação. No Team, o segundo exemplo acima deduz 3,300 tokens cobrados: `2,000 + ceil(800) + 500`.
 
 ## O que a API registra
 
-A Capriole guarda o uso normalizado pelo protocolo e o uso cobrado como campos separados. Uma solicitação bem-sucedida da API pública pode registrar:
+A Capriole guarda o uso normalizado pelo protocolo e a cobrança como campos separados. Uma solicitação bem-sucedida da API pública pode registrar:
 
 - tokens de entrada normalizados;
 - tokens de saída;
 - tokens normalizados de entrada mais saída;
 - tokens de entrada em cache informados pelo provedor;
-- tokens cobrados deduzidos da cota;
+- o custo em dólares americanos ou, no Team, os tokens cobrados deduzidos da cota;
 - o modelo resolvido e o status da solicitação.
 
-Os endpoints de Responses, Chat Completions e Messages preservam as formas de resposta do upstream e não devolvem um campo `charged_tokens`. A Capriole registra o valor correspondente de tokens cobrados para o uso da conta; você pode vê-lo na coluna **Tokens cobrados** da tabela de uso da [página da API](https://www.capriole.ai/pt-br?view=api).
+Os endpoints de Responses, Chat Completions e Messages preservam as formas de resposta do upstream e não devolvem um campo de custo nem `charged_tokens`. A Capriole registra a cobrança para o uso da conta; você pode vê-la na coluna **Custo** da tabela de uso da [página da API](https://www.capriole.ai/pt-br?view=api). No Team ou em uma assinatura Premium atual, a coluna é **Tokens cobrados**.
 
 ## Confirme se a entrada em cache reduziu uma cobrança
 
@@ -106,7 +124,7 @@ Abra a [página da API](https://www.capriole.ai/pt-br?view=api) da Capriole AI e
 |---|---|
 | **Tokens de entrada** | Entrada normalizada pelo protocolo antes de separar a entrada em cache |
 | **Tokens em cache** | Entrada que o provedor informou como em cache |
-| **Tokens cobrados** | Cota deduzida depois de aplicar a fórmula de entrada em cache |
+| **Custo** | Quanto a solicitação custou depois de aplicar a tarifa de entrada em cache. No Team, **Tokens cobrados** mostra os tokens deduzidos |
 | **Tokens totais** | Entrada normalizada pelo protocolo mais saída |
 
 Um valor positivo de tokens em cache confirma que os metadados de uso compatíveis do provedor informaram um acerto de cache. Roteamento do provedor, tempo de vida do cache, estrutura da solicitação e comportamento do modelo podem mudar o resultado.
@@ -115,20 +133,20 @@ As respostas da API mantêm os schemas do upstream, então a tabela de uso da co
 
 ## Perguntas comuns
 
-### A entrada em cache sempre recebe o desconto de 90% da cota?
+### A entrada em cache sempre recebe a tarifa de entrada em cache?
 
-O desconto de 90% vale para os tokens de entrada em cache identificados nos metadados de uso do provedor. Os demais contam pela taxa padrão.
+A tarifa de entrada em cache vale para os tokens de entrada em cache identificados nos metadados de uso do provedor. Os demais tokens de entrada são cobrados pela tarifa de entrada.
 
 ### Tokens de raciocínio são somados uma segunda vez?
 
-Não. O uso de saída informado pelo provedor já contém a contabilidade de saída usada pela rota. A Capriole não adiciona uma cobrança separada de tokens de raciocínio por cima da saída nesta fórmula.
+Não. O uso de saída informado pelo provedor já inclui os tokens de raciocínio, e a Capriole AI o cobra uma única vez pela tarifa de saída. Não há cobrança separada de tokens de raciocínio.
 
-### Como o Premium contabiliza as solicitações de API e de agentes de programação?
+### Como os planos pagos cobram as solicitações de API e de agentes de programação?
 
-O Premium inclui 5M de tokens de API por mês para aplicativos e agentes de programação. Cada recarga de 5M de tokens custa USD 8.
+Cada solicitação é cobrada em dólares americanos pelas tarifas do modelo e sai do seu saldo mensal: USD 15 por mês no Unlimited Chat, USD 55 no Pro e USD 100 no Max. O Pro e o Max podem adicionar recargas de USD 10, USD 25 ou USD 50 que não expiram.
 
 ### Por onde devo começar a programar?
 
 Use o [início rápido da API](/pt-br/quickstart) para a menor solicitação bruta ou o [guia dos SDKs OpenAI e Anthropic](/pt-br/guides/openai-anthropic-sdks) para clientes nativos de protocolo em Python e TypeScript. Se você ainda não assinou, [experimente GPT-6.3 Astra, Grok 4.7 e Gemini 3.8 Flash no Browser Chat gratuito](https://www.capriole.ai/pt-br) antes de fazer upgrade.
 
-As informações sobre planos, cotas, recargas e tokens cobrados da Capriole nesta página são documentação própria da Capriole AI.
+As informações sobre planos, tarifas, recargas e tokens cobrados da Capriole nesta página são documentação própria da Capriole AI.

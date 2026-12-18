@@ -1,12 +1,12 @@
 ---
 title: "Manage API Keys and Track Usage in Capriole AI"
 sidebarTitle: "API Keys and Usage"
-description: "Create, name, deactivate, and delete Capriole AI API keys, then filter requests and understand cached, charged, and remaining tokens."
+description: "Create, name, deactivate, and delete Capriole AI API keys, then filter requests and read each request's tokens and cost in US dollars."
 ---
 
-The Capriole AI API page keeps key management and usage accounting in one place. You can create named keys, disable or delete them, filter requests by time, key, model, or status, and compare raw token usage with the charged tokens deducted from your balance.
+The Capriole AI API page keeps key management and usage accounting in one place. You can create named keys, disable or delete them, filter requests by time, key, model, or status, and see the tokens and cost of each request.
 
-API access requires an active Premium membership or eligible Team access. Personal Premium costs USD 14 per month and includes 5 million charged API tokens alongside unlimited browser chat across the supported Premium model set. The same account therefore covers everyday chat, application code, and coding agents without separate provider keys or billing pages.
+API access requires Unlimited Chat, Pro, Max or Team. Unlimited Chat costs USD 14 a month and includes USD 15 of monthly usage for the API, Claude, Gemini 4 and images, alongside unlimited web chat with GPT-6.3 Astra, Grok 4.7 and more. The same account therefore covers everyday chat, application code, and coding agents without separate provider keys or billing pages.
 
 ## Create a named API key
 
@@ -46,16 +46,18 @@ A model response is useful, but the usage row is the stronger confirmation. It s
 
 ## Read the current balance
 
-The Usage section separates the current included quota from purchased on-demand tokens.
+On Unlimited Chat, Pro and Max, your balance is in US dollars. Each API request uses it at the model's rate for fresh input, cached input and output tokens. [Plans and limits](/guides/plans-and-limits#api-and-model-rates) lists the rates.
 
 | Summary | What it means |
 |---|---|
-| **Included usage** | Current membership quota, billing cycle, used tokens, and remaining percentage |
-| **On-demand usage** | Purchased top-up tokens, used amount, and remaining balance |
+| **Balance** in **Account** | Monthly usage, then any Early Supporter bonus, then top-ups, in US dollars |
 | **Total requests** | Successful and failed requests inside the selected usage filters |
-| **Charged tokens** | Quota deducted for the filtered successful usage, alongside total and cached tokens |
+| **Charged tokens** | Uncached input, plus 10% of cached input, plus output for the filtered successful usage, alongside total and cached tokens |
+| **Cost** | What each request cost in US dollars, in the request rows |
 
-The **Time** filter changes the request analytics and rows. It does not change the billing cycle or recalculate the quota summary for that selected window.
+On Team, **Usage** also shows **Included team usage** and **On-demand team usage** in tokens, and the request rows show charged tokens instead of cost. An existing Premium subscription shows **Included usage** and **On-demand usage** in tokens the same way; see [Existing Premium subscribers](/guides/plans-and-limits#existing-premium-subscribers).
+
+The **Time** filter changes the request analytics and rows. It does not change your balance or billing cycle.
 
 Read [Capriole AI Charged Tokens Explained](/articles/charged-tokens) for the cached-input formula and rounding rule.
 
@@ -71,7 +73,7 @@ Use the filters to answer one question at a time.
 | **Status** | All status, success, or error | Separating completed calls from failures |
 | **Member** | Team members, for owners and admins | Reviewing team traffic by person |
 
-Each request row can show the time, key, model, input tokens, cached tokens, output tokens, charged tokens, total tokens, latency, status, and an error message.
+Each request row can show the time, key, model, input tokens, cached tokens, output tokens, cost, total tokens, latency, status, and an error message.
 
 ## Verify a client used the intended key
 
@@ -103,6 +105,6 @@ Team owners and admins can filter usage by member and compare requests or charge
 
 ## Continue from here
 
-Use [one key with coding agents](/guides/one-api-key-coding-agents) for an initial compatibility test, or open the maintained [integration guides](/integrations/codex) for client-specific configuration. The [dated API cost comparison](/articles/ai-api-cost-comparison) explains how Capriole's quota units differ from provider input and output pricing. Before you send source code through any gateway, read [LLM gateway security risks](/articles/llm-gateway-security).
+Use [one key with coding agents](/guides/one-api-key-coding-agents) for an initial compatibility test, or open the maintained [integration guides](/integrations/codex) for client-specific configuration. The [dated API cost comparison](/articles/ai-api-cost-comparison) compares API costs across providers and gateways. Before you send source code through any gateway, read [LLM gateway security risks](/articles/llm-gateway-security).
 
-[Try GPT-6.3 Astra, Grok 4.7, or Gemini 3.8 Flash in free browser chat](https://www.capriole.ai/). Upgrade to Premium when you want to create a key and use the included monthly API balance.
+[Try GPT-6.3 Astra, Grok 4.7, or Gemini 3.8 Flash in free browser chat](https://www.capriole.ai/). Subscribe to Unlimited Chat, Pro or Max when you want to create a key and use your monthly usage on the API.

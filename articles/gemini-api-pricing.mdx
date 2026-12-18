@@ -1,12 +1,12 @@
 ---
 title: "Gemini API Pricing: Gemini 4 Carbon and Neon per 1M Tokens"
 sidebarTitle: "Gemini API Pricing"
-description: "Gemini 4 Carbon costs USD 4 input and USD 20 output per 1M tokens from December 1, and Neon USD 3 and USD 15. See how to pay 73% to 80% less."
+description: "Gemini 4 Carbon costs USD 4 input and USD 20 output per 1M tokens from December 1, and Neon USD 3 and USD 15. See how to pay 68% to 89% less."
 ---
 
 Google's Gemini API charges **USD 4 per 1M input tokens and USD 20 per 1M output tokens for Gemini 4 Carbon**, the standard price since December 1, 2026, when the introductory USD 2 and USD 10 ended, and **USD 3 input and USD 15 output for Gemini 4 Neon**. With three input tokens for every output token, 5M tokens cost USD 40 on Carbon and USD 30 on Neon at Google's standard rates.
 
-Capriole AI Premium costs USD 14 per month for unlimited web chat with GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5.5, and Gemini 4 Carbon. Its API serves Gemini 4 Carbon and Gemini 4 Neon through OpenAI Chat Completions. Personal Premium includes 5M API tokens a month. A top-up of 5M more costs USD 8 for any supported model, up to 90% below official API prices. For the workload below, the saving is 80% on Carbon and 73% on Neon. One API key works in your own apps and in coding agents.
+Capriole AI offers unlimited AI chat with GPT-6.3 Astra, Grok 4.7 and more for USD 14 a month, plus API access up to 90% below official prices. Its API serves Gemini 4 Carbon and Gemini 4 Neon through OpenAI Chat Completions: USD 1 input and USD 0.47 output per 1M tokens on Carbon, and USD 2 and USD 1.62 on Neon, paid from your plan's monthly usage. For the workload below, the saving is 89% on Carbon and 68% on Neon. One API key works in your own apps and in coding agents.
 
 ## Gemini API prices per 1M tokens
 
@@ -31,29 +31,31 @@ Google lists no separate long-prompt rate for these models.
 
 ## What 1M and 5M tokens cost
 
-These examples use standard rates, no caching, and three input tokens for every output token. If your Capriole AI token balance covers the example, you pay nothing extra.
+These examples use standard rates, no caching, and three input tokens for every output token. On Capriole AI, the cost comes out of your plan's monthly usage.
 
 ```text
-official_cost = input_millions × input_price + output_millions × output_price
+cost = input_millions × input_price + output_millions × output_price
 ```
 
-| Tokens | Input / output | Gemini 4 Carbon | Gemini 4 Neon | Capriole AI personal API top-up |
-|---|---|---:|---:|---:|
-| 1M | 750K / 250K | USD 8 | USD 6 | USD 1.60 |
-| 5M | 3.75M / 1.25M | USD 40 | USD 30 | **USD 8** |
+| Tokens | Input / output | Price list | Gemini 4 Carbon | Gemini 4 Neon |
+|---|---|---|---:|---:|
+| 1M | 750K / 250K | Google | USD 8 | USD 6 |
+| 1M | 750K / 250K | Capriole AI | USD 0.87 | USD 1.91 |
+| 5M | 3.75M / 1.25M | Google | USD 40 | USD 30 |
+| 5M | 3.75M / 1.25M | Capriole AI | **USD 4.34** | **USD 9.53** |
 
-On Gemini 4 Carbon, 5M tokens cost 3.75 × USD 4 + 1.25 × USD 20 = USD 40, so the USD 8 personal Premium top-up is 80% less. On Gemini 4 Neon, the same workload costs 3.75 × USD 3 + 1.25 × USD 15 = USD 30, so the USD 8 top-up is 73% less. The 90% figure applies to models priced at USD 8 and USD 40, such as [GPT-6.3 Astra](/articles/openai-api-pricing) and [Claude Fable 5.2](/articles/claude-api-pricing). Capriole sells API tokens in 5M packs; the 1M figure is one fifth of a pack, shown for comparison.
+On Gemini 4 Carbon, 5M tokens cost 3.75 × USD 4 + 1.25 × USD 20 = USD 40 at Google and 3.75 × USD 1 + 1.25 × USD 0.47 = USD 4.34 on Capriole AI, 89% less. On Gemini 4 Neon, the same workload costs 3.75 × USD 3 + 1.25 × USD 15 = USD 30 at Google and 3.75 × USD 2 + 1.25 × USD 1.62 = USD 9.53 on Capriole AI, 68% less. Savings differ by model: see [OpenAI API pricing](/articles/openai-api-pricing) and [Claude API pricing](/articles/claude-api-pricing) for those models. Capriole AI totals are rounded to the cent.
 
-Google charges USD 7.50 for the same 5M tokens with Gemini 3.8 Flash through December 31, 2026. From January 1, 2027, Google charges USD 15, making the USD 8 personal Premium top-up price 47% lower.
+Google charges USD 7.50 for the same 5M tokens with Gemini 3.8 Flash through December 31, 2026, and USD 15 from January 1, 2027. On Capriole AI, the same workload costs 3.75 × USD 0.10 + 1.25 × USD 0.01 = USD 0.39 at today's rates, 95% below Google's current price.
 
-Google prices output, including thinking tokens, at five times input. Capriole counts input and output at one rate, so your own mix decides the saving. For example, 5M input tokens alone cost USD 20 on Carbon.
+Google prices output, including thinking tokens, at five times input. Capriole AI prices Gemini 4 output below input, so output-heavy requests save more. For example, 5M input tokens alone cost USD 20 on Carbon at Google and 5 × USD 1 = USD 5 on Capriole AI, 75% less, while 5M output tokens cost USD 100 and 5 × USD 0.47 = USD 2.35, 97.65% less.
 
 [Start chatting free](https://www.capriole.ai/) or [get an API key](https://www.capriole.ai/?view=api).
 
 ## How caching and batch change the comparison
 
-- **Cached input**: Google charges USD 0.20 per 1M cached tokens on Carbon. Capriole counts reported cached input at 10%, which works out to USD 0.16 per 1M cached tokens at the personal Premium top-up price. [Charged tokens explained](/articles/charged-tokens) shows the formula.
-- **Batch and Flex**: At half price, the 5M-token Carbon example costs USD 20. A personal Premium top-up of 5M tokens costs USD 8, a saving of 60%.
+- **Cached input**: Google charges USD 0.20 per 1M cached tokens on Carbon and USD 0.15 on Neon. Capriole AI charges USD 0.10 on Carbon and USD 0.14 on Neon for reported cached input. [Charged tokens explained](/articles/charged-tokens) shows the formula.
+- **Batch and Flex**: At half price, the 5M-token Carbon example costs USD 20. The same workload costs USD 4.34 on Capriole AI, a saving of 78%.
 
 For a 5M-token test that also includes OpenRouter's credit fee, see the [AI API cost comparison](/articles/ai-api-cost-comparison).
 
@@ -85,7 +87,7 @@ For long reasoning, stream the response with `stream=True`; without streaming, a
 
 ## What USD 14 a month includes
 
-Besides [unlimited web chat](/guides/plans-and-limits#what-unlimited-means) with Gemini 4 Carbon, Gemini 4 Neon, and every other supported model, Premium includes 5M API tokens a month for apps and coding agents; [plans and limits](/guides/plans-and-limits) covers top-ups, Team, and free web chat.
+Unlimited Chat includes [unlimited web chat](/guides/plans-and-limits#what-unlimited-means) with Gemini 3.8 Flash, GPT-6.3 Astra, Grok 4.7, and the other models marked **Unlimited**. It also includes USD 15 of monthly usage for Gemini 4 Carbon and Neon in web chat and the API, and for Claude, images, and coding agents, billed at each model's rates. [Plans and limits](/guides/plans-and-limits) covers Pro, Max, top-ups, and free web chat.
 
 ## Frequently asked questions
 
@@ -95,23 +97,23 @@ Gemini 4 Carbon costs USD 4 per 1M input tokens and USD 20 per 1M output tokens.
 
 ### How much does Gemini 4 Neon cost?
 
-Gemini 4 Neon costs USD 3 per 1M input tokens, USD 0.15 per 1M cached input tokens, and USD 15 per 1M output tokens at Google's standard rates, and output includes thinking tokens. Google lists no end date for this price. On the 5M-token example above, Neon costs USD 30 at Google and USD 8 with a personal Premium top-up.
+Gemini 4 Neon costs USD 3 per 1M input tokens, USD 0.15 per 1M cached input tokens, and USD 15 per 1M output tokens at Google's standard rates, and output includes thinking tokens. Google lists no end date for this price. On the 5M-token example above, Neon costs USD 30 at Google and USD 9.53 on Capriole AI.
 
 ### Can I use Gemini 4 Carbon or Neon for free?
 
-Google requires the paid tier for Gemini 4 Carbon and Gemini 4 Neon. On Capriole AI, both come with Premium, which makes web chat unlimited for USD 14 a month. Without an account, you can try other models, such as GPT-6.3 Astra, Grok 4.7, and Gemini 3.8 Flash, with 5 messages every 24 hours (plus 1 free image every 24 hours on the web).
+Google requires the paid tier for Gemini 4 Carbon and Gemini 4 Neon. On Capriole AI, both need a paid plan and use its monthly usage, starting with Unlimited Chat at USD 14 a month with USD 15 of monthly usage. Without an account, you can try other models, such as GPT-6.3 Astra, Grok 4.7, and Gemini 3.8 Flash, with 5 messages every 24 hours (plus 1 free image every 24 hours on the web).
 
 ### What does `google-latest` mean on Capriole AI?
 
 `google-latest` points to Gemini 4 Carbon, Google's strongest model, since November 17, 2026. It works on `/v1/chat/completions`, the endpoint that serves Gemini models.
 
-### How does Premium bill API and coding-agent requests?
+### How do paid plans bill API and coding-agent requests?
 
-Premium includes 5M API tokens a month for apps and coding agents. Top-ups cost USD 8 per 5M tokens.
+Each request is billed in US dollars at the model's rates and comes out of your monthly usage: USD 15 a month on Unlimited Chat, USD 55 on Pro and USD 100 on Max. Pro and Max can add top-ups of USD 10, USD 25 or USD 50 that never expire.
 
 ## Start with Capriole AI
 
-[Start chatting free](https://www.capriole.ai/) with no account, or [get an API key](https://www.capriole.ai/?view=api) with Premium. The [API quickstart](/quickstart) covers your first request.
+[Start chatting free](https://www.capriole.ai/) with no account, or [get an API key](https://www.capriole.ai/?view=api) with Unlimited Chat for USD 14 a month. The [API quickstart](/quickstart) covers your first request.
 
 Capriole AI is an independent workspace, not affiliated with Google.
 
@@ -124,4 +126,4 @@ We checked Google's pricing page and the Gemini 4 Carbon and Neon model pages on
 - Google: [Gemini 4 Neon](https://aistudio.google.com/docs/models/gemini-4-neon)
 - Google: [Gemini 4 Neon announcement](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
 
-Capriole AI plan, top-up, and charged-token facts on this page are maintained as first-party documentation.
+Capriole AI plan, rate, and top-up facts on this page are maintained as first-party documentation.

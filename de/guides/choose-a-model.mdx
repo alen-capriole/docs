@@ -4,7 +4,7 @@ sidebarTitle: "Modell wählen"
 description: "GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5.5 und Gemini 4 Carbon im Vergleich: Herstellerangaben, Kontext und offizieller Preis, dazu Thinking oder Fast."
 ---
 
-Capriole AI enthält vier Flaggschiff-Modelle: GPT-6.3 Astra von OpenAI, Claude Fable 5.2 und Claude Opus 5.5 von Anthropic sowie Gemini 4 Carbon von Google. Mit Premium chatten Sie für USD 14 im Monat unbegrenzt mit allen vier, und die API kostet bis zu 90% weniger als die offiziellen API-Preise. Der Web-Chat startet mit GPT-6.3 Astra Thinking, bis Sie ein anderes Modell wählen. Wechseln Sie, wenn der Anbieter eines anderen Modells es laut der Übersicht unten für Ihre Aufgabe entwickelt hat.
+Capriole AI enthält vier Flaggschiff-Modelle: GPT-6.3 Astra von OpenAI, Claude Fable 5.2 und Claude Opus 5.5 von Anthropic sowie Gemini 4 Carbon von Google. Capriole AI bietet unbegrenzten KI-Chat mit GPT-6.3 Astra, Grok 4.7 und weiteren Modellen für USD 14 im Monat, dazu API-Zugriff bis zu 90% unter den offiziellen Preisen. Claude und Gemini 4 Carbon verbrauchen das Monatsguthaben Ihres Plans. Der Web-Chat startet mit GPT-6.3 Astra Thinking, bis Sie ein anderes Modell wählen. Wechseln Sie, wenn der Anbieter eines anderen Modells es laut der Übersicht unten für Ihre Aufgabe entwickelt hat.
 
 ## Die vier Flaggschiff-Modelle
 
@@ -15,7 +15,7 @@ Capriole AI enthält vier Flaggschiff-Modelle: GPT-6.3 Astra von OpenAI, Claude 
 | [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) (Anthropic) | Lang laufendes agentisches Coding und Wissensarbeit | 1M Tokens | USD 4 / USD 20 |
 | [Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon) (Google) | Aufgaben, die die Grenzen der Intelligenz eines Modells ausloten, etwa komplexes mehrstufiges Coding und Debugging, agentische Arbeit über lange Zeiträume und wissenschaftliches Reasoning | 1M Tokens | USD 4 / USD 20 |
 
-In Capriole AI ist jedes Modell dieser Tabelle im Web-Chat von Premium und Team unbegrenzt. Über die API kostet ein Token auf jedem Modell gleich viel: USD 8 pro 5M Tokens.
+Im Web-Chat von Capriole AI mit einem kostenpflichtigen Plan ist GPT-6.3 Astra unbegrenzt, und Claude Fable 5.2, Claude Opus 5.5 und Gemini 4 Carbon verbrauchen Ihr Monatsguthaben. Über die API hat jedes Modell seinen eigenen Preis, bis zu 90% unter den offiziellen Preisen. [Pläne und Limits](/de/guides/plans-and-limits#api-und-modellpreise) listet die Preise auf.
 
 ### GPT-6.3 Astra
 
@@ -71,7 +71,7 @@ Die meisten Modelle im Web-Chat gibt es als Paar von Presets. Wählen Sie im Mod
 - **Thinking** denkt vor der Antwort gründlicher nach, für komplexe Aufgaben. Die Thinking-Presets von Claude zeigen eine Zusammenfassung ihres Denkprozesses.
 - **Fast** nutzt eine niedrigere Effort-Stufe für schnellere Antworten.
 
-Thinking verbraucht mehr Tokens. Mit Premium und Team bleibt der Web-Chat in beiden Fällen unbegrenzt.
+Thinking verbraucht mehr Tokens. Mit einem kostenpflichtigen Plan bleibt der Web-Chat mit einem **Unbegrenzt**-Modell in beiden Fällen unbegrenzt, und Claude und Gemini 4 verbrauchen mit Thinking mehr Monatsguthaben. Mit Free gibt es im Web-Chat keine monatliche Token-Obergrenze.
 
 | Modell | Presets im Web-Chat |
 |---|---|
@@ -156,7 +156,7 @@ completion = client.chat.completions.create(
 
 Die Flaggschiff-IDs sind `openai/gpt-6.3-astra`, `anthropic/claude-fable-5-2`, `anthropic/claude-opus-5-5` und `google/gemini-4-carbon`. Verwenden Sie bei Anthropic Messages Claude-IDs ohne Präfix, etwa `claude-opus-5-5`. Rufen Sie `GET /v1/models` für die aktuelle Liste auf oder sehen Sie unter [Modelle auflisten](/de/api-reference/endpoint/get) nach.
 
-Capriole AI zählt abgerechnete Tokens auf jedem Modell gleich: ungecachte Eingabe plus 10% der gecachten Eingabe plus Ausgabe. [Abgerechnete Tokens erklärt](/de/articles/charged-tokens) enthält Beispiele.
+Capriole AI berechnet jede API-Anfrage in US-Dollar zu den Preisen des Modells für neue Eingabe, gecachte Eingabe und Ausgabe. [Abgerechnete Tokens erklärt](/de/articles/charged-tokens) enthält Beispiele.
 
 Für Bilder wählen Sie im Modellmenü **Bild** und dann Nano Banana 3, GPT Image 2.6, Nano Banana 2.1 oder Seedream 5.5. [Zur Anleitung für die Bilderzeugung](/de/guides/files-web-search).
 
@@ -168,7 +168,7 @@ Gäste und neue Konten starten den Web-Chat mit GPT-6.3 Astra Thinking. Sobald S
 
 ### Kosten Flaggschiff-Modelle in Capriole AI mehr?
 
-Im Web-Chat nicht: Der Chat mit Premium und Team ist auf jedem unterstützten Modell unbegrenzt. Über die API kostet jedes Modell pro Token gleich viel, USD 8 pro 5M Tokens, daher ist die Ersparnis gegenüber den offiziellen Preisen bei den Flaggschiffen am größten. [Claude-API-Preise](/de/articles/claude-api-pricing), [OpenAI-API-Preise](/de/articles/openai-api-pricing) und [Gemini-API-Preise](/de/articles/gemini-api-pricing) rechnen es durch.
+Jedes Modell hat seinen eigenen Preis, bis zu 90% unter den offiziellen Preisen, und er gilt über die API sowie für Claude und Gemini 4 im Web-Chat. Mit einem kostenpflichtigen Plan kostet der Web-Chat mit GPT-6.3 Astra und den anderen **Unbegrenzt**-Modellen nichts. [Claude-API-Preise](/de/articles/claude-api-pricing), [OpenAI-API-Preise](/de/articles/openai-api-pricing) und [Gemini-API-Preise](/de/articles/gemini-api-pricing) rechnen es durch.
 
 ### Kann ich Claude oder Gemini mit dem OpenAI-SDK nutzen?
 

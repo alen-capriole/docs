@@ -6,7 +6,7 @@ description: "OpenAI API の GPT-6.3 Astra は 100 万トークンあたり入�
 
 OpenAI の API の料金は、新しい旗艦モデルの **GPT-6.3 Astra が入力 100 万トークンあたり USD 8、出力 100 万トークンあたり USD 40** で、キャッシュ入力は USD 0.40 です。いずれも GPT-6.2 Astra と同じです。GPT-6 Astra の USD 10 と USD 50 より 20% 安くなっています。GPT-6.2 Sol、GPT-6.1 Sol、GPT-6 Sol は USD 2 と USD 10、GPT-6 Luna は USD 0.10 と USD 0.50 です。出力 1 トークンにつき入力 3 トークンの比率では、OpenAI の標準料金で 500 万トークンは GPT-6.3 Astra または GPT-6.2 Astra で USD 80、GPT-6 Astra で USD 100 になります。
 
-Capriole AI Premium は月額 USD 14 で、GPT-6.3 Astra、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon とのウェブチャットが無制限です。API は OpenAI Responses と Chat Completions で GPT-6.3 Astra を提供します。個人向け Premium には月に 5,000,000 API トークンが含まれます。どの対応モデルにも使える 5,000,000 トークンの追加パックは USD 8 で、公式 API 料金より最大 90% 割安です。1 つの API キーで、自分のアプリでも Codex などのコーディング エージェントでも使えます。
+Capriole AI なら、月額 USD 14 で GPT-6.3 Astra、Grok 4.7 などとの AI チャットが無制限。公式価格より最大 90% 安い API も使えます。API は OpenAI Responses と Chat Completions で GPT-6.3 Astra を提供し、料金は 100 万トークンあたり入力 USD 1.50、キャッシュ入力 USD 0.15、出力 USD 0.69 で、プランの月額利用枠から支払われます。1 つの API キーで、自分のアプリでも Codex などのコーディング エージェントでも使えます。
 
 ## 100 万トークンあたりの OpenAI API 料金
 
@@ -31,28 +31,30 @@ OpenAI の料金ページとモデル ページには、これらの料金が変
 
 ## 100 万トークンと 500 万トークンのコスト
 
-以下の例は、標準料金、キャッシュなし、272,000 トークン未満のプロンプト、出力 1 トークンにつき入力 3 トークンの条件で計算しています。Capriole AI の API トークン残高が足りていれば、この例の利用で追加の支払いは発生しません。
+以下の例は、標準料金、キャッシュなし、272,000 トークン未満のプロンプト、出力 1 トークンにつき入力 3 トークンの条件で計算しています。Capriole AI では、このコストはプランの月額利用枠から差し引かれます。
 
 ```text
-official_cost = input_millions × input_price + output_millions × output_price
+cost = input_millions × input_price + output_millions × output_price
 ```
 
-| トークン数 | 入力 / 出力 | GPT-6.3 Astra または GPT-6.2 Astra | GPT-6 Astra | GPT-6.2 Sol、GPT-6.1 Sol、または GPT-6 Sol | GPT-6 Luna | Capriole AI の個人向け API チャージ |
-|---|---|---:|---:|---:|---:|---:|
-| 100 万 | 75 万 / 25 万 | USD 16 | USD 20 | USD 4 | USD 0.20 | USD 1.60 |
-| 500 万 | 375 万 / 125 万 | USD 80 | USD 100 | USD 20 | USD 1 | **USD 8** |
+| トークン数 | 入力 / 出力 | 料金表 | GPT-6.3 Astra または GPT-6.2 Astra | GPT-6 Astra | GPT-6.2 Sol、GPT-6.1 Sol、または GPT-6 Sol | GPT-6 Luna |
+|---|---|---|---:|---:|---:|---:|
+| 100 万 | 75 万 / 25 万 | OpenAI | USD 16 | USD 20 | USD 4 | USD 0.20 |
+| 100 万 | 75 万 / 25 万 | Capriole AI | USD 1.30 | USD 1.63 | USD 0.26 | USD 0.08 |
+| 500 万 | 375 万 / 125 万 | OpenAI | USD 80 | USD 100 | USD 20 | USD 1 |
+| 500 万 | 375 万 / 125 万 | Capriole AI | **USD 6.49** | **USD 8.13** | **USD 1.30** | **USD 0.38** |
 
-GPT-6.3 Astra または GPT-6.2 Astra では、5,000,000 トークンのコストが 3.75 × USD 8 + 1.25 × USD 40 = USD 80 なので、個人向け Premium の追加パック料金 USD 8 は 90% 安くなります。GPT-6 Astra では同じワークロードが USD 100 で、USD 8 は 92% 安くなります。Sol の各モデルでは、USD 8 は 60% 安くなります。同じ使用量での OpenAI の GPT-6 Luna の料金は USD 1 です。Capriole は API トークンを 5,000,000単位のパックで販売しています。1,000,000の行はパックの 5 分の 1 にあたり、比較のために示しています。
+GPT-6.3 Astra または GPT-6.2 Astra では、5,000,000 トークンのコストが OpenAI で 3.75 × USD 8 + 1.25 × USD 40 = USD 80、Capriole AI で 3.75 × USD 1.50 + 1.25 × USD 0.69 = USD 6.49 となり、92% 安くなります。GPT-6 Astra では同じワークロードが OpenAI で USD 100、Capriole AI で 3.75 × USD 1.88 + 1.25 × USD 0.86 = USD 8.13 で、こちらも 92% 安くなります。Sol の各モデルでは USD 20 と 3.75 × USD 0.30 + 1.25 × USD 0.14 = USD 1.30 で、93.5% 安くなります。GPT-6 Luna では USD 1 と 3.75 × USD 0.05 + 1.25 × USD 0.15 = USD 0.38 で、62% 安くなります。Capriole AI の合計額は 1 セント単位に丸めています。
 
-Capriole の課金トークンの計算式には長いプロンプト向けの料金区分がないため、300,000 トークンのプロンプトも短いプロンプトと同じトークン単価で数えます。
+Capriole AI の料金には長いプロンプト向けの料金区分がないため、300,000 トークンのプロンプトも短いプロンプトと同じトークン単価になります。
 
 [無料でチャットを始める](https://www.capriole.ai/ja)ことも、[API キーを取得する](https://www.capriole.ai/ja?view=api)こともできます。
 
 ## キャッシュとバッチで比較はどう変わるか
 
-- **キャッシュ入力**: OpenAI はキャッシュされた 100 万トークンあたり、GPT-6.3 Astra と GPT-6.2 Astra で USD 0.40、GPT-6.2 Sol と GPT-6.1 Sol で USD 0.10（いずれも入力料金の 5%）、GPT-6 Astra で USD 1（入力料金の 10%）を請求します。Capriole はどのモデルでもキャッシュ入力を 10% で数えるため、個人向け Premium の追加パック料金では、キャッシュされた 100 万トークンあたり USD 0.16 に相当します。計算式は [Capriole AI の課金トークンの説明](/ja/articles/charged-tokens)で確認できます。
-- **キャッシュ書き込み**: OpenAI は、30 分のキャッシュ書き込みに入力の 1.25 倍、12 時間のキャッシュ書き込みに 2.5 倍を請求します。Capriole は、キャッシュ書き込みを含むすべてのキャッシュなし入力トークンを通常のレートで数えます。
-- **Batch と Flex**: 半額の場合、GPT-6.3 Astra または GPT-6.2 Astra の 5,000,000 トークンの例は USD 40 です。個人向け Premium の追加パックは 5,000,000 トークンで USD 8 です。このパック価格で比較すると 80% 割安です。
+- **キャッシュ入力**: OpenAI はキャッシュされた 100 万トークンあたり、GPT-6.3 Astra と GPT-6.2 Astra で USD 0.40、GPT-6.2 Sol と GPT-6.1 Sol で USD 0.10（いずれも入力料金の 5%）、GPT-6 Astra で USD 1（入力料金の 10%）を請求します。Capriole AI は各モデルの入力料金の 10%（1 セント単位で切り上げ）を請求し、GPT-6.3 Astra と GPT-6.2 Astra で USD 0.15、Sol の各モデルで USD 0.03、GPT-6 Astra で USD 0.19 です。計算式は [Capriole AI の課金トークンの説明](/ja/articles/charged-tokens)で確認できます。
+- **キャッシュ書き込み**: OpenAI は、30 分のキャッシュ書き込みに入力の 1.25 倍、12 時間のキャッシュ書き込みに 2.5 倍を請求します。Capriole AI は、キャッシュ書き込みを含むすべてのキャッシュなし入力トークンを通常の入力料金で課金します。
+- **Batch と Flex**: 半額の場合、GPT-6.3 Astra または GPT-6.2 Astra の 5,000,000 トークンの例は USD 40 です。同じワークロードは Capriole AI で USD 6.49 で、この料金より 84% 安くなります。
 
 OpenRouter のクレジット手数料も含めた 500 万トークンのテストは、[AI API コスト比較](/ja/articles/ai-api-cost-comparison)をご覧ください。Claude Fable 5.2 と Opus 5.5 は [Claude API の料金](/ja/articles/claude-api-pricing)、Gemini 4 Carbon と Neon は [Gemini API の料金](/ja/articles/gemini-api-pricing)で確認できます。
 
@@ -85,7 +87,7 @@ print(response.output_text)
 
 ## 月額 USD 14 に含まれるもの
 
-Premium には、すべての対応モデルでの[無制限のウェブチャット](/ja/guides/plans-and-limits#「無制限」の意味)に加えて、アプリとコーディング エージェント向けの API トークンが毎月 500 万含まれます。チャージ、Team、無料のウェブチャットについては[プランと制限](/ja/guides/plans-and-limits)をご覧ください。
+Unlimited Chat には、GPT-6.3 Astra をはじめとする GPT モデル、Grok、Kimi、GLM、Qwen、Gemini 3.8 Flash での[無制限のウェブチャット](/ja/guides/plans-and-limits#「無制限」の意味)が含まれます。さらに、Claude、Gemini 4、画像、API に使える USD 15 分の月額利用枠も含まれます。API では GPT モデルを含むすべてのリクエストがモデルの料金で課金されます。Pro、Max、チャージ、無料のウェブチャットについては[プランと制限](/ja/guides/plans-and-limits)をご覧ください。
 
 ## よくある質問
 
@@ -107,11 +109,11 @@ GPT-6 Luna です。入力 100 万トークンあたり USD 0.10、出力 100 �
 
 ### Capriole AI のキーで Codex を使えますか？
 
-はい。Codex はカスタム モデル プロバイダーを使い、Responses API 経由で接続します。[API ページ](https://www.capriole.ai/ja?view=api)の **エージェントを接続** なら 1 つのコマンドで設定できます。設定の全体は [Codex のセットアップ](/ja/integrations/codex)にあります。リクエストは [ご利用の ChatGPT プランの利用枠](/ja/articles/chatgpt-usage-limits)ではなく、Capriole AI の API 残高から引かれます。
+はい。Codex はカスタム モデル プロバイダーを使い、Responses API 経由で接続します。[API ページ](https://www.capriole.ai/ja?view=api)の **エージェントを接続** なら 1 つのコマンドで設定できます。設定の全体は [Codex のセットアップ](/ja/integrations/codex)にあります。リクエストは [ご利用の ChatGPT プランの利用枠](/ja/articles/chatgpt-usage-limits)ではなく、Capriole AI の月額利用枠から引かれます。
 
 ## Capriole AI を始める
 
-アカウントなしで[無料でチャットを始める](https://www.capriole.ai/ja)ことも、Premium で [API キーを取得する](https://www.capriole.ai/ja?view=api)こともできます。最初のリクエストは [API クイックスタート](/ja/quickstart)で説明しています。
+アカウントなしで[無料でチャットを始める](https://www.capriole.ai/ja)ことも、月額 USD 14 の Unlimited Chat で [API キーを取得する](https://www.capriole.ai/ja?view=api)こともできます。最初のリクエストは [API クイックスタート](/ja/quickstart)で説明しています。
 
 Capriole AI は、OpenAI から独立して運営されているワークスペースです。
 
@@ -124,4 +126,4 @@ Capriole AI は、OpenAI から独立して運営されているワークスペ�
 - OpenAI: [GPT-6.2 Astra と Sol の発表](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
 - OpenAI: [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)、[GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra)、[GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)、[GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra)、[GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol)、[GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol)、[GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna) のモデル ページ
 
-このページの Capriole AI のプラン、チャージ、課金トークンに関する情報は、当社が公式ドキュメントとして管理しています。
+このページの Capriole AI のプラン、料金、チャージに関する情報は、当社が公式ドキュメントとして管理しています。

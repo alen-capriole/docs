@@ -6,7 +6,7 @@ description: "공식 OpenAI 및 Anthropic SDK로 Python 또는 TypeScript에서 
 
 하나의 Capriole AI API 키로 Python 또는 TypeScript용 공식 OpenAI 및 Anthropic SDK를 사용할 수 있습니다. OpenAI 클라이언트는 `/v1` Base URL로, Anthropic 클라이언트는 API 루트로 구성한 다음 각 SDK가 기대하는 프로토콜 네이티브 엔드포인트를 호출하세요.
 
-개인 Premium은 월 USD 14이며, 500만 과금 API 토큰과 지원되는 Premium 모델 세트의 무제한 웹 채팅을 포함합니다. 같은 멤버십이 이 SDK를 통한 애플리케이션, 유지 중인 통합을 통한 코딩 에이전트, 브라우저의 일상 작업을 지원할 수 있습니다.
+Unlimited Chat을 이용하면 월 USD 14로 GPT-6.3 Astra, Grok 4.7 등과 무제한 AI 채팅을 즐기고, 공식 가격보다 최대 90% 저렴한 API까지 사용할 수 있습니다. 같은 구독이 이 SDK를 통한 애플리케이션, 유지 중인 통합을 통한 코딩 에이전트, 브라우저의 일상 작업을 지원할 수 있습니다.
 
 이 가이드는 두 언어에서 같은 두 요청 검사를 만듭니다. 각 예제는 OpenAI Responses 요청과 Anthropic Messages 요청을 보냅니다.
 
@@ -22,7 +22,7 @@ Responses 네이티브 OpenAI 애플리케이션에는 Responses를 사용하세
 
 ## 시작하기 전에
 
-활성 Premium 또는 자격 있는 Team 접근, [Capriole AI API 키](https://www.capriole.ai/ko?view=api), Python 또는 Node.js 20 이상이 필요합니다. Capriole이 새로 만든 키를 보여 줄 때 복사하세요. 전체 시크릿은 다시 표시되지 않습니다.
+활성 Unlimited Chat, Pro, Max 또는 Team 플랜, [Capriole AI API 키](https://www.capriole.ai/ko?view=api), Python 또는 Node.js 20 이상이 필요합니다. Capriole이 새로 만든 키를 보여 줄 때 복사하세요. 전체 시크릿은 다시 표시되지 않습니다.
 
 <Steps>
 <Step title="환경을 만들고 두 SDK 설치하기">
@@ -225,7 +225,7 @@ Gemini 4 Neon을 선택하려면 `google/gemini-4-neon`을 사용하세요.
 | `404 Not Found` | 클라이언트 Base URL의 `/v1` 경계가 잘못됨 | OpenAI는 `/v1` 베이스, Anthropic은 API 루트 사용 |
 | 지원되지 않는 모델 | 선택한 별칭이 해당 엔드포인트에 속하지 않음 | Responses에는 `openai-latest`, Messages에는 `claude-latest` 사용 |
 | 토큰 수 사전 검사 실패 | 선택한 Claude 업스트림이 Anthropic token counting을 지원하지 않음 | `/v1/messages/count_tokens` 지원을 업스트림 의존으로 취급 |
-| `403` 할당량 오류 | 멤버십 또는 API 잔액이 요청을 승인할 수 없음 | 활성 멤버십과 남은 과금 토큰 잔액 검토 |
+| `403` 할당량 오류 | 플랜 또는 잔액이 요청을 승인할 수 없음 | 활성 플랜과 남은 잔액 검토 |
 
 ## 결과 경계 이해하기
 
@@ -235,7 +235,7 @@ Capriole은 SDK가 요청한 프로토콜을 유지합니다. Responses 출력�
 
 프로토콜, 별칭 또는 클라이언트 경로가 지원으로 문서화되기 전에 필요한 증거는 [Capriole이 다중 모델 API 호환성을 테스트하는 방법](/ko/articles/unified-model-api#호환성을-테스트하는-방법)을 읽으세요.
 
-API 호출은 과금 토큰으로 측정됩니다. 워크로드를 추정하기 전에 [과금 토큰 계산 방식](/ko/articles/charged-tokens)을 읽으세요.
+API 호출은 월별 이용 한도를 사용하며, 모델 요금에 따라 토큰 단위로 계산됩니다. 워크로드를 추정하기 전에 [API 비용 계산 방식](/ko/articles/charged-tokens)을 읽으세요.
 
 ## 공식 SDK 참고
 
@@ -244,4 +244,4 @@ API 호출은 과금 토큰으로 측정됩니다. 워크로드를 추정하기 
 - OpenAI: [TypeScript and JavaScript SDK](https://github.com/openai/openai-node)
 - Anthropic: [TypeScript SDK](https://github.com/anthropics/anthropic-sdk-typescript)
 
-[무료 웹 채팅에서 GPT-6.3 Astra, Grok 4.7 또는 Gemini 3.8 Flash를 써 보세요](https://www.capriole.ai/ko). Python 또는 TypeScript에서 포함된 API 잔액을 쓰려면 Premium으로 업그레이드하세요.
+[무료 웹 채팅에서 GPT-6.3 Astra, Grok 4.7 또는 Gemini 3.8 Flash를 써 보세요](https://www.capriole.ai/ko). Python 또는 TypeScript에서 API를 호출하려면 월 USD 14 Unlimited Chat으로 업그레이드하세요. API는 공식 가격보다 최대 90% 저렴합니다.

@@ -1,21 +1,21 @@
 ---
 title: "Claude Code をカスタム API で使う設定"
 sidebarTitle: "Claude Code"
-description: "設定ファイル 1 つで Claude Code の接続先を Capriole AI にします。Claude Fable 5.2 と Opus 5.5 を公式 API 価格より最大 90% 安く使えます。"
+description: "設定ファイル 1 つで Claude Code の接続先を Capriole AI にします。Claude Fable 5.2 と Opus 5.5 を公式 API 価格より 25% 安く使えます。"
 ---
 
-Capriole AI の API キー 1 つで、Claude Code から Claude Fable 5.2 と Opus 5.5 を公式 API 価格より最大 90% 安く使えます。
+Capriole AI の API キー 1 つで、Claude Code から Claude Fable 5.2 と Opus 5.5 を公式 API 価格より 25% 安く使えます。
 
 ## Claude Code とは
 
-Claude Code は、コードベースの読み取り、ファイル編集、コマンド実行、開発ツールとの統合を行う Anthropic のエージェント型コーディング ツールです。このセットアップでは、Claude Code のゲートウェイ設定（API エンドポイント、認証トークン、各エイリアスのモデル）を使って、接続先を Capriole AI にします。Claude Pro や Max でサインインした Claude Code はプランの [5 時間と週の使用制限](/ja/articles/claude-usage-limits)を消費しますが、Capriole AI の API キーを使うと API トークン残高を使います。[Claude Code の月額料金](/ja/articles/claude-code-cost)では、プランと API を比べています。
+Claude Code は、コードベースの読み取り、ファイル編集、コマンド実行、開発ツールとの統合を行う Anthropic のエージェント型コーディング ツールです。このセットアップでは、Claude Code のゲートウェイ設定（API エンドポイント、認証トークン、各エイリアスのモデル）を使って、接続先を Capriole AI にします。Claude Pro や Max でサインインした Claude Code はプランの [5 時間と週の使用制限](/ja/articles/claude-usage-limits)を消費しますが、Capriole AI の API キーを使うと月額利用枠を使います。[Claude Code の月額料金](/ja/articles/claude-code-cost)では、プランと API を比べています。
 
 ## 前提条件
 
 始める前に、次を用意してください。
 
 - Capriole AI アカウント（[こちらから登録](https://www.capriole.ai/ja)）
-- Premium プラン（月額 USD 14、無制限のウェブチャットも含む）または Team プラン。API キーにはどちらかが必要です（[購読する](https://www.capriole.ai/ja?view=api)）
+- Unlimited Chat（月額 USD 14）、Pro、Max、Team のいずれか。API キーにはこのどれかが必要です（[購読する](https://www.capriole.ai/ja?view=api)）。リクエストには、各モデルの料金で[月額利用枠](/ja/guides/plans-and-limits)を使います。
 - Capriole AI API キー（[キーを取得](https://www.capriole.ai/ja?view=api)）
 
 ## インストール

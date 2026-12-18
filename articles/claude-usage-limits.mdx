@@ -1,10 +1,10 @@
 ---
 title: "Claude Usage Limits Explained: Pro, Max and an Alternative"
 sidebarTitle: "Claude Usage Limits"
-description: "Why Claude Pro and Max hit five-hour and weekly limits, how Fable models are billed, and how USD 14 unlimited web chat with Claude Fable 5.2 and Opus 5.5 compares."
+description: "Why Claude Pro and Max hit five-hour and weekly limits, how Fable models are billed, and how Claude at 25% below API prices with no session limit compares."
 ---
 
-Claude Pro and Max users hit usage limits because these plans have a five-hour session limit and a weekly limit, and claude.ai, Claude Desktop, and Claude Code all draw on them. Long chats, tools, higher effort, and larger models use the allowance faster. If you mainly chat, Capriole AI Premium gives you unlimited web chat with **Claude Fable 5.2** and **Claude Opus 5.5**, plus **GPT-6.3 Astra** and **Gemini 4 Carbon**, for **USD 14 a month**.
+Claude Pro and Max users hit usage limits because these plans have a five-hour session limit and a weekly limit, and claude.ai, Claude Desktop, and Claude Code all draw on them. Long chats, tools, higher effort, and larger models use the allowance faster. On Capriole AI, **Claude Fable 5.2** and **Claude Opus 5.5** have no five-hour or weekly limit: they use the monthly usage in your plan, priced by tokens at 25% below Anthropic's API prices. **Unlimited Chat** costs **USD 14 a month** with **USD 15 of monthly usage**, plus unlimited web chat with **GPT-6.3 Astra**, Grok 4.7, and more.
 
 For heavy coding-agent work, the same account includes an API that costs up to 90% less than official API prices.
 
@@ -16,7 +16,9 @@ For heavy coding-agent work, the same account includes an API that costs up to 9
 | Claude Pro | USD 20 a month, or USD 17 a month billed yearly | More usage than Free per five-hour session, plus a weekly limit | Outside the plan's limits; paid with usage credits at API rates |
 | Claude Max | USD 100 a month | 5× Pro per five-hour session, plus a weekly limit | Up to 50% of the weekly limits |
 | Claude Ultra | USD 200 a month | 10× Pro per week; no five-hour limit for verified accounts | Up to 50% of the weekly limits |
-| Capriole AI Premium | USD 14 a month | [Unlimited web chat](/guides/plans-and-limits#what-unlimited-means) on every supported model | Included in unlimited web chat |
+| Capriole AI Unlimited Chat | USD 14 a month | [Unlimited web chat](/guides/plans-and-limits#what-unlimited-means) with GPT, Grok, Kimi, GLM, Qwen, and Gemini 3.8 Flash; USD 15 of monthly usage for Claude, with no five-hour or weekly limit | Paid from monthly usage at 25% below API rates |
+| Capriole AI Pro | USD 48 a month | The same, with USD 55 of monthly usage | The same |
+| Capriole AI Max | USD 88 a month | The same, with USD 100 of monthly usage | The same |
 
 ## How Claude's usage limits work
 
@@ -51,28 +53,36 @@ Fable models add their own rule. On Pro, Fable 5.2, Fable 5.1, and Fable 5 are n
 
 If you reach the five-hour limit in the middle of a Claude Code response, Claude Code may finish the current step before it stops. On Pro, that happens at most once per weekly usage period.
 
-## Unlimited Claude web chat for USD 14
+## Claude priced by use, with no five-hour limit
 
-Capriole AI Premium costs USD 14 a month for unlimited web chat on every supported model, including Claude Fable 5.2, Claude Opus 5.5, GPT-6.3 Astra, and Gemini 4 Carbon. [Claude Pro alternative](/articles/claude-pro-alternative) compares it with Pro, Max, and Ultra plan by plan.
+Capriole AI has no five-hour or weekly limit on Claude. Every paid plan includes monthly usage in US dollars, and Claude Fable 5.2, Claude Opus 5.5, and the other Claude models draw on it at 25% below Anthropic's input and output prices, in web chat and on the API. [Claude Pro alternative](/articles/claude-pro-alternative) compares Capriole AI with Pro, Max, and Ultra plan by plan.
 
-Web chat has no five-hour or weekly limit.
+For example, a reply that reads 5,000 tokens of conversation and writes 1,000 tokens, thinking included, costs USD 0.06 on Fable 5.2 (5,000 × USD 6 + 1,000 × USD 30 per 1M tokens) and USD 0.03 on Opus 5.5 (5,000 × USD 3 + 1,000 × USD 15). At that size, each plan's monthly usage covers:
 
-Every model is part of the same unlimited web chat, and you can [switch models mid-chat](/articles/switch-models-mid-chat), for example from Claude Opus 5.5 to Claude Fable 5.2 for a harder step, without starting over.
+| Plan | Monthly usage | Claude Fable 5.2 replies | Claude Opus 5.5 replies |
+|---|---|---:|---:|
+| Unlimited Chat, USD 14 a month | USD 15 | 250 | 500 |
+| Pro, USD 48 a month | USD 55 | about 920 | about 1,830 |
+| Max, USD 88 a month | USD 100 | about 1,670 | about 3,330 |
 
-Premium also includes free image generation (Nano Banana 3, GPT Image 2.6, Nano Banana 2.1, and Seedream 5.5), files and web search, [side-by-side model comparison](/guides/choose-a-model#compare-models-side-by-side), projects, chat export, personalization, memory, and storage controls.
+Longer chats, large files, and more thinking cost more per reply. On Pro and Max, top-ups of USD 10, USD 25, or USD 50 never expire.
+
+Web chat with models marked **Unlimited**, such as GPT-6.3 Astra and Grok 4.7, uses none of your monthly usage and keeps working after it runs out. You can [switch models mid-chat](/articles/switch-models-mid-chat), for example from Claude Opus 5.5 to Claude Fable 5.2 for a harder step, without starting over.
+
+Every paid plan also includes image generation (Nano Banana 3, GPT Image 2.6, Nano Banana 2.1, and Seedream 5.5) from monthly usage, files and web search, [side-by-side model comparison](/guides/choose-a-model#compare-models-side-by-side), projects, chat export, personalization, memory, and storage controls.
 
 ## Heavy coding-agent use: the API route
 
-For Claude Code and other agents, use a Capriole AI API key. Agent requests draw on a metered API balance that costs up to 90% less than official API prices.
+For Claude Code and other agents, use a Capriole AI API key. Agent requests use your monthly usage at each model's rate, up to 90% below official API prices.
 
-| Model | Official API price per 1M tokens (input / output) | Capriole AI personal API top-up |
+| Model | Official API price per 1M tokens (input / output) | Capriole AI price per 1M tokens (input / cached input / output) |
 |---|---|---|
-| Claude Fable 5.2 | USD 8 / USD 40 | USD 8 per 5M tokens |
-| Claude Fable 5.1 | USD 10 / USD 50 | USD 8 per 5M tokens |
-| Claude Opus 5.5 | USD 4 / USD 20 | USD 8 per 5M tokens |
-| GPT-6.3 Astra | USD 8 / USD 40 | USD 8 per 5M tokens |
+| Claude Fable 5.2 | USD 8 / USD 40 | USD 6.00 / USD 0.18 / USD 30.00 |
+| Claude Fable 5.1 | USD 10 / USD 50 | USD 7.50 / USD 0.75 / USD 37.50 |
+| Claude Opus 5.5 | USD 4 / USD 20 | USD 3.00 / USD 0.18 / USD 15.00 |
+| GPT-6.3 Astra | USD 8 / USD 40 | USD 1.50 / USD 0.15 / USD 0.69 |
 
-USD 8 per 5M tokens is USD 1.60 per million, for input and output alike. Premium includes 5M API tokens a month, and top-ups cost USD 8 per 5M tokens of any supported model. Cached input counts at 10%, as [charged tokens](/articles/charged-tokens) explains.
+Claude models cost 25% below the official input and output prices. Cached input means cache-read tokens, and output includes thinking tokens. Requests use your monthly usage: USD 15 on Unlimited Chat, USD 55 on Pro, and USD 100 on Max, and Pro and Max can add top-ups. [Charged tokens](/articles/charged-tokens) shows how each request is priced.
 
 Claude Code connects through Capriole AI's Anthropic Messages endpoint. The same key works with [10 documented coding agents](/guides/one-api-key-coding-agents), including Codex. Start with the [Claude Code setup](/integrations/claude-code). [Claude Code on a plan or the API](/articles/claude-code-cost) compares the monthly cost.
 
@@ -88,10 +98,10 @@ Claude Max and Ultra include monthly API credits, but [Anthropic says](https://s
     The session limit resets every five hours. The weekly limit resets at a fixed time assigned to your account. Check **Settings** → **Usage** on claude.ai for your reset times.
   </Accordion>
   <Accordion title="Is Claude Fable 5.2 included in Claude Pro?">
-    Not in Pro's usage limits. Anthropic bills Fable 5.2, like Fable 5.1 and Fable 5, on Pro through usage credits at standard API rates. On Max and Ultra, Fable models can use up to 50% of the weekly limits. On Capriole AI Premium, Fable 5.2 and Fable 5.1 are part of unlimited web chat for USD 14 a month.
+    Not in Pro's usage limits. Anthropic bills Fable 5.2, like Fable 5.1 and Fable 5, on Pro through usage credits at standard API rates. On Max and Ultra, Fable models can use up to 50% of the weekly limits. On Capriole AI, Fable 5.2 and Fable 5.1 use your plan's monthly usage at 25% below Anthropic's API prices, with no five-hour or weekly limit. Unlimited Chat costs USD 14 a month with USD 15 of monthly usage.
   </Accordion>
   <Accordion title="Can I use Claude Code with Capriole AI?">
-    Yes, with a Capriole AI API key from Premium or Team. Coding agents use your Capriole AI API key and draw on your API token balance. See the [Claude Code setup](/integrations/claude-code).
+    Yes, with a Capriole AI API key from Unlimited Chat, Pro, or Max. Coding agents use your monthly usage at each model's rate. See the [Claude Code setup](/integrations/claude-code).
   </Accordion>
 </AccordionGroup>
 
@@ -101,8 +111,8 @@ Claude Max and Ultra include monthly API credits, but [Anthropic says](https://s
   <Card title="Start chatting" icon="message" href="https://www.capriole.ai/">
     Try GPT-6.3 Astra, Grok 4.7, and Gemini 3.8 Flash without an account.
   </Card>
-  <Card title="Get Premium" icon="crown" href="https://www.capriole.ai/?view=api">
-    Unlimited web chat and an API key for Claude Code, USD 14 a month.
+  <Card title="Get Unlimited Chat" icon="crown" href="https://www.capriole.ai/?view=api">
+    Unlimited AI chat with GPT-6.3 Astra, Grok 4.7 and more for USD 14 a month, plus API access up to 90% below official prices.
   </Card>
 </CardGroup>
 

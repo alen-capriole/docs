@@ -6,7 +6,7 @@ description: "公式の OpenAI と Anthropic SDK を使い、Python または Ty
 
 1 つの Capriole AI API キーで、公式の OpenAI と Anthropic SDK を Python または TypeScript から使えます。OpenAI クライアントは `/v1` 付きの Base URL、Anthropic クライアントは API ルートを設定し、各 SDK が期待するプロトコルネイティブ エンドポイントを呼び出してください。
 
-個人 Premium は月額 USD 14 で、対応する Premium モデル群の無制限のウェブチャットに加え、500 万の課金 API トークンを含みます。同じメンバーシップで、これらの SDK 経由のアプリケーション、維持されている統合経由のコーディング エージェント、ブラウザでの日常作業を動かせます。
+Unlimited Chat なら月額 USD 14 で、GPT-6.3 Astra、Grok 4.7 などとの AI チャットが無制限。公式価格より最大 90% 安い API も使えます。同じサブスクリプションで、これらの SDK 経由のアプリケーション、維持されている統合経由のコーディング エージェント、ブラウザでの日常作業を動かせます。
 
 このガイドは、両方の言語で同じ 2 リクエスト確認を組み立てます。各例は OpenAI Responses リクエストと Anthropic Messages リクエストを送ります。
 
@@ -22,7 +22,7 @@ Responses ネイティブの OpenAI アプリケーションには Responses を
 
 ## 始める前に
 
-有効な Premium または対象となる Team アクセス、[Capriole AI API キー](https://www.capriole.ai/ja?view=api)、および Python または Node.js 20 以降が必要です。Capriole が表示したときに、新しく作成したキーをコピーしてください。完全なシークレットは再表示されません。
+有効な Unlimited Chat、Pro、Max、または Team プラン、[Capriole AI API キー](https://www.capriole.ai/ja?view=api)、および Python または Node.js 20 以降が必要です。Capriole が表示したときに、新しく作成したキーをコピーしてください。完全なシークレットは再表示されません。
 
 <Steps>
 <Step title="環境を作成し、両方の SDK をインストールする">
@@ -225,7 +225,7 @@ Gemini 4 Neon を指定するには `google/gemini-4-neon` を使ってくださ
 | `404 Not Found` | クライアントの Base URL の `/v1` 境界が誤っている | OpenAI は `/v1` 付き、Anthropic は API ルートを使う |
 | 非対応モデル | 選択したエイリアスがそのエンドポイントに属さない | Responses では `openai-latest`、Messages では `claude-latest` を使う |
 | トークンカウントの事前確認が失敗する | 選択した Claude 上流が Anthropic のトークンカウントに対応していない | `/v1/messages/count_tokens` の対応は上流依存として扱う |
-| `403` クォータ エラー | メンバーシップまたは API 残高がリクエストを認可できない | 有効なメンバーシップと残りの課金トークン残高を確認する |
+| `403` クォータ エラー | プランまたは残高がリクエストを認可できない | 有効なプランと残高を確認する |
 
 ## 結果の境界を理解する
 
@@ -235,7 +235,7 @@ Capriole は SDK が要求したプロトコルを保持します。Responses �
 
 プロトコル、エイリアス、またはクライアント経路が対応として文書化される前に必要な証拠は、[Capriole がマルチモデル API の互換性をテストする方法](/ja/articles/unified-model-api#互換性のテスト方法) を読んでください。
 
-API 呼び出しは課金トークンで計量されます。ワークロードを見積もる前に、[課金トークンの計算方法](/ja/articles/charged-tokens) を読んでください。
+API 呼び出しは月額利用枠を使い、モデルの料金に応じてトークン単位で計算されます。ワークロードを見積もる前に、[API 料金の計算方法](/ja/articles/charged-tokens) を読んでください。
 
 ## 公式 SDK リファレンス
 
@@ -244,4 +244,4 @@ API 呼び出しは課金トークンで計量されます。ワークロード�
 - OpenAI: [TypeScript と JavaScript SDK](https://github.com/openai/openai-node)
 - Anthropic: [TypeScript SDK](https://github.com/anthropics/anthropic-sdk-typescript)
 
-[無料ウェブチャットで GPT-6.3 Astra、Grok 4.7、または Gemini 3.8 Flash を試す](https://www.capriole.ai/ja)。Python または TypeScript から含まれる API 残高を使うときは Premium にアップグレードしてください。
+[無料ウェブチャットで GPT-6.3 Astra、Grok 4.7、または Gemini 3.8 Flash を試す](https://www.capriole.ai/ja)。Python または TypeScript から API を呼び出すときは、月額 USD 14 の Unlimited Chat にアップグレードしてください。API は公式価格より最大 90% 安く使えます。

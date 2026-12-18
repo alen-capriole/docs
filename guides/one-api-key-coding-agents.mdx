@@ -6,7 +6,7 @@ description: "Set up 10 documented coding agents with one Capriole AI API key wh
 
 One Capriole AI API key can authenticate Codex, Claude Code, Kilo Code, GitHub Copilot CLI, OpenCode, OpenClaw, Cline, Qwen Code, Crush, and Pi. The key stays the same, while the base URL, protocol, and model selector must match the client you are configuring.
 
-Use this guide to move from one Capriole account to a working agent. Personal Premium costs USD 14 per month, includes 5 million charged API tokens, and also unlocks unlimited browser chat across the supported Premium model set. One membership can therefore cover the browser workspace and all 10 maintained agent paths.
+Use this guide to move from one Capriole account to a working agent. Unlimited Chat gives you unlimited AI chat with GPT-6.3 Astra, Grok 4.7 and more for USD 14 a month, plus API access up to 90% below official prices. API requests use the plan's monthly usage, so one subscription can cover the browser workspace and all 10 maintained agent paths.
 
 The individual integration pages remain the source of truth for complete client configuration.
 
@@ -14,7 +14,7 @@ The individual integration pages remain the source of truth for complete client 
 
 You need:
 
-- active Capriole AI Premium or eligible Team access;
+- an active Unlimited Chat, Pro, Max, or Team plan;
 - a Capriole AI API key from the [API page](https://www.capriole.ai/?view=api);
 - at least one installed coding agent;
 - a terminal where you can set an environment variable.
@@ -129,7 +129,7 @@ Then open the [API page](https://www.capriole.ai/?view=api) and confirm that the
 | Model | The client accepts the configured latest alias or concrete ID |
 | Usage | The request appears in the API usage view as metered API traffic |
 
-Coding-agent requests use the eligible personal or [Team API balance](/guides/team-plan). Read [Capriole AI charged tokens](/articles/charged-tokens) before running a large automated workload, and see [a month of Claude Code usage priced out](/articles/claude-code-cost).
+Coding-agent requests use your [monthly usage](/guides/plans-and-limits#what-uses-monthly-usage) at each model's rate, or the [Team API balance](/guides/team-plan) on an existing Team. Read [how API costs are calculated](/articles/charged-tokens) before running a large automated workload, and see [a month of Claude Code usage priced out](/articles/claude-code-cost).
 
 ## Fix common setup failures
 
@@ -139,10 +139,10 @@ Coding-agent requests use the eligible personal or [Team API balance](/guides/te
 | `404` or protocol error | The base URL includes or omits `/v1` incorrectly | Copy the exact base URL from the matching integration page |
 | Unsupported model | The model does not belong to that protocol | Start with `openai-latest` for Responses or `claude-latest` for Messages |
 | Client uses another provider | A built-in provider or project override takes precedence | Select the custom Capriole provider and restart the client |
-| Agent stops after the allowance is used | Coding-agent traffic consumed the API balance | Review API usage and add a top-up while eligible paid access is active |
+| Agent stops when the balance reaches USD 0 | Coding-agent traffic used up your monthly usage and top-ups | Review API usage, then add a top-up on Pro or Max, upgrade, or wait for your renewal |
 
 ## Choose the next page
 
 Read [the coding-agent compatibility article](/articles/coding-agent-compatibility) when you need the model behind these routes. For direct application code, continue with the [OpenAI and Anthropic SDK guide](/guides/openai-anthropic-sdks). [LLM gateway security risks](/articles/llm-gateway-security) lists what to check before an agent sends your source code. If your agent is not one of these 10, [connect it through a custom endpoint](/integrations/more-agents).
 
-[Try GPT-6.3 Astra, Grok 4.7, and Gemini 3.8 Flash in free browser chat](https://www.capriole.ai/), then upgrade to Premium when you are ready to create the API key used by your coding agents.
+[Try GPT-6.3 Astra, Grok 4.7, and Gemini 3.8 Flash in free browser chat](https://www.capriole.ai/), then upgrade to Unlimited Chat for USD 14 a month when you are ready to create the API key used by your coding agents.

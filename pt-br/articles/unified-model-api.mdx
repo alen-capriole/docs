@@ -4,7 +4,7 @@ sidebarTitle: "API de vários protocolos"
 description: "Uma key da Capriole AI para OpenAI Responses, Chat Completions e Anthropic Messages, até 90% abaixo dos preços oficiais, com aliases, uso e fallback."
 ---
 
-A Capriole AI oferece uma conta e uma API key nas famílias de modelo suportadas, por até 90% menos que os preços oficiais das APIs. A mesma assinatura Premium de USD 14 também cobre Browser Chat ilimitado com GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5.5 e Gemini 4 Carbon, então uma só conta pode cobrir aplicativos, agentes de programação e o chat do dia a dia.
+A Capriole AI oferece uma conta e uma API key nas famílias de modelo suportadas, por até 90% menos que os preços oficiais das APIs. A mesma conta oferece chat com IA ilimitado com GPT-6.3 Astra, Grok 4.7 e mais por USD 14 por mês no Unlimited Chat, então uma só conta pode cobrir aplicativos, agentes de programação e o chat do dia a dia.
 
 A Capriole mantém três caminhos públicos: OpenAI Responses, Chat Completions compatível com OpenAI e Anthropic Messages.
 
@@ -12,9 +12,9 @@ A camada compartilhada de conta e cobrança fica acima dessas rotas específicas
 
 ## Por que isso torna a Capriole mais útil
 
-Uma assinatura Premium de USD 14 cobre Browser Chat ilimitado no conjunto de modelos Premium suportado, 5 milhões de tokens cobrados de API por mês e 10 caminhos documentados de agente de programação. Os aplicativos mantêm o protocolo que já usam, enquanto o usuário mantém uma conta Capriole, uma key, um saldo e uma página de cobrança.
+Um plano Unlimited Chat de USD 14 cobre Browser Chat ilimitado com GPT-6.3 Astra, Grok 4.7 e mais, USD 15 de saldo mensal para a API, Claude, Gemini 4 e imagens, e 10 caminhos documentados de agente de programação. Os aplicativos mantêm o protocolo que já usam, enquanto o usuário mantém uma conta Capriole, uma key, um saldo e uma página de cobrança.
 
-Essa é a vantagem prática em relação a montar contas de provedor separadas. A [comparação datada de custo](/pt-br/articles/ai-api-cost-comparison) usa a assinatura pessoal do Premium de USD 14 por mês, que inclui 5M de tokens de API. Na mesma carga de trabalho de 5 milhões de tokens, o preço Standard pago direto vai de USD 6.75 a USD 90, enquanto o OpenRouter vai de USD 7.55 a USD 94.95 depois da taxa publicada de compra de créditos. Para os modelos principais atuais, [Preços da API do Claude](/pt-br/articles/claude-api-pricing), [Preços da API da OpenAI](/pt-br/articles/openai-api-pricing) e [Preços da API do Gemini](/pt-br/articles/gemini-api-pricing) mostram como as tarifas oficiais se comparam com a recarga do Premium pessoal de USD 8 por 5M de tokens.
+Essa é a vantagem prática em relação a montar contas de provedor separadas. Na carga de trabalho da [comparação datada de custo](/pt-br/articles/ai-api-cost-comparison) (4M de tokens de entrada e 1M de tokens de saída), a Capriole AI custa de USD 0.41 a USD 67.50, dependendo do modelo. Na mesma carga de trabalho de 5 milhões de tokens, o preço Standard pago direto vai de USD 6.75 a USD 90, enquanto o OpenRouter vai de USD 7.55 a USD 94.95 depois da taxa publicada de compra de créditos. Para os modelos principais atuais, [Preços da API do Claude](/pt-br/articles/claude-api-pricing), [Preços da API da OpenAI](/pt-br/articles/openai-api-pricing) e [Preços da API do Gemini](/pt-br/articles/gemini-api-pricing) mostram como as tarifas oficiais se comparam com as da Capriole AI.
 
 ## Os caminhos públicos
 
@@ -72,11 +72,11 @@ O Browser Chat pode oferecer, à parte, troca automática opcional de modelo e [
 
 Cargas de trabalho programáticas são medidas. A Capriole registra o uso a partir dos metadados fornecidos pelo protocolo correspondente, incluindo respostas em stream concluídas quando o uso está disponível.
 
-O Premium inclui atualmente **5 milhões de tokens cobrados de API por mês**. A Capriole conta entrada sem cache e saída a 100% e entrada em cache a 10% neste saldo. Pacotes adicionais de tokens estão disponíveis como recargas.
+Cada solicitação é cobrada em dólares americanos pela tarifa do modelo. Entrada sem cache, entrada em cache e saída têm preços separados, e a entrada em cache custa muito menos que a entrada nova; [Planos e limites](/pt-br/guides/plans-and-limits#api-e-tarifas-dos-modelos) lista as tarifas. O valor sai primeiro do seu saldo mensal e depois das recargas. O Unlimited Chat inclui **USD 15 de saldo mensal**, o Pro USD 55 e o Max USD 100, e o Pro e o Max podem adicionar recargas.
 
-O [artigo de tokens cobrados](/pt-br/articles/charged-tokens) traz a fórmula exata, a regra de arredondamento e exemplos reproduzíveis.
+O [artigo sobre o custo da API](/pt-br/articles/charged-tokens) traz a fórmula exata, a regra de arredondamento e exemplos reproduzíveis.
 
-O Browser Chat e as cargas de trabalho automatizadas da API usam cotas separadas. Um agente de programação processando milhões de tokens retira do saldo visível de tokens cobrados.
+O chat web com modelos marcados como **Ilimitado** não usa nada do seu saldo mensal. Um agente de programação processando milhões de tokens usa esse saldo, e a visualização de uso da API mostra o valor de cada solicitação.
 
 ## O que a camada unificada realmente oferece
 
@@ -118,4 +118,4 @@ Se um aplicativo usa Chat Completions, siga a [referência de Chat Completions](
 
 Para uma primeira solicitação, comece pelo [início rápido da API](/pt-br/quickstart). Desenvolvedores Python podem seguir o [guia dos SDKs OpenAI e Anthropic](/pt-br/guides/openai-anthropic-sdks). Usuários de agentes de programação podem ver a matriz de clientes mantida em [Uma API para agentes de programação](/pt-br/articles/coding-agent-compatibility). [Riscos de segurança de gateways de LLM](/pt-br/articles/llm-gateway-security) lista o que verificar antes de enviar código por qualquer gateway.
 
-O trabalho da Capriole é remover a fragmentação de conta e acesso, respeitando o protocolo que o cliente realmente fala. [Experimente GPT-6.3 Astra, Grok 4.7 e Gemini 3.8 Flash no Browser Chat gratuito](https://www.capriole.ai/pt-br) e depois [faça upgrade para o Premium de USD 14 e crie uma API key](https://www.capriole.ai/pt-br?view=api).
+O trabalho da Capriole é remover a fragmentação de conta e acesso, respeitando o protocolo que o cliente realmente fala. [Experimente GPT-6.3 Astra, Grok 4.7 e Gemini 3.8 Flash no Browser Chat gratuito](https://www.capriole.ai/pt-br) e depois [assine o Unlimited Chat por USD 14 por mês e crie uma API key](https://www.capriole.ai/pt-br?view=api).

@@ -6,7 +6,7 @@ description: "日志、保留期限、训练、密钥和数据位置：通过 LL
 
 第三方 LLM 网关意味着又多了一家公司能看到你的提示词和代码：它可能把这些内容留在日志里，掌握着你的工具所用的 API Key，还会把每个请求转发给你未必选过的模型提供商。通过网关发送源代码之前，先问清楚：它存储什么、存多久，是否用你的内容训练模型，哪些公司和国家会收到请求，Key 如何撤销，以及提供商出故障时会发生什么。
 
-Capriole AI 就是这样一个网关。它每月 USD 14，可在网页聊天中无限使用 GPT-6.3 Astra、Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon；其 API 最多比官方 API 价格低 90%，可用于你的应用和编程智能体。
+Capriole AI 就是这样一个网关。它每月 USD 14，无限使用 GPT-6.3 Astra、Grok 4.7 等模型对话；API 比官方价格最多便宜 90%，可用于你的应用和编程智能体。
 
 ## 风险、应该问什么，以及 Capriole AI 的回答
 
@@ -17,7 +17,7 @@ Capriole AI 就是这样一个网关。它每月 USD 14，可在网页聊天中�
 | 上游暴露 | 每个请求由哪些公司接收，适用谁的条款？ | 回答该请求的模型提供商，或托管其模型的云平台。基础设施提供商负责在途中传输请求。[谁会收到你的数据](/zh/guides/privacy-and-security#谁会收到你的数据) |
 | 数据位置 | 服务器和数据库在哪里？提供商在哪里处理数据？ | 主要服务器和数据库位于印度；提供商会在其他国家处理数据，包括美国。连接经过加密。[安全](/zh/guides/privacy-and-security#安全) |
 | Key 滥用 | 能否停用和删除 Key，并按 Key 查看用量？ | 可以。你可以为每个 Key 命名，完整密钥只显示一次；你可以停用或删除 Key，并按 Key 筛选用量。[管理 API Key](/zh/guides/api-keys-usage#停用、重新启用或删除-api-key) |
-| 支出失控 | 支出有上限吗？ | API 用量从预付的 token 余额中扣除，余额用完后智能体就会停止。在 Team 中，所有者和管理员可以为每位成员设置上限。[设置提醒和上限 token](/zh/guides/team-plan#设置提醒和上限-token) |
+| 支出失控 | 支出有上限吗？ | API 用量以美元从方案的每月用量和充值余额中扣除，余额用完后智能体就会停止。在 Team 中，所有者和管理员可以为每位成员设置上限。[设置提醒和上限 token](/zh/guides/team-plan#设置提醒和上限-token) |
 | 团队访问 | 团队中谁能看到谁的用量？ | Team 所有者和管理员可以看到每位成员的邮箱、角色和 Team API 用量。[谁会收到你的数据](/zh/guides/privacy-and-security#谁会收到你的数据) |
 | 静默回退 | 网关何时回退到其他来源，是否保留你选择的模型？ | 只在响应开始之前，并且保留你请求的模型。[回退规则](/zh/articles/unified-model-api#回退只在响应开始前发生) |
 
@@ -51,7 +51,7 @@ Capriole AI 就是这样一个网关。它每月 USD 14，可在网页聊天中�
     Capriole AI 保留哪些数据、保存在哪里、保留多久。
   </Card>
   <Card title="获取 API Key" icon="key" href="https://www.capriole.ai/zh?view=api">
-    Premium：每月 USD 14，享受无限网页聊天和 API Key。
+    Unlimited Chat：每月 USD 14，无限使用 GPT-6.3 Astra、Grok 4.7 等模型对话；API 比官方价格最多便宜 90%。
   </Card>
 </CardGroup>
 

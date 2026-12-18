@@ -4,7 +4,7 @@ sidebarTitle: "Choose a Model"
 description: "Compare GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5.5 and Gemini 4 Carbon by vendor-stated strengths, context and official price, then pick Thinking or Fast."
 ---
 
-Capriole AI includes four flagship models: GPT-6.3 Astra from OpenAI, Claude Fable 5.2 and Claude Opus 5.5 from Anthropic, and Gemini 4 Carbon from Google. Premium gives you unlimited web chat with all four for USD 14 a month, and the API costs up to 90% less than official API prices. Web chat starts on GPT-6.3 Astra Thinking until you pick another model. Switch when another model's vendor describes it as built for your task, as summarized below.
+Capriole AI includes four flagship models: GPT-6.3 Astra from OpenAI, Claude Fable 5.2 and Claude Opus 5.5 from Anthropic, and Gemini 4 Carbon from Google. Capriole AI gives you unlimited AI chat with GPT-6.3 Astra, Grok 4.7 and more for USD 14 a month, plus API access up to 90% below official prices. Claude and Gemini 4 Carbon use your plan's monthly usage. Web chat starts on GPT-6.3 Astra Thinking until you pick another model. Switch when another model's vendor describes it as built for your task, as summarized below.
 
 ## The four flagship models
 
@@ -15,7 +15,7 @@ Capriole AI includes four flagship models: GPT-6.3 Astra from OpenAI, Claude Fab
 | [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) (Anthropic) | Long-running agentic coding and knowledge work | 1M tokens | USD 4 / USD 20 |
 | [Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon) (Google) | Tasks that test the limits of a model's intelligence, such as complex multi-step coding and debugging, long-horizon agentic work, and scientific reasoning | 1M tokens | USD 4 / USD 20 |
 
-In Capriole AI, every model in this table is unlimited in Premium and Team web chat. On the API, a token costs the same on every model: USD 8 per 5M tokens.
+In Capriole AI web chat on a paid plan, GPT-6.3 Astra is unlimited, and Claude Fable 5.2, Claude Opus 5.5 and Gemini 4 Carbon use your monthly usage. On the API, each model has its own rate, up to 90% below official prices. [Plans and limits](/guides/plans-and-limits#api-and-model-rates) lists the rates.
 
 ### GPT-6.3 Astra
 
@@ -71,7 +71,7 @@ Most models in web chat come as a pair of presets. In the model menu, pick the m
 - **Thinking** reasons more before it answers, for complex tasks. Claude Thinking presets show a summary of their thinking.
 - **Fast** uses lower reasoning effort for quicker replies.
 
-Thinking uses more tokens. On Premium and Team, web chat stays unlimited either way; on Free, there is no monthly token cap on web chat.
+Thinking uses more tokens. On a paid plan, web chat with an **Unlimited** model stays unlimited either way, and Claude and Gemini 4 use more of your monthly usage with Thinking. On Free, there is no monthly token cap on web chat.
 
 | Model | Presets in web chat |
 |---|---|
@@ -156,7 +156,7 @@ completion = client.chat.completions.create(
 
 The flagship IDs are `openai/gpt-6.3-astra`, `anthropic/claude-fable-5-2`, `anthropic/claude-opus-5-5`, and `google/gemini-4-carbon`. On Anthropic Messages, use bare Claude IDs such as `claude-opus-5-5`. Call `GET /v1/models` for the current list, or see [List models](/api-reference/endpoint/get).
 
-Capriole AI counts charged tokens the same way on every model: uncached input, plus 10% of cached input, plus output. [Charged tokens explained](/articles/charged-tokens) has examples.
+Capriole AI prices each API request in US dollars at the model's own rates for fresh input, cached input and output. [Charged tokens explained](/articles/charged-tokens) has examples.
 
 For pictures, choose **Image** in the model menu and pick Nano Banana 3, GPT Image 2.6, Nano Banana 2.1, or Seedream 5.5. [See the image generation guide](/guides/files-web-search).
 
@@ -168,7 +168,7 @@ Guests and new accounts start web chat on GPT-6.3 Astra Thinking. After you pick
 
 ### Do flagship models cost more in Capriole AI?
 
-Not in web chat: Premium and Team chat is unlimited on every supported model. On the API, every model costs the same per token, USD 8 per 5M tokens, so the saving against official prices is largest on the flagships. [Claude API pricing](/articles/claude-api-pricing), [OpenAI API pricing](/articles/openai-api-pricing), and [Gemini API pricing](/articles/gemini-api-pricing) work through the numbers.
+Each model has its own rate, up to 90% below official prices, and it applies on the API and to Claude and Gemini 4 in web chat. Web chat with GPT-6.3 Astra and the other **Unlimited** models costs nothing on a paid plan. [Claude API pricing](/articles/claude-api-pricing), [OpenAI API pricing](/articles/openai-api-pricing), and [Gemini API pricing](/articles/gemini-api-pricing) work through the numbers.
 
 ### Can I use Claude or Gemini with the OpenAI SDK?
 

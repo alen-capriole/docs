@@ -1,12 +1,12 @@
 ---
 title: "Gerenciar API keys e acompanhar o uso na Capriole AI"
 sidebarTitle: "API keys e uso"
-description: "Crie, nomeie, desative e exclua API keys da Capriole AI, depois filtre solicitações e entenda tokens em cache, cobrados e restantes."
+description: "Crie, nomeie, desative e exclua API keys da Capriole AI, depois filtre solicitações e veja os tokens e o custo em dólares de cada solicitação."
 ---
 
-A página da API da Capriole AI reúne o gerenciamento de keys e a contabilidade de uso. Você pode criar keys nomeadas, desativá-las ou excluí-las, filtrar solicitações por tempo, key, modelo ou status, e comparar o uso bruto de tokens com os tokens cobrados deduzidos do saldo.
+A página da API da Capriole AI reúne o gerenciamento de keys e a contabilidade de uso. Você pode criar keys nomeadas, desativá-las ou excluí-las, filtrar solicitações por tempo, key, modelo ou status, e ver os tokens e o custo de cada solicitação.
 
-O acesso à API exige uma assinatura Premium ativa ou acesso Team elegível. O Premium pessoal custa USD 14 por mês e inclui 5 milhões de tokens cobrados de API, além de Browser Chat ilimitado no conjunto de modelos Premium suportado. A mesma conta cobre, portanto, chat do dia a dia, código de aplicativo e agentes de programação, sem keys de provedor nem páginas de cobrança separadas.
+O acesso à API exige Unlimited Chat, Pro, Max ou Team. O Unlimited Chat custa USD 14 por mês e inclui USD 15 de saldo mensal para a API, Claude, Gemini 4 e imagens, além de chat web ilimitado com GPT-6.3 Astra, Grok 4.7 e mais. A mesma conta cobre, portanto, chat do dia a dia, código de aplicativo e agentes de programação, sem keys de provedor nem páginas de cobrança separadas.
 
 ## Criar uma API key nomeada
 
@@ -46,16 +46,18 @@ Uma resposta do modelo é útil, mas a linha de uso é a confirmação mais fort
 
 ## Ler o saldo atual
 
-A seção **Uso** separa a cota incluída atual dos tokens sob demanda comprados.
+No Unlimited Chat, no Pro e no Max, seu saldo fica em dólares americanos. Cada solicitação à API usa o saldo pela tarifa do modelo para entrada nova, entrada em cache e saída. [Planos e limites](/pt-br/guides/plans-and-limits#api-e-tarifas-dos-modelos) lista as tarifas.
 
 | Resumo | O que significa |
 |---|---|
-| **Uso incluído** | Cota da assinatura atual, ciclo de cobrança, tokens usados e porcentagem restante |
-| **Uso sob demanda** | Tokens de recarga comprados, quantidade usada e saldo restante |
+| **Saldo** em **Conta** | Saldo mensal, depois o bônus Early Supporter, se houver, e por último as recargas, em dólares americanos |
 | **Total de solicitações** | Solicitações bem-sucedidas e com falha dentro dos filtros de uso selecionados |
-| **Tokens cobrados** | Cota deduzida do uso bem-sucedido filtrado, junto com tokens totais e em cache |
+| **Tokens cobrados** | Entrada sem cache, mais 10% da entrada em cache, mais a saída do uso bem-sucedido filtrado, junto com tokens totais e em cache |
+| **Custo** | Quanto cada solicitação custou em dólares americanos, nas linhas de solicitação |
 
-O filtro **Período** altera as análises e as linhas de solicitação. Ele não altera o ciclo de cobrança nem recalcula o resumo da cota para a janela selecionada.
+No Team, **Uso** também mostra **Uso incluído da equipe** e **Uso sob demanda da equipe** em tokens, e as linhas de solicitação mostram tokens cobrados em vez do custo. Uma assinatura Premium atual mostra **Uso incluído** e **Uso sob demanda** em tokens da mesma forma; veja [Assinantes Premium atuais](/pt-br/guides/plans-and-limits#assinantes-premium-atuais).
+
+O filtro **Período** altera as análises e as linhas de solicitação. Ele não altera seu saldo nem o ciclo de cobrança.
 
 Leia [Tokens cobrados da Capriole AI explicados](/pt-br/articles/charged-tokens) para a fórmula de entrada em cache e a regra de arredondamento.
 
@@ -71,7 +73,7 @@ Use os filtros para responder a uma pergunta de cada vez.
 | **Status** | Todos os status, sucesso ou erro | Separar chamadas concluídas de falhas |
 | **Membro** | Membros da equipe, para proprietários e administradores | Revisar o tráfego da equipe por pessoa |
 
-Cada linha de solicitação pode mostrar o horário, a key, o modelo, tokens de entrada, tokens em cache, tokens de saída, tokens cobrados, tokens totais, latência, status e uma mensagem de erro.
+Cada linha de solicitação pode mostrar o horário, a key, o modelo, tokens de entrada, tokens em cache, tokens de saída, custo, tokens totais, latência, status e uma mensagem de erro.
 
 ## Verificar se um cliente usou a key pretendida
 
@@ -103,6 +105,6 @@ Proprietários e administradores do Team podem filtrar o uso por membro e compar
 
 ## Continue daqui
 
-Use [uma key com agentes de programação](/pt-br/guides/one-api-key-coding-agents) para um teste inicial de compatibilidade, ou abra os [guias de integração](/pt-br/integrations/codex) mantidos para configuração específica do cliente. A [comparação datada de custo da API](/pt-br/articles/ai-api-cost-comparison) explica como as unidades de cota da Capriole diferem dos preços de entrada e saída do provedor. Antes de enviar código-fonte por qualquer gateway, leia [riscos de segurança de gateways de LLM](/pt-br/articles/llm-gateway-security).
+Use [uma key com agentes de programação](/pt-br/guides/one-api-key-coding-agents) para um teste inicial de compatibilidade, ou abra os [guias de integração](/pt-br/integrations/codex) mantidos para configuração específica do cliente. A [comparação datada de custo da API](/pt-br/articles/ai-api-cost-comparison) compara os custos de API entre provedores e gateways. Antes de enviar código-fonte por qualquer gateway, leia [riscos de segurança de gateways de LLM](/pt-br/articles/llm-gateway-security).
 
-[Experimente GPT-6.3 Astra, Grok 4.7 ou Gemini 3.8 Flash no Browser Chat gratuito](https://www.capriole.ai/pt-br). Faça upgrade para Premium quando quiser criar uma key e usar o saldo mensal incluído da API.
+[Experimente GPT-6.3 Astra, Grok 4.7 ou Gemini 3.8 Flash no Browser Chat gratuito](https://www.capriole.ai/pt-br). Assine o Unlimited Chat, o Pro ou o Max quando quiser criar uma key e usar seu saldo mensal na API.

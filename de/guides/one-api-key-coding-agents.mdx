@@ -6,7 +6,7 @@ description: "Richten Sie 10 dokumentierte Coding-Agents mit einem Capriole AI A
 
 Ein Capriole-AI-API-Schlüssel kann Codex, Claude Code, Kilo Code, GitHub Copilot CLI, OpenCode, OpenClaw, Cline, Qwen Code, Crush und Pi authentifizieren. Der Schlüssel bleibt derselbe, während Base URL, Protokoll und Modellauswahl zum Client passen müssen, den Sie konfigurieren.
 
-Nutzen Sie diese Anleitung, um von einem Capriole-Konto zu einem funktionierenden Agenten zu gelangen. Persönliches Premium kostet USD 14 pro Monat, umfasst 5 Millionen abgerechnete API-Tokens und schaltet außerdem unbegrenzten Browser-Chat über die unterstützte Premium-Modellgruppe frei. Eine Mitgliedschaft kann daher den Browser-Arbeitsbereich und alle 10 gepflegten Agent-Pfade abdecken.
+Nutzen Sie diese Anleitung, um von einem Capriole-Konto zu einem funktionierenden Agenten zu gelangen. Unlimited Chat bietet unbegrenzten KI-Chat mit GPT-6.3 Astra, Grok 4.7 und weiteren Modellen für USD 14 im Monat, dazu API-Zugriff bis zu 90% unter den offiziellen Preisen. API-Anfragen nutzen das Monatsguthaben des Plans, daher kann ein Abonnement den Browser-Arbeitsbereich und alle 10 gepflegten Agent-Pfade abdecken.
 
 Die einzelnen Integrationsseiten bleiben die Quelle der Wahrheit für die vollständige Client-Konfiguration.
 
@@ -14,7 +14,7 @@ Die einzelnen Integrationsseiten bleiben die Quelle der Wahrheit für die vollst
 
 Sie brauchen:
 
-- aktiven Premium- oder berechtigten Team-Zugang zu Capriole AI;
+- einen aktiven Plan Unlimited Chat, Pro, Max oder Team;
 - einen Capriole-AI-API-Schlüssel von der [API-Seite](https://www.capriole.ai/de?view=api);
 - mindestens einen installierten Coding-Agenten;
 - ein Terminal, in dem Sie eine Umgebungsvariable setzen können.
@@ -129,7 +129,7 @@ Achten Sie auf eine nicht leere Antwort, idealerweise den angeforderten Marker `
 | Modell | Der Client akzeptiert den konfigurierten Latest-Alias oder die konkrete ID |
 | Nutzung | Die Anfrage erscheint in der API-Nutzungsansicht als abgerechneter API-Traffic |
 
-Coding-Agent-Anfragen nutzen das berechtigte persönliche oder [Team-API-Guthaben](/de/guides/team-plan). Lesen Sie [Capriole AI abgerechnete Tokens](/de/articles/charged-tokens), bevor Sie eine große automatisierte Arbeitslast ausführen, und sehen Sie sich [einen durchgerechneten Monat Claude-Code-Nutzung](/de/articles/claude-code-cost) an.
+Coding-Agent-Anfragen nutzen Ihr [Monatsguthaben](/de/guides/plans-and-limits#was-vom-monatsguthaben-abgezogen-wird) zum Preis des jeweiligen Modells, in einem bestehenden Team das [Team-API-Guthaben](/de/guides/team-plan). Lesen Sie, [wie API-Kosten berechnet werden](/de/articles/charged-tokens), bevor Sie eine große automatisierte Arbeitslast ausführen, und sehen Sie sich [einen durchgerechneten Monat Claude-Code-Nutzung](/de/articles/claude-code-cost) an.
 
 ## Häufige Einrichtungsfehler beheben
 
@@ -139,10 +139,10 @@ Coding-Agent-Anfragen nutzen das berechtigte persönliche oder [Team-API-Guthabe
 | `404` oder Protokollfehler | Die Base URL enthält oder lässt `/v1` falsch weg | Kopieren Sie die genaue Base URL von der passenden Integrationsseite |
 | Unsupported model | Das Modell gehört nicht zu diesem Protokoll | Beginnen Sie mit `openai-latest` für Responses oder `claude-latest` für Messages |
 | Client verwendet einen anderen Anbieter | Ein integrierter Anbieter oder eine Projektüberschreibung hat Vorrang | Wählen Sie den benutzerdefinierten Capriole-Anbieter und starten Sie den Client neu |
-| Agent stoppt, nachdem das Kontingent verbraucht ist | Coding-Agent-Traffic hat das API-Guthaben verbraucht | Prüfen Sie die API-Nutzung und fügen Sie eine Aufstockung hinzu, während berechtigter bezahlter Zugang aktiv ist |
+| Agent stoppt, wenn das Guthaben USD 0 erreicht | Coding-Agent-Traffic hat Monatsguthaben und Aufladungen verbraucht | Prüfen Sie die API-Nutzung und laden Sie dann bei Pro oder Max auf, führen Sie ein Upgrade durch oder warten Sie auf die Verlängerung |
 
 ## Die nächste Seite wählen
 
 Lesen Sie [den Artikel zur Coding-Agent-Kompatibilität](/de/articles/coding-agent-compatibility), wenn Sie das Modell hinter diesen Routen brauchen. Für direkten Anwendungscode fahren Sie mit der [OpenAI- und Anthropic-SDK-Anleitung](/de/guides/openai-anthropic-sdks) fort. [Sicherheitsrisiken von LLM-Gateways](/de/articles/llm-gateway-security) listet auf, was Sie prüfen sollten, bevor ein Agent Ihren Quellcode sendet. Wenn Ihr Agent nicht zu diesen 10 gehört, [verbinden Sie ihn über einen benutzerdefinierten Endpunkt](/de/integrations/more-agents).
 
-[Probieren Sie GPT-6.3 Astra, Grok 4.7 und Gemini 3.8 Flash im kostenlosen Browser-Chat](https://www.capriole.ai/de) und wechseln Sie zu Premium, wenn Sie den API-Schlüssel für Ihre Coding-Agents erstellen möchten.
+[Probieren Sie GPT-6.3 Astra, Grok 4.7 und Gemini 3.8 Flash im kostenlosen Browser-Chat](https://www.capriole.ai/de) und wechseln Sie zu Unlimited Chat für USD 14 im Monat, wenn Sie den API-Schlüssel für Ihre Coding-Agents erstellen möchten.

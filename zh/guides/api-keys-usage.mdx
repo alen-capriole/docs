@@ -1,12 +1,12 @@
 ---
 title: "管理 Capriole AI API Key 与用量"
 sidebarTitle: "API Key 与用量"
-description: "创建、命名、停用和删除 Capriole AI API Key，并筛选请求，理解缓存、计费和剩余 Token。"
+description: "创建、命名、停用和删除 Capriole AI API Key，并筛选请求，查看每个请求的 Token 和美元费用。"
 ---
 
-Capriole AI API 页面把 API Key 管理和用量统计放在同一个地方。你可以创建带名称的 API Key，停用或删除 API Key，按时间、API Key、模型或状态筛选请求，还可以对比原始 Token 用量与从余额中扣除的计费 token。
+Capriole AI API 页面把 API Key 管理和用量统计放在同一个地方。你可以创建带名称的 API Key，停用或删除 API Key，按时间、API Key、模型或状态筛选请求，还可以查看每个请求的 Token 和费用。
 
-API 访问需要有效的 Premium 会员或符合条件的 Team 权限。个人 Premium 每月 USD 14，包含 500 万计费 API token，并可不限量使用支持的 Premium 浏览器聊天模型。同一个账户可以覆盖日常聊天、应用代码和编程智能体，无需分别管理各家提供商的 API Key 或账单页面。
+API 访问需要 Unlimited Chat、Pro、Max 或 Team。Unlimited Chat 每月 USD 14，包含 USD 15 的每月用量，可用于 API、Claude、Gemini 4 和生图，另可与 GPT-6.3 Astra、Grok 4.7 等模型无限网页聊天。同一个账户可以覆盖日常聊天、应用代码和编程智能体，无需分别管理各家提供商的 API Key 或账单页面。
 
 ## 创建带名称的 API Key
 
@@ -46,16 +46,18 @@ API 访问需要有效的 Premium 会员或符合条件的 Team 权限。个人 
 
 ## 查看当前余额
 
-**用量** 区域分别显示当前包含的额度和已购买的按需 Token。
+在 Unlimited Chat、Pro 和 Max 上，余额以美元计。每个 API 请求按所用模型的新输入、缓存输入和输出费率扣费。各模型费率见[方案与限额](/zh/guides/plans-and-limits#api-和模型费率)。
 
 | 摘要 | 含义 |
 |---|---|
-| **包含用量** | 当前会员额度、账单周期、已用 Token 和剩余百分比 |
-| **按需用量** | 已购买的充值 Token、已用数量和剩余余额 |
+| **账户** 中的 **余额** | 以美元计，依次使用每月用量、早期支持者奖励（如有）和充值余额 |
 | **总请求数** | 当前用量筛选条件内成功和失败的请求数 |
-| **计费 tokens** | 当前筛选条件内成功请求扣除的额度，同时显示总 Token 和缓存 Token |
+| **计费 tokens** | 当前筛选条件内成功请求的未缓存输入、10% 的缓存输入和输出之和，同时显示总 Token 和缓存 Token |
+| **费用** | 请求记录中每个请求的美元费用 |
 
-**时间** 筛选条件只会改变请求分析和列表，不会改变账单周期，也不会按所选时间范围重新计算额度摘要。
+在 Team 上，**用量** 还会以 Token 显示 **包含的团队用量** 和 **按需团队用量**，请求记录显示计费 token 而不是费用。现有 Premium 订阅同样以 Token 显示 **包含用量** 和 **按需用量**，见[现有 Premium 订阅用户](/zh/guides/plans-and-limits#现有-premium-订阅用户)。
+
+**时间** 筛选条件只会改变请求分析和列表，不会改变你的余额或账单周期。
 
 缓存输入的计算公式和取整规则可参阅 [Capriole AI 计费 token 说明](/zh/articles/charged-tokens)。
 
@@ -71,7 +73,7 @@ API 访问需要有效的 Premium 会员或符合条件的 Team 权限。个人 
 | **状态** | 全部状态、成功或错误 | 区分已完成调用和失败调用 |
 | **成员** | Team 所有者和管理员可查看 Team 成员 | 按成员查看 Team 流量 |
 
-每条请求记录可以显示时间、API Key、模型、输入 Token、缓存 Token、输出 Token、计费 token、总 Token、延迟、状态和错误消息。
+每条请求记录可以显示时间、API Key、模型、输入 Token、缓存 Token、输出 Token、费用、总 Token、延迟、状态和错误消息。
 
 ## 验证客户端使用了预期的 API Key
 
@@ -103,6 +105,6 @@ Team 所有者和管理员可以按成员筛选用量，对比不同成员的请
 
 ## 后续操作
 
-你可以阅读[通过一个 API Key 使用编程智能体](/zh/guides/one-api-key-coding-agents)进行初步兼容性测试，也可以打开维护中的 [Codex 集成指南](/zh/integrations/codex)进行客户端专用配置。[API 成本对比](/zh/articles/ai-api-cost-comparison)解释了 Capriole 额度单位与提供商输入、输出价格的区别。通过任何网关发送源代码之前，请先阅读 [LLM 网关安全风险](/zh/articles/llm-gateway-security)。
+你可以阅读[通过一个 API Key 使用编程智能体](/zh/guides/one-api-key-coding-agents)进行初步兼容性测试，也可以打开维护中的 [Codex 集成指南](/zh/integrations/codex)进行客户端专用配置。[API 成本对比](/zh/articles/ai-api-cost-comparison)对比了各提供商和网关的 API 成本。通过任何网关发送源代码之前，请先阅读 [LLM 网关安全风险](/zh/articles/llm-gateway-security)。
 
-[在免费浏览器聊天中试用 GPT-6.3 Astra、Grok 4.7 或 Gemini 3.8 Flash](https://www.capriole.ai/zh)。需要创建 API Key 和使用每月包含的 API 额度时，可升级到 Premium。
+[在免费浏览器聊天中试用 GPT-6.3 Astra、Grok 4.7 或 Gemini 3.8 Flash](https://www.capriole.ai/zh)。需要创建 API Key 并在 API 上使用每月用量时，可订阅 Unlimited Chat、Pro 或 Max。

@@ -1,12 +1,12 @@
 ---
 title: "Gemini-API-Preise: Gemini 4 Carbon und Neon pro 1M Tokens"
 sidebarTitle: "Gemini-API-Preise"
-description: "Gemini 4 Carbon kostet seit 1. Dezember USD 4 Eingabe und USD 20 Ausgabe pro 1M Tokens, Neon USD 3 und USD 15. So zahlen Sie 73–80% weniger."
+description: "Gemini 4 Carbon kostet seit 1. Dezember USD 4 Eingabe und USD 20 Ausgabe pro 1M Tokens, Neon USD 3 und USD 15. So zahlen Sie 68–89% weniger."
 ---
 
 Die Gemini API von Google berechnet **für Gemini 4 Carbon USD 4 pro 1M Eingabe-Tokens und USD 20 pro 1M Ausgabe-Tokens** – dieser Standardpreis gilt seit dem 1. Dezember 2026, als der Einführungspreis von USD 2 und USD 10 endete – sowie **USD 3 für Eingabe und USD 15 für Ausgabe bei Gemini 4 Neon**. Bei drei Eingabe-Tokens pro Ausgabe-Token kosten 5M Tokens zu den Standardpreisen von Google USD 40 auf Carbon und USD 30 auf Neon.
 
-Capriole AI Premium kostet USD 14 pro Monat für unbegrenzten Web-Chat mit GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5.5 und Gemini 4 Carbon. Die API stellt Gemini 4 Carbon und Gemini 4 Neon über OpenAI Chat Completions bereit. Das persönliche Premium-Abo enthält monatlich 5 Millionen API-Tokens. Ein Zusatzpaket mit 5 Millionen Tokens kostet USD 8 und gilt für alle unterstützten Modelle. Damit sparen Sie bis zu 90% gegenüber den offiziellen API-Preisen. Im folgenden Beispiel sparen Sie bei Carbon 80% und bei Neon 73%. Ein API-Schlüssel funktioniert in Ihren eigenen Apps und in Coding-Agents.
+Capriole AI bietet unbegrenzten KI-Chat mit GPT-6.3 Astra, Grok 4.7 und weiteren Modellen für USD 14 im Monat, dazu API-Zugriff bis zu 90% unter den offiziellen Preisen. Die API stellt Gemini 4 Carbon und Gemini 4 Neon über OpenAI Chat Completions bereit: USD 1 Eingabe und USD 0.47 Ausgabe pro 1M Tokens mit Carbon und USD 2 und USD 1.62 mit Neon, bezahlt aus dem Monatsguthaben Ihres Plans. Im folgenden Beispiel sparen Sie bei Carbon 89% und bei Neon 68%. Ein API-Schlüssel funktioniert in Ihren eigenen Apps und in Coding-Agents.
 
 ## Gemini-API-Preise pro 1M Tokens
 
@@ -31,29 +31,31 @@ Für lange Prompts nennt Google bei diesen Modellen keinen eigenen Preis.
 
 ## Was 1M und 5M Tokens kosten
 
-Diese Beispiele verwenden Standardpreise, kein Caching und drei Eingabe-Tokens pro Ausgabe-Token. Reicht Ihr API-Token-Guthaben bei Capriole AI für das Beispiel aus, fällt keine zusätzliche Zahlung an.
+Diese Beispiele verwenden Standardpreise, kein Caching und drei Eingabe-Tokens pro Ausgabe-Token. Bei Capriole AI werden die Kosten vom Monatsguthaben Ihres Plans abgezogen.
 
 ```text
-official_cost = input_millions × input_price + output_millions × output_price
+cost = input_millions × input_price + output_millions × output_price
 ```
 
-| Tokens | Eingabe / Ausgabe | Gemini 4 Carbon | Gemini 4 Neon | Persönliche API-Aufstockung bei Capriole AI |
-|---|---|---:|---:|---:|
-| 1M | 750K / 250K | USD 8 | USD 6 | USD 1.60 |
-| 5M | 3.75M / 1.25M | USD 40 | USD 30 | **USD 8** |
+| Tokens | Eingabe / Ausgabe | Preisliste | Gemini 4 Carbon | Gemini 4 Neon |
+|---|---|---|---:|---:|
+| 1M | 750K / 250K | Google | USD 8 | USD 6 |
+| 1M | 750K / 250K | Capriole AI | USD 0.87 | USD 1.91 |
+| 5M | 3.75M / 1.25M | Google | USD 40 | USD 30 |
+| 5M | 3.75M / 1.25M | Capriole AI | **USD 4.34** | **USD 9.53** |
 
-Mit Gemini 4 Carbon kosten 5M Tokens 3.75 × USD 4 + 1.25 × USD 20 = USD 40, die USD 8 für das Zusatzpaket im persönlichen Premium-Abo sind also 80% günstiger. Dieselbe Arbeitslast kostet mit Gemini 4 Neon USD 30 (3.75 × USD 3 + 1.25 × USD 15), die USD 8 für das Zusatzpaket sind also 73% günstiger. Die 90% gelten für Modelle mit Preisen von USD 8 und USD 40, etwa [GPT-6.3 Astra](/de/articles/openai-api-pricing) und [Claude Fable 5.2](/de/articles/claude-api-pricing). Capriole verkauft API-Tokens in Paketen zu 5M; der Wert für 1M ist ein Fünftel eines Pakets und dient nur dem Vergleich.
+Mit Gemini 4 Carbon kosten 5M Tokens bei Google 3.75 × USD 4 + 1.25 × USD 20 = USD 40 und bei Capriole AI 3.75 × USD 1 + 1.25 × USD 0.47 = USD 4.34, also 89% weniger. Dieselbe Arbeitslast kostet mit Gemini 4 Neon bei Google USD 30 (3.75 × USD 3 + 1.25 × USD 15) und bei Capriole AI USD 9.53 (3.75 × USD 2 + 1.25 × USD 1.62), also 68% weniger. Die Ersparnis hängt vom Modell ab; die Werte für die anderen Modelle zeigen [OpenAI-API-Preise](/de/articles/openai-api-pricing) und [Claude-API-Preise](/de/articles/claude-api-pricing). Die Summen von Capriole AI sind auf den Cent gerundet.
 
-Für dieselben 5M Tokens mit Gemini 3.8 Flash berechnet Google bis zum 31. Dezember 2026 USD 7.50. Ab dem 1. Januar 2027 berechnet Google USD 15. Das Zusatzpaket für USD 8 im persönlichen Premium-Abo liegt dann 47% darunter.
+Für dieselben 5M Tokens mit Gemini 3.8 Flash berechnet Google bis zum 31. Dezember 2026 USD 7.50 und ab dem 1. Januar 2027 USD 15. Bei Capriole AI kostet dieselbe Arbeitslast zu den aktuellen Preisen 3.75 × USD 0.10 + 1.25 × USD 0.01 = USD 0.39, 95% unter dem aktuellen Preis von Google.
 
-Google berechnet für Ausgabe, einschließlich Thinking-Tokens, das Fünffache der Eingabe. Capriole zählt Eingabe und Ausgabe zum selben Satz, daher entscheidet Ihr eigenes Verhältnis über die Ersparnis. So kosten zum Beispiel 5M reine Eingabe-Tokens mit Carbon USD 20.
+Google berechnet für Ausgabe, einschließlich Thinking-Tokens, das Fünffache der Eingabe. Capriole AI berechnet für die Ausgabe von Gemini 4 weniger als für die Eingabe, daher sparen ausgabelastige Anfragen mehr. So kosten zum Beispiel 5M reine Eingabe-Tokens mit Carbon bei Google USD 20 und bei Capriole AI 5 × USD 1 = USD 5, also 75% weniger, und 5M Ausgabe-Tokens USD 100 und 5 × USD 0.47 = USD 2.35, also 97.65% weniger.
 
 [Jetzt kostenlos chatten](https://www.capriole.ai/de) oder [API-Schlüssel holen](https://www.capriole.ai/de?view=api).
 
 ## Wie Caching und Batch den Vergleich verändern
 
-- **Gecachte Eingabe**: Google berechnet bei Carbon USD 0.20 pro 1M gecachte Tokens. Capriole zählt gecachte Eingabe, die die Antwort meldet, zu 10%. Zum Preis eines Zusatzpakets im persönlichen Premium-Abo entspricht das USD 0.16 pro 1M gecachte Tokens. [Abgerechnete Tokens erklärt](/de/articles/charged-tokens) zeigt die Formel.
-- **Batch und Flex**: Zum halben Preis kostet das 5M-Token-Beispiel mit Carbon USD 20. Ein Zusatzpaket mit 5 Millionen Tokens kostet im persönlichen Premium-Abo USD 8. Das entspricht einer Ersparnis von 60%.
+- **Gecachte Eingabe**: Google berechnet bei Carbon USD 0.20 pro 1M gecachte Tokens und bei Neon USD 0.15. Capriole AI berechnet für gecachte Eingabe, die die Antwort meldet, USD 0.10 bei Carbon und USD 0.14 bei Neon. [Abgerechnete Tokens erklärt](/de/articles/charged-tokens) zeigt die Formel.
+- **Batch und Flex**: Zum halben Preis kostet das 5M-Token-Beispiel mit Carbon USD 20. Dieselbe Arbeitslast kostet bei Capriole AI USD 4.34. Das entspricht einer Ersparnis von 78%.
 
 Einen 5M-Token-Test, der auch die Credit-Gebühr von OpenRouter einbezieht, finden Sie im [KI-API-Kostenvergleich](/de/articles/ai-api-cost-comparison).
 
@@ -85,7 +87,7 @@ Streamen Sie bei langem Reasoning die Antwort mit `stream=True`; ohne Streaming 
 
 ## Was in USD 14 im Monat enthalten ist
 
-Neben [unbegrenztem Web-Chat](/de/guides/plans-and-limits#was-unbegrenzt-bedeutet) mit Gemini 4 Carbon, Gemini 4 Neon und allen weiteren unterstützten Modellen enthält Premium 5M API-Tokens im Monat für Apps und Coding-Agents; [Pläne und Limits](/de/guides/plans-and-limits) erklärt Aufstockungen, Team und den kostenlosen Web-Chat.
+Unlimited Chat enthält [unbegrenzten Web-Chat](/de/guides/plans-and-limits#was-unbegrenzt-bedeutet) mit Gemini 3.8 Flash, GPT-6.3 Astra, Grok 4.7 und den weiteren als **Unbegrenzt** markierten Modellen. Dazu kommen USD 15 Monatsguthaben für Gemini 4 Carbon und Neon im Web-Chat und über die API sowie für Claude, Bilder und Coding-Agents, jeweils zum Preis des Modells berechnet. [Pläne und Limits](/de/guides/plans-and-limits) erklärt Pro, Max, Aufladungen und den kostenlosen Web-Chat.
 
 ## Häufige Fragen
 
@@ -95,23 +97,23 @@ Gemini 4 Carbon kostet USD 4 pro 1M Eingabe-Tokens und USD 20 pro 1M Ausgabe-Tok
 
 ### Was kostet Gemini 4 Neon?
 
-Gemini 4 Neon kostet zu Googles Standardpreisen USD 3 pro 1M Eingabe-Tokens, USD 0.15 pro 1M gecachte Eingabe-Tokens und USD 15 pro 1M Ausgabe-Tokens. Die Ausgabe umfasst Thinking-Tokens. Dieser Preis hat kein festgelegtes Enddatum. Im 5M-Token-Beispiel oben kostet Gemini 4 Neon bei Google USD 30 und mit einem Zusatzpaket im persönlichen Premium-Abo USD 8.
+Gemini 4 Neon kostet zu Googles Standardpreisen USD 3 pro 1M Eingabe-Tokens, USD 0.15 pro 1M gecachte Eingabe-Tokens und USD 15 pro 1M Ausgabe-Tokens. Die Ausgabe umfasst Thinking-Tokens. Dieser Preis hat kein festgelegtes Enddatum. Im 5M-Token-Beispiel oben kostet Gemini 4 Neon bei Google USD 30 und bei Capriole AI USD 9.53.
 
 ### Kann ich Gemini 4 Carbon oder Neon kostenlos nutzen?
 
-Bei Google sind Gemini 4 Carbon und Gemini 4 Neon nur in der kostenpflichtigen Stufe verfügbar. Bei Capriole AI sind beide in Premium enthalten, das den Web-Chat für USD 14 pro Monat unbegrenzt macht. Ohne Konto können Sie andere Modelle, etwa GPT-6.3 Astra, Grok 4.7 und Gemini 3.8 Flash, mit 5 Nachrichten alle 24 Stunden (plus 1 kostenloses Bild alle 24 Stunden im Web) ausprobieren.
+Bei Google sind Gemini 4 Carbon und Gemini 4 Neon nur in der kostenpflichtigen Stufe verfügbar. Bei Capriole AI erfordern beide einen kostenpflichtigen Plan und nutzen dessen Monatsguthaben, ab Unlimited Chat für USD 14 im Monat mit USD 15 Monatsguthaben. Ohne Konto können Sie andere Modelle, etwa GPT-6.3 Astra, Grok 4.7 und Gemini 3.8 Flash, mit 5 Nachrichten alle 24 Stunden (plus 1 kostenloses Bild alle 24 Stunden im Web) ausprobieren.
 
 ### Was bedeutet `google-latest` bei Capriole AI?
 
 `google-latest` verweist seit dem 17. November 2026 auf Gemini 4 Carbon, das stärkste Modell von Google. Es funktioniert mit `/v1/chat/completions`, dem Endpunkt für Gemini-Modelle.
 
-### Wie werden API- und Coding-Agent-Anfragen mit Premium abgerechnet?
+### Wie rechnen die kostenpflichtigen Pläne API- und Coding-Agent-Anfragen ab?
 
-Premium umfasst monatlich 5M API-Tokens für Anwendungen und Coding-Agents. Weitere 5M Tokens kosten USD 8.
+Jede Anfrage wird in US-Dollar zu den Preisen des Modells berechnet und von Ihrem Monatsguthaben abgezogen: USD 15 im Monat bei Unlimited Chat, USD 55 bei Pro und USD 100 bei Max. Bei Pro und Max können Sie Aufladungen von USD 10, USD 25 oder USD 50 hinzufügen, die nie verfallen.
 
 ## Mit Capriole AI starten
 
-[Chatten Sie kostenlos](https://www.capriole.ai/de) ohne Konto, oder [holen Sie sich mit Premium einen API-Schlüssel](https://www.capriole.ai/de?view=api). Der [API-Schnellstart](/de/quickstart) führt Sie durch Ihre erste Anfrage.
+[Chatten Sie kostenlos](https://www.capriole.ai/de) ohne Konto, oder [holen Sie sich mit Unlimited Chat für USD 14 im Monat einen API-Schlüssel](https://www.capriole.ai/de?view=api). Der [API-Schnellstart](/de/quickstart) führt Sie durch Ihre erste Anfrage.
 
 Capriole AI ist ein unabhängiger Arbeitsbereich und steht in keiner Verbindung zu Google.
 
@@ -124,4 +126,4 @@ Wir haben Googles Preisseite und die Modellseiten zu Gemini 4 Carbon und Neon am
 - Google: [Gemini 4 Neon](https://aistudio.google.com/docs/models/gemini-4-neon)
 - Google: [Ankündigung von Gemini 4 Neon](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/)
 
-Die Angaben zu Plänen, Aufstockungen und abgerechneten Tokens von Capriole AI auf dieser Seite pflegt Capriole AI selbst.
+Die Angaben zu Plänen, Preisen und Aufladungen von Capriole AI auf dieser Seite pflegt Capriole AI selbst.

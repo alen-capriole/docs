@@ -4,7 +4,7 @@ sidebarTitle: "选择模型"
 description: "按厂商说明的定位、上下文窗口和官方价格比较 GPT-6.3 Astra、Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon，再选择 Thinking 或 Fast。"
 ---
 
-Capriole AI 提供四个旗舰模型：OpenAI 的 GPT-6.3 Astra、Anthropic 的 Claude Fable 5.2 和 Claude Opus 5.5，以及 Google 的 Gemini 4 Carbon。Premium 每月 USD 14，可在网页聊天中无限使用这四个模型，API 价格最多比官方 API 低 90%。网页聊天默认使用 GPT-6.3 Astra Thinking，直到你选择其他模型。如果下文摘要显示另一个模型的厂商说它专为你的任务打造，就切换过去。
+Capriole AI 提供四个旗舰模型：OpenAI 的 GPT-6.3 Astra、Anthropic 的 Claude Fable 5.2 和 Claude Opus 5.5，以及 Google 的 Gemini 4 Carbon。每月 USD 14，无限使用 GPT-6.3 Astra、Grok 4.7 等模型对话；API 比官方价格最多便宜 90%。Claude 和 Gemini 4 Carbon 消耗方案的每月用量。网页聊天默认使用 GPT-6.3 Astra Thinking，直到你选择其他模型。如果下文摘要显示另一个模型的厂商说它专为你的任务打造，就切换过去。
 
 ## 四个旗舰模型
 
@@ -15,7 +15,7 @@ Capriole AI 提供四个旗舰模型：OpenAI 的 GPT-6.3 Astra、Anthropic 的 
 | [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview)（Anthropic） | 长时间运行的智能体编程和知识工作 | 100 万 token | USD 4 / USD 20 |
 | [Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon)（Google） | 考验模型智能极限的任务，例如复杂的多步骤编程和调试、长周期智能体任务和科学推理 | 100 万 token | USD 4 / USD 20 |
 
-在 Capriole AI 中，这张表里的每个模型都可以在 Premium 和 Team 的网页聊天中无限使用。在 API 上，所有模型的 token 价格都相同：每 500 万 token USD 8。
+在 Capriole AI 付费方案的网页聊天中，GPT-6.3 Astra 无限使用，Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon 消耗每月用量。在 API 上，每个模型有自己的费率，最多比官方价格低 90%。各模型费率见[方案与限额](/zh/guides/plans-and-limits#api-和模型费率)。
 
 ### GPT-6.3 Astra
 
@@ -71,7 +71,7 @@ Google 称 Gemini 4 Carbon 是其最强的模型，专为考验模型智能极�
 - **Thinking** 在回答前进行更多推理，适合复杂任务。Claude 的 Thinking 预设会显示思考摘要。
 - **Fast** 使用较低的推理强度，回复更快。
 
-Thinking 会消耗更多 token。在 Premium 和 Team 中，无论选哪个，网页聊天都保持无限；在 Free 中，网页聊天也没有月度 token 上限。
+Thinking 会消耗更多 token。在付费方案中，用 **无限** 模型的网页聊天无论选哪个都保持无限；Claude 和 Gemini 4 选 Thinking 会消耗更多每月用量。在 Free 中，网页聊天没有月度 token 上限。
 
 | 模型 | 网页聊天中的预设 |
 |---|---|
@@ -156,7 +156,7 @@ completion = client.chat.completions.create(
 
 旗舰模型的 ID 是 `openai/gpt-6.3-astra`、`anthropic/claude-fable-5-2`、`anthropic/claude-opus-5-5` 和 `google/gemini-4-carbon`。在 Anthropic Messages 上，请使用不带前缀的 Claude ID，例如 `claude-opus-5-5`。调用 `GET /v1/models` 可获取当前列表，也可以查看[列出模型](/zh/api-reference/endpoint/get)。
 
-Capriole AI 在所有模型上都用同一种方式计算计费 token：未缓存输入，加上缓存输入的 10%，再加上输出。[计费 token 说明](/zh/articles/charged-tokens)提供了示例。
+Capriole AI 按每个模型自己的未缓存输入、缓存输入和输出费率，以美元为每个 API 请求计费。[计费 token 说明](/zh/articles/charged-tokens)提供了示例。
 
 需要生成图片时，在模型菜单中选择 **图片**，再选择 Nano Banana 3、GPT Image 2.6、Nano Banana 2.1 或 Seedream 5.5。[查看生图指南](/zh/guides/files-web-search)。
 
@@ -168,7 +168,7 @@ Capriole AI 在所有模型上都用同一种方式计算计费 token：未缓�
 
 ### 在 Capriole AI 中，旗舰模型更贵吗？
 
-网页聊天不会：Premium 和 Team 的聊天在所有受支持的模型上都无限。在 API 上，所有模型的 token 单价相同，每 500 万 token USD 8，所以旗舰模型相对官方价格节省得最多。[Claude API 价格](/zh/articles/claude-api-pricing)、[OpenAI API 价格](/zh/articles/openai-api-pricing)和 [Gemini API 价格](/zh/articles/gemini-api-pricing)给出了具体计算。
+每个模型有自己的费率，最多比官方价格低 90%，适用于 API 以及网页聊天中的 Claude 和 Gemini 4。在付费方案中，用 GPT-6.3 Astra 和其他 **无限** 模型网页聊天不产生费用。[Claude API 价格](/zh/articles/claude-api-pricing)、[OpenAI API 价格](/zh/articles/openai-api-pricing)和 [Gemini API 价格](/zh/articles/gemini-api-pricing)给出了具体计算。
 
 ### 可以用 OpenAI SDK 调用 Claude 或 Gemini 吗？
 

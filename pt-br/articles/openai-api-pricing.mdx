@@ -6,7 +6,7 @@ description: "GPT-6.3 Astra custa USD 8 de entrada e USD 40 de saída por 1M de 
 
 A API da OpenAI cobra **USD 8 por 1M de tokens de entrada e USD 40 por 1M de tokens de saída pelo GPT-6.3 Astra**, seu novo modelo principal, com entrada em cache a USD 0.40, o mesmo que o GPT-6.2 Astra. Isso é 20% abaixo dos USD 10 e USD 50 do GPT-6 Astra. O GPT-6.2 Sol, o GPT-6.1 Sol e o GPT-6 Sol custam USD 2 e USD 10, e o GPT-6 Luna custa USD 0.10 e USD 0.50. Com três tokens de entrada para cada token de saída, 5M de tokens custam USD 80 no GPT-6.3 Astra ou no GPT-6.2 Astra e USD 100 no GPT-6 Astra nas tarifas padrão da OpenAI.
 
-O Premium da Capriole AI custa USD 14 por mês e oferece chat web ilimitado com GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5.5 e Gemini 4 Carbon. A API da Capriole atende o GPT-6.3 Astra por OpenAI Responses e Chat Completions. O Premium pessoal inclui 5M de tokens de API por mês. Uma recarga de 5M custa USD 8 e vale para qualquer modelo compatível, com economia de até 90% em relação aos preços oficiais das APIs. Uma única API key funciona nos seus próprios apps e em agentes de programação como o Codex.
+A Capriole AI oferece chat com IA ilimitado com GPT-6.3 Astra, Grok 4.7 e mais por USD 14 por mês, além de acesso à API até 90% abaixo dos preços oficiais. A API da Capriole atende o GPT-6.3 Astra por OpenAI Responses e Chat Completions a USD 1.50 por 1M de tokens de entrada, USD 0.15 por 1M de tokens de entrada em cache e USD 0.69 por 1M de tokens de saída, pagos com o saldo mensal do seu plano. Uma única API key funciona nos seus próprios apps e em agentes de programação como o Codex.
 
 ## Preços da API da OpenAI por 1M de tokens
 
@@ -31,28 +31,30 @@ As páginas de preços e de modelos da OpenAI listam as regras que mudam essas t
 
 ## Quanto custam 1M e 5M de tokens
 
-Estes exemplos usam tarifas padrão, sem cache, prompts abaixo de 272K tokens e três tokens de entrada para cada token de saída. Se o seu saldo de tokens de API na Capriole AI cobrir o exemplo, você não paga nada a mais.
+Estes exemplos usam tarifas padrão, sem cache, prompts abaixo de 272K tokens e três tokens de entrada para cada token de saída. Na Capriole AI, o custo sai do saldo mensal do seu plano.
 
 ```text
-official_cost = input_millions × input_price + output_millions × output_price
+cost = input_millions × input_price + output_millions × output_price
 ```
 
-| Tokens | Entrada / saída | GPT-6.3 Astra ou GPT-6.2 Astra | GPT-6 Astra | GPT-6.2 Sol, GPT-6.1 Sol ou GPT-6 Sol | GPT-6 Luna | Recarga pessoal de API da Capriole AI |
-|---|---|---:|---:|---:|---:|---:|
-| 1M | 750K / 250K | USD 16 | USD 20 | USD 4 | USD 0.20 | USD 1.60 |
-| 5M | 3.75M / 1.25M | USD 80 | USD 100 | USD 20 | USD 1 | **USD 8** |
+| Tokens | Entrada / saída | Tabela de preços | GPT-6.3 Astra ou GPT-6.2 Astra | GPT-6 Astra | GPT-6.2 Sol, GPT-6.1 Sol ou GPT-6 Sol | GPT-6 Luna |
+|---|---|---|---:|---:|---:|---:|
+| 1M | 750K / 250K | OpenAI | USD 16 | USD 20 | USD 4 | USD 0.20 |
+| 1M | 750K / 250K | Capriole AI | USD 1.30 | USD 1.63 | USD 0.26 | USD 0.08 |
+| 5M | 3.75M / 1.25M | OpenAI | USD 80 | USD 100 | USD 20 | USD 1 |
+| 5M | 3.75M / 1.25M | Capriole AI | **USD 6.49** | **USD 8.13** | **USD 1.30** | **USD 0.38** |
 
-No GPT-6.3 Astra ou no GPT-6.2 Astra, 5M de tokens custam 3.75 × USD 8 + 1.25 × USD 40 = USD 80, então os USD 8 da recarga do Premium pessoal são 90% menos. No GPT-6 Astra, a mesma carga de trabalho custa USD 100, e USD 8 é 92% menos. Nos modelos Sol, USD 8 é 60% menos. Para o mesmo uso, a OpenAI cobra USD 1 pelo GPT-6 Luna. A Capriole vende tokens de API em pacotes de 5M; o valor de 1M é um quinto de um pacote, mostrado para comparação.
+No GPT-6.3 Astra ou no GPT-6.2 Astra, 5M de tokens custam 3.75 × USD 8 + 1.25 × USD 40 = USD 80 na OpenAI e 3.75 × USD 1.50 + 1.25 × USD 0.69 = USD 6.49 na Capriole AI, 92% menos. No GPT-6 Astra, a mesma carga de trabalho custa USD 100 na OpenAI e 3.75 × USD 1.88 + 1.25 × USD 0.86 = USD 8.13 na Capriole AI, também 92% menos. Nos modelos Sol, ela custa USD 20 e 3.75 × USD 0.30 + 1.25 × USD 0.14 = USD 1.30, 93.5% menos. No GPT-6 Luna, custa USD 1 e 3.75 × USD 0.05 + 1.25 × USD 0.15 = USD 0.38, 62% menos. Os totais da Capriole AI são arredondados ao centavo.
 
-A fórmula de tokens cobrados da Capriole não tem faixa para prompts longos, então um prompt de 300K tokens conta na mesma taxa por token que um prompt curto.
+As tarifas da Capriole AI não têm faixa para prompts longos, então um prompt de 300K tokens custa o mesmo por token que um prompt curto.
 
 [Comece a conversar grátis](https://www.capriole.ai/pt-br) ou [obtenha uma API key](https://www.capriole.ai/pt-br?view=api).
 
 ## Como o cache e o processamento em lote mudam a comparação
 
-- **Entrada em cache**: a OpenAI cobra USD 0.40 por 1M de tokens em cache no GPT-6.3 Astra e no GPT-6.2 Astra, USD 0.10 no GPT-6.2 Sol e no GPT-6.1 Sol, 5% das tarifas de entrada deles, e USD 1 no GPT-6 Astra, 10% da tarifa de entrada dele. A Capriole conta a entrada em cache a 10% em todos os modelos, o que dá USD 0.16 por 1M de tokens em cache ao preço de recarga do Premium pessoal. [Tokens cobrados explicados](/pt-br/articles/charged-tokens) mostra a fórmula.
-- **Gravações de cache**: a OpenAI cobra 1.25 vez o preço de entrada por uma gravação de cache de 30 minutos e 2.5 vezes por uma de 12 horas. A Capriole conta cada token de entrada sem cache, incluindo as gravações de cache, na taxa normal.
-- **Batch e Flex**: pela metade do preço, o exemplo de 5M de tokens no GPT-6.3 Astra ou no GPT-6.2 Astra custa USD 40. Uma recarga de 5M de tokens do Premium pessoal custa USD 8, uma economia de 80%.
+- **Entrada em cache**: a OpenAI cobra USD 0.40 por 1M de tokens em cache no GPT-6.3 Astra e no GPT-6.2 Astra, USD 0.10 no GPT-6.2 Sol e no GPT-6.1 Sol, 5% das tarifas de entrada deles, e USD 1 no GPT-6 Astra, 10% da tarifa de entrada dele. A Capriole AI cobra 10% da tarifa de entrada de cada modelo, arredondados para cima ao centavo: USD 0.15 no GPT-6.3 Astra e no GPT-6.2 Astra, USD 0.03 nos modelos Sol e USD 0.19 no GPT-6 Astra. [Tokens cobrados explicados](/pt-br/articles/charged-tokens) mostra a fórmula.
+- **Gravações de cache**: a OpenAI cobra 1.25 vez o preço de entrada por uma gravação de cache de 30 minutos e 2.5 vezes por uma de 12 horas. A Capriole AI cobra cada token de entrada sem cache, incluindo as gravações de cache, pela tarifa normal de entrada.
+- **Batch e Flex**: pela metade do preço, o exemplo de 5M de tokens no GPT-6.3 Astra ou no GPT-6.2 Astra custa USD 40. A mesma carga de trabalho custa USD 6.49 na Capriole AI, 84% abaixo dessa tarifa.
 
 Para um teste de 5M de tokens que também inclui a taxa de créditos do OpenRouter, veja a [comparação de custo da API de IA](/pt-br/articles/ai-api-cost-comparison). Para Claude Fable 5.2 e Opus 5.5, veja os [preços da API do Claude](/pt-br/articles/claude-api-pricing) e, para Gemini 4 Carbon e Neon, os [preços da API do Gemini](/pt-br/articles/gemini-api-pricing).
 
@@ -85,7 +87,7 @@ Cada key permite 300 solicitações por minuto. Veja a [referência de Responses
 
 ## O que USD 14 por mês inclui
 
-Além do [chat web ilimitado](/pt-br/guides/plans-and-limits#o-que-significa-ilimitado) em todos os modelos suportados, o Premium inclui 5M de tokens de API por mês para apps e agentes de programação; [Planos e limites](/pt-br/guides/plans-and-limits) explica as recargas, o Team e o chat web gratuito.
+O Unlimited Chat inclui [chat web ilimitado](/pt-br/guides/plans-and-limits#o-que-significa-ilimitado) com GPT-6.3 Astra e os outros modelos GPT, Grok, Kimi, GLM, Qwen e Gemini 3.8 Flash. Ele também inclui USD 15 de saldo mensal para Claude, Gemini 4, imagens e a API, onde cada solicitação, incluindo as dos modelos GPT, é cobrada pelas tarifas do modelo. [Planos e limites](/pt-br/guides/plans-and-limits) explica o Pro, o Max, as recargas e o chat web gratuito.
 
 ## Perguntas frequentes
 
@@ -107,11 +109,11 @@ Sim. Uma solicitação com mais de 272K tokens de entrada paga 2 vezes as tarifa
 
 ### Posso usar o Codex com uma key da Capriole AI?
 
-Sim. O Codex se conecta pela API Responses com um provedor de modelo personalizado, e **Conectar agente** na [página da API](https://www.capriole.ai/pt-br?view=api) configura isso com um comando. A [configuração do Codex](/pt-br/integrations/codex) traz a configuração completa. As solicitações usam o seu saldo de API da Capriole AI em vez da [franquia de uso do seu plano do ChatGPT](/pt-br/articles/chatgpt-usage-limits).
+Sim. O Codex se conecta pela API Responses com um provedor de modelo personalizado, e **Conectar agente** na [página da API](https://www.capriole.ai/pt-br?view=api) configura isso com um comando. A [configuração do Codex](/pt-br/integrations/codex) traz a configuração completa. As solicitações usam o seu saldo mensal da Capriole AI em vez da [franquia de uso do seu plano do ChatGPT](/pt-br/articles/chatgpt-usage-limits).
 
 ## Comece com a Capriole AI
 
-[Comece a conversar grátis](https://www.capriole.ai/pt-br) sem conta, ou [obtenha uma API key](https://www.capriole.ai/pt-br?view=api) com o Premium. O [início rápido da API](/pt-br/quickstart) cobre a sua primeira solicitação.
+[Comece a conversar grátis](https://www.capriole.ai/pt-br) sem conta, ou [obtenha uma API key](https://www.capriole.ai/pt-br?view=api) com o Unlimited Chat por USD 14 por mês. O [início rápido da API](/pt-br/quickstart) cobre a sua primeira solicitação.
 
 A Capriole AI é um espaço de trabalho independente, sem vínculo com OpenAI.
 
@@ -124,4 +126,4 @@ Conferimos estas páginas em 12 de dezembro de 2026.
 - OpenAI: [Anúncio do GPT-6.2 Astra e Sol](https://openai.com/index/introducing-gpt-6-2-astra-sol/)
 - OpenAI: páginas dos modelos [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra), [GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra), [GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol), [GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra), [GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol), [GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) e [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)
 
-As informações sobre planos, recargas e tokens cobrados da Capriole AI nesta página são documentação própria da Capriole AI.
+As informações sobre planos, tarifas e recargas da Capriole AI nesta página são documentação própria da Capriole AI.

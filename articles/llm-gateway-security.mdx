@@ -6,7 +6,7 @@ description: "Logging, retention, training, keys and data location: what to chec
 
 A third-party LLM gateway adds one more company that sees your prompts and code, may keep them in logs, holds the API keys your tools use, and forwards each request to model providers you may not have chosen. Before you send source code through one, ask what it stores and for how long, whether it trains on your content, which companies and countries receive the request, how keys are revoked, and what happens when a provider fails.
 
-Capriole AI is one such gateway. It costs USD 14 a month for unlimited web chat with GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5.5, and Gemini 4 Carbon, and its API costs up to 90% less than official API prices for your apps and coding agents.
+Capriole AI is one such gateway. It offers unlimited AI chat with GPT-6.3 Astra, Grok 4.7 and more for USD 14 a month, plus API access up to 90% below official prices, for your apps and coding agents.
 
 ## The risks, what to ask, and Capriole AI's answers
 
@@ -17,7 +17,7 @@ Capriole AI is one such gateway. It costs USD 14 a month for unlimited web chat 
 | Upstream exposure | Which companies receive each request, and under whose terms? | The model provider that answers it, or a cloud platform that hosts its models. Infrastructure providers carry requests on the way. [Who receives your data](/guides/privacy-and-security#who-receives-your-data) |
 | Data location | Where are the servers and database? Where do the providers process data? | The main servers and database are in India; providers process data in other countries, including the United States. Connections are encrypted. [Security](/guides/privacy-and-security#security) |
 | Key misuse | Can you disable and delete keys, and see usage per key? | Yes. You can name each key, the full secret is shown only once, and you can deactivate or delete a key and filter usage by key. [Manage keys](/guides/api-keys-usage#deactivate-reactivate-or-delete-a-key) |
-| Runaway spending | Is spending capped? | API usage draws on a prepaid token balance, and agents stop when it runs out. On a Team, owners and admins can cap each member. [Alert and cap tokens](/guides/team-plan#set-alert-and-cap-tokens) |
+| Runaway spending | Is spending capped? | API usage draws on your plan's monthly usage and any top-ups, in US dollars, and agents stop when the balance runs out. On a Team, owners and admins can cap each member. [Alert and cap tokens](/guides/team-plan#set-alert-and-cap-tokens) |
 | Team access | Who on a team can see whose usage? | Team owners and admins see each member's email, role, and Team API usage. [Who receives your data](/guides/privacy-and-security#who-receives-your-data) |
 | Silent fallback | When does the gateway fall back, and does it keep your chosen model? | Only before a response begins, and the model you asked for is kept. [Fallback](/articles/unified-model-api#fallback-happens-before-the-response-begins) |
 
@@ -51,7 +51,7 @@ The [one API key for coding agents](/guides/one-api-key-coding-agents) guide set
     What Capriole AI keeps, where, and for how long.
   </Card>
   <Card title="Get an API key" icon="key" href="https://www.capriole.ai/?view=api">
-    Premium: unlimited web chat and an API key for USD 14 a month.
+    Unlimited Chat: unlimited AI chat with GPT-6.3 Astra, Grok 4.7 and more for USD 14 a month, plus API access up to 90% below official prices.
   </Card>
 </CardGroup>
 

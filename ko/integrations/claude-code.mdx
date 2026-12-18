@@ -1,21 +1,21 @@
 ---
 title: "Claude Code 사용자 지정 API 설정"
 sidebarTitle: "Claude Code"
-description: "설정 파일 하나로 Claude Code가 Capriole AI를 사용하게 합니다. Claude Fable 5.2와 Opus 5.5 모델을 공식 API 가격보다 최대 90% 저렴하게 사용하세요."
+description: "설정 파일 하나로 Claude Code가 Capriole AI를 사용하게 합니다. Claude Fable 5.2와 Opus 5.5 모델을 공식 API 가격보다 25% 저렴하게 사용하세요."
 ---
 
-Capriole AI API 키 하나로 Claude Code에서 Claude Fable 5.2와 Opus 5.5 모델을 공식 API 가격보다 최대 90% 저렴하게 사용할 수 있습니다.
+Capriole AI API 키 하나로 Claude Code에서 Claude Fable 5.2와 Opus 5.5 모델을 공식 API 가격보다 25% 저렴하게 사용할 수 있습니다.
 
 ## Claude Code란
 
-Claude Code는 코드베이스 읽기, 파일 편집, 명령 실행, 개발 도구 통합을 위한 Anthropic의 에이전틱 코딩 도구입니다. 이 구성은 Claude Code의 게이트웨이 설정인 API 엔드포인트, 인증 토큰, 별칭별 모델을 지정해 Claude Code가 Capriole AI를 사용하게 합니다. Claude Pro나 Max로 로그인한 Claude Code는 플랜의 [5시간 및 주간 사용량 한도](/ko/articles/claude-usage-limits)를 쓰지만, Capriole AI API 키를 쓰면 API 토큰 잔액을 사용합니다. [Claude Code 월 비용](/ko/articles/claude-code-cost)에서 플랜과 API를 비교합니다.
+Claude Code는 코드베이스 읽기, 파일 편집, 명령 실행, 개발 도구 통합을 위한 Anthropic의 에이전틱 코딩 도구입니다. 이 구성은 Claude Code의 게이트웨이 설정인 API 엔드포인트, 인증 토큰, 별칭별 모델을 지정해 Claude Code가 Capriole AI를 사용하게 합니다. Claude Pro나 Max로 로그인한 Claude Code는 플랜의 [5시간 및 주간 사용량 한도](/ko/articles/claude-usage-limits)를 쓰지만, Capriole AI API 키를 쓰면 월별 이용 한도를 사용합니다. [Claude Code 월 비용](/ko/articles/claude-code-cost)에서 플랜과 API를 비교합니다.
 
 ## 사전 준비
 
 시작하기 전에 다음이 있는지 확인하세요.
 
 - Capriole AI 계정([여기에서 가입](https://www.capriole.ai/ko))
-- Premium 플랜(월 USD 14, 무제한 웹 채팅 포함) 또는 Team 플랜. API 키를 만들려면 둘 중 하나가 필요합니다([구독하기](https://www.capriole.ai/ko?view=api))
+- Unlimited Chat(월 USD 14), Pro, Max 또는 Team. API 키를 만들려면 이 중 하나가 필요합니다([구독하기](https://www.capriole.ai/ko?view=api)). 요청은 각 모델의 요금에 따라 [월별 이용 한도](/ko/guides/plans-and-limits)에서 차감됩니다.
 - Capriole AI API 키([키 받기](https://www.capriole.ai/ko?view=api))
 
 ## 설치

@@ -6,7 +6,7 @@ description: "Configura 10 agentes de programación documentados con una sola cl
 
 Una sola clave API de Capriole AI puede autenticar Codex, Claude Code, Kilo Code, GitHub Copilot CLI, OpenCode, OpenClaw, Cline, Qwen Code, Crush y Pi. La clave se mantiene igual, mientras que la Base URL, el protocolo y el selector de modelo deben coincidir con el cliente que estás configurando.
 
-Usa esta guía para pasar de una cuenta de Capriole a un agente en funcionamiento. Premium personal cuesta USD 14 al mes, incluye 5 millones de tokens cobrados de API y también desbloquea chat ilimitado del navegador con todos los modelos compatibles de Premium. Una membresía puede cubrir por tanto el espacio de trabajo del navegador y las 10 rutas de agente mantenidas.
+Usa esta guía para pasar de una cuenta de Capriole a un agente en funcionamiento. Unlimited Chat ofrece chat de IA ilimitado con GPT-6.3 Astra, Grok 4.7 y más por USD 14 al mes, además de acceso a la API hasta un 90% por debajo de los precios oficiales. Las solicitudes a la API usan el saldo mensual del plan, así que una suscripción puede cubrir el espacio de trabajo del navegador y las 10 rutas de agente mantenidas.
 
 Las páginas de integración individuales siguen siendo la fuente de verdad para la configuración completa de cada cliente.
 
@@ -14,7 +14,7 @@ Las páginas de integración individuales siguen siendo la fuente de verdad para
 
 Necesitas:
 
-- acceso Premium activo de Capriole AI o acceso Team elegible;
+- un plan Unlimited Chat, Pro, Max o Team activo;
 - una clave API de Capriole AI desde la [página de API](https://www.capriole.ai/es?view=api);
 - al menos un agente de programación instalado;
 - una terminal donde puedas definir una variable de entorno.
@@ -129,7 +129,7 @@ Luego abre la [página de API](https://www.capriole.ai/es?view=api) y confirma q
 | Modelo | El cliente acepta el alias latest configurado o el ID concreto |
 | Uso | La solicitud aparece en la vista de uso de la API como tráfico de API medido |
 
-Las solicitudes de agentes de programación usan el saldo de API personal o [de Team](/es/guides/team-plan) elegible. Lee [tokens cobrados de Capriole AI](/es/articles/charged-tokens) antes de ejecutar una carga de trabajo automatizada grande, y consulta [el costo de un mes de uso de Claude Code](/es/articles/claude-code-cost).
+Las solicitudes de agentes de programación usan tu [saldo mensual](/es/guides/plans-and-limits#qué-consume-el-saldo-mensual) según la tarifa de cada modelo, o el saldo de API [de Team](/es/guides/team-plan) en un Team existente. Lee [cómo se calcula el costo de la API](/es/articles/charged-tokens) antes de ejecutar una carga de trabajo automatizada grande, y consulta [el costo de un mes de uso de Claude Code](/es/articles/claude-code-cost).
 
 ## Corrige fallos habituales de configuración
 
@@ -139,10 +139,10 @@ Las solicitudes de agentes de programación usan el saldo de API personal o [de 
 | `404` o error de protocolo | La Base URL incluye u omite `/v1` de forma incorrecta | Copia la Base URL exacta de la página de integración coincidente |
 | Modelo no compatible | El modelo no pertenece a ese protocolo | Empieza con `openai-latest` para Responses o `claude-latest` para Messages |
 | El cliente usa otro proveedor | Un proveedor integrado o una anulación de proyecto tiene prioridad | Selecciona el proveedor personalizado de Capriole y reinicia el cliente |
-| El agente se detiene cuando se agota el cupo | El tráfico del agente de programación consumió el saldo de API | Revisa el uso de la API y añade una recarga mientras el acceso de pago elegible esté activo |
+| El agente se detiene cuando el saldo llega a USD 0 | El tráfico del agente de programación agotó tu saldo mensual y tus recargas | Revisa el uso de la API y luego añade una recarga en Pro o Max, mejora de plan o espera la renovación |
 
 ## Elige la siguiente página
 
 Lee [el artículo de compatibilidad de agentes de programación](/es/articles/coding-agent-compatibility) cuando necesites el modelo detrás de estas rutas. Para código de aplicación directo, continúa con la [guía de los SDK de OpenAI y Anthropic](/es/guides/openai-anthropic-sdks). [Riesgos de seguridad de un gateway LLM](/es/articles/llm-gateway-security) enumera qué revisar antes de que un agente envíe tu código fuente. Si tu agente no es uno de estos 10, [conéctalo mediante un endpoint personalizado](/es/integrations/more-agents).
 
-[Prueba GPT-6.3 Astra, Grok 4.7 y Gemini 3.8 Flash en el chat gratuito del navegador](https://www.capriole.ai/es) y luego pasa a Premium cuando estés listo para crear la clave API que usan tus agentes de programación.
+[Prueba GPT-6.3 Astra, Grok 4.7 y Gemini 3.8 Flash en el chat gratuito del navegador](https://www.capriole.ai/es) y luego pasa a Unlimited Chat por USD 14 al mes cuando estés listo para crear la clave API que usan tus agentes de programación.

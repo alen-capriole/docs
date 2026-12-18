@@ -6,7 +6,7 @@ description: "Llama a Capriole AI desde Python o TypeScript con los SDK oficiale
 
 Puedes usar los SDK oficiales de OpenAI y Anthropic para Python o TypeScript con una sola clave API de Capriole AI. Configura el cliente de OpenAI con la Base URL `/v1` y el cliente de Anthropic con la raíz de la API, y luego llama al endpoint nativo del protocolo que cada SDK espera.
 
-Premium personal cuesta USD 14 al mes e incluye 5 millones de tokens cobrados de API más chat ilimitado del navegador con todos los modelos compatibles de Premium. La misma membresía puede alimentar una aplicación a través de estos SDK, un agente de programación a través de una integración mantenida y el trabajo cotidiano en el navegador.
+Unlimited Chat ofrece chat de IA ilimitado con GPT-6.3 Astra, Grok 4.7 y más por USD 14 al mes, además de acceso a la API hasta un 90% por debajo de los precios oficiales. La misma suscripción puede alimentar una aplicación a través de estos SDK, un agente de programación a través de una integración mantenida y el trabajo cotidiano en el navegador.
 
 Esta guía construye la misma comprobación de dos solicitudes en ambos lenguajes. Cada ejemplo envía una solicitud de OpenAI Responses y una solicitud de Anthropic Messages.
 
@@ -22,7 +22,7 @@ Usa Responses para aplicaciones OpenAI nativas de Responses. Usa Chat Completion
 
 ## Antes de empezar
 
-Necesitas acceso Premium activo o acceso Team elegible, una [clave API de Capriole AI](https://www.capriole.ai/es?view=api) y Python o Node.js 20 o posterior. Copia una clave recién creada cuando Capriole la muestre; el secreto completo no se vuelve a mostrar.
+Necesitas un plan Unlimited Chat, Pro, Max o Team activo, una [clave API de Capriole AI](https://www.capriole.ai/es?view=api) y Python o Node.js 20 o posterior. Copia una clave recién creada cuando Capriole la muestre; el secreto completo no se vuelve a mostrar.
 
 <Steps>
 <Step title="Crea un entorno e instala ambos SDK">
@@ -225,7 +225,7 @@ No muevas `google-latest` a `responses.create()`. La ruta Responses acepta model
 | `404 Not Found` | La Base URL del cliente tiene el límite `/v1` incorrecto | OpenAI usa la base `/v1`; Anthropic usa la raíz de la API |
 | Modelo no compatible | El alias seleccionado no pertenece al endpoint | Usa `openai-latest` con Responses o `claude-latest` con Messages |
 | Falla el preflight de recuento de tokens | El upstream Claude seleccionado no admite el recuento de tokens de Anthropic | Trata el soporte de `/v1/messages/count_tokens` como dependiente de upstream |
-| Error de cuota `403` | La membresía o el saldo de API no pueden autorizar la solicitud | Revisa la membresía activa y el saldo restante de tokens cobrados |
+| Error de cuota `403` | El plan o el saldo no pueden autorizar la solicitud | Revisa tu plan activo y tu saldo restante |
 
 ## Entiende el límite del resultado
 
@@ -235,7 +235,7 @@ El [artículo de API multiprotocolo](/es/articles/unified-model-api) explica esa
 
 Lee [cómo Capriole comprueba la compatibilidad de API con varios modelos](/es/articles/unified-model-api#cómo-comprobamos-la-compatibilidad) para la evidencia exigida antes de documentar un protocolo, un alias o una ruta de cliente como compatible.
 
-Las llamadas a la API se miden en tokens cobrados. Lee [cómo se calculan los tokens cobrados](/es/articles/charged-tokens) antes de estimar una carga de trabajo.
+Las llamadas a la API usan tu saldo mensual, cobrado por tokens según la tarifa de cada modelo. Lee [cómo se calcula el costo de la API](/es/articles/charged-tokens) antes de estimar una carga de trabajo.
 
 ## Referencias oficiales de los SDK
 
@@ -244,4 +244,4 @@ Las llamadas a la API se miden en tokens cobrados. Lee [cómo se calculan los to
 - OpenAI: [SDK de TypeScript y JavaScript](https://github.com/openai/openai-node)
 - Anthropic: [SDK de TypeScript](https://github.com/anthropics/anthropic-sdk-typescript)
 
-[Prueba GPT-6.3 Astra, Grok 4.7 o Gemini 3.8 Flash en el chat gratuito del navegador](https://www.capriole.ai/es) y luego pasa a Premium cuando quieras usar el saldo de API incluido desde Python o TypeScript.
+[Prueba GPT-6.3 Astra, Grok 4.7 o Gemini 3.8 Flash en el chat gratuito del navegador](https://www.capriole.ai/es) y luego pasa a Unlimited Chat por USD 14 al mes cuando quieras llamar a la API desde Python o TypeScript hasta un 90% por debajo de los precios oficiales.

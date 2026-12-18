@@ -1,40 +1,40 @@
 ---
 title: "OpenRouter-Preise vs direkte APIs: 5M-Token-Kostentest"
 sidebarTitle: "KI-API-Kostenvergleich"
-description: "GPT-6 Astra mit 4M Eingabe + 1M Ausgabe: USD 90 direkt, USD 94.95 bei OpenRouter (5.5% Kartengebühr), gegenüber Capriole AI Premium für USD 14."
+description: "GPT-6 Astra mit 4M Eingabe + 1M Ausgabe: USD 90 direkt, USD 94.95 bei OpenRouter (5.5% Kartengebühr), USD 8.38 bei Capriole AI."
 ---
 
-OpenRouter berechnet den Listenpreis des jeweiligen Anbieters und erhebt beim Kauf von Standard-Credits per Karte eine Gebühr von 5.5%. Ein neues persönliches Premium-Abo bei Capriole AI kostet **USD 14 pro Monat** und enthält die 5 Millionen API-Tokens für das folgende Beispiel. Dieselben Modelle kosten **USD 6.75 bis USD 90** zu bezahlten Standard-Listenpreisen, während die berechnete OpenRouter-Barsumme nach der veröffentlichten Gebühr für den Credit-Kauf **USD 7.55 bis USD 94.95** beträgt. Premium, der Plan für USD 14, enthält außerdem unbegrenzten Web-Chat mit den vier Flaggschiff-Modellen: GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5.5 und Gemini 4 Carbon.
+OpenRouter berechnet den Listenpreis des jeweiligen Anbieters und erhebt beim Kauf von Standard-Credits per Karte eine Gebühr von 5.5%. Im folgenden Beispiel kosten die Modelle **USD 6.75 bis USD 90** zu bezahlten Standard-Listenpreisen, während die berechnete OpenRouter-Barsumme nach der veröffentlichten Gebühr für den Credit-Kauf **USD 7.55 bis USD 94.95** beträgt. Zu den API-Preisen von Capriole AI kostet dieselbe Arbeitslast **USD 0.41 bis USD 67.50**, bezahlt aus dem Monatsguthaben Ihres Plans und bei Pro und Max aus Aufladungen. Capriole AI bietet unbegrenzten KI-Chat mit GPT-6.3 Astra, Grok 4.7 und weiteren Modellen für USD 14 im Monat, dazu API-Zugriff bis zu 90% unter den offiziellen Preisen.
 
-Mit Gemini 3.8 Flash kostet diese Nutzung über die direkte API USD 6.75 oder über OpenRouter einschließlich der Gebühr für den Guthabenkauf USD 7.55. Das Premium-Abo für USD 14 umfasst auch unbegrenzten Web-Chat.
+Mit Gemini 3.8 Flash kostet diese Nutzung über die direkte API USD 6.75, über OpenRouter einschließlich der Gebühr für den Guthabenkauf USD 7.55 oder bei Capriole AI USD 0.41.
 
-Dies ist ein reproduzierbarer Vergleich, kein universelles Preisversprechen. Er hält die Token-Mischung konstant und verwendet die angegebenen öffentlichen Preise. Preise, Gebühren und Limits geprüft am 4. Dezember 2026, die Preise von GPT-6.3 Astra am 12. Dezember 2026.
+Dies ist ein reproduzierbarer Vergleich, kein universelles Preisversprechen. Er hält die Token-Mischung konstant und verwendet die angegebenen öffentlichen Preise. Preise, Gebühren und Limits geprüft am 4. Dezember 2026, die Preise von GPT-6.3 Astra am 12. Dezember 2026, die Preise von Capriole AI mit Stand 18. Dezember 2026.
 
 ## Was kosten 5M Tokens bei den einzelnen APIs?
 
-Bei 4M Eingabe- und 1M Ausgabe-Tokens kosten GPT-6 Astra und Claude Fable 5.1 über die offiziellen APIs USD 90 und über OpenRouter USD 94.95, und GPT-6.3 Astra, GPT-6.2 Astra und Claude Fable 5.2 kosten USD 72 bzw. USD 75.96. Reicht Ihr API-Token-Guthaben bei Capriole AI für das Beispiel aus, fällt keine zusätzliche Zahlung an. Ein Zusatzpaket mit 5 Millionen Tokens kostet im persönlichen Premium-Abo USD 8.
+Bei 4M Eingabe- und 1M Ausgabe-Tokens kosten GPT-6 Astra und Claude Fable 5.1 über die offiziellen APIs USD 90 und über OpenRouter USD 94.95, und GPT-6.3 Astra, GPT-6.2 Astra und Claude Fable 5.2 kosten USD 72 bzw. USD 75.96. Bei Capriole AI kosten dieselben Tokens USD 8.38 mit GPT-6 Astra, USD 67.50 mit Claude Fable 5.1, USD 6.69 mit GPT-6.3 Astra und GPT-6.2 Astra sowie USD 54 mit Claude Fable 5.2.
 
-Die Tabelle hält abgerechnete Token-Zahlen konstant, nicht Quelltext oder semantische Arbeitslast. Tokenizer unterscheiden sich zwischen Modellfamilien. Das Szenario verwendet 100 Anfragen mit je 40,000 ungecachten Eingabe-Tokens und 10,000 Ausgabe-Tokens und hält jeden Prompt unter den Preisschwellen von OpenAI und Google für lange Prompts. Die Artikel zu den API-Preisen von [Claude](/de/articles/claude-api-pricing), [OpenAI](/de/articles/openai-api-pricing) und [Gemini](/de/articles/gemini-api-pricing) rechnen dagegen mit drei Eingabe-Tokens pro Ausgabe-Token, daher liegen ihre Summen für 5M Tokens höher, etwa bei USD 100 für GPT-6 Astra. Das Szenario schließt Cache-Reads und Writes, Tools, kostenlose Stufen, alternative Dienststufen, Batch-Verarbeitung, Steuern und kontospezifische Rabatte aus.
+Die Tabelle hält die in Rechnung gestellten Token-Zahlen konstant, nicht Quelltext oder semantische Arbeitslast. Tokenizer unterscheiden sich zwischen Modellfamilien. Das Szenario verwendet 100 Anfragen mit je 40,000 ungecachten Eingabe-Tokens und 10,000 Ausgabe-Tokens und hält jeden Prompt unter den Preisschwellen von OpenAI und Google für lange Prompts. Die Artikel zu den API-Preisen von [Claude](/de/articles/claude-api-pricing), [OpenAI](/de/articles/openai-api-pricing) und [Gemini](/de/articles/gemini-api-pricing) rechnen dagegen mit drei Eingabe-Tokens pro Ausgabe-Token, daher liegen ihre Summen für 5M Tokens höher, etwa bei USD 100 für GPT-6 Astra. Das Szenario schließt Cache-Reads und Writes, Tools, kostenlose Stufen, alternative Dienststufen, Batch-Verarbeitung, Steuern und kontospezifische Rabatte aus.
 
-| Genaues Modell | Neues persönliches Capriole Premium | Direkter bezahlter Standard | OpenRouter zum selben angezeigten Inferenzsatz | OpenRouter-Credits mit Kartengebühr | Veröffentlichter Standard Input- / Output-Preis pro 1M Tokens |
-|---|---:|---:|---:|---:|---:|
-| `gpt-6.3-astra` | **USD 14.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 |
-| `gpt-6.2-astra` | **USD 14.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 |
-| `gpt-6-astra` | **USD 14.00*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 |
-| `claude-fable-5-2` | **USD 14.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 |
-| `claude-fable-5-1` | **USD 14.00*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 |
-| `claude-opus-5-5` | **USD 14.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
-| `gemini-4-carbon` | **USD 14.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 |
-| `gemini-4-neon` | **USD 14.00*** | USD 27.00 | USD 27.00 | USD 28.49 | USD 3 / USD 15 |
-| `gpt-6.2-sol` | **USD 14.00*** | USD 18.00 | USD 18.00 | USD 18.99 | USD 2 / USD 10 |
-| `gemini-3.8-flash` | **USD 14.00*** | USD 6.75 | USD 6.75 | USD 7.55 | USD 0.75 / USD 3.75 |
-| `claude-fable-5` | **USD 14.00*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 |
+| Genaues Modell | Capriole AI | Direkter bezahlter Standard | OpenRouter zum selben angezeigten Inferenzsatz | OpenRouter-Credits mit Kartengebühr | Veröffentlichter Standard Input- / Output-Preis pro 1M Tokens | Input- / Output-Preis bei Capriole AI pro 1M Tokens |
+|---|---:|---:|---:|---:|---:|---:|
+| `gpt-6.3-astra` | **USD 6.69*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 | USD 1.50 / USD 0.69 |
+| `gpt-6.2-astra` | **USD 6.69*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 | USD 1.50 / USD 0.69 |
+| `gpt-6-astra` | **USD 8.38*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 | USD 1.88 / USD 0.86 |
+| `claude-fable-5-2` | **USD 54.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 | USD 6.00 / USD 30.00 |
+| `claude-fable-5-1` | **USD 67.50*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 | USD 7.50 / USD 37.50 |
+| `claude-opus-5-5` | **USD 27.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 | USD 3.00 / USD 15.00 |
+| `gemini-4-carbon` | **USD 4.47*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 | USD 1.00 / USD 0.47 |
+| `gemini-4-neon` | **USD 9.62*** | USD 27.00 | USD 27.00 | USD 28.49 | USD 3 / USD 15 | USD 2.00 / USD 1.62 |
+| `gpt-6.2-sol` | **USD 1.34*** | USD 18.00 | USD 18.00 | USD 18.99 | USD 2 / USD 10 | USD 0.30 / USD 0.14 |
+| `gemini-3.8-flash` | **USD 0.41*** | USD 6.75 | USD 6.75 | USD 7.55 | USD 0.75 / USD 3.75 | USD 0.10 / USD 0.01 |
+| `claude-fable-5` | **USD 67.50*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 | USD 7.50 / USD 37.50 |
 
-\* Premium kostet USD 14 pro Monat und umfasst unbegrenzten Browser-Chat über die unterstützte Premium-Modellgruppe plus die ersten 5 Millionen monatlichen abgerechneten Tokens. Dies ist der öffentliche Kaufpreis des neuen Kunden für dieses vollständige Arbeitsbereich-Bündel, kein per-Modell-Token-Satz oder marginale Inferenzkosten. Ein bestehendes Premium-Mitglied mit ausreichend enthaltenem Guthaben zahlt für diese Nutzung kein zusätzliches Bargeld. Nach Verbrauch des enthaltenen Kontingents hat ein zusätzliches Paket mit 5 Millionen abgerechneten Tokens einen Basispreis von USD 8. Persönliche Aufstockungen erfordern aktiven persönlichen Premium-Zugang.
+\* Die Spalte Capriole AI zeigt dieselbe Arbeitslast zu den API-Preisen von Capriole AI: 4 × der Eingabepreis + 1 × der Ausgabepreis pro 1M Tokens. Die Kosten werden von Ihrem Monatsguthaben abgezogen: USD 15 im Monat bei Unlimited Chat (USD 14), USD 55 bei Pro (USD 48) und USD 100 bei Max (USD 88). Bei Pro und Max können Sie Aufladungen von USD 10, USD 25 oder USD 50 hinzufügen, die nie verfallen.
 
 Für Gemini 4 Carbon verwendet die Tabelle den Preis von Google, der seit dem 1. Dezember 2026 gilt: USD 4 / USD 20 statt des früheren Einführungspreises von USD 2 / USD 10.
 
-[Probieren Sie Capriole AI im kostenlosen Browser-Chat](https://www.capriole.ai/de), bevor Sie [Premium für den vollständigen Arbeitsbereich und API-Zugang abonnieren](https://www.capriole.ai/de?view=api).
+[Probieren Sie Capriole AI im kostenlosen Browser-Chat](https://www.capriole.ai/de), bevor Sie [ein Abo für unbegrenzten Chat und API-Zugang abschließen](https://www.capriole.ai/de?view=api).
 
 ## Wie Sie die Berechnung reproduzieren
 
@@ -78,42 +78,42 @@ Außer bei BYOK berechnet OpenRouter seine Gebühr beim Kauf von Credits, nicht 
 
 Standard akzeptiert Karten, AliPay und USDC. Eine Erstattung ungenutzter Credits können Sie innerhalb von 24 Stunden nach dem Kauf beantragen, außer bei Kryptozahlungen; die Gebühr wird nicht erstattet. OpenRouter behält sich vor, ungenutzte Credits ein Jahr nach dem Kauf verfallen zu lassen. Eine Anfrage, die von einem `:free`-Modell auf ein bezahltes Modell zurückfällt, wird zum Preis des bezahlten Modells abgerechnet.
 
-Capriole AI Premium kostet USD 14 im Monat und bietet unbegrenzten Web-Chat mit GPT-6.3 Astra, Claude Fable 5.2, Claude Opus 5.5 und Gemini 4 Carbon sowie 5M API-Tokens; weitere 5M kosten USD 8.
+Bei Capriole AI werden API-Anfragen vom Monatsguthaben Ihres Plans abgezogen: USD 15 bei Unlimited Chat, USD 55 bei Pro und USD 100 bei Max. Aufladungen von USD 10, USD 25 oder USD 50 bei Pro und Max verfallen nie.
 
-## Warum Capriole eine andere Einheit verwendet
+## Wie Capriole AI dieselbe Arbeitslast berechnet
 
-Capriole AI misst die API-Nutzung in abgerechneten Tokens. Jede Anfrage wird nach dieser Formel vom selben Guthaben abgezogen.
+Capriole AI berechnet API-Anfragen in US-Dollar pro 1M Tokens, mit getrennten Preisen für Eingabe, gecachte Eingabe und Ausgabe:
 
 ```text
-charged_tokens = uncached_input + ceil(cached_input × 0.1) + output
+capriole_cost = fresh_input × input_price + cached_input × cached_input_price + output × output_price
 ```
 
-Ungecachte Eingabe und Ausgabe zählen zu 100%. Gecachte Eingabe zählt zu 10%. Das Beispiel hat keine gecachte Eingabe, daher verbrauchen 4 Millionen Eingabe-Tokens plus 1 Million Ausgabe-Tokens 5 Millionen abgerechnete Tokens.
+Gecachte Eingabe kostet 10% des Eingabepreises, auf den Cent aufgerundet, bei Claude Fable 5.2 und Claude Opus 5.5 USD 0.18 pro 1M Tokens und bei Gemini 4 Neon USD 0.14. Das Beispiel hat keine gecachte Eingabe, daher kostet GPT-6.3 Astra 4 × USD 1.50 + 1 × USD 0.69 = USD 6.69 und Claude Fable 5.2 4 × USD 6 + 1 × USD 30 = USD 54.
 
-Capriole zieht die abgerechneten Tokens von Ihrem Guthaben ab. Die Tabelle zeigt den Preis eines neuen persönlichen Premium-Abos sowie die Kosten des Beispiels über die direkte API und OpenRouter. [Capriole AI abgerechnete Tokens erklärt](/de/articles/charged-tokens) liefert drei weitere Beispiele, Rundungsverhalten und die Premium-Kontingentgrenze.
+Die Kosten werden zuerst vom Monatsguthaben Ihres Plans abgezogen. [Capriole AI abgerechnete Tokens erklärt](/de/articles/charged-tokens) liefert drei weitere Beispiele, die Preise für gecachte Eingabe und wie bestehende Team-Pläne Tokens zählen.
 
 ## Was USD 14 über das API-Guthaben hinaus umfasst
 
-Capriole AI Premium umfasst für USD 14 im Monat den Web-Arbeitsbereich und 5M API-Tokens. Teammitglieder nutzen ein gemeinsames API-Guthaben.
+Unlimited Chat kostet USD 14 im Monat. Mitglieder bestehender Teams nutzen ihr gemeinsames API-Guthaben.
 
-Der Premium-Plan für USD 14 umfasst:
+Der Plan Unlimited Chat für USD 14 umfasst:
 
-- [Unbegrenzten Browser-Chat](/de/guides/plans-and-limits#was-unbegrenzt-bedeutet) über die unterstützte Premium-Modellgruppe
-- Die ersten 5 Millionen monatlichen abgerechneten API-Tokens
+- [Unbegrenzten Web-Chat](/de/guides/plans-and-limits#was-unbegrenzt-bedeutet) mit GPT, Grok, Kimi, GLM, Qwen und Gemini 3.8 Flash
+- USD 15 Monatsguthaben für die API, Claude und Gemini 4 im Web-Chat sowie Bilder
 - Zugang zur öffentlichen API und zu gepflegten Coding-Agent-Integrationen
 - Einen Browser-Arbeitsbereich mit Modellwechsel, Dateien, Websuche und Chat-Speichersteuerungen
 
 Vor dem Abonnieren können abgemeldete Besucher und Free-Nutzer GPT-6.3 Astra, Grok 4.7 und Gemini 3.8 Flash im kostenlosen Browser-Chat ausprobieren. Dieser kostenlose Test ist unabhängig von der API-Kostentabelle oben.
 
-Wenn Sie sowohl Chat mit Frontier-Modellen als auch API-Zugang möchten, deckt das Abo für USD 14 den Browser-Arbeitsbereich und 5M API-Tokens pro Monat ab. Dasselbe Konto funktioniert auch mit [10 dokumentierten Coding-Agent-Integrationen](/de/articles/coding-agent-compatibility).
+Wenn Sie unbegrenzten Chat und API-Zugang zusammen möchten, deckt das Abo für USD 14 den Browser-Arbeitsbereich und USD 15 Monatsguthaben ab. Dasselbe Konto funktioniert auch mit [10 dokumentierten Coding-Agent-Integrationen](/de/articles/coding-agent-compatibility).
 
-Ein aktives persönliches Premium-Mitglied, das weitere 5 Millionen abgerechnete Tokens braucht, kann ein Aufstockungspaket für USD 8 kaufen.
+Für mehr Monatsguthaben kostet Pro USD 48 im Monat mit USD 55 und Max USD 88 mit USD 100; bei beiden können Sie Aufladungen von USD 10, USD 25 oder USD 50 hinzufügen.
 
 ## Was beeinflusst die Kosten einer Anfrage?
 
 Das Beispiel schließt mehrere Preispfade aus, die Kosten wesentlich ändern können:
 
-- **Caching**: Anbieter bepreisen Cache-Writes und Reads getrennt. Capriole zählt gecachte Eingabe zu 10% in seiner Formel für abgerechnete Tokens.
+- **Caching**: Anbieter bepreisen Cache-Writes und Reads getrennt. Capriole AI berechnet Cache-Reads zu seinem Preis für gecachte Eingabe und Cache-Writes zu seinem Eingabepreis.
 - **Lange Prompts**: OpenAI berechnet für GPT-6.3 Astra, GPT-6.2 Astra, GPT-6 Astra und GPT-6.2 Sol höhere Sätze, wenn eine Anfrage mehr als 272,000 Eingabe-Tokens hat, und Google für Gemini 3.1 Pro Preview, wenn ein Prompt 200,000 Tokens überschreitet.
 - **Dienststufen und Batch-Verarbeitung**: Free, Flex, Priority, Batch oder andere Anbieterstufen können von den hier verwendeten bezahlten Standard-Sätzen abweichen.
 - **OpenRouter-Routing**: Der Endpunkt oder Fallback, der eine Anfrage bedient, kann einen anderen Preis haben als der in der Tabelle verwendete passende Satz.
@@ -125,9 +125,9 @@ Rechnen Sie mit Ihrem erwarteten Modell, Ihrer Token-Mischung und Ihren Funktion
 
 ## Die praktische Wahl
 
-Das Abo für USD 14 umfasst unbegrenzten Web-Chat, einen Browser-Arbeitsbereich, 5M API-Tokens pro Monat und Coding-Agent-Integrationen.
+Der Plan Unlimited Chat für USD 14 umfasst unbegrenzten Web-Chat, einen Browser-Arbeitsbereich, USD 15 Monatsguthaben und Coding-Agent-Integrationen.
 
-Sie können [Capriole AI im kostenlosen Browser-Chat ausprobieren](https://www.capriole.ai/de) oder [zu Premium für USD 14 mit unbegrenztem Chat und einem API-Schlüssel wechseln](https://www.capriole.ai/de?view=api). Für einen breiteren Produktvergleich lesen Sie [Capriole AI vs OpenRouter](/de/articles/capriole-ai-vs-openrouter). Die offiziellen Token-Preise der aktuellen Flaggschiff-Modelle finden Sie unter [Claude-API-Preise](/de/articles/claude-api-pricing), [OpenAI-API-Preise](/de/articles/openai-api-pricing) und [Gemini-API-Preise](/de/articles/gemini-api-pricing). Entwickler können mit dem [API-Schnellstart](/de/quickstart) fortfahren.
+Sie können [Capriole AI im kostenlosen Browser-Chat ausprobieren](https://www.capriole.ai/de) oder [Unlimited Chat für USD 14 im Monat mit einem API-Schlüssel abonnieren](https://www.capriole.ai/de?view=api). Für einen breiteren Produktvergleich lesen Sie [Capriole AI vs OpenRouter](/de/articles/capriole-ai-vs-openrouter). Die offiziellen Token-Preise der aktuellen Flaggschiff-Modelle finden Sie unter [Claude-API-Preise](/de/articles/claude-api-pricing), [OpenAI-API-Preise](/de/articles/openai-api-pricing) und [Gemini-API-Preise](/de/articles/gemini-api-pricing). Entwickler können mit dem [API-Schnellstart](/de/quickstart) fortfahren.
 
 Capriole AI ist ein unabhängiger Arbeitsbereich und steht in keiner Verbindung zu OpenRouter.
 
@@ -139,4 +139,4 @@ Capriole AI ist ein unabhängiger Arbeitsbereich und steht in keiner Verbindung 
 - OpenRouter: [Preise](https://openrouter.ai/pricing), [Gebühren beim Credit-Kauf](https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/), [FAQ zu Gebühren, Zahlung und Erstattung](https://openrouter.ai/docs/faq#pricing-and-fees), [Limits für kostenlose Modelle und Rate Limits](https://openrouter.ai/docs/api-reference/limits), [Abrechnung der Free-Variante](https://openrouter.ai/docs/guides/routing/model-variants/free) und die Modellseiten für [GPT-6.3 Astra](https://openrouter.ai/openai/gpt-6.3-astra), [GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra), [GPT-6 Astra](https://openrouter.ai/openai/gpt-6-astra), [GPT-6.2 Sol](https://openrouter.ai/openai/gpt-6.2-sol), [Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2), [Claude Fable 5.1](https://openrouter.ai/anthropic/claude-fable-5.1), [Claude Opus 5.5](https://openrouter.ai/anthropic/claude-opus-5.5), [Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon), [Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon), [Gemini 3.8 Flash](https://openrouter.ai/google/gemini-3.8-flash), [Claude Fable 5](https://openrouter.ai/anthropic/claude-fable-5/pricing) und [Gemini 3.1 Pro Preview](https://openrouter.ai/google/gemini-3.1-pro-preview/providers)
 - Capriole AI: [öffentliches Produkt und Plan](https://www.capriole.ai/de) und [aktueller öffentlicher Modellkatalog](https://api.caprioletech.com/v1/models)
 
-Die Angaben zu Plänen, Aufstockungen und abgerechneten Tokens von Capriole auf dieser Seite pflegt Capriole AI selbst. Der Vergleich verwendet nur öffentliche Kundenpreise und Kontingentregeln.
+Die Angaben zu Plänen, Preisen und Aufladungen von Capriole auf dieser Seite pflegt Capriole AI selbst. Der Vergleich verwendet nur öffentliche Kundenpreise.
