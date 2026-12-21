@@ -93,10 +93,10 @@ capriole_cost = (uncached_input + cache_writes) × input_price
 ## Capriole AI で Claude Code を動かす
 
 1. Unlimited Chat、Pro、Max のいずれかに登録し、[API ページ](https://www.capriole.ai/ja?view=api)で API キーを作成します。
-2. `~/.claude/settings.json` で、`ANTHROPIC_BASE_URL` を `https://api.caprioletech.com` に、`ANTHROPIC_AUTH_TOKEN` を自分のキーに、`model` を `claude-fable-5-2` または `claude-opus-5-5` に設定します。
+2. `~/.claude/settings.json` で、`ANTHROPIC_BASE_URL` を `https://api.caprioletech.com` に、`ANTHROPIC_AUTH_TOKEN` を自分のキーに、`model` を `claude-fable-5-2` または `claude-opus-5-6` に設定します。
 3. プロジェクトで `claude` を実行し、`/model` でモデルを切り替えます。
 
-[Claude Code のセットアップ ガイド](/ja/integrations/claude-code)には、`/model opus` で Opus 5.5 が選ばれるようにするエイリアス設定を含む設定ファイル全体と、よくあるエラーの対処法があります。その後は、各リクエストが入力トークン数、キャッシュ トークン数、料金とともに API ページの使用量テーブルに表示されます。
+[Claude Code のセットアップ ガイド](/ja/integrations/claude-code)には、`/model opus` で Opus 5.6 が選ばれるようにするエイリアス設定を含む設定ファイル全体と、よくあるエラーの対処法があります。その後は、各リクエストが入力トークン数、キャッシュ トークン数、料金とともに API ページの使用量テーブルに表示されます。
 
 ## Claude Code のコストを抑える方法
 
