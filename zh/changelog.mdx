@@ -14,6 +14,10 @@ rss: true
 Anthropic 的新模型 Claude Opus 5.6 和 Claude Sonnet 5.6 现已上线网页聊天和 API。[Anthropic 将](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) Opus 5.6 定位为复杂编程和知识工作的日常主力：它阅读资料比 Opus 5.5 更深入，会更仔细地检查自己的工作，在前端页面、复杂图表和 3D 模型等视觉类工作上也强得多。Sonnet 5.6 是 Anthropic 速度与智能结合得最好的模型，适合范围明确或批量较大的日常任务。它比 Sonnet 5.5 更可靠，早期测试者也认为它在日常对话中的回答更清晰。
 
 在网页聊天的模型菜单中，**Opus 5.6** 和 **Sonnet 5.6** 位于 Anthropic 页面，排在 Fable 5.2 之后，都可在 **模式** 中选择 **Thinking** 或 **Fast**。和所有 Claude 模型一样，它们需要付费方案，并消耗方案的每月用量。Opus 5.5 移到 Anthropic 页面的 **显示更多** 下，继续提供。在 API 上，可以在 [Chat Completions](/zh/api-reference/endpoint/chat-completions) 上调用 `anthropic/claude-opus-5-6` 或 `anthropic/claude-sonnet-5-6`，或在 [Messages](/zh/api-reference/endpoint/messages) 上调用不带前缀的 `claude-opus-5-6` 和 `claude-sonnet-5-6`；`claude-latest` 仍指向 Claude Fable 5.2。Opus 5.6 的价格与 Opus 5.5 相同，Sonnet 5.6 是其一半。[选择模型](/zh/guides/choose-a-model)将 Opus 5.6 与其他旗舰模型做了对比，[方案与限额](/zh/guides/plans-and-limits#api-和模型费率)列出了费率。
+
+<Frame>
+  <img src="/images/changelog/2026-12-22-claude-5-6-light.png" alt="网页聊天模型菜单的 Anthropic 页面，Fable 5.2 下面是 Opus 5.6 和 Sonnet 5.6，模式中选中了 Thinking" />
+</Frame>
 </Update>
 
 <Update label="2026 年 12 月 11 日">
