@@ -1,10 +1,10 @@
 ---
-title: "Claude-API-Preise: Fable 5.2 und Opus 5.5 pro 1M Tokens"
+title: "Claude-API-Preise: Fable 5.2, Opus 5.6 und Sonnet 5.6"
 sidebarTitle: "Claude-API-Preise"
-description: "Claude Fable 5.2 kostet USD 8 Eingabe und USD 40 Ausgabe pro 1M Tokens, Opus 5.5 USD 4 und USD 20. Vergleich mit Fable 5.1 und dieselben Modelle 25% günstiger."
+description: "Pro 1M Tokens (Eingabe/Ausgabe): Claude Fable 5.2 USD 8/40, Opus 5.6 und 5.5 USD 4/20, Sonnet 5.6 USD 2/10. So zahlen Sie 25% weniger."
 ---
 
-Die Claude-API von Anthropic berechnet **für Claude Fable 5.2 USD 8 pro 1M Eingabe-Tokens und USD 40 pro 1M Ausgabe-Tokens** und **für Claude Opus 5.5 USD 4 und USD 20**. Fable 5.2 ist das neue Modell von Anthropic für die anspruchsvollste technische Arbeit und kostet 20% weniger als Fable 5.1 mit USD 10 und USD 50. Bei drei Eingabe-Tokens pro Ausgabe-Token kosten 5M Tokens zu den Standardpreisen von Anthropic USD 80 mit Fable 5.2, USD 100 mit Fable 5.1 und USD 40 mit Opus 5.5.
+Die Claude-API von Anthropic berechnet **für Claude Fable 5.2 USD 8 pro 1M Eingabe-Tokens und USD 40 pro 1M Ausgabe-Tokens**, **für Claude Opus 5.6 USD 4 und USD 20** und **für Claude Sonnet 5.6 USD 2 und USD 10**. Opus 5.6 und Sonnet 5.6 sind am 21. Dezember 2026 zu den gleichen Preisen wie Opus 5.5 und Sonnet 5.5 erschienen. Fable 5.2 kostet 20% weniger als Fable 5.1 mit USD 10 und USD 50. Bei drei Eingabe-Tokens pro Ausgabe-Token kosten 5M Tokens zu den Standardpreisen von Anthropic USD 80 mit Fable 5.2, USD 40 mit Opus 5.6, USD 20 mit Sonnet 5.6 und USD 100 mit Fable 5.1.
 
 Capriole AI bietet unbegrenzten KI-Chat mit GPT-6.3 Astra, Grok 4.7 und weiteren Modellen für USD 14 im Monat, dazu API-Zugriff bis zu 90% unter den offiziellen Preisen. Die API stellt Claude Fable 5.2, Fable 5.1 und Opus 5.5 über einen Anthropic-Messages-kompatiblen Endpunkt bereit, 25% unter den Preisen von Anthropic: USD 6 Eingabe und USD 30 Ausgabe pro 1M Tokens mit Fable 5.2 und USD 3 und USD 15 mit Opus 5.5. Claude-Anfragen werden vom Monatsguthaben Ihres Plans abgezogen, bei Unlimited Chat USD 15 im Monat. Ein API-Schlüssel funktioniert in Ihren eigenen Apps und in Coding-Agents wie Claude Code.
 
@@ -15,15 +15,17 @@ Anthropic veröffentlicht diese Standardpreise auf seiner [Preisseite für die C
 | Modell | API-Modell-ID | Eingabe | Ausgabe | Cache-Read | Cache-Write (5 Minuten) | Cache-Write (1 Stunde) |
 |---|---|---:|---:|---:|---:|---:|
 | Claude Fable 5.2 | `claude-fable-5-2` | USD 8 | USD 40 | USD 0.20 | USD 10 | USD 16 |
+| Claude Opus 5.6 | `claude-opus-5-6` | USD 4 | USD 20 | USD 0.20 | USD 5 | USD 8 |
+| Claude Sonnet 5.6 | `claude-sonnet-5-6` | USD 2 | USD 10 | USD 0.10 | USD 2.50 | USD 4 |
 | Claude Fable 5.1 | `claude-fable-5-1` | USD 10 | USD 50 | USD 0.25 | USD 12.50 | USD 20 |
 | Claude Opus 5.5 | `claude-opus-5-5` | USD 4 | USD 20 | USD 0.20 | USD 5 | USD 8 |
 
 Dieselbe Seite nennt die Regeln, die diese Preise verändern:
 
-- **Batch-API**: Asynchrone Batches kosten bei Eingabe und Ausgabe 50% weniger. Fable 5.2 kostet dann USD 4 und USD 20, Fable 5.1 USD 5 und USD 25 und Opus 5.5 USD 2 und USD 10.
-- **Langer Kontext**: Alle drei Modelle bieten das volle Kontextfenster von 1M Tokens zu Standardpreisen.
+- **Batch-API**: Asynchrone Batches kosten bei Eingabe und Ausgabe 50% weniger. Fable 5.2 kostet dann USD 4 und USD 20, Opus 5.6 und Opus 5.5 USD 2 und USD 10, Sonnet 5.6 USD 1 und USD 5 und Fable 5.1 USD 5 und USD 25.
+- **Langer Kontext**: Alle fünf Modelle bieten das volle Kontextfenster von 1M Tokens zu Standardpreisen.
 - **Inferenz nur in den USA**: Wenn Sie `inference_geo` auf `"us"` setzen, wird jeder Tokenpreis mit 1.1 multipliziert.
-- **Fast-Modus**: Fable 5.2 kostet im Fast-Modus USD 16 Eingabe und USD 80 Ausgabe, Opus 5.5 USD 8 und USD 40. Der Fast-Modus funktioniert nicht mit der Batch-API.
+- **Fast-Modus**: Fable 5.2 kostet im Fast-Modus USD 16 Eingabe und USD 80 Ausgabe, Opus 5.6 und Opus 5.5 USD 8 und USD 40. Für Opus 5.6 läuft der Fast-Modus auf Google Cloud, auf der Claude Platform folgt er in Kürze. Der Fast-Modus funktioniert nicht mit der Batch-API.
 
 ## Was 1M und 5M Tokens kosten
 
@@ -33,14 +35,14 @@ Diese Beispiele verwenden Standardpreise, kein Caching und drei Eingabe-Tokens p
 cost = input_millions × input_price + output_millions × output_price
 ```
 
-| Tokens | Eingabe / Ausgabe | Preisliste | Claude Fable 5.2 | Claude Fable 5.1 | Claude Opus 5.5 |
-|---|---|---|---:|---:|---:|
-| 1M | 750K / 250K | Anthropic | USD 16 | USD 20 | USD 8 |
-| 1M | 750K / 250K | Capriole AI | USD 12 | USD 15 | USD 6 |
-| 5M | 3.75M / 1.25M | Anthropic | USD 80 | USD 100 | USD 40 |
-| 5M | 3.75M / 1.25M | Capriole AI | **USD 60** | **USD 75** | **USD 30** |
+| Tokens | Eingabe / Ausgabe | Preisliste | Claude Fable 5.2 | Claude Opus 5.6 und 5.5 | Claude Sonnet 5.6 | Claude Fable 5.1 |
+|---|---|---|---:|---:|---:|---:|
+| 1M | 750K / 250K | Anthropic | USD 16 | USD 8 | USD 4 | USD 20 |
+| 1M | 750K / 250K | Capriole AI | USD 12 | USD 6 | USD 3 | USD 15 |
+| 5M | 3.75M / 1.25M | Anthropic | USD 80 | USD 40 | USD 20 | USD 100 |
+| 5M | 3.75M / 1.25M | Capriole AI | **USD 60** | **USD 30** | **USD 15** | **USD 75** |
 
-Mit Fable 5.2 kosten 5M Tokens bei Anthropic 3.75 × USD 8 + 1.25 × USD 40 = USD 80 und bei Capriole AI 3.75 × USD 6 + 1.25 × USD 30 = USD 60, also 25% weniger. Fable 5.1 kostet bei Capriole AI 3.75 × USD 7.50 + 1.25 × USD 37.50 = USD 75 statt USD 100, Opus 5.5 kostet 3.75 × USD 3 + 1.25 × USD 15 = USD 30 statt USD 40.
+Mit Fable 5.2 kosten 5M Tokens bei Anthropic 3.75 × USD 8 + 1.25 × USD 40 = USD 80 und bei Capriole AI 3.75 × USD 6 + 1.25 × USD 30 = USD 60, also 25% weniger. Opus 5.6 kostet bei Capriole AI 3.75 × USD 3 + 1.25 × USD 15 = USD 30 statt USD 40, Sonnet 5.6 kostet 3.75 × USD 1.50 + 1.25 × USD 7.50 = USD 15 statt USD 20, und Fable 5.1 kostet 3.75 × USD 7.50 + 1.25 × USD 37.50 = USD 75 statt USD 100.
 
 Anthropic berechnet für Ausgabe das Fünffache der Eingabe, Capriole AI ebenso. Eingabe und Ausgabe kosten bei Capriole AI jeweils 25% weniger, daher bleibt die Ersparnis bei jedem Verhältnis von Eingabe und Ausgabe bei 25%.
 
@@ -48,9 +50,9 @@ Anthropic berechnet für Ausgabe das Fünffache der Eingabe, Capriole AI ebenso.
 
 ## Wie Caching und Batch den Vergleich verändern
 
-- **Cache-Reads**: Anthropic berechnet USD 0.20 pro 1M gecachte Tokens bei Fable 5.2 und Opus 5.5 und USD 0.25 bei Fable 5.1. Capriole AI berechnet USD 0.18 bei Fable 5.2 und Opus 5.5 und USD 0.75 bei Fable 5.1. [Abgerechnete Tokens erklärt](/de/articles/charged-tokens) zeigt die Formel.
+- **Cache-Reads**: Anthropic berechnet USD 0.20 pro 1M gecachte Tokens bei Fable 5.2, Opus 5.6 und Opus 5.5, USD 0.10 bei Sonnet 5.6 und USD 0.25 bei Fable 5.1. Capriole AI berechnet USD 0.18 bei Fable 5.2, Opus 5.6 und Opus 5.5, USD 0.09 bei Sonnet 5.6 und USD 0.75 bei Fable 5.1. [Abgerechnete Tokens erklärt](/de/articles/charged-tokens) zeigt die Formel.
 - **Cache-Writes**: Anthropic berechnet für 5-Minuten-Writes das 1.25-Fache und für 1-Stunden-Writes das 2-Fache des Eingabepreises. Capriole AI berechnet Cache-Writes zum normalen Eingabepreis.
-- **Batch**: Zu den Batch-Preisen von Anthropic kostet das 5M-Token-Beispiel USD 40 mit Fable 5.2, USD 50 mit Fable 5.1 und USD 20 mit Opus 5.5, ein Drittel weniger als die USD 60, USD 75 und USD 30, die dieselbe Arbeitslast bei Capriole AI kostet.
+- **Batch**: Zu den Batch-Preisen von Anthropic kostet das 5M-Token-Beispiel USD 40 mit Fable 5.2, USD 20 mit Opus 5.6, USD 10 mit Sonnet 5.6 und USD 50 mit Fable 5.1, ein Drittel weniger als die USD 60, USD 30, USD 15 und USD 75, die dieselbe Arbeitslast bei Capriole AI kostet.
 
 Einen 5M-Token-Test, der auch die Credit-Gebühr von OpenRouter einbezieht, finden Sie im [KI-API-Kostenvergleich](/de/articles/ai-api-cost-comparison). Die Preise für GPT-6.3 Astra, Sol und Luna stehen unter [OpenAI-API-Preise](/de/articles/openai-api-pricing), die für Gemini 4 Carbon und Neon unter [Gemini-API-Preise](/de/articles/gemini-api-pricing).
 
@@ -94,11 +96,11 @@ Ein API-Schlüssel setzt Unlimited Chat, Pro, Max oder Team voraus. Pro kostet U
 
 ### Was kostet die Claude API?
 
-Claude Fable 5.2 kostet USD 8 pro 1M Eingabe-Tokens und USD 40 pro 1M Ausgabe-Tokens. Claude Fable 5.1 kostet USD 10 und USD 50, Claude Opus 5.5 USD 4 und USD 20. Batch-Anfragen kosten die Hälfte.
+Claude Fable 5.2 kostet USD 8 pro 1M Eingabe-Tokens und USD 40 pro 1M Ausgabe-Tokens. Claude Opus 5.6 und Opus 5.5 kosten USD 4 und USD 20, Claude Sonnet 5.6 USD 2 und USD 10 und Claude Fable 5.1 USD 10 und USD 50. Batch-Anfragen kosten die Hälfte.
 
-### Ist Claude Opus 5.5 günstiger als Claude Fable 5.2?
+### Ist Claude Opus 5.6 günstiger als Claude Fable 5.2?
 
-Ja. Über die API von Anthropic kostet Opus 5.5 pro Token halb so viel wie Fable 5.2 und 60% weniger als Fable 5.1. Bei Capriole AI gilt dasselbe: Opus 5.5 kostet USD 3 Eingabe und USD 15 Ausgabe pro 1M Tokens, Fable 5.2 USD 6 und USD 30 und Fable 5.1 USD 7.50 und USD 37.50. Alle drei Modelle nutzen dasselbe Monatsguthaben. Benchmarks und wann Sie welches Modell nutzen, zeigt [Claude Fable 5.2 vs Opus 5.5](/de/articles/claude-fable-vs-opus).
+Ja. Über die API von Anthropic kostet Opus 5.6 pro Token halb so viel wie Fable 5.2 und 60% weniger als Fable 5.1. Opus 5.5 kostet genauso viel, und Sonnet 5.6 kostet halb so viel wie Opus 5.6. Bei Capriole AI gilt dasselbe: Opus 5.6 kostet USD 3 Eingabe und USD 15 Ausgabe pro 1M Tokens, Sonnet 5.6 USD 1.50 und USD 7.50, Fable 5.2 USD 6 und USD 30 und Fable 5.1 USD 7.50 und USD 37.50. Alle Modelle nutzen dasselbe Monatsguthaben. Benchmarks und wann Sie welches Modell nutzen, zeigt [Claude Fable 5.2 vs Opus 5.6](/de/articles/claude-fable-vs-opus).
 
 ### Was bedeutet `claude-latest` bei Capriole AI?
 
@@ -120,9 +122,10 @@ Capriole AI ist ein unabhängiger Arbeitsbereich und steht in keiner Verbindung 
 
 ## Offizielle Quellen
 
-Wir haben diese Seiten am 24. November 2026 geprüft.
+Wir haben diese Seiten am 22. Dezember 2026 geprüft.
 
 - Anthropic: [Preise der Claude API](https://platform.claude.com/docs/en/about-claude/pricing)
 - Anthropic: [Ankündigung von Claude Fable 5.2 und Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2) und [Modellseite zu Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview)
+- Anthropic: [Ankündigung von Claude Opus 5.6 und Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6), [Modellseite zu Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview) und [Modellseite zu Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview)
 
 Die Angaben zu Plänen, Preisen und Aufladungen von Capriole AI auf dieser Seite pflegt Capriole AI selbst.

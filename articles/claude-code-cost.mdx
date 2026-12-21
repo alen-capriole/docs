@@ -1,12 +1,12 @@
 ---
 title: "Claude Code Cost: Subscription vs API, 25% Below List Price"
 sidebarTitle: "Claude Code Cost"
-description: "Claude Code costs USD 20 to USD 200 a month on Claude plans, or per token on the API. Capriole AI runs it on Fable 5.2 and Opus 5.5 at 25% below list price."
+description: "Claude Code costs USD 20 to USD 200 a month on Claude plans, or per token on the API. On Capriole AI, Fable 5.2, Opus 5.6 and 5.5 cost 25% below list."
 ---
 
-Claude Code costs **USD 20 a month with Claude Pro, USD 100 with Max, and USD 200 with Ultra**. On the Claude API you pay per token instead: Claude Fable 5.2 costs USD 8 per 1M input tokens and USD 40 per 1M output tokens, and Claude Opus 5.5 USD 4 and USD 20. Anthropic reports that across enterprise deployments, Claude Code averages about USD 13 per developer per active day and USD 150 to USD 250 per developer per month.
+Claude Code costs **USD 20 a month with Claude Pro, USD 100 with Max, and USD 200 with Ultra**. On the Claude API you pay per token instead: Claude Fable 5.2 costs USD 8 per 1M input tokens and USD 40 per 1M output tokens, and Claude Opus 5.6 USD 4 and USD 20. Anthropic reports that across enterprise deployments, Claude Code averages about USD 13 per developer per active day and USD 150 to USD 250 per developer per month.
 
-Capriole AI offers unlimited AI chat with GPT-6.3 Astra, Grok 4.7 and more for USD 14 a month, plus API access up to 90% below official prices. On Claude, its API runs Claude Code 25% below Anthropic's input and output prices: Claude Fable 5.2 costs USD 6 per 1M input tokens and USD 30 per 1M output tokens, and Claude Opus 5.5 USD 3 and USD 15. Requests use the monthly usage in your plan. In the [example month below](#worked-example-a-month-of-claude-code), Claude Code costs USD 378 on Fable 5.2 at Anthropic's list prices and USD 270 at Capriole AI's rates.
+Capriole AI offers unlimited AI chat with GPT-6.3 Astra, Grok 4.7 and more for USD 14 a month, plus API access up to 90% below official prices. On Claude, its API runs Claude Code 25% below Anthropic's input and output prices: Claude Fable 5.2 costs USD 6 per 1M input tokens and USD 30 per 1M output tokens, and Claude Opus 5.6 USD 3 and USD 15. Requests use the monthly usage in your plan. In the [example month below](#worked-example-a-month-of-claude-code), Claude Code costs USD 378 on Fable 5.2 at Anthropic's list prices and USD 270 at Capriole AI's rates.
 
 ## How much does Claude Code cost per month?
 
@@ -19,7 +19,7 @@ Anthropic offers Claude Code on its paid Claude plans and through API billing. C
 | Claude Ultra | USD 200 a month | 10x Pro usage every week, with no five-hour limit for verified accounts |
 | Claude Team | USD 25 per seat a month for a Standard seat, USD 125 for a Premium seat; USD 20 and USD 100 billed yearly | A per-seat allowance shared with Claude chat and Cowork, with five-hour and weekly windows. A Premium seat has 5x a Standard seat's usage |
 | Claude API | Per token at list price | Every input, cache, and output token is billed |
-| Capriole AI | USD 14 (Unlimited Chat), USD 48 (Pro) or USD 88 (Max) a month | Per token from the plan's USD 15, USD 55 or USD 100 of monthly usage, then top-ups on Pro and Max. Claude input and output cost 25% below list, cache writes are billed as input, and cache reads cost USD 0.18 per 1M on Fable 5.2 and Opus 5.5 |
+| Capriole AI | USD 14 (Unlimited Chat), USD 48 (Pro) or USD 88 (Max) a month | Per token from the plan's USD 15, USD 55 or USD 100 of monthly usage, then top-ups on Pro and Max. Claude input and output cost 25% below list, cache writes are billed as input, and cache reads cost USD 0.18 per 1M on Fable 5.2 and Opus 5.6 |
 
 Claude Code also runs on Amazon Bedrock, Google Cloud's Agent Platform, and Microsoft Foundry, where your cloud account is billed per token.
 
@@ -39,7 +39,7 @@ To replace the plan for chat as well, see [a cheaper alternative to Claude Pro a
 
 Claude Code sends four kinds of tokens: uncached input, prompt-cache writes, prompt-cache reads, and output. Anthropic prices each one separately. Capriole AI bills cache writes as input, so it has three rates.
 
-| Token type | Claude Fable 5.2 | Claude Opus 5.5 | Capriole AI, Fable 5.2 | Capriole AI, Opus 5.5 |
+| Token type | Claude Fable 5.2 | Claude Opus 5.6 | Capriole AI, Fable 5.2 | Capriole AI, Opus 5.6 |
 |---|---:|---:|---:|---:|
 | Input | USD 8 | USD 4 | USD 6 | USD 3 |
 | 5-minute cache write | USD 10 | USD 5 | USD 6 | USD 3 |
@@ -47,7 +47,7 @@ Claude Code sends four kinds of tokens: uncached input, prompt-cache writes, pro
 | Cache read | USD 0.20 | USD 0.20 | USD 0.18 | USD 0.18 |
 | Output, including thinking | USD 40 | USD 20 | USD 30 | USD 15 |
 
-Capriole AI bills cache writes at the input rate and cache reads at the cached-input rate, as [charged tokens explained](/articles/charged-tokens) shows. Fable models and Opus 5.5 always use extended thinking in Claude Code, and thinking tokens are billed as output. On output, Fable 5.2's USD 40 per 1M becomes USD 30, 25% less.
+Claude Opus 5.5 costs the same as Opus 5.6 for every token type. Capriole AI bills cache writes at the input rate and cache reads at the cached-input rate, as [charged tokens explained](/articles/charged-tokens) shows. Fable models, Opus 5.6, and Opus 5.5 always use extended thinking in Claude Code, and thinking tokens are billed as output. On output, Fable 5.2's USD 40 per 1M becomes USD 30, 25% less.
 
 At standard input and output rates, with three input tokens for every output token, 5M tokens on Fable 5.2 cost USD 80 through Anthropic (3.75 × USD 8 + 1.25 × USD 40) and USD 60 on Capriole AI (3.75 × USD 6 + 1.25 × USD 30), 25% less. [Claude API pricing](/articles/claude-api-pricing) covers batch, fast mode, and US-only inference rates.
 
@@ -61,7 +61,7 @@ To see your own numbers, run `/usage` in Claude Code. With API billing, its **Se
 
 Claude Code re-sends the whole conversation with every request and reads most of it from the prompt cache. In the sample session on Anthropic's cost guide, cache reads make up about 94% of the tokens. This example keeps that shape for one developer's month. Cache writes use the five-minute rate, which Claude Code uses by default with an API key.
 
-| Tokens in the month | Amount | Fable 5.2, Anthropic API | Opus 5.5, Anthropic API | Fable 5.2, Capriole AI | Opus 5.5, Capriole AI |
+| Tokens in the month | Amount | Fable 5.2, Anthropic API | Opus 5.6, Anthropic API | Fable 5.2, Capriole AI | Opus 5.6, Capriole AI |
 |---|---:|---:|---:|---:|---:|
 | Uncached input | 1M | USD 8 | USD 4 | USD 6 | USD 3 |
 | Cache writes (5-minute) | 15M | USD 150 | USD 75 | USD 90 | USD 45 |
@@ -69,9 +69,9 @@ Claude Code re-sends the whole conversation with every request and reads most of
 | Output, including thinking | 4M | USD 160 | USD 80 | USD 120 | USD 60 |
 | **Total** | **320M** | **USD 378** | **USD 219** | **USD 270** | **USD 162** |
 
-At Anthropic's list prices, the month costs USD 378 on Fable 5.2 and USD 219 on Opus 5.5; the Opus figure sits inside the USD 150 to USD 250 a month Anthropic reports for enterprise deployments.
+At Anthropic's list prices, the month costs USD 378 on Fable 5.2 and USD 219 on Opus 5.6; the Opus figure sits inside the USD 150 to USD 250 a month Anthropic reports for enterprise deployments.
 
-At Capriole AI's rates, the same month costs **USD 270** on Fable 5.2 and **USD 162** on Opus 5.5: USD 108 (29%) and USD 57 (26%) below Anthropic's list prices. On Max, USD 88 a month includes USD 100 of monthly usage, so the Fable 5.2 month costs USD 88 plus USD 170 of top-ups, USD 258 in all, with unlimited web chat on models marked **Unlimited**.
+At Capriole AI's rates, the same month costs **USD 270** on Fable 5.2 and **USD 162** on Opus 5.6: USD 108 (29%) and USD 57 (26%) below Anthropic's list prices. On Max, USD 88 a month includes USD 100 of monthly usage, so the Fable 5.2 month costs USD 88 plus USD 170 of top-ups, USD 258 in all, with unlimited web chat on models marked **Unlimited**.
 
 ### Price your own month
 
@@ -109,9 +109,9 @@ Anthropic's cost guide and prompt-caching guide recommend these habits:
 - **Keep CLAUDE.md short.** It loads into every session; move workflow instructions into skills, which load when used.
 - **Give subagents a smaller model** for simple jobs.
 
-Anthropic's model overview suggests starting most work on Opus 5.5 rather than Fable 5.2, and on its API, Opus 5.5 costs half as much for input, output, and cache writes; [which Claude model to use when](/articles/claude-fable-vs-opus) compares the two.
+Anthropic's model overview suggests starting most work on Opus 5.6 rather than Fable 5.2, and on its API, Opus 5.6 costs half as much for input, output, and cache writes; [which Claude model to use when](/articles/claude-fable-vs-opus) compares the two. For well-scoped or higher-volume tasks, Anthropic suggests Claude Sonnet 5.6, at half the Opus 5.6 price: USD 2 / USD 10 per 1M tokens on its API and USD 1.50 / USD 7.50 on Capriole AI.
 
-On Capriole AI, a warm cache also keeps your cost low: cache reads cost USD 0.18 per 1M on Fable 5.2 and Opus 5.5, against USD 6 and USD 3 for input.
+On Capriole AI, a warm cache also keeps your cost low: cache reads cost USD 0.18 per 1M on Fable 5.2 and Opus 5.6, against USD 6 and USD 3 for input.
 
 ## What USD 14 a month includes
 
@@ -127,7 +127,7 @@ An API key needs Unlimited Chat, Pro, Max or Team.
 
 ### What is the cheapest way to use Claude Code?
 
-Use fewer tokens, and pay less for each one. Clear context between tasks, keep one model per session, and lower the effort for simple work. Then run Claude Code on Capriole AI's API: Claude Fable 5.2 and Opus 5.5 cost 25% below Anthropic's input and output prices, paid from your plan's monthly usage, starting with USD 15 a month on the USD 14 Unlimited Chat plan.
+Use fewer tokens, and pay less for each one. Clear context between tasks, keep one model per session, and lower the effort for simple work. Then run Claude Code on Capriole AI's API: Claude Fable 5.2 and Opus 5.6 cost 25% below Anthropic's input and output prices, paid from your plan's monthly usage, starting with USD 15 a month on the USD 14 Unlimited Chat plan.
 
 ### Is Claude Code cheaper with a subscription or the API?
 
@@ -157,7 +157,7 @@ Capriole AI is an independent workspace, not affiliated with Anthropic.
 
 ## Official sources
 
-We checked these pages on December 4, 2026.
+We checked these pages on December 4, 2026, and Anthropic's API pricing and models overview again on December 22, 2026.
 
 - Anthropic: [Claude plans and pricing](https://claude.com/pricing)
 - Anthropic: [Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing)

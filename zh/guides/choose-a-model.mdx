@@ -1,10 +1,10 @@
 ---
 title: "选哪个 AI 模型：GPT-6.3 Astra、Claude 还是 Gemini"
 sidebarTitle: "选择模型"
-description: "按厂商说明的定位、上下文窗口和官方价格比较 GPT-6.3 Astra、Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon，再选择 Thinking 或 Fast。"
+description: "按厂商说明的定位、上下文窗口和官方价格比较 GPT-6.3 Astra、Claude Fable 5.2、Claude Opus 5.6 和 Gemini 4 Carbon，再选择 Thinking 或 Fast。"
 ---
 
-Capriole AI 提供四个旗舰模型：OpenAI 的 GPT-6.3 Astra、Anthropic 的 Claude Fable 5.2 和 Claude Opus 5.5，以及 Google 的 Gemini 4 Carbon。每月 USD 14，无限使用 GPT-6.3 Astra、Grok 4.7 等模型对话；API 比官方价格最多便宜 90%。Claude 和 Gemini 4 Carbon 消耗方案的每月用量。网页聊天默认使用 GPT-6.3 Astra Thinking，直到你选择其他模型。如果下文摘要显示另一个模型的厂商说它专为你的任务打造，就切换过去。
+Capriole AI 提供四个旗舰模型：OpenAI 的 GPT-6.3 Astra、Anthropic 的 Claude Fable 5.2 和 Claude Opus 5.6，以及 Google 的 Gemini 4 Carbon。每月 USD 14，无限使用 GPT-6.3 Astra、Grok 4.7 等模型对话；API 比官方价格最多便宜 90%。Claude 和 Gemini 4 Carbon 消耗方案的每月用量。网页聊天默认使用 GPT-6.3 Astra Thinking，直到你选择其他模型。如果下文摘要显示另一个模型的厂商说它专为你的任务打造，就切换过去。
 
 ## 四个旗舰模型
 
@@ -12,10 +12,10 @@ Capriole AI 提供四个旗舰模型：OpenAI 的 GPT-6.3 Astra、Anthropic 的 
 |---|---|---|---|
 | [GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)（OpenAI） | 复杂编程、视觉设计和研究 | 105 万 token（在 Capriole AI 中为 87.2 万） | USD 8 / USD 40 |
 | [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview)（Anthropic） | 高要求推理和长周期智能体任务 | 100 万 token | USD 8 / USD 40 |
-| [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview)（Anthropic） | 长时间运行的智能体编程和知识工作 | 100 万 token | USD 4 / USD 20 |
+| [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview)（Anthropic） | 长时间运行的智能体编程和知识工作 | 100 万 token | USD 4 / USD 20 |
 | [Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon)（Google） | 考验模型智能极限的任务，例如复杂的多步骤编程和调试、长周期智能体任务和科学推理 | 100 万 token | USD 4 / USD 20 |
 
-在 Capriole AI 付费方案的网页聊天中，GPT-6.3 Astra 无限使用，Claude Fable 5.2、Claude Opus 5.5 和 Gemini 4 Carbon 消耗每月用量。在 API 上，每个模型有自己的费率，最多比官方价格低 90%。各模型费率见[方案与限额](/zh/guides/plans-and-limits#api-和模型费率)。
+在 Capriole AI 付费方案的网页聊天中，GPT-6.3 Astra 无限使用，Claude Fable 5.2、Claude Opus 5.6 和 Gemini 4 Carbon 消耗每月用量。在 API 上，每个模型有自己的费率，最多比官方价格低 90%。各模型费率见[方案与限额](/zh/guides/plans-and-limits#api-和模型费率)。
 
 ### GPT-6.3 Astra
 
@@ -25,9 +25,9 @@ OpenAI 称 GPT-6.3 Astra 是面向最难项目的模型，它取代 GPT-6.2 Astr
 
 Anthropic 将 Claude Fable 5.2 定位于高要求推理和长周期智能体任务，它取代 Claude Fable 5.1，成为 Anthropic 面向要求最高的技术工作的模型。Anthropic 表示，它在编程、推理和视觉理解上都比 Fable 5.1 有所提升；测试人员还发现它表达更清晰。Anthropic 列出的上下文窗口为 100 万 token，最多输出 128,000 个 token，API 价格比 Fable 5.1 低 20%。`claude-latest` 使用 Claude Fable 5.2。在 Anthropic 自己的 Pro 方案中，Fable 模型（包括 Fable 5.2）不计入用量限制，而是消耗用量积分（usage credits）计费，详见 [Claude 用量限制详解](/zh/articles/claude-usage-limits)。
 
-### Claude Opus 5.5
+### Claude Opus 5.6
 
-Anthropic 为长时间运行的智能体编程和知识工作打造了 Claude Opus 5.5，官方价格是 Fable 5.2 的一半。Anthropic 称 Opus 5.5 是其最强的日常主力模型，建议大多数工作先从它开始，在任务需要更强能力时换用 Fable 5.2。和 Fable 5.2 一样，它始终开启思考，因此在 Capriole AI 中，**Fast** 会降低它的推理强度，而不是关闭思考。
+Anthropic 为长时间运行的智能体编程和知识工作打造了 Claude Opus 5.6，官方价格是 Fable 5.2 的一半。它以同样的价格接替 Claude Opus 5.5。Anthropic 表示，它阅读资料更深入，会更仔细地检查自己的工作，在前端页面、复杂图表和 3D 模型等视觉类工作上也强得多。Anthropic 建议大多数工作先从它开始，在任务需要更强能力时换用 Fable 5.2。和 Fable 5.2 一样，它始终开启思考，因此在 Capriole AI 中，**Fast** 会降低它的推理强度，而不是关闭思考。
 
 ### Gemini 4 Carbon
 
@@ -45,7 +45,9 @@ Google 称 Gemini 4 Carbon 是其最强的模型，专为考验模型智能极�
 | GPT-6.1 Sol（OpenAI） | 以更低成本接近 Astra 的表现，适合复杂编程、计算机操作和专业工作 | 105 万 token（在 Capriole AI 中为 87.2 万） | USD 2 / USD 10 | `openai/gpt-6.1-sol` |
 | GPT-6 Sol（OpenAI） | 复杂编程和智能体工作流 | 105 万 token（在 Capriole AI 中为 87.2 万） | USD 2 / USD 10 | `openai/gpt-6-sol` |
 | GPT-6 Luna（OpenAI） | OpenAI 效率最高的模型，适合目标明确的大批量任务 | 105 万 token（在 Capriole AI 中为 87.2 万） | USD 0.10 / USD 0.50 | `openai/gpt-6-luna` |
+| Claude Sonnet 5.6（Anthropic） | 范围明确的编程、智能体和企业工作，是 Anthropic 速度与智能结合得最好的模型 | 100 万 token | USD 2 / USD 10 | 网页聊天 |
 | Claude Fable 5.1（Anthropic） | 高要求推理和长周期智能体任务 | 100 万 token | USD 10 / USD 50 | `anthropic/claude-fable-5-1` |
+| Claude Opus 5.5（Anthropic） | 长时间运行的智能体编程和知识工作 | 100 万 token | USD 4 / USD 20 | `anthropic/claude-opus-5-5` |
 | Gemini 4 Neon（Google） | 复杂软件工程、分析和科学推理 | 100 万 token | USD 3 / USD 15 | `google/gemini-4-neon` |
 | Gemini 3.8 Flash（Google） | Google 最智能的 Flash 模型，适合长周期软件工程、自主智能体和复杂的企业工作流 | 未公布 | 截至 2026 年 12 月 31 日为 USD 0.75 / USD 3.75，之后为 USD 1.50 / USD 7.50 | `google/gemini-3.8-flash` |
 | Grok 4.7（xAI） | 编程、智能体任务和知识工作 | 50 万 token | 提示词少于 20 万 token 时为 USD 2 / USD 6 | `xai/grok-4.7` |
@@ -54,7 +56,7 @@ Google 称 Gemini 4 Carbon 是其最强的模型，专为考验模型智能极�
 | Kimi K3.1 Pro（Moonshot AI） | Moonshot 能力最强的 Kimi 模型，在编程、3D 创作和金融研究上有所提升 | 100 万 token | USD 2 / USD 10 | `moonshot/kimi-k3.1-pro` |
 | Qwen4-Max（阿里巴巴） | 阿里巴巴新一代旗舰多模态模型，适合编程、办公、前端设计和复杂智能体任务 | 100 万 token | USD 1.50 / USD 4.50 | `qwen/qwen4-max` |
 
-在网页聊天的模型菜单中，GPT-6.2 Sol 是 OpenAI 的当前模型之一，和 GPT-6.3 Astra 列在一起。GPT-6.2 Astra、GPT-6 Astra、GPT-6.1 Sol、GPT-6 Sol、GPT-6 Luna、Claude Fable 5.1、GLM 5.2，以及 Claude Fable 5 等早期版本位于各自提供商页面的 **显示更多** 下。早期版本会继续提供，供已有对话和 API 配置使用。
+在网页聊天的模型菜单中，GPT-6.2 Sol 是 OpenAI 的当前模型之一，和 GPT-6.3 Astra 列在一起；Claude Sonnet 5.6 是 Anthropic 的当前模型之一，排在 Claude Fable 5.2 和 Claude Opus 5.6 之后。GPT-6.2 Astra、GPT-6 Astra、GPT-6.1 Sol、GPT-6 Sol、GPT-6 Luna、Claude Fable 5.1、Claude Opus 5.5、GLM 5.2，以及 Claude Fable 5 等早期版本位于各自提供商页面的 **显示更多** 下。早期版本会继续提供，供已有对话和 API 配置使用。
 
 ## 在菜单中找到模型
 
@@ -68,7 +70,7 @@ Google 称 Gemini 4 Carbon 是其最强的模型，专为考验模型智能极�
 
 网页聊天中的大多数模型都提供一对预设。在模型菜单中先选模型，再在 **模式** 中选择 **Thinking** 或 **Fast**。只有一种预设的模型只提供这一种模式，另一种模式会显示为灰色。输入框里的模型按钮会显示模型名称和所选模式的图标。
 
-- **Thinking** 在回答前进行更多推理，适合复杂任务。Claude 的 Thinking 预设会显示思考摘要。
+- **Thinking** 在回答前进行更多推理，适合复杂任务。Claude 的 Thinking 预设会显示思考摘要；在 Claude Opus 5.6 和 Claude Sonnet 5.6 上，每一步思考结束后才会显示这一步的摘要。
 - **Fast** 使用较低的推理强度，回复更快。
 
 Thinking 会消耗更多 token。在付费方案中，用 **无限** 模型的网页聊天无论选哪个都保持无限；Claude 和 Gemini 4 选 Thinking 会消耗更多每月用量。在 Free 中，网页聊天没有月度 token 上限。
@@ -76,7 +78,7 @@ Thinking 会消耗更多 token。在付费方案中，用 **无限** 模型的�
 | 模型 | 网页聊天中的预设 |
 |---|---|
 | GPT-6.3 Astra、GPT-6.2 Astra、GPT-6.2 Sol、GPT-6 Astra、GPT-6.1 Sol、GPT-6 Sol、GPT-6 Luna | **Thinking**（中等推理强度）和 **Fast**（低推理强度） |
-| Claude Fable 5.2、Claude Fable 5.1、Claude Opus 5.5 | 始终开启思考。**Thinking** 使用中等推理强度，**Fast** 使用低推理强度。 |
+| Claude Fable 5.2、Claude Opus 5.6、Claude Sonnet 5.6、Claude Fable 5.1、Claude Opus 5.5 | 始终开启思考。**Thinking** 使用中等推理强度，**Fast** 使用低推理强度。 |
 | Kimi K3.1 Pro | 模型始终会思考。**Thinking** 使用高推理强度，**Fast** 使用低推理强度。 |
 | Qwen4-Max | **Thinking** 使用高推理强度，**Fast** 使用低推理强度。 |
 | Gemini 4 Carbon、Gemini 4 Neon、GLM 5.4、Grok 4.7 | 只有 **Thinking** |
@@ -180,12 +182,12 @@ Capriole AI 按每个模型自己的未缓存输入、缓存输入和输出费�
 
 ### 应该先用哪个 Claude 模型？
 
-Anthropic 建议大多数工作先从 Claude Opus 5.5 开始，遇到高要求推理和长周期智能体任务时再换用 Claude Fable 5.2。[Fable 5.2 vs Opus 5.5](/zh/articles/claude-fable-vs-opus) 有一张按任务划分的选择表，[Claude vs ChatGPT](/zh/articles/claude-vs-chatgpt) 则将这两个 Claude 模型与 GPT-6.3 Astra 做了对比。
+Anthropic 建议大多数工作先从 Claude Opus 5.6 开始，遇到高要求推理和长周期智能体任务时再换用 Claude Fable 5.2；对于范围明确或批量较大的日常任务，则建议使用 Claude Sonnet 5.6。[Fable 5.2 vs Opus 5.6](/zh/articles/claude-fable-vs-opus) 有一张按任务划分的选择表，[Claude vs ChatGPT](/zh/articles/claude-vs-chatgpt) 则将这两个 Claude 模型与 GPT-6.3 Astra 做了对比。
 
 ## 官方来源
 
 - [OpenAI：GPT-6.3 Astra](https://developers.openai.com/api/docs/models/gpt-6.3-astra)、[GPT-6.2 Astra](https://developers.openai.com/api/docs/models/gpt-6.2-astra)、[GPT-6.2 Sol](https://developers.openai.com/api/docs/models/gpt-6.2-sol)、[GPT-6 Astra](https://developers.openai.com/api/docs/models/gpt-6-astra)、[GPT-6.1 Sol](https://developers.openai.com/api/docs/models/gpt-6.1-sol)、[GPT-6 Sol](https://developers.openai.com/api/docs/models/gpt-6-sol) 和 [GPT-6 Luna](https://developers.openai.com/api/docs/models/gpt-6-luna)
-- [Anthropic：Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview)、[Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview) 和 [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview)
+- [Anthropic：Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview)、[Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview)、[Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview)、[Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview) 和 [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview)
 - [Google：Gemini 4 Carbon](https://aistudio.google.com/docs/models/gemini-4-carbon)、[Gemini 4 Neon](https://aistudio.google.com/docs/models/gemini-4-neon) 和 [Gemini API 价格](https://ai.google.dev/gemini-api/docs/pricing)
 - [xAI：Grok 4.7](https://docs.x.ai/developers/models/grok-4.7)
 - [Z.ai：GLM 5.4](https://docs.z.ai/guides/llm/glm-5.4)、[GLM 5.3 Flash](https://docs.z.ai/guides/llm/glm-5.3-flash) 和 [Z.ai 价格](https://docs.z.ai/guides/overview/pricing)
