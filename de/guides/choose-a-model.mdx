@@ -45,7 +45,7 @@ Diese Modelle sind ebenfalls im Web-Chat und über die API verfügbar.
 | GPT-6.1 Sol (OpenAI) | Leistung nahe an Astra zu geringeren Kosten, für komplexes Coding, Computer Use und professionelle Arbeit | 1.05M Tokens (872K in Capriole AI) | USD 2 / USD 10 | `openai/gpt-6.1-sol` |
 | GPT-6 Sol (OpenAI) | Komplexes Coding und agentische Workflows | 1.05M Tokens (872K in Capriole AI) | USD 2 / USD 10 | `openai/gpt-6-sol` |
 | GPT-6 Luna (OpenAI) | Klar umrissene Aufgaben in großer Menge, als effizientestes Modell von OpenAI | 1.05M Tokens (872K in Capriole AI) | USD 0.10 / USD 0.50 | `openai/gpt-6-luna` |
-| Claude Sonnet 5.6 (Anthropic) | Klar umrissene Coding-, Agenten- und Unternehmensaufgaben, als beste Kombination aus Geschwindigkeit und Intelligenz bei Anthropic | 1M Tokens | USD 2 / USD 10 | Web-Chat |
+| Claude Sonnet 5.6 (Anthropic) | Klar umrissene Coding-, Agenten- und Unternehmensaufgaben, als beste Kombination aus Geschwindigkeit und Intelligenz bei Anthropic | 1M Tokens | USD 2 / USD 10 | `anthropic/claude-sonnet-5-6` |
 | Claude Fable 5.1 (Anthropic) | Anspruchsvolles Reasoning und agentische Arbeit über lange Zeiträume | 1M Tokens | USD 10 / USD 50 | `anthropic/claude-fable-5-1` |
 | Claude Opus 5.5 (Anthropic) | Lang laufendes agentisches Coding und Wissensarbeit | 1M Tokens | USD 4 / USD 20 | `anthropic/claude-opus-5-5` |
 | Gemini 4 Neon (Google) | Komplexe Softwareentwicklung, Analyse und wissenschaftliches Schlussfolgern | 1M Tokens | USD 3 / USD 15 | `google/gemini-4-neon` |
@@ -156,7 +156,7 @@ completion = client.chat.completions.create(
 </CodeGroup>
 </Note>
 
-Die Flaggschiff-IDs sind `openai/gpt-6.3-astra`, `anthropic/claude-fable-5-2`, `anthropic/claude-opus-5-5` und `google/gemini-4-carbon`. Verwenden Sie bei Anthropic Messages Claude-IDs ohne Präfix, etwa `claude-opus-5-5`. Rufen Sie `GET /v1/models` für die aktuelle Liste auf oder sehen Sie unter [Modelle auflisten](/de/api-reference/endpoint/get) nach.
+Die Flaggschiff-IDs sind `openai/gpt-6.3-astra`, `anthropic/claude-fable-5-2`, `anthropic/claude-opus-5-6` und `google/gemini-4-carbon`. Verwenden Sie bei Anthropic Messages Claude-IDs ohne Präfix, etwa `claude-opus-5-6`. Rufen Sie `GET /v1/models` für die aktuelle Liste auf oder sehen Sie unter [Modelle auflisten](/de/api-reference/endpoint/get) nach.
 
 Capriole AI berechnet jede API-Anfrage in US-Dollar zu den Preisen des Modells für neue Eingabe, gecachte Eingabe und Ausgabe. [Abgerechnete Tokens erklärt](/de/articles/charged-tokens) enthält Beispiele.
 

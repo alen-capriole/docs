@@ -6,7 +6,7 @@ description: "100 万トークンあたりの入力・出力料金は、Claude F
 
 Anthropic の Claude API の料金は、**Claude Fable 5.2 が入力 100 万トークンあたり USD 8、出力 100 万トークンあたり USD 40**、**Claude Opus 5.6 が USD 4 と USD 20**、**Claude Sonnet 5.6 が USD 2 と USD 10** です。Opus 5.6 と Sonnet 5.6 は 2026 年 12 月 21 日に、Opus 5.5 や Sonnet 5.5 と同じ価格で登場しました。Fable 5.2 は Fable 5.1 の USD 10 と USD 50 より 20% 安くなっています。出力 1 トークンにつき入力 3 トークンの比率では、Anthropic の標準料金で 500 万トークンのコストは Fable 5.2 で USD 80、Opus 5.6 で USD 40、Sonnet 5.6 で USD 20、Fable 5.1 で USD 100 です。
 
-Capriole AI なら、月額 USD 14 で GPT-6.3 Astra、Grok 4.7 などとの AI チャットが無制限。公式価格より最大 90% 安い API も使えます。API は Anthropic Messages 互換のエンドポイントで Claude Fable 5.2、Fable 5.1、Opus 5.5 を Anthropic の料金より 25% 安く提供します。100 万トークンあたり、Fable 5.2 は入力 USD 6、出力 USD 30、Opus 5.5 は USD 3 と USD 15 です。Claude のリクエストはプランの月額利用枠から差し引かれます。月額利用枠は Unlimited Chat で毎月 USD 15 です。1 つの API キーで、自分のアプリでも Claude Code などのコーディング エージェントでも使えます。
+Capriole AI なら、月額 USD 14 で GPT-6.3 Astra、Grok 4.7 などとの AI チャットが無制限。公式価格より最大 90% 安い API も使えます。API は Anthropic Messages 互換のエンドポイントで Claude Fable 5.2、Opus 5.6、Sonnet 5.6、Fable 5.1、Opus 5.5 を Anthropic の料金より 25% 安く提供します。100 万トークンあたり、Fable 5.2 は入力 USD 6、出力 USD 30、Opus 5.6 は USD 3 と USD 15、Sonnet 5.6 は USD 1.50 と USD 7.50 です。Claude のリクエストはプランの月額利用枠から差し引かれます。月額利用枠は Unlimited Chat で毎月 USD 15 です。1 つの API キーで、自分のアプリでも Claude Code などのコーディング エージェントでも使えます。
 
 ## 100 万トークンあたりの Claude API 料金
 
@@ -61,7 +61,7 @@ OpenRouter のクレジット手数料も含めた 500 万トークンのテス�
 Capriole の API は Anthropic Messages と互換性があります。Anthropic SDK または任意の Messages クライアントの接続先を `https://api.caprioletech.com` に設定し、`POST /v1/messages` を呼び出してください。
 
 - `claude-latest` は Claude Fable 5.2 を選択します。そのため、設定が現在推奨される Claude モデルに追従します。
-- `claude-fable-5-2`、`claude-fable-5-1`、`claude-opus-5-5` は、モデルを明示的に選択します。
+- `claude-fable-5-2`、`claude-opus-5-6`、`claude-sonnet-5-6`、`claude-fable-5-1`、`claude-opus-5-5` は、モデルを明示的に選択します。
 - キーは Bearer トークンとして送信します。Anthropic SDK では `auth_token` として渡してください。
 
 ```python

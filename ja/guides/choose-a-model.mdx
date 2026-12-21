@@ -45,7 +45,7 @@ Google は Gemini 4 Carbon を最も強力なモデルと呼び、複雑な多�
 | GPT-6.1 Sol（OpenAI） | 低コストで Astra に近い性能。複雑なコーディング、コンピューター操作、専門業務向け | 105 万トークン（Capriole AI では 87.2 万） | USD 2 / USD 10 | `openai/gpt-6.1-sol` |
 | GPT-6 Sol（OpenAI） | 複雑なコーディングとエージェント型ワークフロー | 105 万トークン（Capriole AI では 87.2 万） | USD 2 / USD 10 | `openai/gpt-6-sol` |
 | GPT-6 Luna（OpenAI） | OpenAI で最も効率的なモデルとして、対象を絞った大量処理タスク向け | 105 万トークン（Capriole AI では 87.2 万） | USD 0.10 / USD 0.50 | `openai/gpt-6-luna` |
-| Claude Sonnet 5.6（Anthropic） | 範囲が明確なコーディング、エージェント、企業業務。速度と知性のバランスが Anthropic で最も優れたモデル | 100 万トークン | USD 2 / USD 10 | ウェブチャット |
+| Claude Sonnet 5.6（Anthropic） | 範囲が明確なコーディング、エージェント、企業業務。速度と知性のバランスが Anthropic で最も優れたモデル | 100 万トークン | USD 2 / USD 10 | `anthropic/claude-sonnet-5-6` |
 | Claude Fable 5.1（Anthropic） | 高度な推論と長時間のエージェント作業 | 100 万トークン | USD 10 / USD 50 | `anthropic/claude-fable-5-1` |
 | Claude Opus 5.5（Anthropic） | 長時間のエージェント型コーディングとナレッジワーク | 100 万トークン | USD 4 / USD 20 | `anthropic/claude-opus-5-5` |
 | Gemini 4 Neon（Google） | 複雑なソフトウェア開発、分析、科学的推論 | 100 万トークン | USD 3 / USD 15 | `google/gemini-4-neon` |
@@ -156,7 +156,7 @@ completion = client.chat.completions.create(
 </CodeGroup>
 </Note>
 
-旗艦モデルの ID は `openai/gpt-6.3-astra`、`anthropic/claude-fable-5-2`、`anthropic/claude-opus-5-5`、`google/gemini-4-carbon` です。Anthropic Messages では、`claude-opus-5-5` のようにプレフィックスなしの Claude ID を使います。最新の一覧は `GET /v1/models` を呼び出すか、[モデル一覧](/ja/api-reference/endpoint/get)で確認してください。
+旗艦モデルの ID は `openai/gpt-6.3-astra`、`anthropic/claude-fable-5-2`、`anthropic/claude-opus-5-6`、`google/gemini-4-carbon` です。Anthropic Messages では、`claude-opus-5-6` のようにプレフィックスなしの Claude ID を使います。最新の一覧は `GET /v1/models` を呼び出すか、[モデル一覧](/ja/api-reference/endpoint/get)で確認してください。
 
 Capriole AI は、各 API リクエストをモデルごとの新規入力、キャッシュ入力、出力の料金で、米ドル建てで課金します。例は[課金トークンの説明](/ja/articles/charged-tokens)をご覧ください。
 

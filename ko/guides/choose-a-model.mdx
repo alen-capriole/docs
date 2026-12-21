@@ -45,7 +45,7 @@ Google은 Gemini 4 Carbon을 복잡한 여러 단계의 코딩과 디버깅, 장
 | GPT-6.1 Sol (OpenAI) | 더 낮은 비용으로 Astra에 가까운 성능. 복잡한 코딩, 컴퓨터 사용, 전문 업무용 | 105만 토큰 (Capriole AI에서는 87.2만) | USD 2 / USD 10 | `openai/gpt-6.1-sol` |
 | GPT-6 Sol (OpenAI) | 복잡한 코딩과 에이전트 워크플로 | 105만 토큰 (Capriole AI에서는 87.2만) | USD 2 / USD 10 | `openai/gpt-6-sol` |
 | GPT-6 Luna (OpenAI) | OpenAI의 가장 효율적인 모델로, 범위가 명확한 대량 작업용 | 105만 토큰 (Capriole AI에서는 87.2만) | USD 0.10 / USD 0.50 | `openai/gpt-6-luna` |
-| Claude Sonnet 5.6 (Anthropic) | 범위가 명확한 코딩, 에이전트, 기업 업무용. Anthropic에서 속도와 지능의 균형이 가장 좋은 모델 | 100만 토큰 | USD 2 / USD 10 | 웹 채팅 |
+| Claude Sonnet 5.6 (Anthropic) | 범위가 명확한 코딩, 에이전트, 기업 업무용. Anthropic에서 속도와 지능의 균형이 가장 좋은 모델 | 100만 토큰 | USD 2 / USD 10 | `anthropic/claude-sonnet-5-6` |
 | Claude Fable 5.1 (Anthropic) | 까다로운 추론과 장기 에이전트 작업 | 100만 토큰 | USD 10 / USD 50 | `anthropic/claude-fable-5-1` |
 | Claude Opus 5.5 (Anthropic) | 오래 실행되는 에이전트 코딩과 지식 작업 | 100만 토큰 | USD 4 / USD 20 | `anthropic/claude-opus-5-5` |
 | Gemini 4 Neon (Google) | 복잡한 소프트웨어 엔지니어링, 분석 및 과학적 추론 | 100만 토큰 | USD 3 / USD 15 | `google/gemini-4-neon` |
@@ -156,7 +156,7 @@ completion = client.chat.completions.create(
 </CodeGroup>
 </Note>
 
-플래그십 ID는 `openai/gpt-6.3-astra`, `anthropic/claude-fable-5-2`, `anthropic/claude-opus-5-5`, `google/gemini-4-carbon`입니다. Anthropic Messages에서는 `claude-opus-5-5`처럼 접두사 없는 Claude ID를 쓰세요. 최신 목록은 `GET /v1/models`를 호출하거나 [모델 목록](/ko/api-reference/endpoint/get)에서 확인하세요.
+플래그십 ID는 `openai/gpt-6.3-astra`, `anthropic/claude-fable-5-2`, `anthropic/claude-opus-5-6`, `google/gemini-4-carbon`입니다. Anthropic Messages에서는 `claude-opus-5-6`처럼 접두사 없는 Claude ID를 쓰세요. 최신 목록은 `GET /v1/models`를 호출하거나 [모델 목록](/ko/api-reference/endpoint/get)에서 확인하세요.
 
 Capriole AI는 각 API 요청을 모델별 신규 입력, 캐시 입력, 출력 요금에 따라 미국 달러로 청구합니다. [과금 토큰 설명](/ko/articles/charged-tokens)에 예시가 있습니다.
 

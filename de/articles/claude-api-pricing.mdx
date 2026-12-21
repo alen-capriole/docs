@@ -6,7 +6,7 @@ description: "Pro 1M Tokens (Eingabe/Ausgabe): Claude Fable 5.2 USD 8/40, Opus 5
 
 Die Claude-API von Anthropic berechnet **für Claude Fable 5.2 USD 8 pro 1M Eingabe-Tokens und USD 40 pro 1M Ausgabe-Tokens**, **für Claude Opus 5.6 USD 4 und USD 20** und **für Claude Sonnet 5.6 USD 2 und USD 10**. Opus 5.6 und Sonnet 5.6 sind am 21. Dezember 2026 zu den gleichen Preisen wie Opus 5.5 und Sonnet 5.5 erschienen. Fable 5.2 kostet 20% weniger als Fable 5.1 mit USD 10 und USD 50. Bei drei Eingabe-Tokens pro Ausgabe-Token kosten 5M Tokens zu den Standardpreisen von Anthropic USD 80 mit Fable 5.2, USD 40 mit Opus 5.6, USD 20 mit Sonnet 5.6 und USD 100 mit Fable 5.1.
 
-Capriole AI bietet unbegrenzten KI-Chat mit GPT-6.3 Astra, Grok 4.7 und weiteren Modellen für USD 14 im Monat, dazu API-Zugriff bis zu 90% unter den offiziellen Preisen. Die API stellt Claude Fable 5.2, Fable 5.1 und Opus 5.5 über einen Anthropic-Messages-kompatiblen Endpunkt bereit, 25% unter den Preisen von Anthropic: USD 6 Eingabe und USD 30 Ausgabe pro 1M Tokens mit Fable 5.2 und USD 3 und USD 15 mit Opus 5.5. Claude-Anfragen werden vom Monatsguthaben Ihres Plans abgezogen, bei Unlimited Chat USD 15 im Monat. Ein API-Schlüssel funktioniert in Ihren eigenen Apps und in Coding-Agents wie Claude Code.
+Capriole AI bietet unbegrenzten KI-Chat mit GPT-6.3 Astra, Grok 4.7 und weiteren Modellen für USD 14 im Monat, dazu API-Zugriff bis zu 90% unter den offiziellen Preisen. Die API stellt Claude Fable 5.2, Opus 5.6, Sonnet 5.6, Fable 5.1 und Opus 5.5 über einen Anthropic-Messages-kompatiblen Endpunkt bereit, 25% unter den Preisen von Anthropic: USD 6 Eingabe und USD 30 Ausgabe pro 1M Tokens mit Fable 5.2, USD 3 und USD 15 mit Opus 5.6 und USD 1.50 und USD 7.50 mit Sonnet 5.6. Claude-Anfragen werden vom Monatsguthaben Ihres Plans abgezogen, bei Unlimited Chat USD 15 im Monat. Ein API-Schlüssel funktioniert in Ihren eigenen Apps und in Coding-Agents wie Claude Code.
 
 ## Claude-API-Preise pro 1M Tokens
 
@@ -61,7 +61,7 @@ Einen 5M-Token-Test, der auch die Credit-Gebühr von OpenRouter einbezieht, find
 Die API von Capriole ist mit Anthropic Messages kompatibel. Richten Sie das Anthropic-SDK oder einen beliebigen Messages-Client auf `https://api.caprioletech.com` aus und rufen Sie `POST /v1/messages` auf.
 
 - `claude-latest` wählt Claude Fable 5.2, sodass Ihre Konfiguration dem aktuell empfohlenen Claude-Modell folgt.
-- `claude-fable-5-2`, `claude-fable-5-1` und `claude-opus-5-5` wählen ein Modell explizit.
+- `claude-fable-5-2`, `claude-opus-5-6`, `claude-sonnet-5-6`, `claude-fable-5-1` und `claude-opus-5-5` wählen ein Modell explizit.
 - Senden Sie Ihren Schlüssel als Bearer-Token. Im Anthropic-SDK übergeben Sie ihn als `auth_token`.
 
 ```python

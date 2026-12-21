@@ -70,7 +70,7 @@ Fable 5.2 está hecho para el trabajo de software con menos estructura. Según A
 
 En la práctica, usa Opus 5.6 para los cambios del día a día y las refactorizaciones grandes, y deja a Fable 5.2 el trabajo que abarca muchos repositorios y muchas horas, que parte de una idea vaga o que ya ha frenado a Opus 5.6.
 
-En Capriole AI, una sola clave API ejecuta ambos en agentes de programación, a USD 6 / USD 30 por 1M de tokens en Fable 5.2 y USD 3 / USD 15 en Opus 5.5. La [configuración de Claude Code](/es/integrations/claude-code) empieza con Fable 5.2, y `/model opus` cambia a Opus 5.5 en la misma sesión. La clave también funciona en [10 agentes de programación documentados](/es/guides/one-api-key-coding-agents), y [cuánto cuesta un mes de Claude Code](/es/articles/claude-code-cost) calcula el costo del trabajo con agentes.
+En Capriole AI, una sola clave API llama a ambos modelos, a USD 6 / USD 30 por 1M de tokens en Fable 5.2 y USD 3 / USD 15 en Opus 5.6. La [configuración de Claude Code](/es/integrations/claude-code) empieza con Fable 5.2, y `/model opus` cambia a Opus 5.5 en la misma sesión. La clave también funciona en [10 agentes de programación documentados](/es/guides/one-api-key-coding-agents), y [cuánto cuesta un mes de Claude Code](/es/articles/claude-code-cost) calcula el costo del trabajo con agentes.
 
 ## Benchmarks publicados por Anthropic
 
@@ -128,7 +128,7 @@ En Fable 5.2, 5M de tokens con tres tokens de entrada por cada token de salida c
 
 Con esta mezcla, los USD 15 de saldo mensual de Unlimited Chat cubren 1.25M de tokens de Fable 5.2 o 2.5M de tokens de Opus 5.6. Capriole AI cobra las lecturas de caché a USD 0.18 por 1M de tokens y las escrituras de caché como entrada normal, como explica [tokens cobrados](/es/articles/charged-tokens).
 
-En la API, llama a `claude-fable-5-2` o `claude-opus-5-5` en el endpoint de Anthropic Messages, o a `anthropic/claude-fable-5-2` y `anthropic/claude-opus-5-5` en OpenAI Chat Completions. `claude-latest` apunta a Fable 5.2. [Precios de la API de Claude](/es/articles/claude-api-pricing) explica con más detalle la caché, el procesamiento por lotes y Fable 5.1.
+En la API, llama a `claude-fable-5-2` o `claude-opus-5-6` en el endpoint de Anthropic Messages, o a `anthropic/claude-fable-5-2` y `anthropic/claude-opus-5-6` en OpenAI Chat Completions. `claude-latest` apunta a Fable 5.2. [Precios de la API de Claude](/es/articles/claude-api-pricing) explica con más detalle la caché, el procesamiento por lotes y Fable 5.1.
 
 ## Fable 5.2 y Opus 5.6 en los planes de Claude
 
