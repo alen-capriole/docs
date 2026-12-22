@@ -1,12 +1,12 @@
 ---
 title: "Claude Code 费用：订阅与 API 对比，比标价低 25%"
 sidebarTitle: "Claude Code 费用"
-description: "Claude Code 用 Claude 方案每月 USD 20 至 USD 200，用 API 则按 token 计费。Capriole AI 用 Fable 5.2 和 Opus 5.5 运行它，比标价低 25%。"
+description: "Claude Code 用 Claude 方案每月 USD 20 至 USD 200，用 API 则按 token 计费。在 Capriole AI 上，Fable 5.2、Opus 5.6 和 Opus 5.5 比标价低 25%。"
 ---
 
-Claude Code 的费用是：**Claude Pro 每月 USD 20，Max 每月 USD 100，Ultra 每月 USD 200**。如果走 Claude API，则改为按 token 付费：Claude Fable 5.2 每 100 万输入 token USD 8、每 100 万输出 token USD 40，Claude Opus 5.5 分别为 USD 4 和 USD 20。Anthropic 称，在企业部署中，Claude Code 平均每位开发者每个活跃日约 USD 13，每月 USD 150 至 USD 250。
+Claude Code 的费用是：**Claude Pro 每月 USD 20，Max 每月 USD 100，Ultra 每月 USD 200**。如果走 Claude API，则改为按 token 付费：Claude Fable 5.2 每 100 万输入 token USD 8、每 100 万输出 token USD 40，Claude Opus 5.6 分别为 USD 4 和 USD 20。Anthropic 称，在企业部署中，Claude Code 平均每位开发者每个活跃日约 USD 13，每月 USD 150 至 USD 250。
 
-Capriole AI 每月 USD 14，无限使用 GPT-6.3 Astra、Grok 4.7 等模型对话；API 比官方价格最多便宜 90%。在 Claude 上，用它的 API 运行 Claude Code，输入和输出价格比 Anthropic 低 25%：Claude Fable 5.2 每 100 万输入 token USD 6、每 100 万输出 token USD 30，Claude Opus 5.5 分别为 USD 3 和 USD 15。请求从你方案的每月用量中扣除。在[下面的月度示例](#一个月-claude-code-费用的计算示例)中，按 Anthropic 标价，Claude Code 在 Fable 5.2 上要 USD 378，按 Capriole AI 的费率为 USD 270。
+Capriole AI 每月 USD 14，无限使用 GPT-6.3 Astra、Grok 4.7 等模型对话；API 比官方价格最多便宜 90%。在 Claude 上，用它的 API 运行 Claude Code，输入和输出价格比 Anthropic 低 25%：Claude Fable 5.2 每 100 万输入 token USD 6、每 100 万输出 token USD 30，Claude Opus 5.6 分别为 USD 3 和 USD 15。请求从你方案的每月用量中扣除。在[下面的月度示例](#一个月-claude-code-费用的计算示例)中，按 Anthropic 标价，Claude Code 在 Fable 5.2 上要 USD 378，按 Capriole AI 的费率为 USD 270。
 
 ## Claude Code 每月要花多少钱？
 
@@ -19,7 +19,7 @@ Anthropic 通过付费 Claude 方案和 API 计费两种方式提供 Claude Code
 | Claude Ultra | 每月 USD 200 | 每周用量为 Pro 的 10 倍，已验证账户没有五小时限制 |
 | Claude Team | Standard 席位每席每月 USD 25，Premium 席位 USD 125；按年付费分别为 USD 20 和 USD 100 | 每个席位的额度与 Claude 聊天和 Cowork 共用，按五小时和每周两个窗口计算。Premium 席位的用量是 Standard 席位的 5 倍 |
 | Claude API | 按标价逐 token 计费 | 每个输入、缓存和输出 token 都计费 |
-| Capriole AI | 每月 USD 14（Unlimited Chat）、USD 48（Pro）或 USD 88（Max） | 按 token 从方案每月 USD 15、USD 55 或 USD 100 的用量中扣除，Pro 和 Max 之后可用充值余额。Claude 输入和输出比标价低 25%，缓存写入按输入计费，Fable 5.2 和 Opus 5.5 的缓存读取每 100 万 USD 0.18 |
+| Capriole AI | 每月 USD 14（Unlimited Chat）、USD 48（Pro）或 USD 88（Max） | 按 token 从方案每月 USD 15、USD 55 或 USD 100 的用量中扣除，Pro 和 Max 之后可用充值余额。Claude 输入和输出比标价低 25%，缓存写入按输入计费，Fable 5.2 和 Opus 5.6 的缓存读取每 100 万 USD 0.18 |
 
 Claude Code 也可以在 Amazon Bedrock、Google Cloud 的 Agent Platform 和 Microsoft Foundry 上运行，由你的云账户按 token 计费。
 
@@ -39,7 +39,7 @@ Claude 方案为 Claude Code 提供固定月费和用量限制，API 则对每�
 
 Claude Code 会发送四类 token：未缓存输入、提示缓存写入、提示缓存读取和输出。Anthropic 对每一类分别定价。Capriole AI 把缓存写入按输入计费，因此只有三项费率。
 
-| Token 类型 | Claude Fable 5.2 | Claude Opus 5.5 | Capriole AI，Fable 5.2 | Capriole AI，Opus 5.5 |
+| Token 类型 | Claude Fable 5.2 | Claude Opus 5.6 | Capriole AI，Fable 5.2 | Capriole AI，Opus 5.6 |
 |---|---:|---:|---:|---:|
 | 输入 | USD 8 | USD 4 | USD 6 | USD 3 |
 | 5 分钟缓存写入 | USD 10 | USD 5 | USD 6 | USD 3 |
@@ -47,7 +47,7 @@ Claude Code 会发送四类 token：未缓存输入、提示缓存写入、提�
 | 缓存读取 | USD 0.20 | USD 0.20 | USD 0.18 | USD 0.18 |
 | 输出（含思考） | USD 40 | USD 20 | USD 30 | USD 15 |
 
-Capriole AI 按输入费率计费缓存写入，按缓存输入费率计费缓存读取，详见[计费 token 说明](/zh/articles/charged-tokens)。在 Claude Code 中，Fable 模型和 Opus 5.5 始终使用扩展思考，思考 token 按输出计费。在输出上，Fable 5.2 每 100 万 USD 40 降到 USD 30，低 25%。
+Claude Opus 5.5 的各类 token 价格都与 Opus 5.6 相同。Capriole AI 按输入费率计费缓存写入，按缓存输入费率计费缓存读取，详见[计费 token 说明](/zh/articles/charged-tokens)。在 Claude Code 中，Fable 模型、Opus 5.6 和 Opus 5.5 始终使用扩展思考，思考 token 按输出计费。在输出上，Fable 5.2 每 100 万 USD 40 降到 USD 30，低 25%。
 
 按标准输入和输出费率、输入与输出 token 3:1 的比例计算，500 万 token 在 Fable 5.2 上通过 Anthropic 要 USD 80（3.75 × USD 8 + 1.25 × USD 40），在 Capriole AI 上要 USD 60（3.75 × USD 6 + 1.25 × USD 30），低 25%。批处理、快速模式和仅限美国的推理费率见 [Claude API 价格](/zh/articles/claude-api-pricing)。
 
@@ -61,7 +61,7 @@ Anthropic 的 [Claude Code 费用指南](https://code.claude.com/docs/en/costs)�
 
 Claude Code 每次请求都会重新发送整段对话，其中大部分从提示缓存读取。在 Anthropic 费用指南的示例会话中，缓存读取约占 token 总量的 94%。本示例按同样的结构估算一位开发者一个月的用量。缓存写入按 5 分钟费率计算，这是 Claude Code 使用 API Key 时的默认设置。
 
-| 当月 token | 数量 | Fable 5.2，Anthropic API | Opus 5.5，Anthropic API | Fable 5.2，Capriole AI | Opus 5.5，Capriole AI |
+| 当月 token | 数量 | Fable 5.2，Anthropic API | Opus 5.6，Anthropic API | Fable 5.2，Capriole AI | Opus 5.6，Capriole AI |
 |---|---:|---:|---:|---:|---:|
 | 未缓存输入 | 100 万 | USD 8 | USD 4 | USD 6 | USD 3 |
 | 缓存写入（5 分钟） | 1,500 万 | USD 150 | USD 75 | USD 90 | USD 45 |
@@ -69,9 +69,9 @@ Claude Code 每次请求都会重新发送整段对话，其中大部分从提�
 | 输出（含思考） | 400 万 | USD 160 | USD 80 | USD 120 | USD 60 |
 | **合计** | **3.2 亿** | **USD 378** | **USD 219** | **USD 270** | **USD 162** |
 
-按 Anthropic 标价，这个月在 Fable 5.2 上要 USD 378，在 Opus 5.5 上要 USD 219；Opus 的数字落在 Anthropic 公布的企业部署每月 USD 150 至 USD 250 区间内。
+按 Anthropic 标价，这个月在 Fable 5.2 上要 USD 378，在 Opus 5.6 上要 USD 219；Opus 的数字落在 Anthropic 公布的企业部署每月 USD 150 至 USD 250 区间内。
 
-按 Capriole AI 的费率，同一个月在 Fable 5.2 上要 **USD 270**，在 Opus 5.5 上要 **USD 162**，分别比 Anthropic 标价低 USD 108（29%）和 USD 57（26%）。在 Max 上，每月 USD 88 包含 USD 100 用量，因此 Fable 5.2 的这个月为 USD 88 加 USD 170 充值，共 USD 258，还可用标有 **无限** 的模型无限网页聊天。
+按 Capriole AI 的费率，同一个月在 Fable 5.2 上要 **USD 270**，在 Opus 5.6 上要 **USD 162**，分别比 Anthropic 标价低 USD 108（29%）和 USD 57（26%）。在 Max 上，每月 USD 88 包含 USD 100 用量，因此 Fable 5.2 的这个月为 USD 88 加 USD 170 充值，共 USD 258，还可用标有 **无限** 的模型无限网页聊天。
 
 ### 计算你自己一个月的费用
 
@@ -93,10 +93,10 @@ capriole_cost = (uncached_input + cache_writes) × input_price
 ## 在 Capriole AI 上运行 Claude Code
 
 1. 订阅 Unlimited Chat、Pro 或 Max，并在 [API 页面](https://www.capriole.ai/zh?view=api)创建 API Key。
-2. 在 `~/.claude/settings.json` 中，把 `ANTHROPIC_BASE_URL` 设为 `https://api.caprioletech.com`，把 `ANTHROPIC_AUTH_TOKEN` 设为你的 Key，把 `model` 设为 `claude-fable-5-2` 或 `claude-opus-5-5`。
+2. 在 `~/.claude/settings.json` 中，把 `ANTHROPIC_BASE_URL` 设为 `https://api.caprioletech.com`，把 `ANTHROPIC_AUTH_TOKEN` 设为你的 Key，把 `model` 设为 `claude-fable-5-2` 或 `claude-opus-5-6`。
 3. 在项目中运行 `claude`，用 `/model` 切换模型。
 
-[Claude Code 配置指南](/zh/integrations/claude-code)提供完整的设置文件，包括让 `/model opus` 选中 Opus 5.5 的别名设置，以及常见错误的解决方法。之后每个请求都会出现在 API 页面的用量表中，显示其输入和缓存 token 以及费用。
+[Claude Code 配置指南](/zh/integrations/claude-code)提供完整的设置文件，包括让 `/model opus` 选中 Opus 5.6 的别名设置，以及常见错误的解决方法。之后每个请求都会出现在 API 页面的用量表中，显示其输入和缓存 token 以及费用。
 
 ## 降低 Claude Code 费用的方法
 
@@ -109,9 +109,9 @@ Anthropic 的费用指南和提示缓存指南建议养成以下习惯：
 - **保持 CLAUDE.md 简短。** 它会加载到每个会话中；把工作流指令移到 skills 里，skills 只在用到时才加载。
 - **给子智能体用更小的模型**，处理简单的工作。
 
-Anthropic 的模型概览建议大多数工作先用 Opus 5.5 而不是 Fable 5.2，而且在 Anthropic API 上，Opus 5.5 的输入、输出和缓存写入价格只有 Fable 5.2 的一半；[什么时候该用哪个 Claude 模型](/zh/articles/claude-fable-vs-opus)对比了这两个模型。
+Anthropic 的模型概览建议大多数工作先用 Opus 5.6 而不是 Fable 5.2，而且在 Anthropic API 上，Opus 5.6 的输入、输出和缓存写入价格只有 Fable 5.2 的一半；[什么时候该用哪个 Claude 模型](/zh/articles/claude-fable-vs-opus)对比了这两个模型。对于范围明确或批量较大的任务，Anthropic 建议使用 Claude Sonnet 5.6，价格是 Opus 5.6 的一半：每 100 万 token 在 Anthropic API 上为 USD 2 / USD 10，在 Capriole AI 上为 USD 1.50 / USD 7.50。
 
-在 Capriole AI 上，保持缓存命中同样能压低费用：在 Fable 5.2 和 Opus 5.5 上，缓存读取每 100 万 USD 0.18，而输入分别为 USD 6 和 USD 3。
+在 Capriole AI 上，保持缓存命中同样能压低费用：在 Fable 5.2 和 Opus 5.6 上，缓存读取每 100 万 USD 0.18，而输入分别为 USD 6 和 USD 3。
 
 ## 每月 USD 14 包含什么
 
@@ -127,7 +127,7 @@ API Key 需要 Unlimited Chat、Pro、Max 或 Team。
 
 ### 使用 Claude Code 最便宜的方式是什么？
 
-少用 token，并让每个 token 更便宜。在任务之间清空上下文，每个会话只用一个模型，简单工作降低推理强度。然后在 Capriole AI 的 API 上运行 Claude Code：Claude Fable 5.2 和 Opus 5.5 的输入和输出价格比 Anthropic 低 25%，费用从你方案的每月用量中扣除，起步的 USD 14 Unlimited Chat 方案每月含 USD 15。
+少用 token，并让每个 token 更便宜。在任务之间清空上下文，每个会话只用一个模型，简单工作降低推理强度。然后在 Capriole AI 的 API 上运行 Claude Code：Claude Fable 5.2 和 Opus 5.6 的输入和输出价格比 Anthropic 低 25%，费用从你方案的每月用量中扣除，起步的 USD 14 Unlimited Chat 方案每月含 USD 15。
 
 ### Claude Code 用订阅更便宜还是用 API 更便宜？
 
@@ -157,7 +157,7 @@ Capriole AI 是独立工作区，与 Anthropic 无隶属关系。
 
 ## 官方来源
 
-我们于 2026 年 12 月 4 日核对了这些页面。
+我们于 2026 年 12 月 4 日核对了这些页面，并于 2026 年 12 月 22 日再次核对了 Anthropic 的 API 价格和模型概览。
 
 - Anthropic：[Claude 方案与价格](https://claude.com/pricing)
 - Anthropic：[Claude API 定价](https://platform.claude.com/docs/en/about-claude/pricing)

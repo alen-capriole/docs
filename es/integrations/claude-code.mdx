@@ -1,10 +1,10 @@
 ---
 title: "Claude Code con una API personalizada: configura Capriole AI"
 sidebarTitle: "Claude Code"
-description: "Conecta Claude Code a Capriole AI con un archivo de ajustes. Usa Claude Fable 5.2 y Opus 5.5 pagando un 25% menos que en la API oficial."
+description: "Conecta Claude Code a Capriole AI con un archivo de ajustes. Usa Claude Fable 5.2 y Opus 5.6 pagando un 25% menos que en la API oficial."
 ---
 
-Con una sola clave API de Capriole AI, usas Claude Fable 5.2 y Opus 5.5 en Claude Code pagando un 25% menos que los precios oficiales de la API.
+Con una sola clave API de Capriole AI, usas Claude Fable 5.2 y Opus 5.6 en Claude Code pagando un 25% menos que los precios oficiales de la API.
 
 ## Qué es Claude Code
 
@@ -55,7 +55,7 @@ El script muestra cada cambio y pregunta antes de escribir nada. Hace una copia 
 En la [página de API](https://www.capriole.ai/es?view=api), selecciona **Conectar agente**, elige Claude Desktop y macOS, y pega tu clave API. Ejecuta en Terminal el comando que aparece. Instala un plugin de Capriole AI en `~/.claude/skills/capriole-ai/` y guarda tu clave en `~/.capriole-ai/key`. A diferencia del comando de Claude Code CLI, no envía ninguna solicitud de prueba.
 
 - Las nuevas sesiones de Code en Claude Desktop, y Claude Code en la terminal, usan Capriole AI. Chat, Cowork y tu inicio de sesión de Claude quedan como están.
-- Sonnet 5.5 se ejecuta en Fable 5.2, y Haiku 5.5 en Sonnet 4.6.
+- Sonnet 5.5 se ejecuta en Sonnet 5.6, y Haiku 5.5 en Sonnet 4.6.
 - Inicia una nueva sesión de Code cuando termine el comando.
 - Después de desconectar, las nuevas sesiones de Code vuelven a tu plan de Claude.
 
@@ -65,7 +65,7 @@ Para configurar Claude Code CLI por tu cuenta, sigue los pasos de abajo.
 
 ### Validación de modelos
 
-Claude Code 2.1.304 supera una prueba de lectura de archivos, escritura de archivos y respuesta final a través de Capriole AI con todos los modelos de la sección Modelos compatibles, usando la configuración siguiente.
+Claude Code 2.1.304 supera una prueba de lectura de archivos, escritura de archivos y respuesta final a través de Capriole AI con Fable 5.2, Opus 5.5 y todos los modelos anteriores de la sección Modelos compatibles, usando la configuración siguiente.
 
 Crea o actualiza `~/.claude/settings.json`:
 
@@ -75,8 +75,8 @@ Crea o actualiza `~/.claude/settings.json`:
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.caprioletech.com",
     "ANTHROPIC_AUTH_TOKEN": "YOUR_CAPRIOLE_AI_API_KEY",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-fable-5-2",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-6",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-6",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-4-6"
   }
 }
@@ -87,7 +87,7 @@ Qué hace cada ajuste:
 - `model` es el modelo por defecto para las sesiones nuevas. El modelo que eliges con `/model` se guarda y se usa la próxima vez.
 - `ANTHROPIC_BASE_URL` envía las solicitudes a Capriole AI. No añadas `/v1`; Claude Code añade `/v1/messages` por su cuenta.
 - `ANTHROPIC_AUTH_TOKEN` envía tu clave como token Bearer, que es lo que Capriole AI exige.
-- Los tres valores `ANTHROPIC_DEFAULT_*_MODEL` asignan los alias `opus`, `sonnet` y `haiku` a modelos que Capriole AI sirve. `haiku` es el modelo que Claude Code usa para tareas rápidas en segundo plano.
+- Los tres valores `ANTHROPIC_DEFAULT_*_MODEL` asignan los alias `opus`, `sonnet` y `haiku` a modelos que Capriole AI sirve. `haiku` es el modelo que Claude Code usa para tareas rápidas en segundo plano. Con Opus 5.6 y Sonnet 5.6, usa Claude Code 2.1.354 o posterior; ejecuta `claude update` para actualizar.
 
 Para una configuración de shell de una sola vez, exporta el endpoint y el token, y luego pasa el modelo:
 
@@ -105,7 +105,7 @@ Inicia Claude Code desde el directorio de tu proyecto:
 claude
 ```
 
-Cambia de modelo dentro de una sesión con `/model`, por ejemplo `/model opus` para Opus 5.5; [Fable 5.2 vs Opus 5.5](/es/articles/claude-fable-vs-opus) muestra cuál usar para programar. Para una ejecución no interactiva, usa el modo print:
+Cambia de modelo dentro de una sesión con `/model`, por ejemplo `/model opus` para Opus 5.6; [Fable 5.2 vs Opus 5.6](/es/articles/claude-fable-vs-opus) muestra cuál usar para programar. Para una ejecución no interactiva, usa el modo print:
 
 ```bash
 claude -p "Explain this repository."
@@ -116,6 +116,8 @@ claude -p "Explain this repository."
 Claude Code usa el protocolo Anthropic Messages, así que admite los modelos Claude de Capriole AI:
 
 - `claude-fable-5-2` (Fable 5.2, el modelo por defecto recomendado)
+- `claude-opus-5-6` (Opus 5.6)
+- `claude-sonnet-5-6` (Sonnet 5.6)
 - `claude-opus-5-5` (Opus 5.5)
 - `claude-fable-5-1`
 - `claude-fable-5`

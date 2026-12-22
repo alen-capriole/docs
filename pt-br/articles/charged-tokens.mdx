@@ -35,17 +35,19 @@ No Anthropic Messages, as gravações de cache são cobradas como entrada sem ca
 | Modelo | Entrada | Entrada em cache | Saída |
 |---|---:|---:|---:|
 | GPT-6.3 Astra | USD 1.50 | USD 0.15 | USD 0.69 |
+| Claude Opus 5.6 | USD 3.00 | USD 0.18 | USD 15.00 |
+| Claude Sonnet 5.6 | USD 1.50 | USD 0.09 | USD 7.50 |
 | Claude Opus 5.5 | USD 3.00 | USD 0.18 | USD 15.00 |
 | Claude Fable 5.2 | USD 6.00 | USD 0.18 | USD 30.00 |
 
-A entrada em cache custa 10% da tarifa de entrada, arredondada para cima ao centavo, então a tarifa de entrada de USD 1.88 do GPT-6 Astra dá uma tarifa em cache de USD 0.19. O Claude Fable 5.2 e o Claude Opus 5.5 cobram USD 0.18 por 1M de tokens em cache, e o Gemini 4 Neon, USD 0.14. [Planos e limites](/pt-br/guides/plans-and-limits#api-e-tarifas-dos-modelos) traz mais tarifas.
+A entrada em cache custa 10% da tarifa de entrada, arredondada para cima ao centavo, então a tarifa de entrada de USD 1.88 do GPT-6 Astra dá uma tarifa em cache de USD 0.19. O Claude Fable 5.2, o Claude Opus 5.6 e o Claude Opus 5.5 cobram USD 0.18 por 1M de tokens em cache, o Claude Sonnet 5.6, USD 0.09, e o Gemini 4 Neon, USD 0.14. [Planos e limites](/pt-br/guides/plans-and-limits#api-e-tarifas-dos-modelos) traz mais tarifas.
 
 ## Três exemplos reproduzíveis
 
 | Exemplo | Modelo | Entrada total | Entrada em cache | Saída | Cálculo | Custo |
 |---|---|---:|---:|---:|---|---:|
 | Sem acerto de cache | GPT-6.3 Astra | 800 | 0 | 200 | `(800 × 1.50 + 200 × 0.69) ÷ 1M` | USD 0.001338 |
-| Prompt em grande parte em cache | Claude Opus 5.5 | 10,000 | 8,000 | 500 | `(2,000 × 3.00 + 8,000 × 0.18 + 500 × 15.00) ÷ 1M` | USD 0.01494 |
+| Prompt em grande parte em cache | Claude Opus 5.6 | 10,000 | 8,000 | 500 | `(2,000 × 3.00 + 8,000 × 0.18 + 500 × 15.00) ÷ 1M` | USD 0.01494 |
 | Grande acerto de cache informado | Claude Fable 5.2 | 228,807 | 228,224 | 90 | `(583 × 6.00 + 228,224 × 0.18 + 90 × 30.00) ÷ 1M` | USD 0.047278 |
 
 Sem acerto de cache, a terceira solicitação custaria USD 1.375542: `(228,807 × 6.00 + 90 × 30.00) ÷ 1M`. Ela custa USD 0.047278 porque o provedor informou 228,224 tokens de entrada como em cache.

@@ -1,12 +1,12 @@
 ---
 title: "Claude Code の料金：サブスクと API を比較、定価より 25% 安く"
 sidebarTitle: "Claude Code の料金"
-description: "Claude Code は Claude のプランで月額 USD 20〜USD 200、API ではトークンごとの課金です。Capriole AI なら Fable 5.2 と Opus 5.5 で定価より 25% 安く使えます。"
+description: "Claude Code は Claude のプランで月額 USD 20〜USD 200、API ではトークンごとの課金です。Capriole AI では Fable 5.2、Opus 5.6、Opus 5.5 が定価より 25% 安くなります。"
 ---
 
-Claude Code の料金は、**Claude Pro で月額 USD 20、Max で USD 100、Ultra で USD 200** です。Claude API ではトークンごとの支払いになり、Claude Fable 5.2 は入力 100 万トークンあたり USD 8、出力 100 万トークンあたり USD 40、Claude Opus 5.5 は USD 4 と USD 20 です。Anthropic によると、エンタープライズでの導入全体で、Claude Code のコストは開発者 1 人あたり稼働日 1 日で平均約 USD 13、月に USD 150〜USD 250 です。
+Claude Code の料金は、**Claude Pro で月額 USD 20、Max で USD 100、Ultra で USD 200** です。Claude API ではトークンごとの支払いになり、Claude Fable 5.2 は入力 100 万トークンあたり USD 8、出力 100 万トークンあたり USD 40、Claude Opus 5.6 は USD 4 と USD 20 です。Anthropic によると、エンタープライズでの導入全体で、Claude Code のコストは開発者 1 人あたり稼働日 1 日で平均約 USD 13、月に USD 150〜USD 250 です。
 
-Capriole AI なら、月額 USD 14 で GPT-6.3 Astra、Grok 4.7 などとの AI チャットが無制限。公式価格より最大 90% 安い API も使えます。Claude では、その API で Claude Code を Anthropic の入力・出力料金より 25% 安く動かせます。Claude Fable 5.2 は入力 100 万トークンあたり USD 6、出力 100 万トークンあたり USD 30、Claude Opus 5.5 は USD 3 と USD 15 です。リクエストにはプランの月額利用枠を使います。[下の 1 か月の例](#claude-code-1-か月分の計算例)では、Claude Code のコストは Anthropic の定価で Fable 5.2 を使うと USD 378、Capriole AI の料金なら USD 270 です。
+Capriole AI なら、月額 USD 14 で GPT-6.3 Astra、Grok 4.7 などとの AI チャットが無制限。公式価格より最大 90% 安い API も使えます。Claude では、その API で Claude Code を Anthropic の入力・出力料金より 25% 安く動かせます。Claude Fable 5.2 は入力 100 万トークンあたり USD 6、出力 100 万トークンあたり USD 30、Claude Opus 5.6 は USD 3 と USD 15 です。リクエストにはプランの月額利用枠を使います。[下の 1 か月の例](#claude-code-1-か月分の計算例)では、Claude Code のコストは Anthropic の定価で Fable 5.2 を使うと USD 378、Capriole AI の料金なら USD 270 です。
 
 ## Claude Code の月額料金はいくらか
 
@@ -19,7 +19,7 @@ Anthropic は、有料の Claude プランと API 課金で Claude Code を提�
 | Claude Ultra | 月額 USD 200 | 週あたり Pro の 10 倍の使用量。認証済みアカウントは 5 時間の制限なし |
 | Claude Team | Standard シートは 1 シートあたり月額 USD 25、Premium シートは USD 125。年払いならそれぞれ USD 20 と USD 100 | シートごとの利用枠を Claude のチャットや Cowork と共有し、5 時間と週単位の枠がある。Premium シートは Standard シートの 5 倍の使用量 |
 | Claude API | 定価でトークンごとに課金 | 入力、キャッシュ、出力のすべてのトークンに課金 |
-| Capriole AI | 月額 USD 14（Unlimited Chat）、USD 48（Pro）、USD 88（Max） | プランの月額利用枠（USD 15、USD 55、USD 100）からトークンごとに支払い、Pro と Max ではその後チャージを使用。Claude の入力と出力は定価より 25% 安く、キャッシュ書き込みは入力として課金、キャッシュ読み取りは Fable 5.2 と Opus 5.5 で 100 万あたり USD 0.18 |
+| Capriole AI | 月額 USD 14（Unlimited Chat）、USD 48（Pro）、USD 88（Max） | プランの月額利用枠（USD 15、USD 55、USD 100）からトークンごとに支払い、Pro と Max ではその後チャージを使用。Claude の入力と出力は定価より 25% 安く、キャッシュ書き込みは入力として課金、キャッシュ読み取りは Fable 5.2 と Opus 5.6 で 100 万あたり USD 0.18 |
 
 Claude Code は Amazon Bedrock、Google Cloud の Agent Platform、Microsoft Foundry でも動作し、その場合はクラウド アカウントにトークンごとに請求されます。
 
@@ -39,7 +39,7 @@ Claude のプランでは、Claude Code に固定の月額料金と使用制限�
 
 Claude Code が送るトークンは、キャッシュされない入力、プロンプト キャッシュへの書き込み、プロンプト キャッシュからの読み取り、出力の 4 種類です。Anthropic はそれぞれに別の料金を設定していますが、Capriole AI はキャッシュ書き込みを入力として課金するため、料金は 3 種類です。
 
-| トークンの種類 | Claude Fable 5.2 | Claude Opus 5.5 | Capriole AI（Fable 5.2） | Capriole AI（Opus 5.5） |
+| トークンの種類 | Claude Fable 5.2 | Claude Opus 5.6 | Capriole AI（Fable 5.2） | Capriole AI（Opus 5.6） |
 |---|---:|---:|---:|---:|
 | 入力 | USD 8 | USD 4 | USD 6 | USD 3 |
 | 5 分キャッシュ書き込み | USD 10 | USD 5 | USD 6 | USD 3 |
@@ -47,7 +47,7 @@ Claude Code が送るトークンは、キャッシュされない入力、プ�
 | キャッシュ読み取り | USD 0.20 | USD 0.20 | USD 0.18 | USD 0.18 |
 | 出力（思考を含む） | USD 40 | USD 20 | USD 30 | USD 15 |
 
-[Capriole AI の課金トークンの説明](/ja/articles/charged-tokens)のとおり、Capriole AI はキャッシュ書き込みを入力料金で、キャッシュ読み取りをキャッシュ入力料金で課金します。Claude Code では Fable モデルと Opus 5.5 が常に拡張思考を使い、思考トークンは出力として課金されます。出力では、Fable 5.2 の 100 万あたり USD 40 が USD 30 になり、25% 安くなります。
+Claude Opus 5.5 の料金は、どの種類のトークンでも Opus 5.6 と同じです。[Capriole AI の課金トークンの説明](/ja/articles/charged-tokens)のとおり、Capriole AI はキャッシュ書き込みを入力料金で、キャッシュ読み取りをキャッシュ入力料金で課金します。Claude Code では Fable モデル、Opus 5.6、Opus 5.5 が常に拡張思考を使い、思考トークンは出力として課金されます。出力では、Fable 5.2 の 100 万あたり USD 40 が USD 30 になり、25% 安くなります。
 
 標準の入出力料金で、出力 1 トークンにつき入力 3 トークンの比率なら、Fable 5.2 の 500 万トークンは Anthropic で USD 80（3.75 × USD 8 + 1.25 × USD 40）、Capriole AI で USD 60（3.75 × USD 6 + 1.25 × USD 30）となり、25% 安くなります。バッチ、高速モード、米国内のみの推論の料金は [Claude API の料金](/ja/articles/claude-api-pricing)で説明しています。
 
@@ -61,7 +61,7 @@ Anthropic の [Claude Code のコスト ガイド](https://code.claude.com/docs/
 
 Claude Code はリクエストのたびに会話全体を送り直し、その大部分をプロンプト キャッシュから読み取ります。Anthropic のコスト ガイドにあるサンプル セッションでは、トークンの約 94% がキャッシュ読み取りです。この例では、その構成のまま開発者 1 人の 1 か月分を計算します。キャッシュ書き込みには、API キー使用時に Claude Code がデフォルトで使う 5 分の料金を適用しています。
 
-| 1 か月のトークン | 量 | Fable 5.2（Anthropic API） | Opus 5.5（Anthropic API） | Fable 5.2（Capriole AI） | Opus 5.5（Capriole AI） |
+| 1 か月のトークン | 量 | Fable 5.2（Anthropic API） | Opus 5.6（Anthropic API） | Fable 5.2（Capriole AI） | Opus 5.6（Capriole AI） |
 |---|---:|---:|---:|---:|---:|
 | キャッシュされない入力 | 100 万 | USD 8 | USD 4 | USD 6 | USD 3 |
 | キャッシュ書き込み（5 分） | 1,500 万 | USD 150 | USD 75 | USD 90 | USD 45 |
@@ -69,9 +69,9 @@ Claude Code はリクエストのたびに会話全体を送り直し、その�
 | 出力（思考を含む） | 400 万 | USD 160 | USD 80 | USD 120 | USD 60 |
 | **合計** | **3.2 億** | **USD 378** | **USD 219** | **USD 270** | **USD 162** |
 
-Anthropic の定価では、この 1 か月のコストは Fable 5.2 で USD 378、Opus 5.5 で USD 219 です。Opus の金額は、Anthropic がエンタープライズでの導入について報告している月 USD 150〜USD 250 の範囲に収まります。
+Anthropic の定価では、この 1 か月のコストは Fable 5.2 で USD 378、Opus 5.6 で USD 219 です。Opus の金額は、Anthropic がエンタープライズでの導入について報告している月 USD 150〜USD 250 の範囲に収まります。
 
-Capriole AI の料金では、同じ 1 か月のコストは Fable 5.2 で **USD 270**、Opus 5.5 で **USD 162** で、Anthropic の定価よりそれぞれ USD 108（29%）、USD 57（26%）安くなります。Max なら月額 USD 88 に USD 100 の月額利用枠が含まれるため、Fable 5.2 の 1 か月は USD 88 に USD 170 のチャージを加えた合計 USD 258 です。**無制限** と表示されたモデルとの無制限のウェブチャットも付きます。
+Capriole AI の料金では、同じ 1 か月のコストは Fable 5.2 で **USD 270**、Opus 5.6 で **USD 162** で、Anthropic の定価よりそれぞれ USD 108（29%）、USD 57（26%）安くなります。Max なら月額 USD 88 に USD 100 の月額利用枠が含まれるため、Fable 5.2 の 1 か月は USD 88 に USD 170 のチャージを加えた合計 USD 258 です。**無制限** と表示されたモデルとの無制限のウェブチャットも付きます。
 
 ### 自分の 1 か月分を計算する
 
@@ -93,10 +93,10 @@ capriole_cost = (uncached_input + cache_writes) × input_price
 ## Capriole AI で Claude Code を動かす
 
 1. Unlimited Chat、Pro、Max のいずれかに登録し、[API ページ](https://www.capriole.ai/ja?view=api)で API キーを作成します。
-2. `~/.claude/settings.json` で、`ANTHROPIC_BASE_URL` を `https://api.caprioletech.com` に、`ANTHROPIC_AUTH_TOKEN` を自分のキーに、`model` を `claude-fable-5-2` または `claude-opus-5-5` に設定します。
+2. `~/.claude/settings.json` で、`ANTHROPIC_BASE_URL` を `https://api.caprioletech.com` に、`ANTHROPIC_AUTH_TOKEN` を自分のキーに、`model` を `claude-fable-5-2` または `claude-opus-5-6` に設定します。
 3. プロジェクトで `claude` を実行し、`/model` でモデルを切り替えます。
 
-[Claude Code のセットアップ ガイド](/ja/integrations/claude-code)には、`/model opus` で Opus 5.5 が選ばれるようにするエイリアス設定を含む設定ファイル全体と、よくあるエラーの対処法があります。その後は、各リクエストが入力トークン数、キャッシュ トークン数、料金とともに API ページの使用量テーブルに表示されます。
+[Claude Code のセットアップ ガイド](/ja/integrations/claude-code)には、`/model opus` で Opus 5.6 が選ばれるようにするエイリアス設定を含む設定ファイル全体と、よくあるエラーの対処法があります。その後は、各リクエストが入力トークン数、キャッシュ トークン数、料金とともに API ページの使用量テーブルに表示されます。
 
 ## Claude Code のコストを抑える方法
 
@@ -109,9 +109,9 @@ Anthropic のコスト ガイドとプロンプト キャッシュのガイド�
 - **CLAUDE.md を短く保つ。** CLAUDE.md はすべてのセッションで読み込まれます。ワークフローの指示は、使うときだけ読み込まれるスキルに移します。
 - **サブエージェントには小さめのモデルを使う。** 簡単な作業に向いています。
 
-Anthropic のモデルの概要では、ほとんどの作業を Fable 5.2 ではなく Opus 5.5 から始めることを勧めています。Anthropic の API では、Opus 5.5 の入力、出力、キャッシュ書き込みの料金が Fable 5.2 の半分です。[Claude モデルの使い分け](/ja/articles/claude-fable-vs-opus)では、両モデルを比べています。
+Anthropic のモデルの概要では、ほとんどの作業を Fable 5.2 ではなく Opus 5.6 から始めることを勧めています。Anthropic の API では、Opus 5.6 の入力、出力、キャッシュ書き込みの料金が Fable 5.2 の半分です。[Claude モデルの使い分け](/ja/articles/claude-fable-vs-opus)では、両モデルを比べています。範囲が明確なタスクや量の多いタスクには、Anthropic は Opus 5.6 の半額の Claude Sonnet 5.6 を勧めています。料金は 100 万トークンあたり、Anthropic の API で USD 2 / USD 10、Capriole AI で USD 1.50 / USD 7.50 です。
 
-Capriole AI でも、キャッシュを有効なまま保てば料金を低く抑えられます。キャッシュ読み取りは Fable 5.2 と Opus 5.5 で 100 万あたり USD 0.18 で、入力はそれぞれ USD 6 と USD 3 です。
+Capriole AI でも、キャッシュを有効なまま保てば料金を低く抑えられます。キャッシュ読み取りは Fable 5.2 と Opus 5.6 で 100 万あたり USD 0.18 で、入力はそれぞれ USD 6 と USD 3 です。
 
 ## 月額 USD 14 に含まれるもの
 
@@ -127,7 +127,7 @@ API キーには Unlimited Chat、Pro、Max、Team のいずれかが必要で�
 
 ### Claude Code を最も安く使う方法は何ですか？
 
-使うトークンを減らし、1 トークンあたりの料金も下げることです。タスクの合間にコンテキストをクリアし、セッションごとに 1 つのモデルを使い、簡単な作業では推論の強度を下げます。そのうえで Claude Code を Capriole AI の API で動かします。Claude Fable 5.2 と Opus 5.5 は Anthropic の入力・出力料金より 25% 安く、プランの月額利用枠から支払います。月額利用枠は、月額 USD 14 の Unlimited Chat プランの毎月 USD 15 から利用できます。
+使うトークンを減らし、1 トークンあたりの料金も下げることです。タスクの合間にコンテキストをクリアし、セッションごとに 1 つのモデルを使い、簡単な作業では推論の強度を下げます。そのうえで Claude Code を Capriole AI の API で動かします。Claude Fable 5.2 と Opus 5.6 は Anthropic の入力・出力料金より 25% 安く、プランの月額利用枠から支払います。月額利用枠は、月額 USD 14 の Unlimited Chat プランの毎月 USD 15 から利用できます。
 
 ### Claude Code はサブスクと API のどちらが安いですか？
 
@@ -157,7 +157,7 @@ Capriole AI は、Anthropic から独立して運営されているワークス�
 
 ## 公式ソース
 
-これらのページは 2026 年 12 月 4 日に確認しました。
+これらのページは 2026 年 12 月 4 日に確認し、Anthropic の API 料金とモデルの概要は 2026 年 12 月 22 日に再確認しました。
 
 - Anthropic: [Claude のプランと料金](https://claude.com/pricing)
 - Anthropic: [Claude API の料金](https://platform.claude.com/docs/en/about-claude/pricing)
