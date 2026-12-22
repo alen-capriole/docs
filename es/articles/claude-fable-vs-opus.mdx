@@ -97,9 +97,27 @@ El consejo de Anthropic sigue apuntando a Fable 5.2 para el trabajo técnico má
 
 Claude Opus 5.5, lanzado el 22 de septiembre de 2026, cuesta lo mismo que Opus 5.6: USD 4 / USD 20 por 1M de tokens en Anthropic y USD 3 / USD 15 en Capriole AI. Anthropic informa que, con el esfuerzo predeterminado, Opus 5.6 lo supera con un costo por tarea similar o menor. En FrontierCode 2.0 con esfuerzo Medium, por ejemplo, Opus 5.6 obtiene un 56% y Opus 5.5, un 31%.
 
-Frente a Fable 5.2, Opus 5.5 quedó por detrás en casi todas las filas de la tabla de lanzamiento de Fable 5.2 de Anthropic, de noviembre de 2026, como Humanity's Last Exam con herramientas (67.7% frente a 74.2%) y Chartography (64.4% frente a 73.4%). El anuncio de Opus 5.6 no incluye esos dos benchmarks.
-
 Opus 5.5 sigue disponible en Capriole AI. En el chat web está en **Mostrar más**, en la página de Anthropic del menú de modelos, y sus IDs de modelo para la API no cambian.
+
+### Fable 5.2 vs Opus 5.5 en la tabla de noviembre de Anthropic {#fable-5-2-vs-opus-5-5}
+
+En la tabla de lanzamiento de Fable 5.2 de Anthropic, de noviembre de 2026, Fable 5.2 obtiene mejor puntuación que Opus 5.5 en todas las filas salvo en la calificación Elo de AA-Briefcase. Salvo que se indique lo contrario, cada puntuación usa el mayor nivel de esfuerzo disponible del modelo, con las salvaguardas de Anthropic activadas.
+
+| Benchmark | Claude Fable 5.2 | Claude Opus 5.5 |
+|---|---:|---:|
+| Programación agéntica: FrontierCode 2.0 | 49.1% (esfuerzo Xhigh) | 45.5% |
+| Programación agéntica: FrontierSWE v2 | 69.9% | 62.3% |
+| Flujos de trabajo empresariales: AutomationBench | 51.4% | 42.5% |
+| Búsqueda agéntica: WANDR (relaxed score) | 82.1% | 72.3% |
+| Uso de la computadora: OSWorld 2.1 (offline set, partial) | 89.3% | 87.2% |
+| Trabajo del conocimiento: AA-Briefcase v1.1 (rubric) | 66.1% | 61.2% |
+| Trabajo del conocimiento: AA-Briefcase v1.1 (Elo) | 1785 | 1800 |
+| Trabajo del conocimiento: Remote Labor Index | 41.3% (esfuerzo High) | 21.3% |
+| Razonamiento: Humanity's Last Exam (con herramientas) | 74.2% | 67.7% |
+| Lectura de gráficos: Chartography (sin herramientas) | 73.4% | 64.4% |
+| Investigación científica: Terminal-Bench-Science 0.1 | 74.6% | 58.7% |
+
+Esta tabla y la de Opus 5.6 de más arriba usan versiones distintas de algunos benchmarks, como AutomationBench, así que compara puntuaciones solo dentro de una misma tabla.
 
 ## Velocidad, ventana de contexto y esfuerzo
 
@@ -146,7 +164,10 @@ En Capriole AI, ambos modelos usan el [saldo mensual](/es/guides/plans-and-limit
 
 <AccordionGroup>
   <Accordion title="¿Claude Fable 5.2 es mejor que Opus 5.6?">
-    Depende del trabajo. Opus 5.6 obtiene mejor puntuación en los diez benchmarks de la tabla anterior, a la mitad del precio de API, y Anthropic recomienda empezar con él la mayoría de las cargas de trabajo. Para el trabajo técnico más ambicioso, Anthropic sigue recomendando Fable 5.2: razonamiento exigente, sesiones de agentes que duran horas y tareas en las que Opus 5.6 con más esfuerzo se queda corto.
+    Depende del trabajo. Opus 5.6 obtiene mejor puntuación en los diez benchmarks de la tabla de diciembre de más arriba, a la mitad del precio de API, y Anthropic recomienda empezar con él la mayoría de las cargas de trabajo. Para el trabajo técnico más ambicioso, Anthropic sigue recomendando Fable 5.2: razonamiento exigente, sesiones de agentes que duran horas y tareas en las que Opus 5.6 con más esfuerzo se queda corto.
+  </Accordion>
+  <Accordion title="¿Claude Fable 5.2 es mejor que Opus 5.5?">
+    En la mayoría de los benchmarks, sí. En la [tabla de noviembre de 2026 de Anthropic](#fable-5-2-vs-opus-5-5), Fable 5.2 obtiene mejor puntuación en todas las filas salvo en la calificación Elo de AA-Briefcase. Ahora Opus 5.6 supera a ambos en todos los benchmarks de su tabla de lanzamiento que incluyen los tres modelos, al mismo precio que Opus 5.5.
   </Accordion>
   <Accordion title="¿Opus 5.6 es mejor que Opus 5.5?">
     Según Anthropic, sí. Describe Opus 5.6 como una mejora sustancial al mismo precio, y Opus 5.6 obtiene mejor puntuación en todas las filas de su tabla de lanzamiento. Opus 5.5 sigue disponible en Capriole AI, en el chat web y en la API.

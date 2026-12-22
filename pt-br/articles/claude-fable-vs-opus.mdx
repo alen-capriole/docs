@@ -97,9 +97,27 @@ Para o trabalho técnico mais ambicioso, o conselho da Anthropic ainda aponta pa
 
 O Claude Opus 5.5, lançado em 22 de setembro de 2026, custa o mesmo que o Opus 5.6: USD 4 / USD 20 por 1M de tokens na Anthropic e USD 3 / USD 15 na Capriole AI. A Anthropic informa que, no esforço padrão, o Opus 5.6 o supera com custo por tarefa semelhante ou menor. No FrontierCode 2.0 com esforço Medium, por exemplo, o Opus 5.6 marca 56% e o Opus 5.5, 31%.
 
-Diante do Fable 5.2, o Opus 5.5 ficou atrás em quase todas as linhas da tabela de lançamento do Fable 5.2 da Anthropic, de novembro de 2026, como no Humanity's Last Exam com ferramentas (67.7% contra 74.2%) e no Chartography (64.4% contra 73.4%). O anúncio do Opus 5.6 não traz esses dois benchmarks.
-
 O Opus 5.5 continua disponível na Capriole AI. No chat web, ele fica em **Mostrar mais**, na página da Anthropic do menu de modelos, e os IDs de modelo dele na API não mudam.
+
+### Fable 5.2 vs Opus 5.5 na tabela de novembro da Anthropic {#fable-5-2-vs-opus-5-5}
+
+Na tabela de lançamento do Fable 5.2 da Anthropic, de novembro de 2026, o Fable 5.2 tem pontuação maior que o Opus 5.5 em todas as linhas, exceto na nota Elo do AA-Briefcase. Salvo indicação em contrário, cada pontuação usa o maior nível de esforço disponível do modelo, com as salvaguardas da Anthropic ativadas.
+
+| Benchmark | Claude Fable 5.2 | Claude Opus 5.5 |
+|---|---:|---:|
+| Programação agêntica: FrontierCode 2.0 | 49.1% (esforço Xhigh) | 45.5% |
+| Programação agêntica: FrontierSWE v2 | 69.9% | 62.3% |
+| Fluxos de trabalho empresariais: AutomationBench | 51.4% | 42.5% |
+| Busca agêntica: WANDR (relaxed score) | 82.1% | 72.3% |
+| Uso do computador: OSWorld 2.1 (offline set, partial) | 89.3% | 87.2% |
+| Trabalho de conhecimento: AA-Briefcase v1.1 (rubric) | 66.1% | 61.2% |
+| Trabalho de conhecimento: AA-Briefcase v1.1 (Elo) | 1785 | 1800 |
+| Trabalho de conhecimento: Remote Labor Index | 41.3% (esforço High) | 21.3% |
+| Raciocínio: Humanity's Last Exam (com ferramentas) | 74.2% | 67.7% |
+| Leitura de gráficos: Chartography (sem ferramentas) | 73.4% | 64.4% |
+| Pesquisa científica: Terminal-Bench-Science 0.1 | 74.6% | 58.7% |
+
+Esta tabela e a do Opus 5.6 acima usam versões diferentes de alguns benchmarks, como o AutomationBench, então compare pontuações apenas dentro da mesma tabela.
 
 ## Velocidade, janela de contexto e esforço
 
@@ -146,7 +164,10 @@ Na Capriole AI, os dois modelos usam o [saldo mensal](/pt-br/guides/plans-and-li
 
 <AccordionGroup>
   <Accordion title="O Claude Fable 5.2 é melhor que o Opus 5.6?">
-    Depende do trabalho. O Opus 5.6 tem pontuação maior nos dez benchmarks da tabela acima, pela metade do preço da API, e a Anthropic recomenda começar a maioria das cargas de trabalho nele. Para o trabalho técnico mais ambicioso, a Anthropic ainda recomenda o Fable 5.2: raciocínio exigente, sessões de agentes que rodam por horas e tarefas em que o Opus 5.6 com mais esforço não basta.
+    Depende do trabalho. O Opus 5.6 tem pontuação maior nos dez benchmarks da tabela de dezembro acima, pela metade do preço da API, e a Anthropic recomenda começar a maioria das cargas de trabalho nele. Para o trabalho técnico mais ambicioso, a Anthropic ainda recomenda o Fable 5.2: raciocínio exigente, sessões de agentes que rodam por horas e tarefas em que o Opus 5.6 com mais esforço não basta.
+  </Accordion>
+  <Accordion title="O Claude Fable 5.2 é melhor que o Opus 5.5?">
+    Na maioria dos benchmarks, sim. Na [tabela de novembro de 2026 da Anthropic](#fable-5-2-vs-opus-5-5), o Fable 5.2 tem pontuação maior em todas as linhas, exceto na nota Elo do AA-Briefcase. Agora o Opus 5.6 supera os dois em todos os benchmarks da sua tabela de lançamento que trazem os três modelos, pelo mesmo preço do Opus 5.5.
   </Accordion>
   <Accordion title="O Opus 5.6 é melhor que o Opus 5.5?">
     Segundo a Anthropic, sim. Ela descreve o Opus 5.6 como uma melhoria substancial pelo mesmo preço, e o Opus 5.6 tem pontuação maior em todas as linhas da tabela de lançamento. O Opus 5.5 continua disponível na Capriole AI, no chat web e na API.

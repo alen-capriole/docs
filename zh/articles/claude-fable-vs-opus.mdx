@@ -97,9 +97,27 @@ Opus 5.6 在全部十行中都领先。公告中还有一行网络安全测试�
 
 Claude Opus 5.5 于 2026 年 9 月 22 日发布，价格与 Opus 5.6 相同：每 100 万 token 在 Anthropic 为 USD 4 / USD 20，在 Capriole AI 为 USD 3 / USD 15。Anthropic 报告，在默认推理强度下，Opus 5.6 以相近或更低的单任务成本超过 Opus 5.5。例如，在 Medium 推理强度的 FrontierCode 2.0 上，Opus 5.6 得分 56%，Opus 5.5 为 31%。
 
-与 Fable 5.2 相比，在 Anthropic 2026 年 11 月的 Fable 5.2 发布对比表中，Opus 5.5 几乎每一行都落后，例如使用工具的 Humanity's Last Exam（67.7% 对 74.2%）和 Chartography（64.4% 对 73.4%）。Opus 5.6 的公告没有列出这两项基准测试。
-
 Opus 5.5 在 Capriole AI 上继续提供。在网页聊天中，它位于模型菜单 Anthropic 页面的 **显示更多** 下，API 模型 ID 保持不变。
+
+### Anthropic 11 月对比表中的 Fable 5.2 与 Opus 5.5 {#fable-5-2-vs-opus-5-5}
+
+在 Anthropic 2026 年 11 月的 Fable 5.2 发布对比表中，除 AA-Briefcase 的 Elo 评分外，Fable 5.2 每一行的得分都高于 Opus 5.5。除非另有注明，每个分数都使用该模型可用的最高推理强度，并开启了 Anthropic 的安全防护。
+
+| 基准测试 | Claude Fable 5.2 | Claude Opus 5.5 |
+|---|---:|---:|
+| 智能体编程：FrontierCode 2.0 | 49.1%（Xhigh 推理强度） | 45.5% |
+| 智能体编程：FrontierSWE v2 | 69.9% | 62.3% |
+| 业务流程：AutomationBench | 51.4% | 42.5% |
+| 智能体搜索：WANDR (relaxed score) | 82.1% | 72.3% |
+| 计算机操作：OSWorld 2.1 (offline set, partial) | 89.3% | 87.2% |
+| 知识工作：AA-Briefcase v1.1 (rubric) | 66.1% | 61.2% |
+| 知识工作：AA-Briefcase v1.1（Elo） | 1785 | 1800 |
+| 知识工作：Remote Labor Index | 41.3%（High 推理强度） | 21.3% |
+| 推理：Humanity's Last Exam（使用工具） | 74.2% | 67.7% |
+| 图表阅读：Chartography（不使用工具） | 73.4% | 64.4% |
+| 科学研究：Terminal-Bench-Science 0.1 | 74.6% | 58.7% |
+
+这张表与上面的 Opus 5.6 对比表在部分基准测试上使用了不同版本，例如 AutomationBench，因此请只在同一张表内比较分数。
 
 ## 速度、上下文窗口和推理强度
 
@@ -146,7 +164,10 @@ Anthropic 自己的方案对这两个模型区别对待：
 
 <AccordionGroup>
   <Accordion title="Claude Fable 5.2 比 Opus 5.6 更好吗？">
-    取决于具体工作。Opus 5.6 在上表全部十项基准测试中得分都更高，API 价格只有一半，Anthropic 也建议大多数工作先从它开始。对于最具挑战的技术工作，Anthropic 仍然推荐 Fable 5.2，例如高要求推理、持续数小时的智能体会话，以及提高推理强度的 Opus 5.6 仍不够用的任务。
+    取决于具体工作。Opus 5.6 在上面 12 月对比表的全部十项基准测试中得分都更高，API 价格只有一半，Anthropic 也建议大多数工作先从它开始。对于最具挑战的技术工作，Anthropic 仍然推荐 Fable 5.2，例如高要求推理、持续数小时的智能体会话，以及提高推理强度的 Opus 5.6 仍不够用的任务。
+  </Accordion>
+  <Accordion title="Claude Fable 5.2 比 Opus 5.5 更好吗？">
+    在大多数基准测试上是的。在 [Anthropic 2026 年 11 月的对比表](#fable-5-2-vs-opus-5-5)中，除 AA-Briefcase 的 Elo 评分外，Fable 5.2 每一行的得分都更高。如今，在 Opus 5.6 发布对比表中同时列出三个模型的每一项基准测试上，Opus 5.6 的得分都高于这两个模型，价格与 Opus 5.5 相同。
   </Accordion>
   <Accordion title="Opus 5.6 比 Opus 5.5 更好吗？">
     按 Anthropic 的说法，是的。它称 Opus 5.6 在价格不变的情况下有大幅提升，在其发布对比表的每一行中，Opus 5.6 的得分都更高。Opus 5.5 在 Capriole AI 的网页聊天和 API 中继续提供。

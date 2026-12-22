@@ -97,9 +97,27 @@ Anthropic's advice still points to Fable 5.2 for the most ambitious technical wo
 
 Claude Opus 5.5, released on September 22, 2026, costs the same as Opus 5.6: USD 4 / USD 20 per 1M tokens at Anthropic and USD 3 / USD 15 on Capriole AI. Anthropic reports that at default effort, Opus 5.6 outperforms it at a similar or lower cost per task. On FrontierCode 2.0 at Medium effort, for example, Opus 5.6 scores 56% and Opus 5.5 31%.
 
-Against Fable 5.2, Opus 5.5 trailed on almost every row of Anthropic's Fable 5.2 launch table from November 2026, such as Humanity's Last Exam with tools (67.7% against 74.2%) and Chartography (64.4% against 73.4%). The Opus 5.6 announcement does not list those two benchmarks.
-
 Opus 5.5 stays available on Capriole AI. In web chat, it is under **Show more** on the Anthropic page of the model menu, and its API model IDs are unchanged.
+
+### Fable 5.2 vs Opus 5.5 in Anthropic's November table {#fable-5-2-vs-opus-5-5}
+
+In Anthropic's Fable 5.2 launch table from November 2026, Fable 5.2 scores higher than Opus 5.5 on every row except the AA-Briefcase Elo rating. Each score uses the model's highest available effort unless noted, with Anthropic's safeguards on.
+
+| Benchmark | Claude Fable 5.2 | Claude Opus 5.5 |
+|---|---:|---:|
+| Agentic coding: FrontierCode 2.0 | 49.1% (Xhigh effort) | 45.5% |
+| Agentic coding: FrontierSWE v2 | 69.9% | 62.3% |
+| Business workflows: AutomationBench | 51.4% | 42.5% |
+| Agentic search: WANDR (relaxed score) | 82.1% | 72.3% |
+| Computer use: OSWorld 2.1 (offline set, partial) | 89.3% | 87.2% |
+| Knowledge work: AA-Briefcase v1.1 (rubric) | 66.1% | 61.2% |
+| Knowledge work: AA-Briefcase v1.1 (Elo) | 1785 | 1800 |
+| Knowledge work: Remote Labor Index | 41.3% (High effort) | 21.3% |
+| Reasoning: Humanity's Last Exam (with tools) | 74.2% | 67.7% |
+| Chart reading: Chartography (no tools) | 73.4% | 64.4% |
+| Scientific research: Terminal-Bench-Science 0.1 | 74.6% | 58.7% |
+
+This table and the Opus 5.6 table above use different versions of some benchmarks, such as AutomationBench, so compare scores only within one table.
 
 ## Speed, context window, and effort
 
@@ -146,7 +164,10 @@ On Capriole AI, both models use the [monthly usage](/guides/plans-and-limits#wha
 
 <AccordionGroup>
   <Accordion title="Is Claude Fable 5.2 better than Opus 5.6?">
-    It depends on the work. Opus 5.6 scores higher on all ten benchmarks in the table above, at half the API price, and Anthropic recommends starting most workloads on it. Anthropic still recommends Fable 5.2 for the most ambitious technical work: demanding reasoning, agent sessions that run for hours, and tasks where Opus 5.6 at higher effort falls short.
+    It depends on the work. Opus 5.6 scores higher on all ten benchmarks in the December table above, at half the API price, and Anthropic recommends starting most workloads on it. Anthropic still recommends Fable 5.2 for the most ambitious technical work: demanding reasoning, agent sessions that run for hours, and tasks where Opus 5.6 at higher effort falls short.
+  </Accordion>
+  <Accordion title="Is Claude Fable 5.2 better than Opus 5.5?">
+    On most benchmarks, yes. In [Anthropic's November 2026 table](#fable-5-2-vs-opus-5-5), Fable 5.2 scores higher on every row except the AA-Briefcase Elo rating. Opus 5.6 now scores higher than both on every benchmark in its launch table that lists all three, at the same price as Opus 5.5.
   </Accordion>
   <Accordion title="Is Opus 5.6 better than Opus 5.5?">
     Yes, by Anthropic's account. It calls Opus 5.6 a substantial improvement at the same price, and Opus 5.6 scores higher on every row of its launch table. Opus 5.5 stays available on Capriole AI, in web chat and on the API.
