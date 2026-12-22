@@ -35,19 +35,17 @@ cost_usd = (fresh_input × input_rate
 | 模型 | 输入 | 缓存输入 | 输出 |
 |---|---:|---:|---:|
 | GPT-6.3 Astra | USD 1.50 | USD 0.15 | USD 0.69 |
-| Claude Opus 5.6 | USD 3.00 | USD 0.18 | USD 15.00 |
-| Claude Sonnet 5.6 | USD 1.50 | USD 0.09 | USD 7.50 |
 | Claude Opus 5.5 | USD 3.00 | USD 0.18 | USD 15.00 |
 | Claude Fable 5.2 | USD 6.00 | USD 0.18 | USD 30.00 |
 
-缓存输入按输入费率的 10% 计费，向上取整到分，因此 GPT-6 Astra 的输入费率 USD 1.88 对应缓存费率 USD 0.19。Claude Fable 5.2、Claude Opus 5.6 和 Claude Opus 5.5 的缓存 token 为每 100 万 USD 0.18，Claude Sonnet 5.6 为 USD 0.09，Gemini 4 Neon 为 USD 0.14。更多费率见[方案与限额](/zh/guides/plans-and-limits#api-和模型费率)。
+缓存输入按输入费率的 10% 计费，向上取整到分，因此 GPT-6 Astra 的输入费率 USD 1.88 对应缓存费率 USD 0.19。Claude Fable 5.2 和 Claude Opus 5.5 的缓存 token 为每 100 万 USD 0.18，Gemini 4 Neon 为 USD 0.14。更多费率见[方案与限额](/zh/guides/plans-and-limits#api-和模型费率)。
 
 ## 三个可复现示例
 
 | 示例 | 模型 | 输入总数 | 缓存输入 | 输出 | 计算 | 费用 |
 |---|---|---:|---:|---:|---|---:|
 | 没有缓存命中 | GPT-6.3 Astra | 800 | 0 | 200 | `(800 × 1.50 + 200 × 0.69) ÷ 1M` | USD 0.001338 |
-| 提示词大部分被缓存 | Claude Opus 5.6 | 10,000 | 8,000 | 500 | `(2,000 × 3.00 + 8,000 × 0.18 + 500 × 15.00) ÷ 1M` | USD 0.01494 |
+| 提示词大部分被缓存 | Claude Opus 5.5 | 10,000 | 8,000 | 500 | `(2,000 × 3.00 + 8,000 × 0.18 + 500 × 15.00) ÷ 1M` | USD 0.01494 |
 | 提供商报告大量缓存命中 | Claude Fable 5.2 | 228,807 | 228,224 | 90 | `(583 × 6.00 + 228,224 × 0.18 + 90 × 30.00) ÷ 1M` | USD 0.047278 |
 
 如果没有缓存命中，第三个请求的费用为 USD 1.375542：`(228,807 × 6.00 + 90 × 30.00) ÷ 1M`。由于提供商报告其中 228,224 个输入 token 已缓存，它的费用为 USD 0.047278。

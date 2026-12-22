@@ -1,18 +1,18 @@
 ---
-title: "Claude Fable 5.2 と Opus 5.6 の使い分けと、それぞれの料金"
-sidebarTitle: "Fable 5.2 と Opus 5.6 の比較"
-description: "Fable 5.2 と Opus 5.6・5.5 をベンチマーク、速度、API 料金で比較し、コーディングでの使い分けを解説。両方を 1 つのチャットで、Anthropic の API 価格より 25% 安く使えます。"
+title: "Claude Fable 5.2 と Opus 5.5 の使い分けと、それぞれの料金"
+sidebarTitle: "Fable 5.2 と Opus 5.5 の比較"
+description: "Fable 5.2 と Opus 5.5 をベンチマーク、速度、API 料金で比較し、コーディングでの使い分けを解説。両方を 1 つのチャットで、Anthropic の API 価格より 25% 安く使えます。"
 ---
 
-ほとんどのコーディングと日常的な作業は **Claude Opus 5.6** から始め、最も野心的な技術的作業や何時間も続くエージェント タスクには **Claude Fable 5.2** に移るのがおすすめです。これは Anthropic 自身の助言です。2026 年 12 月 21 日にリリースされた Opus 5.6 は、リリース時の比較表で両モデルを載せたすべてのベンチマークで Fable 5.2 を上回っていますが、それでも Anthropic はこう勧めています。どちらも 100 万トークンのコンテキスト ウィンドウを備え、Anthropic の API では Fable 5.2 の料金は 2 倍で、100 万トークンあたり USD 8 / USD 40、Opus 5.6 は USD 4 / USD 20 です。Capriole AI では、どちらも Anthropic の API より 25% 安く、100 万トークンあたり Fable 5.2 が USD 6 / USD 30、Opus 5.6 が USD 3 / USD 15 です。料金は、**月額 USD 14** からのどの有料プランにも含まれる月額利用枠から支払います。1 つのチャットでモデルを切り替えたり、回答を並べて比較したりできます。
+ほとんどのコーディングと日常的な作業は **Claude Opus 5.5** から始め、最も難しい推論や何時間も続くエージェント タスクには **Claude Fable 5.2** に移るのがおすすめです。これは Anthropic 自身の助言です。Anthropic は Opus 5.5 を日常使いで最も強力なモデルと呼び、Fable 5.2 は評価したほぼすべての能力で Opus 5.5 を一段上回るとしています。どちらも 100 万トークンのコンテキスト ウィンドウを備え、Anthropic の API では Fable 5.2 の料金は 2 倍で、100 万トークンあたり USD 8 / USD 40、Opus 5.5 は USD 4 / USD 20 です。Capriole AI では、どちらも Anthropic の API より 25% 安く、100 万トークンあたり Fable 5.2 が USD 6 / USD 30、Opus 5.5 が USD 3 / USD 15 です。料金は、**月額 USD 14** からのどの有料プランにも含まれる月額利用枠から支払います。1 つのチャットでモデルを切り替えたり、回答を並べて比較したりできます。
 
 ウェブチャットと API には同じ料金が適用されるため、1 つの残高でチャットとコーディング エージェントの両方をまかなえます。
 
-## Fable 5.2 と Opus 5.6 をひと目で比較
+## Fable 5.2 と Opus 5.5 をひと目で比較
 
-| | Claude Fable 5.2 | Claude Opus 5.6 |
+| | Claude Fable 5.2 | Claude Opus 5.5 |
 |---|---|---|
-| リリース日 | 2026 年 11 月 9 日 | 2026 年 12 月 21 日 |
+| リリース日 | 2026 年 11 月 9 日 | 2026 年 9 月 22 日 |
 | Anthropic が想定する用途 | 高度な推論と長期的なエージェント作業 | 長時間のエージェント型コーディングとナレッジ ワーク |
 | Anthropic が挙げる主な使い方 | 何時間も続くエージェント セッション、多段階のリサーチ、ドキュメント・スプレッドシート・スライドに仕上げる分析 | 何時間も動くコーディング エージェント、大規模なリファクタリング、複雑なシステム エンジニアリング、画像を多用する作業、コンピューター操作 |
 | レイテンシ（Anthropic の評価） | 中程度 | 中程度 |
@@ -21,101 +21,96 @@ description: "Fable 5.2 と Opus 5.6・5.5 をベンチマーク、速度、API 
 | 入力と出力 | テキストと画像を入力、テキストを出力 | テキストと画像を入力、テキストを出力 |
 | 思考 | 常にオン | 常にオン |
 | API の既定の推論の強度 | `high` | `medium` |
-| 信頼できる知識のカットオフ | 2026 年 6 月 | 2026 年 10 月 |
+| 信頼できる知識のカットオフ | 2026 年 6 月 | 2026 年 6 月 |
 | API 料金（100 万トークンあたり、入力 / 出力） | USD 8 / USD 40 | USD 4 / USD 20 |
 | Claude Free | 含まれない | 含まれない |
 | Claude Pro（月額 USD 20） | 従量課金の利用クレジット | Pro の使用制限内で利用可能 |
 | Claude Max（USD 100）と Ultra（USD 200） | 週間制限の最大半分まで | プランの使用制限内で利用可能 |
 | Capriole AI（月額 USD 14 から） | 月額利用枠から 100 万トークンあたり USD 6 / USD 30 | 月額利用枠から 100 万トークンあたり USD 3 / USD 15 |
 
-Anthropic は Opus 5.6 を、同じ価格のまま Opus 5.5 から大幅に改善したモデルと説明しています。資料をより深く読み込み、自分の作業をより入念に確認し、画像認識と空間把握も向上しています。Fable 5.2 は、最も野心的な技術的作業に Anthropic が勧めるモデルで、モデル ガイドでは、すべての顧客が使えるモデルの中で最も高性能とされています。ガイドは、ほとんどの作業を Opus 5.6 から始め、高度な推論や長時間のエージェント作業、または推論の強度を上げた Opus 5.6 でも足りないときに Fable 5.2 へ移ることを勧めています。
+Anthropic によると、Opus 5.5 はほとんどの作業で Claude Fable 5.1 と同等の性能を発揮し、リリース時点ではエージェント型コーディング、コンピューター操作、ナレッジ ワークで Anthropic のベンチマークの首位に立っていました。Fable 5.2 はコーディング、推論、画像認識が向上し、以前の Fable モデルより説明が明快になっており、Anthropic のリリース時の比較表ではほぼすべてのベンチマークで Opus 5.5 を上回っています。Anthropic は、ほとんどのコーディングとナレッジ ワークは Opus 5.5 から始め、タスクの範囲と複雑さが増すにつれて Fable 5.2 に移ることを勧めています。
 
 ## どちらを使うか
 
 | タスク | 最初に使うモデル | 理由 |
 |---|---|---|
-| 質問への回答、メールの下書き、長いドキュメントの要約 | Opus 5.6 | ほとんどの作業で Anthropic が勧める出発点です。速く返信してほしいときは **Fast** を選びます。 |
-| バグ修正、機能追加、テスト作成、プル リクエストのレビュー | Opus 5.6 | Anthropic が複雑なコーディングの日常の主力に勧めるモデル |
-| 大規模なコードベースのリファクタリングや移行 | Opus 5.6 | 大規模なリファクタリングは主な使い方の 1 つ |
-| スクリーンショットをもとにした作業やアプリの操作（画像認識、コンピューター操作） | Opus 5.6 | 画像を多用する作業とコンピューター操作は主な使い方に含まれる |
-| 情報量の多いグラフやドキュメントを読む | Opus 5.6 | Anthropic が Opus 5.5 より大きく向上したとする分野の 1 つ |
+| 質問への回答、メールの下書き、長いドキュメントの要約 | Opus 5.5 | ほとんどのナレッジ ワークで Anthropic が勧める出発点です。速く返信してほしいときは **Fast** を選びます。 |
+| バグ修正、機能追加、テスト作成、プル リクエストのレビュー | Opus 5.5 | Anthropic がほとんどのコーディング タスクに勧めるモデル |
+| 大規模なコードベースのリファクタリングや移行 | Opus 5.5 | 大規模なリファクタリングは主な使い方の 1 つ |
+| スクリーンショットをもとにした作業やアプリの操作（画像認識、コンピューター操作） | Opus 5.5 | 画像を多用する作業とコンピューター操作は主な使い方に含まれる |
 | アプリ全体の構築とテストなど、エージェントを何時間も動かす | Fable 5.2 | 長期的なエージェント作業向けに設計 |
 | 多くのステップでテーマを調べ、レポート、スプレッドシート、スライドに仕上げる | Fable 5.2 | Anthropic が挙げる主な使い方の 1 つ |
-| 数学、論理、科学の難問に取り組む | Fable 5.2 | Anthropic が高度な推論に勧めるモデル |
-| Opus 5.6 の回答では足りないときに一歩先へ進む | Fable 5.2 | Opus 5.6 の推論の強度を上げても足りないときの Anthropic の助言 |
+| 数学、論理、科学の難問に取り組む | Fable 5.2 | ツールありの Humanity's Last Exam で 74.2% 対 67.7% |
+| グラフや図から値を読み取る | Fable 5.2 | Chartography で 73.4% 対 64.4% |
+| Opus 5.5 の回答では足りないときに一歩先へ進む | Fable 5.2 | Opus 5.5 の推論の強度を上げても足りないときの Anthropic の助言 |
 | どちらの回答が良いかを判断する | 両方を並べて | 1 つのチャットで自分のタスクを使って比較 |
-
-範囲が明確な日常のタスクや量の多いタスクには、Anthropic は Opus 5.6 と同じ日にリリースした **Claude Sonnet 5.6** を勧めています。料金は Opus 5.6 の半分で、100 万トークンあたり Anthropic で USD 2 / USD 10、Capriole AI で USD 1.50 / USD 7.50 です。
 
 ## USD 14 で両方を 1 つのチャットで使う
 
-Capriole AI Unlimited Chat は月額 USD 14 で、Claude Fable 5.2、Claude Opus 5.6、Gemini 4 Carbon に使える USD 15 分の月額利用枠と、GPT-6.3 Astra などとの無制限のウェブチャットが含まれます。たとえば、5,000 トークンを読み、思考トークンを含めて 1,000 トークンを書く返信は、Fable 5.2 で USD 0.06（100 万トークンあたりの料金で 5,000 × USD 6 + 1,000 × USD 30）、Opus 5.6 で USD 0.03 なので、USD 15 でこうした返信を Fable 5.2 なら約 250 回分、Opus 5.6 なら約 500 回分まかなえます。Pro（月額 USD 48）と Max（USD 88）には USD 55 と USD 100 の月額利用枠が含まれます。始める前に Claude のモデルを 1 つに決める必要はありません。
+Capriole AI Unlimited Chat は月額 USD 14 で、Claude Fable 5.2、Claude Opus 5.5、Gemini 4 Carbon に使える USD 15 分の月額利用枠と、GPT-6.3 Astra などとの無制限のウェブチャットが含まれます。たとえば、5,000 トークンを読み、思考トークンを含めて 1,000 トークンを書く返信は、Fable 5.2 で USD 0.06（100 万トークンあたりの料金で 5,000 × USD 6 + 1,000 × USD 30）、Opus 5.5 で USD 0.03 なので、USD 15 でこうした返信を Fable 5.2 なら約 250 回分、Opus 5.5 なら約 500 回分まかなえます。Pro（月額 USD 48）と Max（USD 88）には USD 55 と USD 100 の月額利用枠が含まれます。始める前に Claude のモデルを 1 つに決める必要はありません。
 
-- **会話の途中で切り替える。** Opus 5.6 で下書きし、Fable 5.2 に切り替えて、下書きのチェックや最も難しいステップを任せます。スレッド、そのファイル、コンテキストはまとまったままです。[チャットの途中でモデルを切り替える仕組み](/ja/articles/switch-models-mid-chat)。
-- **並べて比較する。** モデル メニュー下部の **比較** を選び、Claude Fable 5.2 と Claude Opus 5.6 にチェックを入れてメッセージを送ります。2 つの回答が横に並んで表示され、**この回答で続ける** を選ぶと、気に入った回答でチャットを続けられます。[モデルを並べて比較する](/ja/guides/choose-a-model#モデルを並べて比較する)。
+- **会話の途中で切り替える。** Opus 5.5 で下書きし、Fable 5.2 に切り替えて、下書きのチェックや最も難しいステップを任せます。スレッド、そのファイル、コンテキストはまとまったままです。[チャットの途中でモデルを切り替える仕組み](/ja/articles/switch-models-mid-chat)。
+- **並べて比較する。** モデル メニュー下部の **比較** を選び、Claude Fable 5.2 と Claude Opus 5.5 にチェックを入れてメッセージを送ります。2 つの回答が横に並んで表示され、**この回答で続ける** を選ぶと、気に入った回答でチャットを続けられます。[モデルを並べて比較する](/ja/guides/choose-a-model#モデルを並べて比較する)。
 - **もう一方のモデルで再試行する。** 最新の回答の下にある **再試行** を選び、もう一方のモデルを選びます。回答の横の矢印で 2 つを切り替えられます。
 
-ウェブチャットでは、**Thinking** を選ぶと両モデルがじっくり推論して思考の要約を表示し、**Fast** を選ぶとより速く返信します。Opus 5.6 では、思考の各段階が終わるごとに、その部分の要約が表示されます。
+ウェブチャットでは、**Thinking** を選ぶと両モデルがじっくり推論して思考の要約を表示し、**Fast** を選ぶとより速く返信します。
 
 どの有料プランにも、API、月額利用枠を使う Nano Banana 3・GPT Image 2.6・Nano Banana 2.1・Seedream 5.5 による[画像生成](/ja/guides/files-web-search)、ファイルとウェブ検索、プロジェクト、メモリ、チャットのエクスポートも含まれます。
 
-## コーディングでの Fable 5.2 と Opus 5.6
+## コーディングでの Fable 5.2 と Opus 5.5
 
-Anthropic は Opus 5.6 を長時間のエージェント型コーディング向けに開発し、複雑なコーディングの日常の主力として勧めています。Anthropic の Opus 5.6 リリース時の比較表では、2 つのコーディング ベンチマークのどちらでも Fable 5.2 を上回っています。
+Anthropic は Opus 5.5 を長時間のエージェント型コーディング向けに開発し、ほとんどのコーディング作業の出発点として勧めています。Anthropic の Fable 5.2 リリース時の比較表では、2 つのコーディング ベンチマークのどちらでも Fable 5.2 のスコアが上です。
 
-- **FrontierCode 2.0 Main**（オープンソースのメンテナーがモデルのコード変更をマージするかどうかを調べるベンチマーク）：Opus 5.6 が 57.6%、Fable 5.2 が 50.2%。どちらも推論の強度は Xhigh です。
-- **Terminal-Bench 4.1**：Opus 5.6 が 73.0%、Fable 5.2 が 68.0%。
+- **FrontierCode 2.0**（オープンソースのメンテナーがモデルのコード変更をマージするかどうかを調べるベンチマーク）：推論の強度 Xhigh の Fable 5.2 が 49.1%、Opus 5.5 が 45.5%。
+- **FrontierSWE v2**：Fable 5.2 が 69.9%、Opus 5.5 が 62.3%。
 
-Fable 5.2 は、手順がはっきり決まっていないソフトウェア開発向けに作られています。Anthropic によると、複数のリポジトリにまたがる大きくあいまいな課題に取り組み、不明確なエンジニアリング作業を何日も続け、その間に数百のサブエージェントを連携させることができます。
+トークン単価が高くても、タスクあたりのコストが高くなるとは限りません。Anthropic によると、FrontierCode 2.0 では推論の強度 High の Fable 5.2 が、推論の強度 Max で出した Opus 5.5 の最高スコアとほぼ同じスコアを、タスクあたり約半分のコストで達成しました。Anthropic はまた、Fable 5.2 は優れたエンジニアリング上の判断力を示し、あいまいな依頼からでも良い結果を出すとしています。
 
-実際には、日常的な変更や大規模なリファクタリングには Opus 5.6 を使い、多くのリポジトリにまたがり何時間もかかる作業、漠然としたアイデアから始まる作業、Opus 5.6 ですでに行き詰まった作業は Fable 5.2 に任せます。
+実際には、日常的な変更には Opus 5.5 を使い、多くのファイルにまたがり何時間もかかる作業、漠然としたアイデアから始まる作業、Opus 5.5 ですでに行き詰まった作業は Fable 5.2 に任せます。
 
-Capriole AI では、1 つの API キーで両方のモデルを呼び出せます。料金は 100 万トークンあたり Fable 5.2 が USD 6 / USD 30、Opus 5.6 が USD 3 / USD 15 です。[Claude Code のセットアップ](/ja/integrations/claude-code)では Fable 5.2 で始まり、同じセッションで `/model opus` を実行すると Opus 5.6 に切り替わります。このキーは[ドキュメントのある 10 種類のコーディング エージェント](/ja/guides/one-api-key-coding-agents)でも使え、エージェント作業の費用は [Claude Code を 1 か月使った場合の料金](/ja/articles/claude-code-cost)で試算しています。
+Capriole AI では、1 つの API キーでコーディング エージェントから両方を使えます。料金は 100 万トークンあたり Fable 5.2 が USD 6 / USD 30、Opus 5.5 が USD 3 / USD 15 です。[Claude Code のセットアップ](/ja/integrations/claude-code)では Fable 5.2 で始まり、同じセッションで `/model opus` を実行すると Opus 5.5 に切り替わります。このキーは[ドキュメントのある 10 種類のコーディング エージェント](/ja/guides/one-api-key-coding-agents)でも使え、エージェント作業の費用は [Claude Code を 1 か月使った場合の料金](/ja/articles/claude-code-cost)で試算しています。
 
 ## Anthropic が公開したベンチマーク
 
-Anthropic の Opus 5.6 の発表では、Fable 5.2、Opus 5.6、Opus 5.5 のスコアを 1 つの表で示しています。注記がない限り、各スコアは、そのモデルで公表された最も高い推論の強度のものです。
+Anthropic の Fable 5.2 の発表では、両モデルのスコアを 1 つの表で示しています。注記がない限り、各スコアはそのモデルで使える最も高い推論の強度で、Anthropic の安全対策を有効にした状態のものです。
 
-| ベンチマーク | Claude Fable 5.2 | Claude Opus 5.6 | Claude Opus 5.5 |
-|---|---:|---:|---:|
-| エージェント型コーディング：FrontierCode 2.0 Main | 50.2%（推論の強度 Xhigh） | 57.6%（推論の強度 Xhigh） | 47.3% |
-| エージェント型コーディング：Terminal-Bench 4.1 | 68.0% | 73.0% | 69.2% |
-| 科学研究：Terminal-Bench-Science 0.1 | 74.6% | 79.3% | 58.7% |
-| 法務：Harvey LAB 2.0（Elo） | 2132 | 2219 | 2031 |
-| 総合的な知性：AA Intelligence Index v5.1 | 62 | 65 | 55 |
-| 業務ワークフロー：AutomationBench 1.5 | 45.0% | 63.0% | 27.0% |
-| 医療：HealthBench Professional (AA, raw) | 71.1% | 76.7% | 71.4% |
-| 視覚的推論：BenchCAD 2.1（ツールあり） | 83.5% | 91.4% | 65.3% |
-| ロボティクス：RoboDojo Sim（Anthropic による計測） | 64.9% | 82.2% | 39.4% |
-| 計算材料科学（Anthropic 社内） | 54.1 | 56.6 | 46.3 |
+| ベンチマーク | Claude Fable 5.2 | Claude Opus 5.5 |
+|---|---:|---:|
+| エージェント型コーディング：FrontierCode 2.0 | 49.1%（推論の強度 Xhigh） | 45.5% |
+| エージェント型コーディング：FrontierSWE v2 | 69.9% | 62.3% |
+| 業務ワークフロー：AutomationBench | 51.4% | 42.5% |
+| エージェント型検索：WANDR (relaxed score) | 82.1% | 72.3% |
+| コンピューター操作：OSWorld 2.1 (offline set, partial) | 89.3% | 87.2% |
+| ナレッジ ワーク：AA-Briefcase v1.1 (rubric) | 66.1% | 61.2% |
+| ナレッジ ワーク：AA-Briefcase v1.1（Elo） | 1785 | 1800 |
+| ナレッジ ワーク：Remote Labor Index | 41.3%（推論の強度 High） | 21.3% |
+| 推論：Humanity's Last Exam（ツールあり） | 74.2% | 67.7% |
+| グラフの読み取り：Chartography（ツールなし） | 73.4% | 64.4% |
+| 科学研究：Terminal-Bench-Science 0.1 | 74.6% | 58.7% |
 
-Opus 5.6 は 10 行すべてで首位です。発表にはサイバーセキュリティの行もありますが、Fable 5.2 ではなく Claude Mythos 5.2 を載せているため、ここでは省いています。
+Anthropic は、低い推論の強度でのタスクあたりのコストも比較しています。
 
-最も野心的な技術的作業については、Anthropic は今も Fable 5.2 を勧めています。この表は、まず Opus 5.6 を試す理由として読み、すべてのタスクの結論とは考えないでください。ベンチマークを見ても、あなたのタスクにどちらのモデルが向いているかは分かりません。同じチャットで両方に聞けば分かります。
+- **Humanity's Last Exam**：推論の強度 Low の Fable 5.2 が Opus 5.5 の最高スコアに並び、タスクあたりのコストは 10 分の 1 未満です。
+- **WANDR**：推論の強度 Medium の Fable 5.2 が Opus 5.5 の最高スコアに並び、タスクあたりのコストは約 40% です。
+- **Chartography**：推論の強度 Medium の Fable 5.2 は 66.4% で、推論の強度 Max の Opus 5.5 を上回り、タスクあたりのコストは 10 分の 1 未満です。
 
-## Opus 5.6 と Opus 5.5 の比較
-
-2026 年 9 月 22 日にリリースされた Claude Opus 5.5 の料金は Opus 5.6 と同じで、100 万トークンあたり Anthropic で USD 4 / USD 20、Capriole AI で USD 3 / USD 15 です。Anthropic によると、既定の推論の強度では、Opus 5.6 がタスクあたり同程度かそれ以下のコストで Opus 5.5 を上回ります。たとえば推論の強度 Medium の FrontierCode 2.0 では、Opus 5.6 が 56%、Opus 5.5 が 31% です。
-
-Fable 5.2 と比べると、2026 年 11 月の Anthropic の Fable 5.2 リリース時の比較表では、Opus 5.5 はほぼすべての行で下回っていました。たとえば、ツールありの Humanity's Last Exam は 67.7% 対 74.2%、Chartography は 64.4% 対 73.4% です。Opus 5.6 の発表には、この 2 つのベンチマークは載っていません。
-
-Opus 5.5 は Capriole AI で引き続き利用できます。ウェブチャットでは、モデルメニューの Anthropic のページの **さらに表示** にあり、API のモデル ID も変わりません。
+Opus 5.5 自体のリリース記事では FrontierCode v1.1 など以前のバージョンのベンチマークを使っていたため、そのスコアはこの表と比較できません。ベンチマークを見ても、あなたのタスクにどちらのモデルが向いているかは分かりません。同じチャットで両方に聞けば分かります。
 
 ## 速度、コンテキスト ウィンドウ、推論の強度
 
 Anthropic は、現在のラインナップの中で両モデルのレイテンシを中程度と評価しており、実際のレイテンシはプロンプトの長さ、出力の長さ、推論の強度によって変わるとしています。
 
-- **推論の強度**：API では、Fable 5.2 の既定は `high`、Opus 5.6 の既定は `medium` です。推論の強度を下げると返信が速くなり、使うトークンも少なくなります。
+- **推論の強度**：API では、Fable 5.2 の既定は `high`、Opus 5.5 の既定は `medium` です。推論の強度を下げると返信が速くなり、使うトークンも少なくなります。
 - **生成速度**：Anthropic によると、Fable 5.2 の出力は Fable 5.1 より最大 30% 速く、Opus 5.5 の出力は Opus 5 より 30% 以上速くなっています。
-- **高速モード**：Anthropic の API では、Fable 5.2 の 1 秒あたりの出力トークンが最大 2.5 倍になり、料金は 100 万トークンあたり USD 16 / USD 80 です。Opus 5.6 の高速モードは USD 8 / USD 40 で、Google Cloud で利用でき、Anthropic のプラットフォームでも近日提供予定です。高速モードで速くなるのは出力で、最初のトークンまでの時間は変わりません。また、Batch API とは併用できません。
+- **高速モード**：Anthropic の API では、両モデルとも 1 秒あたりの出力トークンが最大 2.5 倍になり、料金は 100 万トークンあたり Fable 5.2 が USD 16 / USD 80、Opus 5.5 が USD 8 / USD 40 です。高速モードで速くなるのは出力で、最初のトークンまでの時間は変わりません。また、Batch API とは併用できません。
 
-両モデルとも最大 100 万トークン（Anthropic によると約 555,000 語）を読み取り、1 回の回答で最大 128K トークンを出力します。以前の Opus 5.5 は Batch API でベータ ヘッダーを付けると最大 300K トークンを出力できますが、この 2 つのモデルは対応していません。どちらもテキストと画像を読み取ってテキストを出力します。信頼できる知識は、Fable 5.2 が 2026 年 6 月まで、Opus 5.6 が 2026 年 10 月までです。
+両モデルとも最大 100 万トークン（Anthropic によると約 555,000 語）を読み取り、1 回の回答で最大 128K トークンを出力します。Batch API では、ベータ ヘッダーを付けると Opus 5.5 は最大 300K トークンを出力できます。どちらもテキストと画像を読み取ってテキストを出力し、2026 年 6 月までの信頼できる知識を備えています。
 
 ## 100 万トークンあたりの API 料金
 
 Anthropic の標準料金を、Capriole AI の料金と並べて示します。Capriole AI は、ウェブチャットでも API でも、入力と出力を Anthropic より 25% 安く請求します。
 
-| 100 万トークンあたりの料金 | Fable 5.2（Anthropic） | Opus 5.6（Anthropic） | Fable 5.2（Capriole AI） | Opus 5.6（Capriole AI） |
+| 100 万トークンあたりの料金 | Fable 5.2（Anthropic） | Opus 5.5（Anthropic） | Fable 5.2（Capriole AI） | Opus 5.5（Capriole AI） |
 |---|---:|---:|---:|---:|
 | 入力 | USD 8 | USD 4 | USD 6 | USD 3 |
 | 出力 | USD 40 | USD 20 | USD 30 | USD 15 |
@@ -124,13 +119,13 @@ Anthropic の標準料金を、Capriole AI の料金と並べて示します。C
 | 入力 / 出力 3:1 で 100 万トークン | USD 16 | USD 8 | USD 12 | USD 6 |
 | 入力 / 出力 3:1 で 500 万トークン | USD 80 | USD 40 | **USD 60** | **USD 30** |
 
-Fable 5.2 では、出力 1 トークンにつき入力 3 トークンの比率で 500 万トークンのコストが、Anthropic の料金で 3.75 × USD 8 + 1.25 × USD 40 = USD 80、Capriole AI では 3.75 × USD 6 + 1.25 × USD 30 = USD 60 で、25% 安くなります。Opus 5.6 では同じワークロードが 3.75 × USD 4 + 1.25 × USD 20 = USD 40、Capriole AI では 3.75 × USD 3 + 1.25 × USD 15 = USD 30 です。
+Fable 5.2 では、出力 1 トークンにつき入力 3 トークンの比率で 500 万トークンのコストが、Anthropic の料金で 3.75 × USD 8 + 1.25 × USD 40 = USD 80、Capriole AI では 3.75 × USD 6 + 1.25 × USD 30 = USD 60 で、25% 安くなります。Opus 5.5 では同じワークロードが 3.75 × USD 4 + 1.25 × USD 20 = USD 40、Capriole AI では 3.75 × USD 3 + 1.25 × USD 15 = USD 30 です。
 
-この比率なら、Unlimited Chat の USD 15 分の月額利用枠で、Fable 5.2 は 125 万トークン、Opus 5.6 は 250 万トークン使えます。[課金トークン](/ja/articles/charged-tokens)で説明しているとおり、Capriole AI はキャッシュ読み取りを 100 万トークンあたり USD 0.18 で、キャッシュ書き込みを通常の入力として請求します。
+この比率なら、Unlimited Chat の USD 15 分の月額利用枠で、Fable 5.2 は 125 万トークン、Opus 5.5 は 250 万トークン使えます。[課金トークン](/ja/articles/charged-tokens)で説明しているとおり、Capriole AI はキャッシュ読み取りを 100 万トークンあたり USD 0.18 で、キャッシュ書き込みを通常の入力として請求します。
 
-API では、Anthropic Messages エンドポイントで `claude-fable-5-2` または `claude-opus-5-6` を、OpenAI Chat Completions で `anthropic/claude-fable-5-2` と `anthropic/claude-opus-5-6` を呼び出します。`claude-latest` は Fable 5.2 を指します。キャッシュ、バッチ、Fable 5.1 については [Claude API の料金](/ja/articles/claude-api-pricing)で詳しく説明しています。
+API では、Anthropic Messages エンドポイントで `claude-fable-5-2` または `claude-opus-5-5` を、OpenAI Chat Completions で `anthropic/claude-fable-5-2` と `anthropic/claude-opus-5-5` を呼び出します。`claude-latest` は Fable 5.2 を指します。キャッシュ、バッチ、Fable 5.1 については [Claude API の料金](/ja/articles/claude-api-pricing)で詳しく説明しています。
 
-## Claude のプランでの Fable 5.2 と Opus 5.6
+## Claude のプランでの Fable 5.2 と Opus 5.5
 
 Anthropic 自身のプランでは、2 つのモデルの扱いが異なります。
 
@@ -145,28 +140,22 @@ Capriole AI では、両モデルとも有料プランの[月額利用枠](/ja/g
 ## よくある質問
 
 <AccordionGroup>
-  <Accordion title="Claude Fable 5.2 は Opus 5.6 より優れていますか？">
-    作業によります。Opus 5.6 は上の表の 10 のベンチマークすべてでスコアが上で、API 料金は半分です。Anthropic は、ほとんどの作業を Opus 5.6 から始めることを勧めています。一方、高度な推論、何時間も続くエージェント セッション、推論の強度を上げた Opus 5.6 でも足りないタスクなど、最も野心的な技術的作業には、今も Fable 5.2 を勧めています。
+  <Accordion title="Claude Fable 5.2 は Opus 5.5 より優れていますか？">
+    ほとんどの点で優れています。Anthropic によると、Fable 5.2 は評価したほぼすべての能力で Opus 5.5 を一段上回り、上の表では AA-Briefcase の Elo レーティングを除くすべてのベンチマークでスコアが上です。それでも Anthropic は、ほとんどのコーディングとナレッジ ワークには API 料金が半分の Opus 5.5 を勧め、タスクにそれ以上の性能が必要なときに Fable 5.2 を勧めています。
   </Accordion>
-  <Accordion title="Opus 5.6 は Opus 5.5 より優れていますか？">
-    Anthropic によれば、はい。同じ価格での大幅な改善と説明しており、リリース時の比較表ではすべての行で Opus 5.6 のスコアが上です。Opus 5.5 は、Capriole AI のウェブチャットと API で引き続き利用できます。
+  <Accordion title="コーディングには Fable 5.2 と Opus 5.5 のどちらが向いていますか？">
+    Anthropic が勧めるとおり、ほとんどのコーディングは Opus 5.5 から始めてください。Fable 5.2 は FrontierCode 2.0（49.1% 対 45.5%）と FrontierSWE v2（69.9% 対 62.3%）でスコアが高く、長いエージェント セッションに向いています。Capriole AI では、どちらも Claude Code で Anthropic の API 価格より 25% 安く使えます。
   </Accordion>
-  <Accordion title="Opus 5.6 と Sonnet 5.6 のどちらを使えばよいですか？">
-    Anthropic が勧めるとおり、複雑なコーディングや知識労働は Opus 5.6 から始め、範囲の明確なタスクや量の多い日常的なタスクには Sonnet 5.6 を使ってください。Sonnet 5.6 の料金は半分です。Anthropic のリリース時の比較表では、FrontierCode 2.0 Main（57.6% 対 52.1%）と Terminal-Bench 4.1（73.0% 対 67.9%）で Opus 5.6 のスコアが上です。どちらも最大 100 万トークンを読み込めます。Capriole AI での料金は、100 万トークンあたり（入力 / 出力）それぞれ USD 3 / USD 15 と USD 1.50 / USD 7.50 です。
+  <Accordion title="Fable 5.2 は Opus 5.5 よりどれくらい高いですか？">
+    Anthropic の API ではトークン単価が 2 倍で、100 万トークンあたり USD 8 / USD 40、Opus 5.5 は USD 4 / USD 20 です。出力 1 トークンにつき入力 3 トークンの比率では、500 万トークンのコストは Fable 5.2 で USD 80、Opus 5.5 で USD 40 です。Capriole AI ではどちらも 25% 安い USD 6 / USD 30 と USD 3 / USD 15 なので、同じ 500 万トークンはウェブチャットでも API でも USD 60 と USD 30 です。
   </Accordion>
-  <Accordion title="コーディングには Fable 5.2 と Opus 5.6 のどちらが向いていますか？">
-    Anthropic が勧めるとおり、ほとんどのコーディングは Opus 5.6 から始めてください。FrontierCode 2.0 Main（57.6% 対 50.2%）と Terminal-Bench 4.1（73.0% 対 68.0%）で Fable 5.2 よりスコアが高くなっています。Fable 5.2 は、長いエージェント セッションや、複数のリポジトリにまたがるあいまいな課題に向いています。Capriole AI では、どちらも Anthropic の API 価格より 25% 安く使えます。
+  <Accordion title="Fable 5.2 は Opus 5.5 より遅いですか？">
+    Anthropic はどちらのレイテンシも中程度と評価しており、実際のレイテンシはプロンプトの長さ、出力の長さ、推論の強度によって変わるとしています。API では、Fable 5.2 の既定の推論の強度は `high`、Opus 5.5 は `medium` です。Capriole AI のウェブチャットでは、どちらのモデルでも速く返信してほしいときは **Fast**、より深い回答がほしいときは **Thinking** を選びます。
   </Accordion>
-  <Accordion title="Fable 5.2 は Opus 5.6 よりどれくらい高いですか？">
-    Anthropic の API ではトークン単価が 2 倍で、100 万トークンあたり USD 8 / USD 40、Opus 5.6 は USD 4 / USD 20 です。出力 1 トークンにつき入力 3 トークンの比率では、500 万トークンのコストは Fable 5.2 で USD 80、Opus 5.6 で USD 40 です。Capriole AI ではどちらも 25% 安い USD 6 / USD 30 と USD 3 / USD 15 なので、同じ 500 万トークンはウェブチャットでも API でも USD 60 と USD 30 です。
-  </Accordion>
-  <Accordion title="Fable 5.2 は Opus 5.6 より遅いですか？">
-    Anthropic はどちらのレイテンシも中程度と評価しており、実際のレイテンシはプロンプトの長さ、出力の長さ、推論の強度によって変わるとしています。API では、Fable 5.2 の既定の推論の強度は `high`、Opus 5.6 は `medium` です。Capriole AI のウェブチャットでは、どちらのモデルでも速く返信してほしいときは **Fast**、より深い回答がほしいときは **Thinking** を選びます。
-  </Accordion>
-  <Accordion title="Fable 5.2 と Opus 5.6 は無料で使えますか？">
+  <Accordion title="Fable 5.2 と Opus 5.5 は無料で使えますか？">
     Claude の Free プランにはどちらも含まれません。Capriole AI では、ほかのすべての Claude モデルと同じく、両方とも有料プランが必要です。月額 USD 14 の Unlimited Chat には、Claude に使える USD 15 分の月額利用枠が付きます。ゲストと無料アカウントは、GPT-6.3 Astra や Grok 4.7 などの公開モデルを 24 時間ごとに 5 メッセージまで試せます。
   </Accordion>
-  <Accordion title="Fable 5.2 と Opus 5.6 のコンテキスト ウィンドウは同じですか？">
+  <Accordion title="Fable 5.2 と Opus 5.5 のコンテキスト ウィンドウは同じですか？">
     はい。どちらも最大 100 万トークンを読み取り、1 回の回答で最大 128K トークンを出力します。どちらもテキストと画像を入力できます。
   </Accordion>
 </AccordionGroup>
@@ -188,11 +177,10 @@ Capriole AI は、Anthropic から独立して運営されているワークス�
 
 ## 公式ソース
 
-これらのページは 2026 年 12 月 22 日に確認しました。
+これらのページは 2026 年 12 月 4 日に確認しました。
 
-- Anthropic の発表：[Claude Opus 5.6 と Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6)、[Claude Fable 5.2 と Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2)、[Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5)
-- Anthropic のモデル ドキュメント：[モデルの概要](https://platform.claude.com/docs/en/models/overview)、[Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview)、[Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview)、[Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview)、[Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview)、[モデルの選び方](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
-- Anthropic のモデル ページ：[Claude Fable](https://www.anthropic.com/claude/fable)、[Claude Opus](https://www.anthropic.com/claude/opus)、[Claude Sonnet](https://www.anthropic.com/claude/sonnet)
+- Anthropic の発表：[Claude Fable 5.2 と Mythos 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2)、[Claude Opus 5.5](https://www.anthropic.com/claude-opus-5-5)
+- Anthropic のモデル ドキュメント：[モデルの概要](https://platform.claude.com/docs/en/models/overview)、[Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview)、[Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview)、[モデルの選び方](https://platform.claude.com/docs/en/about-claude/models/choosing-a-model)
 - Anthropic の料金：[Claude API の料金](https://platform.claude.com/docs/en/about-claude/pricing)、[高速モード](https://platform.claude.com/docs/en/build-with-claude/fast-mode)
 - Claude のプラン：[Claude のプランと料金](https://claude.com/pricing)、[Claude Fable models on your plan](https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan)
 

@@ -68,13 +68,7 @@
                           "id": "anthropic/claude-fable-5-1"
                         },
                         {
-                          "id": "anthropic/claude-opus-5-6"
-                        },
-                        {
                           "id": "anthropic/claude-opus-5-5"
-                        },
-                        {
-                          "id": "anthropic/claude-sonnet-5-6"
                         },
                         {
                           "id": "anthropic/claude-fable-5"
@@ -730,9 +724,7 @@
               "claude-latest",
               "anthropic/claude-fable-5-2",
               "anthropic/claude-fable-5-1",
-              "anthropic/claude-opus-5-6",
               "anthropic/claude-opus-5-5",
-              "anthropic/claude-sonnet-5-6",
               "anthropic/claude-fable-5",
               "anthropic/claude-opus-5",
               "anthropic/claude-opus-4-8",
@@ -879,9 +871,7 @@
               "claude-latest",
               "claude-fable-5-2",
               "claude-fable-5-1",
-              "claude-opus-5-6",
               "claude-opus-5-5",
-              "claude-sonnet-5-6",
               "claude-fable-5",
               "claude-opus-5",
               "claude-opus-4-8",
@@ -953,9 +943,7 @@
               "claude-latest",
               "claude-fable-5-2",
               "claude-fable-5-1",
-              "claude-opus-5-6",
               "claude-opus-5-5",
-              "claude-sonnet-5-6",
               "claude-fable-5",
               "claude-opus-5",
               "claude-opus-4-8",

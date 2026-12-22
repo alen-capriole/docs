@@ -4,7 +4,7 @@ sidebarTitle: "Claude 用量限制"
 description: "Claude Pro 和 Max 为何会触发五小时和每周限制、Fable 模型如何计费，以及比 API 价格低 25%、没有会话限制的 Claude 有何不同。"
 ---
 
-Claude Pro 和 Max 用户会触发用量限制，是因为这两个方案都有五小时会话限制和每周限制，而 claude.ai、Claude Desktop 和 Claude Code 都从中消耗额度。长对话、工具、更高的推理强度和更大的模型都会更快用完额度。在 Capriole AI 上，**Claude Fable 5.2** 和 **Claude Opus 5.6** 没有五小时或每周限制：它们消耗方案中的每月用量，按 token 计价，比 Anthropic 的 API 价格低 25%。**Unlimited Chat** 每月 **USD 14**，含 **每月 USD 15 用量**，另可无限使用 **GPT-6.3 Astra**、Grok 4.7 等模型进行网页聊天。
+Claude Pro 和 Max 用户会触发用量限制，是因为这两个方案都有五小时会话限制和每周限制，而 claude.ai、Claude Desktop 和 Claude Code 都从中消耗额度。长对话、工具、更高的推理强度和更大的模型都会更快用完额度。在 Capriole AI 上，**Claude Fable 5.2** 和 **Claude Opus 5.5** 没有五小时或每周限制：它们消耗方案中的每月用量，按 token 计价，比 Anthropic 的 API 价格低 25%。**Unlimited Chat** 每月 **USD 14**，含 **每月 USD 15 用量**，另可无限使用 **GPT-6.3 Astra**、Grok 4.7 等模型进行网页聊天。
 
 如果你大量使用编程智能体，同一账户还包含 API，价格最多比官方 API 低 90%。
 
@@ -55,11 +55,11 @@ Fable 模型还有自己的规则。在 Pro 上，Fable 5.2、Fable 5.1 和 Fabl
 
 ## 按用量计费的 Claude，没有五小时限制
 
-Capriole AI 对 Claude 没有五小时或每周限制。每个付费方案都包含以美元计的每月用量，Claude Fable 5.2、Claude Opus 5.6、Claude Sonnet 5.6 和其他 Claude 模型按比 Anthropic 的输入和输出价格低 25% 的费率从中扣费，网页聊天和 API 都是如此。[Claude Pro 替代方案](/zh/articles/claude-pro-alternative)逐个方案对比了 Capriole AI 与 Pro、Max 和 Ultra。
+Capriole AI 对 Claude 没有五小时或每周限制。每个付费方案都包含以美元计的每月用量，Claude Fable 5.2、Claude Opus 5.5 和其他 Claude 模型按比 Anthropic 的输入和输出价格低 25% 的费率从中扣费，网页聊天和 API 都是如此。[Claude Pro 替代方案](/zh/articles/claude-pro-alternative)逐个方案对比了 Capriole AI 与 Pro、Max 和 Ultra。
 
-例如，一条读取 5,000 token 的对话、写出 1,000 token（含思考）的回复，在 Fable 5.2 上花 USD 0.06（5,000 × USD 6 + 1,000 × USD 30，按每 100 万 token 计），在 Opus 5.6 上花 USD 0.03（5,000 × USD 3 + 1,000 × USD 15）。按这个大小，各方案的每月用量可支付：
+例如，一条读取 5,000 token 的对话、写出 1,000 token（含思考）的回复，在 Fable 5.2 上花 USD 0.06（5,000 × USD 6 + 1,000 × USD 30，按每 100 万 token 计），在 Opus 5.5 上花 USD 0.03（5,000 × USD 3 + 1,000 × USD 15）。按这个大小，各方案的每月用量可支付：
 
-| 方案 | 每月用量 | Claude Fable 5.2 回复数 | Claude Opus 5.6 回复数 |
+| 方案 | 每月用量 | Claude Fable 5.2 回复数 | Claude Opus 5.5 回复数 |
 |---|---|---:|---:|
 | Unlimited Chat，每月 USD 14 | USD 15 | 250 | 500 |
 | Pro，每月 USD 48 | USD 55 | 约 920 | 约 1,830 |
@@ -67,7 +67,7 @@ Capriole AI 对 Claude 没有五小时或每周限制。每个付费方案都包
 
 对话越长、文件越大、思考越多，每条回复的花费就越高。Pro 和 Max 可以充值 USD 10、USD 25 或 USD 50，充值余额永不过期。
 
-用标有 **无限** 的模型（如 GPT-6.3 Astra 和 Grok 4.7）进行网页聊天不消耗每月用量，用量用完后也能继续使用。你还可以[在对话中切换模型](/zh/articles/switch-models-mid-chat)，例如在遇到更难的步骤时从 Claude Opus 5.6 换到 Claude Fable 5.2，无需从头开始。
+用标有 **无限** 的模型（如 GPT-6.3 Astra 和 Grok 4.7）进行网页聊天不消耗每月用量，用量用完后也能继续使用。你还可以[在对话中切换模型](/zh/articles/switch-models-mid-chat)，例如在遇到更难的步骤时从 Claude Opus 5.5 换到 Claude Fable 5.2，无需从头开始。
 
 每个付费方案还包括用 Nano Banana 3、GPT Image 2.6、Nano Banana 2.1 和 Seedream 5.5 生图（从每月用量扣费）、文件和网页搜索、[并排对比模型](/zh/guides/choose-a-model#并排对比模型)、项目、聊天导出、个性化、记忆以及存储控制。
 
@@ -78,8 +78,6 @@ Claude Code 和其他智能体请使用 Capriole AI API Key。智能体请求按
 | 模型 | 官方 API 价格，每 100 万 token（输入 / 输出） | Capriole AI 价格，每 100 万 token（输入 / 缓存输入 / 输出） |
 |---|---|---|
 | Claude Fable 5.2 | USD 8 / USD 40 | USD 6.00 / USD 0.18 / USD 30.00 |
-| Claude Opus 5.6 | USD 4 / USD 20 | USD 3.00 / USD 0.18 / USD 15.00 |
-| Claude Sonnet 5.6 | USD 2 / USD 10 | USD 1.50 / USD 0.09 / USD 7.50 |
 | Claude Fable 5.1 | USD 10 / USD 50 | USD 7.50 / USD 0.75 / USD 37.50 |
 | Claude Opus 5.5 | USD 4 / USD 20 | USD 3.00 / USD 0.18 / USD 15.00 |
 | GPT-6.3 Astra | USD 8 / USD 40 | USD 1.50 / USD 0.15 / USD 0.69 |
@@ -122,7 +120,7 @@ Capriole AI 是独立工作区，与 Anthropic 无隶属关系。
 
 ## 官方来源
 
-我们于 2026 年 11 月 17 日核对了这些页面，于 2026 年 11 月 24 日核对了 Claude Fable 5.2 模型页面，并于 2026 年 12 月 22 日核对了 Claude Opus 5.6 和 Sonnet 5.6 的模型页面。
+我们于 2026 年 11 月 17 日核对了这些页面，并于 2026 年 11 月 24 日核对了 Claude Fable 5.2 模型页面。
 
 - [Claude plans and pricing](https://claude.com/pricing)
 - [How do usage and length limits work?](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)
@@ -133,7 +131,7 @@ Capriole AI 是独立工作区，与 Anthropic 无隶属关系。
 - [Use Claude Code with your Pro, Max, or Ultra plan](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)
 - [Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)
 - [Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)
-- [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview)、[Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview)、[Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview)、[Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview) 和 [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) 模型页面
+- [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview)、[Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview) 和 [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) 模型页面
 - [GPT-6.2 Astra model](https://developers.openai.com/api/docs/models/gpt-6.2-astra)
 
 本页中关于 Capriole AI 的信息由我们作为官方文档持续维护。

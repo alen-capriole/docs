@@ -1,10 +1,10 @@
 ---
 title: "Claude Code をカスタム API で使う設定"
 sidebarTitle: "Claude Code"
-description: "設定ファイル 1 つで Claude Code の接続先を Capriole AI にします。Claude Fable 5.2 と Opus 5.6 を公式 API 価格より 25% 安く使えます。"
+description: "設定ファイル 1 つで Claude Code の接続先を Capriole AI にします。Claude Fable 5.2 と Opus 5.5 を公式 API 価格より 25% 安く使えます。"
 ---
 
-Capriole AI の API キー 1 つで、Claude Code から Claude Fable 5.2 と Opus 5.6 を公式 API 価格より 25% 安く使えます。
+Capriole AI の API キー 1 つで、Claude Code から Claude Fable 5.2 と Opus 5.5 を公式 API 価格より 25% 安く使えます。
 
 ## Claude Code とは
 
@@ -55,7 +55,7 @@ claude --version
 [API ページ](https://www.capriole.ai/ja?view=api)で **エージェントを接続** を選び、Claude Desktop と macOS を選んで、API キーを貼り付けます。表示されたコマンドをターミナルで実行します。このコマンドは `~/.claude/skills/capriole-ai/` に Capriole AI プラグインをインストールし、キーを `~/.capriole-ai/key` に保存します。Claude Code CLI のコマンドとは違い、テスト リクエストは送りません。
 
 - Claude Desktop の新しい Code セッションと、ターミナルの Claude Code が Capriole AI を使います。Chat、Cowork、Claude のサインインはそのままです。
-- Sonnet 5.5 は Sonnet 5.6 で、Haiku 5.5 は Sonnet 4.6 で動きます。
+- Sonnet 5.5 は Fable 5.2 で、Haiku 5.5 は Sonnet 4.6 で動きます。
 - コマンドが終わったら、新しい Code セッションを開始してください。
 - 接続を解除すると、新しい Code セッションは Claude のプランに戻ります。
 
@@ -65,7 +65,7 @@ Claude Code CLI を自分で設定する場合は、以下の手順に従って�
 
 ### モデルの検証
 
-Claude Code 2.1.304 は、下記の設定を使い、Fable 5.2、Opus 5.5、および「対応モデル」にあるそれ以前のすべてのモデルで、Capriole AI 経由のファイル読み取り、ファイル書き込み、最終回答の確認に合格しています。
+Claude Code 2.1.304 は、下記の設定を使い、「対応モデル」のすべてのモデルで、Capriole AI 経由のファイル読み取り、ファイル書き込み、最終回答の確認に合格しています。
 
 `~/.claude/settings.json` を作成または更新します。
 
@@ -75,8 +75,8 @@ Claude Code 2.1.304 は、下記の設定を使い、Fable 5.2、Opus 5.5、お�
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.caprioletech.com",
     "ANTHROPIC_AUTH_TOKEN": "YOUR_CAPRIOLE_AI_API_KEY",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-6",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-6",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-fable-5-2",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-4-6"
   }
 }
@@ -87,7 +87,7 @@ Claude Code 2.1.304 は、下記の設定を使い、Fable 5.2、Opus 5.5、お�
 - `model` は新しいセッションのデフォルト モデルです。`/model` で選んだモデルは保存され、次回も使われます。
 - `ANTHROPIC_BASE_URL` はリクエストの送信先を Capriole AI にします。`/v1` は付けないでください。Claude Code が `/v1/messages` を自動で付加します。
 - `ANTHROPIC_AUTH_TOKEN` はキーを Bearer トークンとして送ります。Capriole AI ではこの形式が必須です。
-- 3 つの `ANTHROPIC_DEFAULT_*_MODEL` の値は、`opus`、`sonnet`、`haiku` の各エイリアスを Capriole AI が提供するモデルに割り当てます。`haiku` は、Claude Code が簡単なバックグラウンド処理に使うモデルです。Opus 5.6 と Sonnet 5.6 では Claude Code 2.1.354 以降を使ってください。`claude update` で更新できます。
+- 3 つの `ANTHROPIC_DEFAULT_*_MODEL` の値は、`opus`、`sonnet`、`haiku` の各エイリアスを Capriole AI が提供するモデルに割り当てます。`haiku` は、Claude Code が簡単なバックグラウンド処理に使うモデルです。
 
 現在のシェルだけで設定する場合は、エンドポイントとトークンをエクスポートしてから、モデルを渡します。
 
@@ -105,7 +105,7 @@ claude --model claude-fable-5-2
 claude
 ```
 
-セッション中は `/model` でモデルを切り替えます。たとえば `/model opus` で Opus 5.6 に切り替わります。コーディングでどちらを使うかは [Fable 5.2 と Opus 5.6 の比較](/ja/articles/claude-fable-vs-opus)で確認できます。非対話で実行するには、print モードを使います。
+セッション中は `/model` でモデルを切り替えます。たとえば `/model opus` で Opus 5.5 に切り替わります。コーディングでどちらを使うかは [Fable 5.2 と Opus 5.5 の比較](/ja/articles/claude-fable-vs-opus)で確認できます。非対話で実行するには、print モードを使います。
 
 ```bash
 claude -p "Explain this repository."
@@ -116,8 +116,6 @@ claude -p "Explain this repository."
 Claude Code は Anthropic Messages プロトコルを使うため、Capriole AI の Claude モデルに対応しています。
 
 - `claude-fable-5-2`（Fable 5.2、推奨のデフォルト）
-- `claude-opus-5-6`（Opus 5.6）
-- `claude-sonnet-5-6`（Sonnet 5.6）
 - `claude-opus-5-5`（Opus 5.5）
 - `claude-fable-5-1`
 - `claude-fable-5`

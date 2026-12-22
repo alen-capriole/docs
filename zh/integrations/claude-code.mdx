@@ -1,10 +1,10 @@
 ---
 title: "Claude Code 使用自定义 API：Capriole AI 配置"
 sidebarTitle: "Claude Code"
-description: "用一个设置文件让 Claude Code 接入 Capriole AI，使用 Claude Fable 5.2 和 Opus 5.6，价格比官方 API 低 25%。"
+description: "用一个设置文件让 Claude Code 接入 Capriole AI，使用 Claude Fable 5.2 和 Opus 5.5，价格比官方 API 低 25%。"
 ---
 
-只需一个 Capriole AI API Key，就能在 Claude Code 中使用 Claude Fable 5.2 和 Opus 5.6，价格比官方 API 低 25%。
+只需一个 Capriole AI API Key，就能在 Claude Code 中使用 Claude Fable 5.2 和 Opus 5.5，价格比官方 API 低 25%。
 
 ## Claude Code 是什么
 
@@ -55,7 +55,7 @@ claude --version
 在 [API 页面](https://www.capriole.ai/zh?view=api)选择 **连接智能体**，选择 Claude Desktop 和 macOS，然后粘贴 API Key。在终端中运行它显示的命令。这条命令会在 `~/.claude/skills/capriole-ai/` 安装一个 Capriole AI 插件，并把 API Key 保存在 `~/.capriole-ai/key`。和 Claude Code CLI 的命令不同，它不发送测试请求。
 
 - Claude Desktop 里新建的 Code 会话，以及终端里的 Claude Code，都会使用 Capriole AI。Chat、Cowork 和你的 Claude 登录保持不变。
-- 选 Sonnet 5.5 时实际用 Sonnet 5.6，选 Haiku 5.5 时实际用 Sonnet 4.6。
+- 选 Sonnet 5.5 时实际用 Fable 5.2，选 Haiku 5.5 时实际用 Sonnet 4.6。
 - 命令完成后，请新建一个 Code 会话。
 - 断开后，新建的 Code 会话会改回使用你的 Claude 方案。
 
@@ -65,7 +65,7 @@ claude --version
 
 ### 模型验证
 
-使用下方配置，Claude Code 2.1.304 经 Capriole AI 调用 Fable 5.2、Opus 5.5 以及“支持的模型”一节中更早的每个模型，都通过了文件读取、文件写入和最终答案检查。
+使用下方配置，Claude Code 2.1.304 经 Capriole AI 调用“支持的模型”一节中的每个模型，都通过了文件读取、文件写入和最终答案检查。
 
 创建或更新 `~/.claude/settings.json`。
 
@@ -75,8 +75,8 @@ claude --version
   "env": {
     "ANTHROPIC_BASE_URL": "https://api.caprioletech.com",
     "ANTHROPIC_AUTH_TOKEN": "YOUR_CAPRIOLE_AI_API_KEY",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-6",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-sonnet-5-6",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "claude-opus-5-5",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "claude-fable-5-2",
     "ANTHROPIC_DEFAULT_HAIKU_MODEL": "claude-sonnet-4-6"
   }
 }
@@ -87,7 +87,7 @@ claude --version
 - `model` 是新会话的默认模型。通过 `/model` 选择的模型会被保存，下次继续使用。
 - `ANTHROPIC_BASE_URL` 把请求发送到 Capriole AI。不要添加 `/v1`，Claude Code 会自行添加 `/v1/messages`。
 - `ANTHROPIC_AUTH_TOKEN` 以 Bearer Token 形式发送你的 API Key，这是 Capriole AI 要求的方式。
-- 三个 `ANTHROPIC_DEFAULT_*_MODEL` 值把 `opus`、`sonnet` 和 `haiku` 别名指向 Capriole AI 提供的模型。`haiku` 是 Claude Code 处理快速后台任务时使用的模型。使用 Opus 5.6 和 Sonnet 5.6 时，请用 Claude Code 2.1.354 或更高版本；运行 `claude update` 即可升级。
+- 三个 `ANTHROPIC_DEFAULT_*_MODEL` 值把 `opus`、`sonnet` 和 `haiku` 别名指向 Capriole AI 提供的模型。`haiku` 是 Claude Code 处理快速后台任务时使用的模型。
 
 如果只想在当前 Shell 中临时配置，请导出端点和 Token，然后传入模型。
 
@@ -105,7 +105,7 @@ claude --model claude-fable-5-2
 claude
 ```
 
-在会话中使用 `/model` 切换模型，例如用 `/model opus` 切换到 Opus 5.6；[Fable 5.2 vs Opus 5.6](/zh/articles/claude-fable-vs-opus)说明了编程该用哪个模型。如需非交互式运行，请使用 print 模式。
+在会话中使用 `/model` 切换模型，例如用 `/model opus` 切换到 Opus 5.5；[Fable 5.2 vs Opus 5.5](/zh/articles/claude-fable-vs-opus)说明了编程该用哪个模型。如需非交互式运行，请使用 print 模式。
 
 ```bash
 claude -p "Explain this repository."
@@ -116,8 +116,6 @@ claude -p "Explain this repository."
 Claude Code 使用 Anthropic Messages 协议，因此支持 Capriole AI 的 Claude 模型。
 
 - `claude-fable-5-2`（Fable 5.2，推荐的默认模型）
-- `claude-opus-5-6`（Opus 5.6）
-- `claude-sonnet-5-6`（Sonnet 5.6）
 - `claude-opus-5-5`（Opus 5.5）
 - `claude-fable-5-1`
 - `claude-fable-5`

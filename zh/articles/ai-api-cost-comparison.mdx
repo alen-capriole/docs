@@ -8,11 +8,11 @@ OpenRouter 按各提供商的公开价格计费，Standard 用户用银行卡充
 
 以 Gemini 3.8 Flash 运行这组请求，直连官方 API 为 USD 6.75，通过 OpenRouter 为 USD 7.55（含充值手续费），在 Capriole AI 上为 USD 0.41。
 
-这是一项可复现的对比，不代表所有情况下的价格承诺。测试固定了 token 构成，并采用文中引用的公开价格。价格、手续费和限制的核查日期为 2026 年 12 月 4 日，GPT-6.3 Astra 的价格核查于 2026 年 12 月 12 日，Claude Opus 5.6 和 Sonnet 5.6 的价格核查于 2026 年 12 月 22 日，Capriole AI 费率以 2026 年 12 月 22 日为准。
+这是一项可复现的对比，不代表所有情况下的价格承诺。测试固定了 token 构成，并采用文中引用的公开价格。价格、手续费和限制的核查日期为 2026 年 12 月 4 日，GPT-6.3 Astra 的价格核查于 2026 年 12 月 12 日，Capriole AI 费率以 2026 年 12 月 18 日为准。
 
 ## 500 万 token 在各家 API 上要多少钱？
 
-按 400 万输入、100 万输出 token 计算，GPT-6 Astra 和 Claude Fable 5.1 通过官方 API 需要 USD 90，通过 OpenRouter 需要 USD 94.95；GPT-6.3 Astra、GPT-6.2 Astra 和 Claude Fable 5.2 分别为 USD 72 和 USD 75.96。在 Capriole AI 上，同样的 token 在 GPT-6 Astra 上为 USD 8.38，在 Claude Fable 5.1 上为 USD 67.50，在 GPT-6.3 Astra 和 GPT-6.2 Astra 上为 USD 6.69，在 Claude Fable 5.2 上为 USD 54。Claude Opus 5.6 通过官方 API 为 USD 36，通过 OpenRouter 为 USD 37.98，在 Capriole AI 上为 USD 27。
+按 400 万输入、100 万输出 token 计算，GPT-6 Astra 和 Claude Fable 5.1 通过官方 API 需要 USD 90，通过 OpenRouter 需要 USD 94.95；GPT-6.3 Astra、GPT-6.2 Astra 和 Claude Fable 5.2 分别为 USD 72 和 USD 75.96。在 Capriole AI 上，同样的 token 在 GPT-6 Astra 上为 USD 8.38，在 Claude Fable 5.1 上为 USD 67.50，在 GPT-6.3 Astra 和 GPT-6.2 Astra 上为 USD 6.69，在 Claude Fable 5.2 上为 USD 54。
 
 表格固定的是计入账单的 token 数量，并非源文本或语义工作负载。不同模型家族使用不同的 tokenizer。测试场景包含 100 个请求，每个请求使用 40,000 个未缓存输入 token 和 10,000 个输出 token，同时确保每条提示词都低于 OpenAI 和 Google 的长提示词价格阈值。[Claude](/zh/articles/claude-api-pricing)、[OpenAI](/zh/articles/openai-api-pricing) 和 [Gemini](/zh/articles/gemini-api-pricing) 的 API 价格页面则按输入与输出 token 3:1 的比例计算，因此 500 万 token 的总额更高，例如 GPT-6 Astra 为 USD 100。测试不包含缓存读取与写入、工具、免费层、其他服务层级、批处理、税费和账户专属折扣。
 
@@ -23,8 +23,6 @@ OpenRouter 按各提供商的公开价格计费，Standard 用户用银行卡充
 | `gpt-6-astra` | **USD 8.38*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 | USD 1.88 / USD 0.86 |
 | `claude-fable-5-2` | **USD 54.00*** | USD 72.00 | USD 72.00 | USD 75.96 | USD 8 / USD 40 | USD 6.00 / USD 30.00 |
 | `claude-fable-5-1` | **USD 67.50*** | USD 90.00 | USD 90.00 | USD 94.95 | USD 10 / USD 50 | USD 7.50 / USD 37.50 |
-| `claude-opus-5-6` | **USD 27.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 | USD 3.00 / USD 15.00 |
-| `claude-sonnet-5-6` | **USD 13.50*** | USD 18.00 | USD 18.00 | USD 18.99 | USD 2 / USD 10 | USD 1.50 / USD 7.50 |
 | `claude-opus-5-5` | **USD 27.00*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 | USD 3.00 / USD 15.00 |
 | `gemini-4-carbon` | **USD 4.47*** | USD 36.00 | USD 36.00 | USD 37.98 | USD 4 / USD 20 | USD 1.00 / USD 0.47 |
 | `gemini-4-neon` | **USD 9.62*** | USD 27.00 | USD 27.00 | USD 28.49 | USD 3 / USD 15 | USD 2.00 / USD 1.62 |
@@ -59,7 +57,7 @@ openrouter_cash = inference_cost + max(USD 0.80, inference_cost × 0.055)
 USD 90 + max(USD 0.80, USD 4.95) = USD 94.95
 ```
 
-按同样的方法计算，GPT-6.3 Astra、GPT-6.2 Astra 和 Claude Fable 5.2 的结果为 USD 75.96（官方直连为 4 × USD 8 + 1 × USD 40 = USD 72），Claude Opus 5.6、Claude Opus 5.5 和 Gemini 4 Carbon 为 USD 37.98，Claude Sonnet 5.6 和 GPT-6.2 Sol 为 USD 18.99，Gemini 3.1 Pro Preview 为 USD 21.10。Gemini 4 Neon 的官方直连和 OpenRouter 推理费用均为 USD 27（4 × USD 3 + 1 × USD 15），加上 OpenRouter 5.5% 的刷卡手续费后为 USD 28.49。按 Google 截至 2026 年 12 月 31 日的 Standard 推广价，Gemini 3.8 Flash 为 USD 6.75（4 × USD 0.75 + 1 × USD 3.75）。加上 OpenRouter USD 0.80 的最低刷卡手续费，合计 USD 7.55。
+按同样的方法计算，GPT-6.3 Astra、GPT-6.2 Astra 和 Claude Fable 5.2 的结果为 USD 75.96（官方直连为 4 × USD 8 + 1 × USD 40 = USD 72），Claude Opus 5.5 和 Gemini 4 Carbon 为 USD 37.98，GPT-6.2 Sol 为 USD 18.99，Gemini 3.1 Pro Preview 为 USD 21.10。Gemini 4 Neon 的官方直连和 OpenRouter 推理费用均为 USD 27（4 × USD 3 + 1 × USD 15），加上 OpenRouter 5.5% 的刷卡手续费后为 USD 28.49。按 Google 截至 2026 年 12 月 31 日的 Standard 推广价，Gemini 3.8 Flash 为 USD 6.75（4 × USD 0.75 + 1 × USD 3.75）。加上 OpenRouter USD 0.80 的最低刷卡手续费，合计 USD 7.55。
 
 Gemini 3.1 Pro Preview 每 1,000,000 个输入和输出 token 的费率分别为 USD 2 和 USD 12。这组用量的官方直连费用为 4 × USD 2 + 1 × USD 12 = USD 20。通过 OpenRouter 也收取 USD 20 推理费用，刷卡充值另收 USD 1.10。
 
@@ -90,7 +88,7 @@ Capriole AI 以美元按每 100 万 token 为 API 请求定价，输入、缓存
 capriole_cost = fresh_input × input_price + cached_input × cached_input_price + output × output_price
 ```
 
-缓存输入按输入价格的 10% 计费，向上取整到分；但 Claude Fable 5.2、Claude Opus 5.6 和 Claude Opus 5.5 为每 100 万 token USD 0.18，Claude Sonnet 5.6 为 USD 0.09，Gemini 4 Neon 为 USD 0.14。本例没有缓存输入，因此 GPT-6.3 Astra 的费用为 4 × USD 1.50 + 1 × USD 0.69 = USD 6.69，Claude Fable 5.2 为 4 × USD 6 + 1 × USD 30 = USD 54。
+缓存输入按输入价格的 10% 计费，向上取整到分；Claude Fable 5.2 和 Claude Opus 5.5 为每 100 万 token USD 0.18，Gemini 4 Neon 为 USD 0.14。本例没有缓存输入，因此 GPT-6.3 Astra 的费用为 4 × USD 1.50 + 1 × USD 0.69 = USD 6.69，Claude Fable 5.2 为 4 × USD 6 + 1 × USD 30 = USD 54。
 
 费用先从你方案的每月用量中扣除。[Capriole AI 计费 token 说明](/zh/articles/charged-tokens)还提供了三个示例、缓存输入的定价，以及现有 Team 方案如何计算 token。
 
@@ -138,7 +136,7 @@ Capriole AI 是独立工作区，与 OpenRouter 无隶属关系。
 - OpenAI 的 [API 定价](https://developers.openai.com/api/docs/pricing)
 - Anthropic 的 [Claude API 定价](https://platform.claude.com/docs/en/about-claude/pricing)
 - Google 的 [Gemini Developer API 定价](https://ai.google.dev/gemini-api/docs/pricing)，包括 [Gemini 4 Neon API 定价](https://aistudio.google.com/docs/pricing#gemini-4-neon)
-- OpenRouter 的[定价](https://openrouter.ai/pricing)、[购买额度的手续费](https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/)、[手续费、付款和退款 FAQ](https://openrouter.ai/docs/faq#pricing-and-fees)、[免费模型和请求限制](https://openrouter.ai/docs/api-reference/limits)、[免费版本的计费](https://openrouter.ai/docs/guides/routing/model-variants/free)，以及 [GPT-6.3 Astra](https://openrouter.ai/openai/gpt-6.3-astra)、[GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra)、[GPT-6 Astra](https://openrouter.ai/openai/gpt-6-astra)、[GPT-6.2 Sol](https://openrouter.ai/openai/gpt-6.2-sol)、[Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2)、[Claude Fable 5.1](https://openrouter.ai/anthropic/claude-fable-5.1)、[Claude Opus 5.6](https://openrouter.ai/anthropic/claude-opus-5.6)、[Claude Sonnet 5.6](https://openrouter.ai/anthropic/claude-sonnet-5.6)、[Claude Opus 5.5](https://openrouter.ai/anthropic/claude-opus-5.5)、[Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon)、[Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon)、[Gemini 3.8 Flash](https://openrouter.ai/google/gemini-3.8-flash)、[Claude Fable 5](https://openrouter.ai/anthropic/claude-fable-5/pricing) 和 [Gemini 3.1 Pro Preview](https://openrouter.ai/google/gemini-3.1-pro-preview/providers) 的模型页
+- OpenRouter 的[定价](https://openrouter.ai/pricing)、[购买额度的手续费](https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/)、[手续费、付款和退款 FAQ](https://openrouter.ai/docs/faq#pricing-and-fees)、[免费模型和请求限制](https://openrouter.ai/docs/api-reference/limits)、[免费版本的计费](https://openrouter.ai/docs/guides/routing/model-variants/free)，以及 [GPT-6.3 Astra](https://openrouter.ai/openai/gpt-6.3-astra)、[GPT-6.2 Astra](https://openrouter.ai/openai/gpt-6.2-astra)、[GPT-6 Astra](https://openrouter.ai/openai/gpt-6-astra)、[GPT-6.2 Sol](https://openrouter.ai/openai/gpt-6.2-sol)、[Claude Fable 5.2](https://openrouter.ai/anthropic/claude-fable-5.2)、[Claude Fable 5.1](https://openrouter.ai/anthropic/claude-fable-5.1)、[Claude Opus 5.5](https://openrouter.ai/anthropic/claude-opus-5.5)、[Gemini 4 Carbon](https://openrouter.ai/google/gemini-4-carbon)、[Gemini 4 Neon](https://openrouter.ai/google/gemini-4-neon)、[Gemini 3.8 Flash](https://openrouter.ai/google/gemini-3.8-flash)、[Claude Fable 5](https://openrouter.ai/anthropic/claude-fable-5/pricing) 和 [Gemini 3.1 Pro Preview](https://openrouter.ai/google/gemini-3.1-pro-preview/providers) 的模型页
 - Capriole AI 的[公开产品与方案](https://www.capriole.ai/zh)和[当前公开模型目录](https://api.caprioletech.com/v1/models)
 
 本页中关于 Capriole 方案、费率和充值的信息由我们作为官方文档持续维护。对比只使用面向客户的公开定价。

@@ -4,7 +4,7 @@ sidebarTitle: "Claude 사용량 한도"
 description: "Claude Pro와 Max가 5시간·주간 한도에 걸리는 이유, Fable 모델 청구 방식, API 가격보다 25% 저렴하고 세션 한도가 없는 Claude와 비교합니다."
 ---
 
-Claude Pro와 Max 사용자가 사용량 한도에 걸리는 이유는 두 플랜 모두에 5시간 세션 한도와 주간 한도가 있고, claude.ai, Claude Desktop, Claude Code가 모두 이 한도를 함께 쓰기 때문입니다. 긴 채팅, 도구, 높은 추론 강도, 큰 모델은 허용량을 더 빨리 소모합니다. Capriole AI에서는 **Claude Fable 5.2**와 **Claude Opus 5.6**에 5시간 한도나 주간 한도가 없습니다. 플랜의 월별 이용 한도를 사용하며, Anthropic API 가격보다 25% 저렴한 토큰 요금으로 계산됩니다. **Unlimited Chat**은 **월 USD 14**에 **월별 이용 한도 USD 15**를 제공하며, **GPT-6.3 Astra**, Grok 4.7 등과의 무제한 웹 채팅도 포함됩니다.
+Claude Pro와 Max 사용자가 사용량 한도에 걸리는 이유는 두 플랜 모두에 5시간 세션 한도와 주간 한도가 있고, claude.ai, Claude Desktop, Claude Code가 모두 이 한도를 함께 쓰기 때문입니다. 긴 채팅, 도구, 높은 추론 강도, 큰 모델은 허용량을 더 빨리 소모합니다. Capriole AI에서는 **Claude Fable 5.2**와 **Claude Opus 5.5**에 5시간 한도나 주간 한도가 없습니다. 플랜의 월별 이용 한도를 사용하며, Anthropic API 가격보다 25% 저렴한 토큰 요금으로 계산됩니다. **Unlimited Chat**은 **월 USD 14**에 **월별 이용 한도 USD 15**를 제공하며, **GPT-6.3 Astra**, Grok 4.7 등과의 무제한 웹 채팅도 포함됩니다.
 
 코딩 에이전트를 많이 쓴다면, 같은 계정에 공식 API 가격보다 최대 90% 저렴한 API도 포함되어 있습니다.
 
@@ -55,11 +55,11 @@ Claude Code 응답 도중 5시간 한도에 도달하면, Claude Code는 멈추�
 
 ## 사용한 만큼 내는 Claude, 5시간 한도 없음
 
-Capriole AI에는 Claude의 5시간 한도나 주간 한도가 없습니다. 모든 유료 플랜에는 미국 달러 기준 월별 이용 한도가 포함되며, Claude Fable 5.2, Claude Opus 5.6, Claude Sonnet 5.6 등 Claude 모델은 웹 채팅과 API 모두에서 Anthropic의 입력·출력 가격보다 25% 저렴한 요금으로 이 한도를 사용합니다. [Claude Pro 대안](/ko/articles/claude-pro-alternative)에서 Capriole AI를 Pro, Max, Ultra와 플랜별로 비교합니다.
+Capriole AI에는 Claude의 5시간 한도나 주간 한도가 없습니다. 모든 유료 플랜에는 미국 달러 기준 월별 이용 한도가 포함되며, Claude Fable 5.2, Claude Opus 5.5 등 Claude 모델은 웹 채팅과 API 모두에서 Anthropic의 입력·출력 가격보다 25% 저렴한 요금으로 이 한도를 사용합니다. [Claude Pro 대안](/ko/articles/claude-pro-alternative)에서 Capriole AI를 Pro, Max, Ultra와 플랜별로 비교합니다.
 
-예를 들어 대화 5,000 토큰을 읽고 1,000 토큰을 쓰는(사고 토큰 포함) 답변 하나는 Fable 5.2에서 USD 0.06(100만 토큰당 요금으로 5,000 × USD 6 + 1,000 × USD 30), Opus 5.6에서 USD 0.03(5,000 × USD 3 + 1,000 × USD 15)입니다. 이 크기라면 플랜별 월별 이용 한도로 받을 수 있는 답변 수는 다음과 같습니다.
+예를 들어 대화 5,000 토큰을 읽고 1,000 토큰을 쓰는(사고 토큰 포함) 답변 하나는 Fable 5.2에서 USD 0.06(100만 토큰당 요금으로 5,000 × USD 6 + 1,000 × USD 30), Opus 5.5에서 USD 0.03(5,000 × USD 3 + 1,000 × USD 15)입니다. 이 크기라면 플랜별 월별 이용 한도로 받을 수 있는 답변 수는 다음과 같습니다.
 
-| 플랜 | 월별 이용 한도 | Claude Fable 5.2 답변 | Claude Opus 5.6 답변 |
+| 플랜 | 월별 이용 한도 | Claude Fable 5.2 답변 | Claude Opus 5.5 답변 |
 |---|---|---:|---:|
 | Unlimited Chat, 월 USD 14 | USD 15 | 250개 | 500개 |
 | Pro, 월 USD 48 | USD 55 | 약 920개 | 약 1,830개 |
@@ -67,7 +67,7 @@ Capriole AI에는 Claude의 5시간 한도나 주간 한도가 없습니다. 모
 
 채팅이 길수록, 파일이 클수록, Thinking이 많을수록 답변당 비용이 커집니다. Pro와 Max에서는 USD 10, USD 25 또는 USD 50을 충전할 수 있으며, 충전 잔액은 만료되지 않습니다.
 
-GPT-6.3 Astra, Grok 4.7처럼 **무제한** 표시가 있는 모델로 하는 웹 채팅은 월별 이용 한도를 전혀 쓰지 않으며, 한도를 모두 쓴 뒤에도 계속 이용할 수 있습니다. [대화 중 모델을 전환](/ko/articles/switch-models-mid-chat)할 수도 있습니다. 예를 들어 더 어려운 단계에서 Claude Opus 5.6을 Claude Fable 5.2로 바꿔도 처음부터 다시 시작할 필요가 없습니다.
+GPT-6.3 Astra, Grok 4.7처럼 **무제한** 표시가 있는 모델로 하는 웹 채팅은 월별 이용 한도를 전혀 쓰지 않으며, 한도를 모두 쓴 뒤에도 계속 이용할 수 있습니다. [대화 중 모델을 전환](/ko/articles/switch-models-mid-chat)할 수도 있습니다. 예를 들어 더 어려운 단계에서 Claude Opus 5.5를 Claude Fable 5.2로 바꿔도 처음부터 다시 시작할 필요가 없습니다.
 
 모든 유료 플랜에는 월별 이용 한도에서 차감되는 Nano Banana 3·GPT Image 2.6·Nano Banana 2.1·Seedream 5.5 이미지 생성, 파일과 웹 검색, [모델을 나란히 비교하기](/ko/guides/choose-a-model#모델을-나란히-비교하기), 프로젝트, 채팅 내보내기, 개인화, 메모리, 저장 컨트롤도 포함됩니다.
 
@@ -78,8 +78,6 @@ Claude Code와 다른 에이전트에는 Capriole AI API 키를 사용하세요.
 | 모델 | 100만 토큰당 공식 API 가격 (입력 / 출력) | 100만 토큰당 Capriole AI 가격 (입력 / 캐시된 입력 / 출력) |
 |---|---|---|
 | Claude Fable 5.2 | USD 8 / USD 40 | USD 6.00 / USD 0.18 / USD 30.00 |
-| Claude Opus 5.6 | USD 4 / USD 20 | USD 3.00 / USD 0.18 / USD 15.00 |
-| Claude Sonnet 5.6 | USD 2 / USD 10 | USD 1.50 / USD 0.09 / USD 7.50 |
 | Claude Fable 5.1 | USD 10 / USD 50 | USD 7.50 / USD 0.75 / USD 37.50 |
 | Claude Opus 5.5 | USD 4 / USD 20 | USD 3.00 / USD 0.18 / USD 15.00 |
 | GPT-6.3 Astra | USD 8 / USD 40 | USD 1.50 / USD 0.15 / USD 0.69 |
@@ -122,7 +120,7 @@ Capriole AI는 독립적인 워크스페이스이며 Anthropic 소속이 아닙�
 
 ## 공식 출처
 
-2026년 11월 17일에 아래 페이지를 확인했고, Claude Fable 5.2 모델 페이지는 2026년 11월 24일에, Claude Opus 5.6과 Sonnet 5.6 모델 페이지는 2026년 12월 22일에 확인했습니다.
+2026년 11월 17일에 아래 페이지를 확인했고, Claude Fable 5.2 모델 페이지는 2026년 11월 24일에 확인했습니다.
 
 - [Claude plans and pricing](https://claude.com/pricing)
 - [How do usage and length limits work?](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work)
@@ -133,7 +131,7 @@ Capriole AI는 독립적인 워크스페이스이며 Anthropic 소속이 아닙�
 - [Use Claude Code with your Pro, Max, or Ultra plan](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)
 - [Manage usage credits for paid Claude plans](https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans)
 - [Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices)
-- [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Opus 5.6](https://platform.claude.com/docs/en/models/opus-5-6/overview), [Claude Sonnet 5.6](https://platform.claude.com/docs/en/models/sonnet-5-6/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview) 및 [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) 모델 페이지
+- [Claude Fable 5.2](https://platform.claude.com/docs/en/models/fable-5-2/overview), [Claude Fable 5.1](https://platform.claude.com/docs/en/models/fable-5-1/overview) 및 [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) 모델 페이지
 - [GPT-6.2 Astra 모델 페이지](https://developers.openai.com/api/docs/models/gpt-6.2-astra)
 
 이 페이지의 Capriole AI 관련 정보는 Capriole이 직접 관리하는 문서를 기준으로 합니다.
