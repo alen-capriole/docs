@@ -72,7 +72,7 @@ Fable 5.2는 구조가 덜 정해진 소프트웨어 작업을 위해 만들어�
 
 Capriole AI에서는 API 키 하나로 두 모델을 100만 토큰당 Fable 5.2는 USD 6 / USD 30, Opus 5.6은 USD 3 / USD 15로 호출할 수 있습니다. [Claude Code 설정](/ko/integrations/claude-code)은 Fable 5.2로 시작하며, 같은 세션에서 `/model opus`를 입력하면 Opus 5.6으로 전환됩니다. 이 키는 [문서화된 코딩 에이전트 10개](/ko/guides/one-api-key-coding-agents)에서도 쓸 수 있으며, 에이전트 작업 비용은 [Claude Code를 한 달 쓰는 비용](/ko/articles/claude-code-cost)에서 계산합니다.
 
-## Anthropic이 공개한 벤치마크
+## Fable 5.2 vs Opus 5.6 벤치마크
 
 Anthropic의 Opus 5.6 발표는 Fable 5.2, Opus 5.6, Opus 5.5의 점수를 하나의 표로 보여 줍니다. 별도 표시가 없으면 각 점수는 해당 모델에서 공개된 가장 높은 추론 강도로 측정한 것입니다.
 
@@ -99,9 +99,9 @@ Opus 5.6은 열 개 행 모두에서 앞섭니다. 발표에는 사이버 보안
 
 Opus 5.5는 Capriole AI에서 계속 사용할 수 있습니다. 웹 채팅에서는 모델 메뉴의 Anthropic 페이지에 있는 **더 보기** 아래에 있으며, API 모델 ID도 그대로입니다.
 
-### Anthropic의 11월 비교표로 보는 Fable 5.2 vs Opus 5.5 {#fable-5-2-vs-opus-5-5}
+## Fable 5.2 vs Opus 5.5 {#fable-5-2-vs-opus-5-5}
 
-2026년 11월 Anthropic의 Fable 5.2 출시 비교표에서 Fable 5.2는 AA-Briefcase Elo 점수를 제외한 모든 행에서 Opus 5.5보다 점수가 높습니다. 별도 표시가 없으면 각 점수는 해당 모델에서 쓸 수 있는 가장 높은 추론 강도로 측정했으며, Anthropic의 안전장치를 켠 상태입니다.
+2026년 11월 Anthropic의 Fable 5.2 출시 비교표에서 두 모델이 모두 나오는 행 중 AA-Briefcase Elo 점수를 제외한 모든 행에서 Fable 5.2의 점수가 Opus 5.5보다 높습니다. 별도 표시가 없으면 각 점수는 해당 모델에서 쓸 수 있는 가장 높은 추론 강도로 측정했으며, Anthropic의 안전장치를 켠 상태입니다.
 
 | 벤치마크 | Claude Fable 5.2 | Claude Opus 5.5 |
 |---|---:|---:|
@@ -167,13 +167,13 @@ Capriole AI에서는 두 모델 모두 유료 플랜의 [월별 이용 한도](/
     작업에 따라 다릅니다. Opus 5.6은 위의 12월 비교표에 있는 벤치마크 열 개 모두에서 점수가 더 높고 API 가격은 절반이며, Anthropic은 대부분의 작업을 Opus 5.6으로 시작하라고 권합니다. 까다로운 추론, 몇 시간씩 이어지는 에이전트 세션, 추론 강도를 높인 Opus 5.6으로도 부족한 작업 등 가장 야심 찬 기술 작업에는 여전히 Fable 5.2를 권합니다.
   </Accordion>
   <Accordion title="Claude Fable 5.2가 Opus 5.5보다 나은가요?">
-    대부분의 벤치마크에서 그렇습니다. [Anthropic의 2026년 11월 비교표](#fable-5-2-vs-opus-5-5)에서 Fable 5.2는 AA-Briefcase Elo 점수를 제외한 모든 행에서 점수가 더 높습니다. 이제는 Opus 5.6이 출시 비교표에서 세 모델이 모두 나오는 모든 벤치마크에서 두 모델보다 점수가 높고, 가격은 Opus 5.5와 같습니다.
+    대부분의 벤치마크에서 그렇습니다. [Anthropic의 2026년 11월 비교표](#fable-5-2-vs-opus-5-5)에서 두 모델이 모두 나오는 행 중 AA-Briefcase Elo 점수를 제외한 모든 행에서 Fable 5.2의 점수가 더 높습니다. 12월 비교표에서는 Terminal-Bench 4.1과 HealthBench Professional에서 Opus 5.5가 근소하게 앞섭니다. 이제는 Opus 5.6이 출시 비교표에서 세 모델이 모두 나오는 모든 벤치마크에서 두 모델보다 점수가 높고, 가격은 Opus 5.5와 같습니다.
   </Accordion>
   <Accordion title="Opus 5.6이 Opus 5.5보다 나은가요?">
     Anthropic에 따르면 그렇습니다. Anthropic은 Opus 5.6을 같은 가격에 크게 개선된 모델로 소개하며, 출시 비교표의 모든 행에서 Opus 5.6의 점수가 더 높습니다. Opus 5.5는 Capriole AI의 웹 채팅과 API에서 계속 사용할 수 있습니다.
   </Accordion>
   <Accordion title="Opus 5.6과 Sonnet 5.6 중 무엇을 써야 하나요?">
-    Anthropic의 권장대로 복잡한 코딩과 지식 작업은 Opus 5.6으로 시작하고, 범위가 명확하거나 양이 많은 일상 작업에는 Sonnet 5.6을 쓰세요. Sonnet 5.6의 가격은 절반입니다. Anthropic의 출시 비교표에서 Opus 5.6은 FrontierCode 2.0 Main(57.6% 대 52.1%)과 Terminal-Bench 4.1(73.0% 대 67.9%)에서 점수가 더 높습니다. 두 모델 모두 최대 100만 토큰을 읽습니다. Capriole AI에서는 입력 / 출력 토큰 100만당 각각 USD 3 / USD 15와 USD 1.50 / USD 7.50입니다.
+    Anthropic의 권장대로 복잡한 코딩과 지식 작업은 Opus 5.6으로 시작하고, 범위가 명확하거나 양이 많은 일상 작업에는 Sonnet 5.6을 쓰세요. Sonnet 5.6의 가격은 절반입니다. Anthropic의 출시 비교표에서 Opus 5.6은 FrontierCode 2.0 Main(57.6% 대 52.1%)과 Terminal-Bench 4.1(73.0% 대 67.9%)에서 점수가 더 높습니다. 두 모델 모두 최대 100만 토큰을 읽습니다. Capriole AI에서는 입력 / 출력 토큰 100만 개당 각각 USD 3 / USD 15와 USD 1.50 / USD 7.50입니다.
   </Accordion>
   <Accordion title="코딩에는 Fable 5.2와 Opus 5.6 중 무엇이 더 나은가요?">
     Anthropic의 권장대로 대부분의 코딩은 Opus 5.6으로 시작하세요. FrontierCode 2.0 Main(57.6% 대 50.2%)과 Terminal-Bench 4.1(73.0% 대 68.0%)에서 Fable 5.2보다 점수가 높습니다. Fable 5.2는 긴 에이전트 세션과 여러 리포지토리에 걸친 느슨하게 정의된 문제에 적합합니다. Capriole AI에서는 두 모델 모두 Anthropic API 가격보다 25% 저렴합니다.

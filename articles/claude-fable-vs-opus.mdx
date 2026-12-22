@@ -28,7 +28,7 @@ The same rates apply in web chat and on the API, so one balance covers your chat
 | Claude Max (USD 100) and Ultra (USD 200) | Up to half of the weekly limit | Included in the plan's usage limits |
 | Capriole AI (from USD 14 a month) | USD 6 / USD 30 per 1M tokens from monthly usage | USD 3 / USD 15 per 1M tokens from monthly usage |
 
-Anthropic calls Opus 5.6 a substantial improvement on Opus 5.5 at the same price: it reads sources more deeply, does more to check its work, and is stronger in vision and spatial awareness. Fable 5.2 is the model Anthropic recommends for the most ambitious technical work, and its model guide calls it the most capable model open to all customers. The guide starts most workloads on Opus 5.6 and moves up to Fable 5.2 for demanding reasoning and long-horizon agentic work, or when Opus 5.6 at higher effort still falls short.
+Anthropic calls Opus 5.6 a substantial improvement on Opus 5.5 at the same price: it reads sources more deeply, does more to check its work, and is stronger in vision and spatial awareness. Fable 5.2 is the model Anthropic recommends for the most ambitious technical work, and its model guide calls it the most capable model open to all customers. The guide recommends starting most workloads on Opus 5.6 and moving up to Fable 5.2 for demanding reasoning and long-horizon agentic work, or when Opus 5.6 at higher effort still falls short.
 
 ## Which one to use
 
@@ -72,7 +72,7 @@ In practice, use Opus 5.6 for everyday changes and large refactors, and give Fab
 
 On Capriole AI, one API key calls both models, at USD 6 / USD 30 per 1M tokens for Fable 5.2 and USD 3 / USD 15 for Opus 5.6. The [Claude Code setup](/integrations/claude-code) starts on Fable 5.2, and `/model opus` switches to Opus 5.6 in the same session. The key also works in [10 documented coding agents](/guides/one-api-key-coding-agents), and [what a month of Claude Code costs](/articles/claude-code-cost) prices out the agent work.
 
-## Benchmarks Anthropic published
+## Fable 5.2 vs Opus 5.6 benchmarks
 
 Anthropic's Opus 5.6 announcement scores Fable 5.2, Opus 5.6, and Opus 5.5 in one table. Each score uses the model's highest reported effort unless noted.
 
@@ -99,9 +99,9 @@ Claude Opus 5.5, released on September 22, 2026, costs the same as Opus 5.6: USD
 
 Opus 5.5 stays available on Capriole AI. In web chat, it is under **Show more** on the Anthropic page of the model menu, and its API model IDs are unchanged.
 
-### Fable 5.2 vs Opus 5.5 in Anthropic's November table {#fable-5-2-vs-opus-5-5}
+## Fable 5.2 vs Opus 5.5 {#fable-5-2-vs-opus-5-5}
 
-In Anthropic's Fable 5.2 launch table from November 2026, Fable 5.2 scores higher than Opus 5.5 on every row except the AA-Briefcase Elo rating. Each score uses the model's highest available effort unless noted, with Anthropic's safeguards on.
+In Anthropic's Fable 5.2 launch table from November 2026, Fable 5.2 scores higher than Opus 5.5 on every row that lists both models, except the AA-Briefcase Elo rating. Each score uses the model's highest available effort unless noted, with Anthropic's safeguards on.
 
 | Benchmark | Claude Fable 5.2 | Claude Opus 5.5 |
 |---|---:|---:|
@@ -167,7 +167,7 @@ On Capriole AI, both models use the [monthly usage](/guides/plans-and-limits#wha
     It depends on the work. Opus 5.6 scores higher on all ten benchmarks in the December table above, at half the API price, and Anthropic recommends starting most workloads on it. Anthropic still recommends Fable 5.2 for the most ambitious technical work: demanding reasoning, agent sessions that run for hours, and tasks where Opus 5.6 at higher effort falls short.
   </Accordion>
   <Accordion title="Is Claude Fable 5.2 better than Opus 5.5?">
-    On most benchmarks, yes. In [Anthropic's November 2026 table](#fable-5-2-vs-opus-5-5), Fable 5.2 scores higher on every row except the AA-Briefcase Elo rating. Opus 5.6 now scores higher than both on every benchmark in its launch table that lists all three, at the same price as Opus 5.5.
+    On most benchmarks, yes. In [Anthropic's November 2026 table](#fable-5-2-vs-opus-5-5), Fable 5.2 scores higher on every row that lists both models, except the AA-Briefcase Elo rating. In the December table, Opus 5.5 is slightly ahead on Terminal-Bench 4.1 and HealthBench Professional. Opus 5.6 now scores higher than both on every benchmark in its launch table that lists all three, at the same price as Opus 5.5.
   </Accordion>
   <Accordion title="Is Opus 5.6 better than Opus 5.5?">
     Yes, by Anthropic's account. It calls Opus 5.6 a substantial improvement at the same price, and Opus 5.6 scores higher on every row of its launch table. Opus 5.5 stays available on Capriole AI, in web chat and on the API.

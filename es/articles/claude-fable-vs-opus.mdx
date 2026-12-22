@@ -1,7 +1,7 @@
 ---
 title: "Claude Fable 5.2 vs Opus 5.6: cuál usar y cuánto cuesta"
 sidebarTitle: "Fable 5.2 vs Opus 5.6"
-description: "Fable 5.2 vs Opus 5.6 y 5.5: benchmarks, velocidad, precios de API y cuál usar para programar, además de ambos en un chat a un 25% menos que la API."
+description: "Fable 5.2 vs Opus 5.6 y 5.5: benchmarks, velocidad, precios y cuál usar para programar, además de ambos en un chat a un 25% menos que la API de Anthropic."
 ---
 
 Empieza con **Claude Opus 5.6** para la mayoría de las tareas de programación y del día a día, y sube a **Claude Fable 5.2** para tu trabajo técnico más ambicioso y para tareas de agentes que duran horas. Es el consejo de la propia Anthropic, y se mantiene aunque Opus 5.6, lanzado el 21 de diciembre de 2026, supera a Fable 5.2 en todos los benchmarks de su tabla de lanzamiento que incluyen a ambos. Ambos tienen una ventana de contexto de 1M de tokens, y en la API de Anthropic Fable 5.2 cuesta el doble: USD 8 / USD 40 por 1M de tokens frente a USD 4 / USD 20. En Capriole AI, ambos cuestan un 25% menos que en la API de Anthropic: USD 6 / USD 30 por 1M de tokens en Fable 5.2 y USD 3 / USD 15 en Opus 5.6, pagados con el saldo mensual de todos los planes desde **USD 14 al mes**. Puedes cambiar entre ellos en un mismo chat o comparar sus respuestas lado a lado.
@@ -28,7 +28,7 @@ Las mismas tarifas se aplican en el chat web y en la API, así que un solo saldo
 | Claude Max (USD 100) y Ultra (USD 200) | Hasta la mitad del límite semanal | Incluido en los límites de uso del plan |
 | Capriole AI (desde USD 14 al mes) | USD 6 / USD 30 por 1M de tokens con el saldo mensual | USD 3 / USD 15 por 1M de tokens con el saldo mensual |
 
-Anthropic describe Opus 5.6 como una mejora sustancial respecto a Opus 5.5 al mismo precio: lee las fuentes con más profundidad, revisa más su trabajo y es más fuerte en visión y percepción espacial. Fable 5.2 es el modelo que Anthropic recomienda para el trabajo técnico más ambicioso, y su guía de modelos lo llama el modelo más capaz abierto a todos los clientes. La guía empieza la mayoría de las cargas de trabajo con Opus 5.6 y pasa a Fable 5.2 para el razonamiento exigente y el trabajo agéntico de largo horizonte, o cuando Opus 5.6 con más esfuerzo se queda corto.
+Anthropic describe Opus 5.6 como una mejora sustancial respecto a Opus 5.5 al mismo precio: lee las fuentes con más profundidad, revisa más su trabajo y es más fuerte en visión y percepción espacial. Fable 5.2 es el modelo que Anthropic recomienda para el trabajo técnico más ambicioso, y su guía de modelos lo llama el modelo más capaz abierto a todos los clientes. La guía recomienda empezar la mayoría de las cargas de trabajo con Opus 5.6 y pasar a Fable 5.2 para el razonamiento exigente y el trabajo agéntico de largo alcance, o cuando Opus 5.6 con más esfuerzo se queda corto.
 
 ## Cuál usar
 
@@ -72,7 +72,7 @@ En la práctica, usa Opus 5.6 para los cambios del día a día y las refactoriza
 
 En Capriole AI, una sola clave API llama a ambos modelos, a USD 6 / USD 30 por 1M de tokens en Fable 5.2 y USD 3 / USD 15 en Opus 5.6. La [configuración de Claude Code](/es/integrations/claude-code) empieza con Fable 5.2, y `/model opus` cambia a Opus 5.6 en la misma sesión. La clave también funciona en [10 agentes de programación documentados](/es/guides/one-api-key-coding-agents), y [cuánto cuesta un mes de Claude Code](/es/articles/claude-code-cost) calcula el costo del trabajo con agentes.
 
-## Benchmarks publicados por Anthropic
+## Benchmarks de Fable 5.2 vs Opus 5.6
 
 El anuncio de Opus 5.6 de Anthropic puntúa Fable 5.2, Opus 5.6 y Opus 5.5 en una sola tabla. Salvo que se indique lo contrario, cada puntuación usa el mayor nivel de esfuerzo publicado del modelo.
 
@@ -99,9 +99,9 @@ Claude Opus 5.5, lanzado el 22 de septiembre de 2026, cuesta lo mismo que Opus 5
 
 Opus 5.5 sigue disponible en Capriole AI. En el chat web está en **Mostrar más**, en la página de Anthropic del menú de modelos, y sus IDs de modelo para la API no cambian.
 
-### Fable 5.2 vs Opus 5.5 en la tabla de noviembre de Anthropic {#fable-5-2-vs-opus-5-5}
+## Fable 5.2 vs Opus 5.5 {#fable-5-2-vs-opus-5-5}
 
-En la tabla de lanzamiento de Fable 5.2 de Anthropic, de noviembre de 2026, Fable 5.2 obtiene mejor puntuación que Opus 5.5 en todas las filas salvo en la calificación Elo de AA-Briefcase. Salvo que se indique lo contrario, cada puntuación usa el mayor nivel de esfuerzo disponible del modelo, con las salvaguardas de Anthropic activadas.
+En la tabla de lanzamiento de Fable 5.2 de Anthropic, de noviembre de 2026, Fable 5.2 obtiene mejor puntuación que Opus 5.5 en todas las filas que incluyen ambos modelos, salvo en la calificación Elo de AA-Briefcase. Salvo que se indique lo contrario, cada puntuación usa el mayor nivel de esfuerzo disponible del modelo, con las salvaguardas de Anthropic activadas.
 
 | Benchmark | Claude Fable 5.2 | Claude Opus 5.5 |
 |---|---:|---:|
@@ -167,13 +167,13 @@ En Capriole AI, ambos modelos usan el [saldo mensual](/es/guides/plans-and-limit
     Depende del trabajo. Opus 5.6 obtiene mejor puntuación en los diez benchmarks de la tabla de diciembre de más arriba, a la mitad del precio de API, y Anthropic recomienda empezar con él la mayoría de las cargas de trabajo. Para el trabajo técnico más ambicioso, Anthropic sigue recomendando Fable 5.2: razonamiento exigente, sesiones de agentes que duran horas y tareas en las que Opus 5.6 con más esfuerzo se queda corto.
   </Accordion>
   <Accordion title="¿Claude Fable 5.2 es mejor que Opus 5.5?">
-    En la mayoría de los benchmarks, sí. En la [tabla de noviembre de 2026 de Anthropic](#fable-5-2-vs-opus-5-5), Fable 5.2 obtiene mejor puntuación en todas las filas salvo en la calificación Elo de AA-Briefcase. Ahora Opus 5.6 supera a ambos en todos los benchmarks de su tabla de lanzamiento que incluyen los tres modelos, al mismo precio que Opus 5.5.
+    En la mayoría de los benchmarks, sí. En la [tabla de noviembre de 2026 de Anthropic](#fable-5-2-vs-opus-5-5), Fable 5.2 obtiene mejor puntuación en todas las filas que incluyen ambos modelos, salvo en la calificación Elo de AA-Briefcase. En la tabla de diciembre, Opus 5.5 va ligeramente por delante en Terminal-Bench 4.1 y HealthBench Professional. Ahora Opus 5.6 supera a ambos en todos los benchmarks de su tabla de lanzamiento que incluyen los tres modelos, al mismo precio que Opus 5.5.
   </Accordion>
   <Accordion title="¿Opus 5.6 es mejor que Opus 5.5?">
     Según Anthropic, sí. Describe Opus 5.6 como una mejora sustancial al mismo precio, y Opus 5.6 obtiene mejor puntuación en todas las filas de su tabla de lanzamiento. Opus 5.5 sigue disponible en Capriole AI, en el chat web y en la API.
   </Accordion>
   <Accordion title="¿Uso Opus 5.6 o Sonnet 5.6?">
-    Empieza con Opus 5.6 para programación compleja y trabajo de conocimiento, y usa Sonnet 5.6 para tareas cotidianas bien definidas o de mayor volumen, como sugiere Anthropic. Sonnet 5.6 cuesta la mitad. En las tablas de lanzamiento de Anthropic, Opus 5.6 obtiene mejor puntuación en FrontierCode 2.0 Main (57.6% frente a 52.1%) y Terminal-Bench 4.1 (73.0% frente a 67.9%). Ambos leen hasta 1M de tokens. En Capriole AI cuestan USD 3 / USD 15 y USD 1.50 / USD 7.50 por 1M de tokens de entrada / salida.
+    Empieza con Opus 5.6 para programación compleja y trabajo del conocimiento, y usa Sonnet 5.6 para tareas cotidianas bien definidas o de mayor volumen, como sugiere Anthropic. Sonnet 5.6 cuesta la mitad. En las tablas de lanzamiento de Anthropic, Opus 5.6 obtiene mejor puntuación en FrontierCode 2.0 Main (57.6% frente a 52.1%) y Terminal-Bench 4.1 (73.0% frente a 67.9%). Ambos leen hasta 1M de tokens. En Capriole AI cuestan USD 3 / USD 15 y USD 1.50 / USD 7.50 por 1M de tokens de entrada / salida.
   </Accordion>
   <Accordion title="¿Qué es mejor para programar, Fable 5.2 u Opus 5.6?">
     Empieza con Opus 5.6 para la mayor parte de la programación, como recomienda Anthropic. Supera a Fable 5.2 en FrontierCode 2.0 Main (57.6% frente a 50.2%) y Terminal-Bench 4.1 (73.0% frente a 68.0%). Fable 5.2 es adecuado para sesiones largas de agentes y problemas poco definidos que abarcan varios repositorios. En Capriole AI, ambos cuestan un 25% menos que los precios de la API de Anthropic.

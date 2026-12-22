@@ -4,7 +4,7 @@ sidebarTitle: "Fable 5.2 vs Opus 5.6"
 description: "Fable 5.2 与 Opus 5.6、5.5 对比：基准测试、速度、API 价格，以及编程该用哪个；两者可在同一个对话中使用，比 Anthropic 的 API 价格低 25%。"
 ---
 
-大多数编程和日常工作先用 **Claude Opus 5.6**，遇到最具挑战的技术工作和要运行好几个小时的智能体任务，再升级到 **Claude Fable 5.2**。这正是 Anthropic 自己的建议：2026 年 12 月 21 日发布的 Opus 5.6 在发布对比表中，凡是同时列出两者的基准测试得分都高于 Fable 5.2，但这条建议并没有变。两者的上下文窗口都是 100 万 token；在 Anthropic 的 API 上，Fable 5.2 的价格是 Opus 5.6 的两倍，每 100 万 token USD 8 / USD 40，而 Opus 5.6 为 USD 4 / USD 20。在 Capriole AI 上，两者都比 Anthropic 的 API 便宜 25%：Fable 5.2 每 100 万 token USD 6 / USD 30，Opus 5.6 为 USD 3 / USD 15，费用从每个付费方案的每月用量中扣除，方案 **每月 USD 14** 起。你可以在同一个对话中切换它们，也可以并排对比它们的回答。
+大多数编程和日常工作先用 **Claude Opus 5.6**，遇到最具挑战的技术工作和要运行好几个小时的智能体任务，再升级到 **Claude Fable 5.2**。这正是 Anthropic 自己的建议。虽然 2026 年 12 月 21 日发布的 Opus 5.6 在发布对比表中，凡是同时列出两者的基准测试得分都高于 Fable 5.2，这条建议也没有变。两者的上下文窗口都是 100 万 token；在 Anthropic 的 API 上，Fable 5.2 的价格是 Opus 5.6 的两倍，每 100 万 token USD 8 / USD 40，而 Opus 5.6 为 USD 4 / USD 20。在 Capriole AI 上，两者都比 Anthropic 的 API 便宜 25%：Fable 5.2 每 100 万 token USD 6 / USD 30，Opus 5.6 为 USD 3 / USD 15，费用从每个付费方案的每月用量中扣除，方案 **每月 USD 14** 起。你可以在同一个对话中切换它们，也可以并排对比它们的回答。
 
 网页聊天和 API 使用同样的费率，所以一份余额就能同时支付你的聊天和编程智能体。
 
@@ -13,7 +13,7 @@ description: "Fable 5.2 与 Opus 5.6、5.5 对比：基准测试、速度、API 
 | | Claude Fable 5.2 | Claude Opus 5.6 |
 |---|---|---|
 | 发布日期 | 2026 年 11 月 9 日 | 2026 年 12 月 21 日 |
-| Anthropic 的设计用途 | 高难度推理和长周期智能体工作 | 长时间运行的智能体编程和知识工作 |
+| Anthropic 的设计用途 | 高要求推理和长周期智能体工作 | 长时间运行的智能体编程和知识工作 |
 | Anthropic 列出的典型用途 | 持续数小时的智能体会话、多步骤研究，以及最终产出文档、表格或演示文稿的分析 | 持续数小时的编程智能体、大型重构、复杂系统工程、大量依赖视觉的工作和计算机操作 |
 | 延迟（Anthropic 的评级） | 中等 | 中等 |
 | 上下文窗口 | 100 万 token | 100 万 token |
@@ -72,7 +72,7 @@ Fable 5.2 面向结构不那么清晰的软件工作。Anthropic 表示，它能
 
 在 Capriole AI 上，一个 API Key 就能调用这两个模型，Fable 5.2 每 100 万 token USD 6 / USD 30，Opus 5.6 为 USD 3 / USD 15。[Claude Code 配置](/zh/integrations/claude-code)默认使用 Fable 5.2，在同一会话中输入 `/model opus` 即可切换到 Opus 5.6。这个 Key 也适用于 [10 个有文档说明的编程智能体](/zh/guides/one-api-key-coding-agents)，[一个月的 Claude Code 要花多少](/zh/articles/claude-code-cost)则算出了智能体工作的费用。
 
-## Anthropic 公布的基准测试
+## Fable 5.2 与 Opus 5.6 基准测试对比
 
 Anthropic 的 Opus 5.6 发布公告在同一张表中给出了 Fable 5.2、Opus 5.6 和 Opus 5.5 的分数。除非另有注明，每个分数都使用该模型已公布的最高推理强度。
 
@@ -99,9 +99,9 @@ Claude Opus 5.5 于 2026 年 9 月 22 日发布，价格与 Opus 5.6 相同：�
 
 Opus 5.5 在 Capriole AI 上继续提供。在网页聊天中，它位于模型菜单 Anthropic 页面的 **显示更多** 下，API 模型 ID 保持不变。
 
-### Anthropic 11 月对比表中的 Fable 5.2 与 Opus 5.5 {#fable-5-2-vs-opus-5-5}
+## Fable 5.2 与 Opus 5.5 对比 {#fable-5-2-vs-opus-5-5}
 
-在 Anthropic 2026 年 11 月的 Fable 5.2 发布对比表中，除 AA-Briefcase 的 Elo 评分外，Fable 5.2 每一行的得分都高于 Opus 5.5。除非另有注明，每个分数都使用该模型可用的最高推理强度，并开启了 Anthropic 的安全防护。
+在 Anthropic 2026 年 11 月的 Fable 5.2 发布对比表中，凡是同时列出两个模型的行，除 AA-Briefcase 的 Elo 评分外，Fable 5.2 的得分都高于 Opus 5.5。除非另有注明，每个分数都使用该模型可用的最高推理强度，并开启了 Anthropic 的安全防护。
 
 | 基准测试 | Claude Fable 5.2 | Claude Opus 5.5 |
 |---|---:|---:|
@@ -167,7 +167,7 @@ Anthropic 自己的方案对这两个模型区别对待：
     取决于具体工作。Opus 5.6 在上面 12 月对比表的全部十项基准测试中得分都更高，API 价格只有一半，Anthropic 也建议大多数工作先从它开始。对于最具挑战的技术工作，Anthropic 仍然推荐 Fable 5.2，例如高要求推理、持续数小时的智能体会话，以及提高推理强度的 Opus 5.6 仍不够用的任务。
   </Accordion>
   <Accordion title="Claude Fable 5.2 比 Opus 5.5 更好吗？">
-    在大多数基准测试上是的。在 [Anthropic 2026 年 11 月的对比表](#fable-5-2-vs-opus-5-5)中，除 AA-Briefcase 的 Elo 评分外，Fable 5.2 每一行的得分都更高。如今，在 Opus 5.6 发布对比表中同时列出三个模型的每一项基准测试上，Opus 5.6 的得分都高于这两个模型，价格与 Opus 5.5 相同。
+    在大多数基准测试上是的。在 [Anthropic 2026 年 11 月的对比表](#fable-5-2-vs-opus-5-5)中，凡是同时列出两个模型的行，除 AA-Briefcase 的 Elo 评分外，Fable 5.2 的得分都更高。在 12 月的对比表中，Opus 5.5 在 Terminal-Bench 4.1 和 HealthBench Professional 上略微领先。如今，在 Opus 5.6 发布对比表中同时列出三个模型的每一项基准测试上，Opus 5.6 的得分都高于这两个模型，价格与 Opus 5.5 相同。
   </Accordion>
   <Accordion title="Opus 5.6 比 Opus 5.5 更好吗？">
     按 Anthropic 的说法，是的。它称 Opus 5.6 在价格不变的情况下有大幅提升，在其发布对比表的每一行中，Opus 5.6 的得分都更高。Opus 5.5 在 Capriole AI 的网页聊天和 API 中继续提供。
