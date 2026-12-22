@@ -93,7 +93,7 @@ Opus 5.6 在全部十行中都领先。公告中还有一行网络安全测试�
 
 对于最具挑战的技术工作，Anthropic 仍然建议使用 Fable 5.2，所以请把这张表看作先试 Opus 5.6 的理由，而不是对每个任务的定论。基准测试无法告诉你哪个模型更适合你的任务；在同一个对话里问两个模型，就能知道。
 
-## Opus 5.5 现在处于什么位置
+## Opus 5.6 与 Opus 5.5 对比
 
 Claude Opus 5.5 于 2026 年 9 月 22 日发布，价格与 Opus 5.6 相同：每 100 万 token 在 Anthropic 为 USD 4 / USD 20，在 Capriole AI 为 USD 3 / USD 15。Anthropic 报告，在默认推理强度下，Opus 5.6 以相近或更低的单任务成本超过 Opus 5.5。例如，在 Medium 推理强度的 FrontierCode 2.0 上，Opus 5.6 得分 56%，Opus 5.5 为 31%。
 
@@ -150,6 +150,9 @@ Anthropic 自己的方案对这两个模型区别对待：
   </Accordion>
   <Accordion title="Opus 5.6 比 Opus 5.5 更好吗？">
     按 Anthropic 的说法，是的。它称 Opus 5.6 在价格不变的情况下有大幅提升，在其发布对比表的每一行中，Opus 5.6 的得分都更高。Opus 5.5 在 Capriole AI 的网页聊天和 API 中继续提供。
+  </Accordion>
+  <Accordion title="该用 Opus 5.6 还是 Sonnet 5.6？">
+    按 Anthropic 的建议，复杂编程和知识工作先用 Opus 5.6，范围明确或量大的日常任务用 Sonnet 5.6。Sonnet 5.6 的价格只有一半。在 Anthropic 的发布对比表中，Opus 5.6 在 FrontierCode 2.0 Main（57.6% 对 52.1%）和 Terminal-Bench 4.1（73.0% 对 67.9%）上得分更高。两者都能读取最多 100 万 token。在 Capriole AI 上，每 100 万 token 的输入 / 输出价格分别为 USD 3 / USD 15 和 USD 1.50 / USD 7.50。
   </Accordion>
   <Accordion title="编程用 Fable 5.2 还是 Opus 5.6 更好？">
     按 Anthropic 的建议，大多数编程先用 Opus 5.6。它在 FrontierCode 2.0 Main（57.6% 对 50.2%）和 Terminal-Bench 4.1（73.0% 对 68.0%）上得分都高于 Fable 5.2。Fable 5.2 适合长时间的智能体会话，以及跨多个代码仓库、定义宽泛的问题。在 Capriole AI 上，两者都比 Anthropic 的 API 价格低 25%。
