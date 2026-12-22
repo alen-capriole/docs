@@ -1,10 +1,10 @@
 ---
 title: "Add a custom provider to OpenCode: Capriole AI setup"
 sidebarTitle: "OpenCode"
-description: "Add Capriole AI to OpenCode 2 or OpenCode 1 as one custom provider. Run GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5, and Gemini 4 Carbon at up to 90% less than official API prices."
+description: "Add Capriole AI to OpenCode 2 or OpenCode 1 as one custom provider. Run GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6, and Gemini 4 Carbon at up to 90% less than official API prices."
 ---
 
-With one Capriole AI API key, you can run GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5, and Gemini 4 Carbon in OpenCode at up to 90% less than official API prices.
+With one Capriole AI API key, you can run GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6, and Gemini 4 Carbon in OpenCode at up to 90% less than official API prices.
 
 ## What is OpenCode
 
@@ -103,6 +103,22 @@ Create or update `~/.config/opencode/opencode.json`:
         },
         "claude-latest": {
           "name": "Claude latest",
+          "package": "@opencode/ai/providers/anthropic-compatible",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
+        "claude-opus-5-6": {
+          "name": "Opus 5.6",
+          "package": "@opencode/ai/providers/anthropic-compatible",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
+        "claude-sonnet-5-6": {
+          "name": "Sonnet 5.6",
           "package": "@opencode/ai/providers/anthropic-compatible",
           "limit": {
             "context": 1000000,
@@ -259,6 +275,26 @@ OpenCode 1 does not read the OpenCode 2 form, but OpenCode 2 reads this one, so 
             "output": 128000
           }
         },
+        "claude-opus-5-6": {
+          "name": "Opus 5.6",
+          "provider": {
+            "npm": "@ai-sdk/anthropic"
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
+        "claude-sonnet-5-6": {
+          "name": "Sonnet 5.6",
+          "provider": {
+            "npm": "@ai-sdk/anthropic"
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
         "claude-opus-5-5": {
           "name": "Opus 5.5",
           "provider": {
@@ -381,6 +417,8 @@ Model references use the form `capriole-ai/<model-id>`.
 | OpenAI latest | `openai-latest` | Responses |
 | GPT-6.2 Sol | `openai/gpt-6.2-sol` | Responses |
 | Claude latest | `claude-latest` | Anthropic Messages |
+| Opus 5.6 | `claude-opus-5-6` | Anthropic Messages |
+| Sonnet 5.6 | `claude-sonnet-5-6` | Anthropic Messages |
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
@@ -403,7 +441,7 @@ Confirm that `CAPRIOLE_AI_API_KEY` is exported in the same shell before you star
 
 ### Why do Claude requests fail with `Unsupported Claude Messages model`?
 
-Claude models that use the Anthropic package need the bare Claude IDs, such as `claude-opus-5-5`. The `anthropic/`-prefixed IDs are for Chat Completions.
+Claude models that use the Anthropic package need the bare Claude IDs, such as `claude-opus-5-6`. The `anthropic/`-prefixed IDs are for Chat Completions.
 
 ### Why do GPT requests fail?
 

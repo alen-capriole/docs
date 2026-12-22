@@ -1,10 +1,10 @@
 ---
 title: "Pi coding agent custom provider: Capriole AI setup"
 sidebarTitle: "Pi"
-description: "Add Capriole AI to the Pi coding agent's models.json. Run GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5, and Gemini 4 Carbon at up to 90% less than official API prices."
+description: "Add Capriole AI to the Pi coding agent's models.json. Run GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6, and Gemini 4 Carbon at up to 90% less than official API prices."
 ---
 
-With one Capriole AI API key, you can run GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5, and Gemini 4 Carbon in Pi at up to 90% less than official API prices.
+With one Capriole AI API key, you can run GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6, and Gemini 4 Carbon in Pi at up to 90% less than official API prices.
 
 ## What is Pi
 
@@ -74,6 +74,24 @@ Create or update `~/.pi/agent/models.json`:
         },
         {
           "id": "claude-latest",
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true,
+          "api": "anthropic-messages",
+          "baseUrl": "https://api.caprioletech.com",
+          "compat": { "forceAdaptiveThinking": true }
+        },
+        {
+          "id": "claude-opus-5-6",
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true,
+          "api": "anthropic-messages",
+          "baseUrl": "https://api.caprioletech.com",
+          "compat": { "forceAdaptiveThinking": true }
+        },
+        {
+          "id": "claude-sonnet-5-6",
           "contextWindow": 1000000,
           "maxTokens": 128000,
           "reasoning": true,
@@ -165,7 +183,7 @@ What each setting does:
 - The provider `api` is `openai-completions`, so Gemini, Grok, GLM, Kimi, and Qwen use Chat Completions. GPT models override it with `openai-responses`, and Claude models override it with `anthropic-messages` and a `baseUrl` without `/v1`.
 - `$CAPRIOLE_AI_API_KEY` reads your key from the environment.
 - `authHeader: true` sends the key as a Bearer token for every protocol.
-- `forceAdaptiveThinking` makes Claude models use adaptive thinking. Opus 5.5 rejects a fixed thinking budget.
+- `forceAdaptiveThinking` makes Claude models use adaptive thinking. Current Claude models reject a fixed thinking budget.
 - Pi sends the system prompt with the `developer` role for reasoning models, which Kimi K3.1 Pro does not accept, so its entry sets `supportsDeveloperRole: false`.
 - `contextWindow` and `maxTokens` tell Pi each model's limits.
 
@@ -191,6 +209,8 @@ pi -p --model xai/grok-4.7 "Explain this repository."
 | OpenAI latest | `openai-latest` | Responses |
 | GPT-6.2 Sol | `openai/gpt-6.2-sol` | Responses |
 | Claude latest | `claude-latest` | Anthropic Messages |
+| Opus 5.6 | `claude-opus-5-6` | Anthropic Messages |
+| Sonnet 5.6 | `claude-sonnet-5-6` | Anthropic Messages |
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
@@ -214,13 +234,13 @@ Pi hides a custom model until it can resolve its key. Export `CAPRIOLE_AI_API_KE
 
 Confirm that the provider has `"authHeader": true`.
 
-### Why does Opus 5.5 fail with `requires adaptive thinking`?
+### Why does a Claude model fail with `requires adaptive thinking`?
 
 Confirm that the Claude model entries have `"compat": { "forceAdaptiveThinking": true }`.
 
 ### Why do Claude requests fail with `Unsupported Claude Messages model`?
 
-Claude models on `anthropic-messages` need the bare Claude IDs, such as `claude-opus-5-5`. The `anthropic/`-prefixed IDs are for Chat Completions.
+Claude models on `anthropic-messages` need the bare Claude IDs, such as `claude-opus-5-6`. The `anthropic/`-prefixed IDs are for Chat Completions.
 
 ## Notes
 

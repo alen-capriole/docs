@@ -1,10 +1,10 @@
 ---
 title: "GitHub Copilot CLI BYOK 모델 설정"
 sidebarTitle: "GitHub Copilot CLI"
-description: "GitHub Copilot CLI의 BYOK 모드를 Capriole AI에 연결해 GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5, Gemini 4 Carbon을 공식 API 가격보다 최대 90% 저렴하게 쓰세요."
+description: "GitHub Copilot CLI의 BYOK 모드를 Capriole AI에 연결해 GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6, Gemini 4 Carbon을 공식 API 가격보다 최대 90% 저렴하게 쓰세요."
 ---
 
-Capriole AI API 키 하나로 GitHub Copilot CLI에서 GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5, Gemini 4 Carbon 모델을 공식 API 가격보다 최대 90% 저렴하게 사용할 수 있습니다.
+Capriole AI API 키 하나로 GitHub Copilot CLI에서 GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6, Gemini 4 Carbon 모델을 공식 API 가격보다 최대 90% 저렴하게 사용할 수 있습니다.
 
 ## GitHub Copilot CLI란
 
@@ -82,11 +82,11 @@ export COPILOT_PROVIDER_MODEL_ID="claude-opus-4.6"
 export COPILOT_PROVIDER_WIRE_MODEL="claude-latest"
 ```
 
-Opus 5.5에는 `COPILOT_PROVIDER_WIRE_MODEL="claude-opus-5-5"`를 설정하세요.
+다른 Claude 모델을 쓰려면 `COPILOT_PROVIDER_WIRE_MODEL`을 `claude-opus-5-6`이나 `claude-sonnet-5-6` 같은 모델 ID로 설정하세요.
 
 - `COPILOT_PROVIDER_BEARER_TOKEN`은 키를 Bearer 토큰으로 보냅니다.
 - Copilot이 `/v1/messages`를 직접 추가하므로 Base URL에는 `/v1`이 없습니다.
-- `COPILOT_PROVIDER_MODEL_ID="claude-opus-4.6"`을 유지하세요. `claude-sonnet-4` 같은 이전 프로필을 쓰면 Copilot이 추론 예산을 보내고, Opus 5.5는 `requires adaptive thinking`으로 이를 거부합니다.
+- `COPILOT_PROVIDER_MODEL_ID="claude-opus-4.6"`을 유지하세요. `claude-sonnet-4` 같은 이전 프로필을 쓰면 Copilot이 추론 예산을 보내고, 현재 Claude 모델은 `requires adaptive thinking`으로 이를 거부합니다.
 
 ### Gemini, Grok, GLM, Kimi, Qwen 모델
 
@@ -131,6 +131,8 @@ copilot -p "Explain this repository." --allow-all-tools
 | OpenAI latest | `openai-latest` | `gpt-6-astra` | Responses |
 | GPT-6.2 Sol | `openai/gpt-6.2-sol` | `gpt-6.1-sol` | Responses |
 | Claude latest | `claude-latest` | `claude-opus-4.6` | Anthropic Messages |
+| Opus 5.6 | `claude-opus-5-6` | `claude-opus-4.6` | Anthropic Messages |
+| Sonnet 5.6 | `claude-sonnet-5-6` | `claude-opus-4.6` | Anthropic Messages |
 | Opus 5.5 | `claude-opus-5-5` | `claude-opus-4.6` | Anthropic Messages |
 | Google latest | `google-latest` | `claude-sonnet-4` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | `claude-sonnet-4` | Chat Completions |
@@ -155,7 +157,7 @@ copilot -p "Explain this repository." --allow-all-tools
 
 GPT, Gemini, Grok, GLM, Kimi, Qwen 모델에서 `COPILOT_PROVIDER_BASE_URL`은 `https://api.caprioletech.com/v1`입니다. Claude 모델에서는 `/v1` 없는 `https://api.caprioletech.com`입니다.
 
-### Opus 5.5가 `requires adaptive thinking`으로 실패하는 이유는 무엇인가요?
+### Claude 모델이 `requires adaptive thinking`으로 실패하는 이유는 무엇인가요?
 
 `COPILOT_PROVIDER_MODEL_ID="claude-opus-4.6"`을 설정하세요.
 

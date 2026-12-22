@@ -1,10 +1,10 @@
 ---
 title: "Kilo Code 添加自定义提供商：Capriole AI 配置"
 sidebarTitle: "Kilo Code"
-description: "将 Capriole AI 添加为 Kilo Code 的自定义提供商，使用 GPT-6.3 Astra、Claude Fable 5.2、Opus 5.5 和 Gemini 4 Carbon，价格比官方 API 最多低 90%。"
+description: "将 Capriole AI 添加为 Kilo Code 的自定义提供商，使用 GPT-6.3 Astra、Claude Fable 5.2、Opus 5.6 和 Gemini 4 Carbon，价格比官方 API 最多低 90%。"
 ---
 
-只需一个 Capriole AI API Key，就能在 Kilo Code 中使用 GPT-6.3 Astra、Claude Fable 5.2、Opus 5.5 和 Gemini 4 Carbon，价格比官方 API 最多低 90%。
+只需一个 Capriole AI API Key，就能在 Kilo Code 中使用 GPT-6.3 Astra、Claude Fable 5.2、Opus 5.6 和 Gemini 4 Carbon，价格比官方 API 最多低 90%。
 
 ## Kilo Code 是什么
 
@@ -99,6 +99,28 @@ kilo --version
         },
         "claude-latest": {
           "name": "Claude latest",
+          "provider": {
+            "npm": "@ai-sdk/anthropic"
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "tool_call": true
+        },
+        "claude-opus-5-6": {
+          "name": "Opus 5.6",
+          "provider": {
+            "npm": "@ai-sdk/anthropic"
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "tool_call": true
+        },
+        "claude-sonnet-5-6": {
+          "name": "Sonnet 5.6",
           "provider": {
             "npm": "@ai-sdk/anthropic"
           },
@@ -247,6 +269,8 @@ kilo run -m capriole-ai/claude-latest "Explain this repository."
 | OpenAI latest | `openai-latest` | Responses |
 | GPT-6.2 Sol | `openai/gpt-6.2-sol` | Responses |
 | Claude latest | `claude-latest` | Anthropic Messages |
+| Opus 5.6 | `claude-opus-5-6` | Anthropic Messages |
+| Sonnet 5.6 | `claude-sonnet-5-6` | Anthropic Messages |
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
@@ -269,7 +293,7 @@ kilo run -m capriole-ai/claude-latest "Explain this repository."
 
 ### 为什么 Claude 请求因 `Unsupported Claude Messages model` 失败
 
-使用 `@ai-sdk/anthropic` 的 Claude 模型需要不带前缀的 Claude ID，例如 `claude-opus-5-5`。带 `anthropic/` 前缀的 ID 用于 Chat Completions。
+使用 `@ai-sdk/anthropic` 的 Claude 模型需要不带前缀的 Claude ID，例如 `claude-opus-5-6`。带 `anthropic/` 前缀的 ID 用于 Chat Completions。
 
 ### 为什么 Kilo Code 提示缺少模型
 

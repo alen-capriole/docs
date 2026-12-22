@@ -1,10 +1,10 @@
 ---
 title: "OpenCode にカスタム プロバイダーを追加"
 sidebarTitle: "OpenCode"
-description: "Capriole AI を OpenCode 2・1 のカスタム プロバイダーに追加し、GPT-6.3 Astra、Claude Fable 5.2、Opus 5.5、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。"
+description: "Capriole AI を OpenCode 2・1 のカスタム プロバイダーに追加し、GPT-6.3 Astra、Claude Fable 5.2、Opus 5.6、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。"
 ---
 
-Capriole AI の API キー 1 つで、OpenCode から GPT-6.3 Astra、Claude Fable 5.2、Opus 5.5、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。
+Capriole AI の API キー 1 つで、OpenCode から GPT-6.3 Astra、Claude Fable 5.2、Opus 5.6、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。
 
 ## OpenCode とは
 
@@ -103,6 +103,22 @@ OpenCode 2.2.5 は、OpenCode 2 の設定を使い、「対応モデル」のす
         },
         "claude-latest": {
           "name": "Claude latest",
+          "package": "@opencode/ai/providers/anthropic-compatible",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
+        "claude-opus-5-6": {
+          "name": "Opus 5.6",
+          "package": "@opencode/ai/providers/anthropic-compatible",
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
+        "claude-sonnet-5-6": {
+          "name": "Sonnet 5.6",
           "package": "@opencode/ai/providers/anthropic-compatible",
           "limit": {
             "context": 1000000,
@@ -259,6 +275,26 @@ OpenCode 1 は OpenCode 2 の形式を読み込みませんが、OpenCode 2 は�
             "output": 128000
           }
         },
+        "claude-opus-5-6": {
+          "name": "Opus 5.6",
+          "provider": {
+            "npm": "@ai-sdk/anthropic"
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
+        "claude-sonnet-5-6": {
+          "name": "Sonnet 5.6",
+          "provider": {
+            "npm": "@ai-sdk/anthropic"
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          }
+        },
         "claude-opus-5-5": {
           "name": "Opus 5.5",
           "provider": {
@@ -381,6 +417,8 @@ opencode run -m capriole-ai/claude-latest "Explain this repository."
 | OpenAI latest | `openai-latest` | Responses |
 | GPT-6.2 Sol | `openai/gpt-6.2-sol` | Responses |
 | Claude latest | `claude-latest` | Anthropic Messages |
+| Opus 5.6 | `claude-opus-5-6` | Anthropic Messages |
+| Sonnet 5.6 | `claude-sonnet-5-6` | Anthropic Messages |
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
@@ -403,7 +441,7 @@ OpenCode を起動する前に同じシェルで `CAPRIOLE_AI_API_KEY` がエク
 
 ### Claude のリクエストが `Unsupported Claude Messages model` で失敗するのはなぜですか？
 
-Anthropic パッケージを使う Claude モデルには、`claude-opus-5-5` などのプレフィックスなしの Claude ID が必要です。`anthropic/` プレフィックス付きの ID は Chat Completions 用です。
+Anthropic パッケージを使う Claude モデルには、`claude-opus-5-6` などのプレフィックスなしの Claude ID が必要です。`anthropic/` プレフィックス付きの ID は Chat Completions 用です。
 
 ### GPT のリクエストが失敗するのはなぜですか？
 

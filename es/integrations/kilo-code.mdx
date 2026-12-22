@@ -1,10 +1,10 @@
 ---
 title: "Proveedor personalizado en Kilo Code: configura Capriole AI"
 sidebarTitle: "Kilo Code"
-description: "Añade Capriole AI a Kilo Code como proveedor personalizado. Usa GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5 y Gemini 4 Carbon pagando hasta un 90% menos que en la API oficial."
+description: "Añade Capriole AI a Kilo Code como proveedor personalizado. Usa GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6 y Gemini 4 Carbon pagando hasta un 90% menos que en la API oficial."
 ---
 
-Con una sola clave API de Capriole AI, usas GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5 y Gemini 4 Carbon en Kilo Code pagando hasta un 90% menos que los precios oficiales de la API.
+Con una sola clave API de Capriole AI, usas GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6 y Gemini 4 Carbon en Kilo Code pagando hasta un 90% menos que los precios oficiales de la API.
 
 ## Qué es Kilo Code
 
@@ -99,6 +99,28 @@ Crea o actualiza `~/.config/kilo/kilo.jsonc`:
         },
         "claude-latest": {
           "name": "Claude latest",
+          "provider": {
+            "npm": "@ai-sdk/anthropic"
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "tool_call": true
+        },
+        "claude-opus-5-6": {
+          "name": "Opus 5.6",
+          "provider": {
+            "npm": "@ai-sdk/anthropic"
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "tool_call": true
+        },
+        "claude-sonnet-5-6": {
+          "name": "Sonnet 5.6",
           "provider": {
             "npm": "@ai-sdk/anthropic"
           },
@@ -247,6 +269,8 @@ Las referencias de modelo usan el formato `capriole-ai/<model-id>`.
 | OpenAI latest | `openai-latest` | Responses |
 | GPT-6.2 Sol | `openai/gpt-6.2-sol` | Responses |
 | Claude latest | `claude-latest` | Anthropic Messages |
+| Opus 5.6 | `claude-opus-5-6` | Anthropic Messages |
+| Sonnet 5.6 | `claude-sonnet-5-6` | Anthropic Messages |
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
@@ -269,7 +293,7 @@ Confirma que `CAPRIOLE_AI_API_KEY` está exportada en el mismo shell antes de ej
 
 ### ¿Por qué las solicitudes de Claude fallan con `Unsupported Claude Messages model`?
 
-Los modelos Claude que usan `@ai-sdk/anthropic` necesitan los IDs de Claude sin prefijo, como `claude-opus-5-5`. Los IDs con el prefijo `anthropic/` son para Chat Completions.
+Los modelos Claude que usan `@ai-sdk/anthropic` necesitan los IDs de Claude sin prefijo, como `claude-opus-5-6`. Los IDs con el prefijo `anthropic/` son para Chat Completions.
 
 ### ¿Por qué Kilo Code indica que falta el modelo?
 

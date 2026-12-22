@@ -1,10 +1,10 @@
 ---
 title: "Cline con una API compatible con OpenAI: configura Capriole AI"
 sidebarTitle: "Cline"
-description: "Conecta el proveedor OpenAI Compatible de Cline a Capriole AI. Usa GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5 y Gemini 4 Carbon pagando hasta un 90% menos que en la API oficial."
+description: "Conecta el proveedor OpenAI Compatible de Cline a Capriole AI. Usa GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6 y Gemini 4 Carbon pagando hasta un 90% menos que en la API oficial."
 ---
 
-Con una sola clave API de Capriole AI, usas GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5 y Gemini 4 Carbon en Cline pagando hasta un 90% menos que los precios oficiales de la API.
+Con una sola clave API de Capriole AI, usas GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6 y Gemini 4 Carbon en Cline pagando hasta un 90% menos que los precios oficiales de la API.
 
 ## Qué es Cline
 
@@ -89,6 +89,8 @@ Todos los modelos usan Chat Completions.
 | OpenAI latest | `openai-latest` |
 | GPT-6.2 Sol | `openai/gpt-6.2-sol` |
 | Claude latest | `claude-latest` |
+| Opus 5.6 | `anthropic/claude-opus-5-6` |
+| Sonnet 5.6 | `anthropic/claude-sonnet-5-6` |
 | Opus 5.5 | `anthropic/claude-opus-5-5` |
 | Google latest | `google-latest` |
 | Gemini 4 Carbon | `google/gemini-4-carbon` |
@@ -111,7 +113,7 @@ Vuelve a ejecutar `cline auth` con tu clave API actual de Capriole AI.
 
 ### ¿Por qué un modelo Claude falla con `Unsupported chat model_key`?
 
-En Chat Completions, usa los IDs de Claude con el prefijo `anthropic/`, como `anthropic/claude-opus-5-5`. Los IDs sin prefijo, como `claude-opus-5-5`, son para Anthropic Messages.
+En Chat Completions, usa los IDs de Claude con el prefijo `anthropic/`, como `anthropic/claude-opus-5-6`. Los IDs sin prefijo, como `claude-opus-5-6`, son para Anthropic Messages.
 
 ### ¿Por qué las solicitudes fallan con errores de endpoint?
 

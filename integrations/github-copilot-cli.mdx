@@ -1,10 +1,10 @@
 ---
 title: "Use GitHub Copilot CLI with BYOK models: Capriole AI setup"
 sidebarTitle: "GitHub Copilot CLI"
-description: "Point GitHub Copilot CLI's BYOK mode at Capriole AI. Run GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5, and Gemini 4 Carbon at up to 90% less than official API prices."
+description: "Point GitHub Copilot CLI's BYOK mode at Capriole AI. Run GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6, and Gemini 4 Carbon at up to 90% less than official API prices."
 ---
 
-With one Capriole AI API key, you can run GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5, and Gemini 4 Carbon in GitHub Copilot CLI at up to 90% less than official API prices.
+With one Capriole AI API key, you can run GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6, and Gemini 4 Carbon in GitHub Copilot CLI at up to 90% less than official API prices.
 
 ## What is GitHub Copilot CLI
 
@@ -82,11 +82,11 @@ export COPILOT_PROVIDER_MODEL_ID="claude-opus-4.6"
 export COPILOT_PROVIDER_WIRE_MODEL="claude-latest"
 ```
 
-For Opus 5.5, set `COPILOT_PROVIDER_WIRE_MODEL="claude-opus-5-5"`.
+For another Claude model, set `COPILOT_PROVIDER_WIRE_MODEL` to its ID, such as `claude-opus-5-6` or `claude-sonnet-5-6`.
 
 - `COPILOT_PROVIDER_BEARER_TOKEN` sends the key as a Bearer token.
 - The base URL has no `/v1`, because Copilot adds `/v1/messages` itself.
-- Keep `COPILOT_PROVIDER_MODEL_ID="claude-opus-4.6"`. With an older profile such as `claude-sonnet-4`, Copilot sends a thinking budget, and Opus 5.5 rejects it with `requires adaptive thinking`.
+- Keep `COPILOT_PROVIDER_MODEL_ID="claude-opus-4.6"`. With an older profile such as `claude-sonnet-4`, Copilot sends a thinking budget, and current Claude models reject it with `requires adaptive thinking`.
 
 ### Gemini, Grok, GLM, Kimi, and Qwen models
 
@@ -131,6 +131,8 @@ copilot -p "Explain this repository." --allow-all-tools
 | OpenAI latest | `openai-latest` | `gpt-6-astra` | Responses |
 | GPT-6.2 Sol | `openai/gpt-6.2-sol` | `gpt-6.1-sol` | Responses |
 | Claude latest | `claude-latest` | `claude-opus-4.6` | Anthropic Messages |
+| Opus 5.6 | `claude-opus-5-6` | `claude-opus-4.6` | Anthropic Messages |
+| Sonnet 5.6 | `claude-sonnet-5-6` | `claude-opus-4.6` | Anthropic Messages |
 | Opus 5.5 | `claude-opus-5-5` | `claude-opus-4.6` | Anthropic Messages |
 | Google latest | `google-latest` | `claude-sonnet-4` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | `claude-sonnet-4` | Chat Completions |
@@ -155,7 +157,7 @@ Confirm that `CAPRIOLE_AI_API_KEY` is exported in the same shell. For Claude mod
 
 For GPT, Gemini, Grok, GLM, Kimi, and Qwen models, `COPILOT_PROVIDER_BASE_URL` is `https://api.caprioletech.com/v1`. For Claude models, it is `https://api.caprioletech.com` without `/v1`.
 
-### Why does Opus 5.5 fail with `requires adaptive thinking`?
+### Why does a Claude model fail with `requires adaptive thinking`?
 
 Set `COPILOT_PROVIDER_MODEL_ID="claude-opus-4.6"`.
 

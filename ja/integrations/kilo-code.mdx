@@ -1,10 +1,10 @@
 ---
 title: "Kilo Code にカスタム プロバイダーを追加"
 sidebarTitle: "Kilo Code"
-description: "Capriole AI を Kilo Code のカスタム プロバイダーとして追加します。GPT-6.3 Astra、Claude Fable 5.2、Opus 5.5、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。"
+description: "Capriole AI を Kilo Code のカスタム プロバイダーとして追加します。GPT-6.3 Astra、Claude Fable 5.2、Opus 5.6、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。"
 ---
 
-Capriole AI の API キー 1 つで、Kilo Code から GPT-6.3 Astra、Claude Fable 5.2、Opus 5.5、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。
+Capriole AI の API キー 1 つで、Kilo Code から GPT-6.3 Astra、Claude Fable 5.2、Opus 5.6、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。
 
 ## Kilo Code とは
 
@@ -99,6 +99,28 @@ Kilo CLI 7.8.15 は、下記の設定を使い、「対応モデル」のすべ�
         },
         "claude-latest": {
           "name": "Claude latest",
+          "provider": {
+            "npm": "@ai-sdk/anthropic"
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "tool_call": true
+        },
+        "claude-opus-5-6": {
+          "name": "Opus 5.6",
+          "provider": {
+            "npm": "@ai-sdk/anthropic"
+          },
+          "limit": {
+            "context": 1000000,
+            "output": 128000
+          },
+          "tool_call": true
+        },
+        "claude-sonnet-5-6": {
+          "name": "Sonnet 5.6",
           "provider": {
             "npm": "@ai-sdk/anthropic"
           },
@@ -247,6 +269,8 @@ kilo run -m capriole-ai/claude-latest "Explain this repository."
 | OpenAI latest | `openai-latest` | Responses |
 | GPT-6.2 Sol | `openai/gpt-6.2-sol` | Responses |
 | Claude latest | `claude-latest` | Anthropic Messages |
+| Opus 5.6 | `claude-opus-5-6` | Anthropic Messages |
+| Sonnet 5.6 | `claude-sonnet-5-6` | Anthropic Messages |
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
@@ -269,7 +293,7 @@ kilo run -m capriole-ai/claude-latest "Explain this repository."
 
 ### Claude のリクエストが `Unsupported Claude Messages model` で失敗するのはなぜですか？
 
-`@ai-sdk/anthropic` を使う Claude モデルには、`claude-opus-5-5` などのプレフィックスなしの Claude ID が必要です。`anthropic/` プレフィックス付きの ID は Chat Completions 用です。
+`@ai-sdk/anthropic` を使う Claude モデルには、`claude-opus-5-6` などのプレフィックスなしの Claude ID が必要です。`anthropic/` プレフィックス付きの ID は Chat Completions 用です。
 
 ### Kilo Code でモデルが見つからないと表示されるのはなぜですか？
 

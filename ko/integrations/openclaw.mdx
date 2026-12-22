@@ -1,10 +1,10 @@
 ---
 title: "OpenClaw 사용자 지정 모델 제공자 추가"
 sidebarTitle: "OpenClaw"
-description: "Capriole AI를 OpenClaw의 사용자 지정 모델 제공자로 추가해 GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5, Gemini 4 Carbon을 공식 API 가격보다 최대 90% 저렴하게 쓰세요."
+description: "Capriole AI를 OpenClaw의 사용자 지정 모델 제공자로 추가해 GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6, Gemini 4 Carbon을 공식 API 가격보다 최대 90% 저렴하게 쓰세요."
 ---
 
-Capriole AI API 키 하나로 OpenClaw에서 GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5, Gemini 4 Carbon 모델을 공식 API 가격보다 최대 90% 저렴하게 사용할 수 있습니다.
+Capriole AI API 키 하나로 OpenClaw에서 GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6, Gemini 4 Carbon 모델을 공식 API 가격보다 최대 90% 저렴하게 사용할 수 있습니다.
 
 ## OpenClaw란
 
@@ -59,6 +59,8 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
         "capriole-ai-openai/openai-latest": {},
         "capriole-ai-openai/openai/gpt-6.2-sol": {},
         "capriole-ai-anthropic/claude-latest": {},
+        "capriole-ai-anthropic/claude-opus-5-6": {},
+        "capriole-ai-anthropic/claude-sonnet-5-6": {},
         "capriole-ai-anthropic/claude-opus-5-5": {},
         "capriole-ai-compatible/zai/glm-5.4": {},
         "capriole-ai-compatible/zai/glm-5.3-flash": {},
@@ -117,6 +119,26 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
           {
             "id": "claude-latest",
             "name": "Claude latest",
+            "reasoning": false,
+            "input": ["text", "image"],
+            "contextWindow": 1000000,
+            "maxTokens": 128000,
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "api": "anthropic-messages"
+          },
+          {
+            "id": "claude-opus-5-6",
+            "name": "Opus 5.6",
+            "reasoning": false,
+            "input": ["text", "image"],
+            "contextWindow": 1000000,
+            "maxTokens": 128000,
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "api": "anthropic-messages"
+          },
+          {
+            "id": "claude-sonnet-5-6",
+            "name": "Sonnet 5.6",
             "reasoning": false,
             "input": ["text", "image"],
             "contextWindow": 1000000,
@@ -244,7 +266,7 @@ OpenClaw 2026.4.21 버전은 아래 구성으로 지원 모델 섹션의 모든 
 - `${CAPRIOLE_AI_API_KEY}`는 환경 변수에서 키를 읽습니다.
 - `authorization-bearer`를 지정한 `request.auth`는 Anthropic 제공자가 키를 Bearer 토큰으로 보내게 합니다.
 - OpenClaw가 `/v1/messages`를 직접 추가하므로 Anthropic `baseUrl`에는 `/v1`이 없습니다.
-- Claude latest와 Opus 5.5의 `reasoning`은 `false`입니다. `true`이면 OpenClaw가 추론 예산을 보내고, 두 모델 모두 `requires adaptive thinking`으로 이를 거부합니다.
+- 모든 Claude 모델의 `reasoning`은 `false`입니다. `true`이면 OpenClaw가 추론 예산을 보내고, 이 모델들은 `requires adaptive thinking`으로 이를 거부합니다.
 - `contextWindow`와 `maxTokens`는 OpenClaw에 각 모델의 한도를 알려 줍니다.
 - `input`은 각 모델이 받는 입력 목록입니다. `"image"`가 있으면 OpenClaw가 이미지를 모델에 보내고, 없으면 각 이미지를 안내 문구로 바꿉니다.
 - `agents.defaults.model.primary`는 기본 모델입니다. OpenClaw 2026.8.1 이전에는 `agents.defaults.models`가 에이전트가 사용할 수 있는 모델 목록입니다. 2026.8.1부터는 별칭과 모델별 설정만 담고, 사용할 수 있는 모델은 `agents.defaults.modelPolicy.allow` 목록이 제한합니다. 설정에 이 목록이 있으면 `capriole-ai-openai/*`, `capriole-ai-anthropic/*`, `capriole-ai-compatible/*`를 추가하세요.
@@ -284,6 +306,8 @@ openclaw agent --local --session-id capriole-test --message "Summarize the files
 | OpenAI latest | `capriole-ai-openai/openai-latest` | Responses |
 | GPT-6.2 Sol | `capriole-ai-openai/openai/gpt-6.2-sol` | Responses |
 | Claude latest | `capriole-ai-anthropic/claude-latest` | Anthropic Messages |
+| Opus 5.6 | `capriole-ai-anthropic/claude-opus-5-6` | Anthropic Messages |
+| Sonnet 5.6 | `capriole-ai-anthropic/claude-sonnet-5-6` | Anthropic Messages |
 | Opus 5.5 | `capriole-ai-anthropic/claude-opus-5-5` | Anthropic Messages |
 | Google latest | `capriole-ai-compatible/google-latest` | Chat Completions |
 | Gemini 4 Carbon | `capriole-ai-compatible/google/gemini-4-carbon` | Chat Completions |
@@ -304,9 +328,9 @@ openclaw agent --local --session-id capriole-test --message "Summarize the files
 
 `openclaw gateway` 또는 `openclaw agent`를 시작하는 터미널에서 `CAPRIOLE_AI_API_KEY`를 내보내세요. 변수가 설정되지 않으면 OpenClaw는 `missing env var`를 출력합니다.
 
-### Claude latest와 Opus 5.5가 `requires adaptive thinking`으로 실패하는 이유는 무엇인가요?
+### Claude 모델이 `requires adaptive thinking`으로 실패하는 이유는 무엇인가요?
 
-`claude-latest`와 `claude-opus-5-5`의 `reasoning`을 `false`로 설정하세요.
+해당 모델의 `reasoning`을 `false`로 설정하세요.
 
 ### OpenClaw가 모델이 허용되지 않았거나 없다고 보고하는 이유는 무엇인가요?
 

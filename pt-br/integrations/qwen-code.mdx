@@ -1,10 +1,10 @@
 ---
 title: "Provedor de modelos no Qwen Code: configure a Capriole AI"
 sidebarTitle: "Qwen Code"
-description: "Adicione modelos da Capriole AI ao modelProviders do Qwen Code. Use GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5 e Gemini 4 Carbon pagando até 90% menos que na API oficial."
+description: "Adicione modelos da Capriole AI ao modelProviders do Qwen Code. Use GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6 e Gemini 4 Carbon pagando até 90% menos que na API oficial."
 ---
 
-Com uma única API key da Capriole AI, você usa GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5 e Gemini 4 Carbon no Qwen Code pagando até 90% menos que os preços oficiais da API.
+Com uma única API key da Capriole AI, você usa GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6 e Gemini 4 Carbon no Qwen Code pagando até 90% menos que os preços oficiais da API.
 
 ## O que é Qwen Code
 
@@ -201,6 +201,24 @@ Crie ou atualize `~/.qwen/settings.json`:
         }
       },
       {
+        "id": "claude-opus-5-6",
+        "name": "claude-opus-5-6",
+        "baseUrl": "https://api.caprioletech.com",
+        "envKey": "CAPRIOLE_AI_API_KEY",
+        "generationConfig": {
+          "contextWindowSize": 1000000
+        }
+      },
+      {
+        "id": "claude-sonnet-5-6",
+        "name": "claude-sonnet-5-6",
+        "baseUrl": "https://api.caprioletech.com",
+        "envKey": "CAPRIOLE_AI_API_KEY",
+        "generationConfig": {
+          "contextWindowSize": 1000000
+        }
+      },
+      {
         "id": "claude-opus-5-5",
         "name": "claude-opus-5-5",
         "baseUrl": "https://api.caprioletech.com",
@@ -244,6 +262,8 @@ qwen "Explain this repository." -m claude-latest --auth-type anthropic
 | OpenAI latest | `openai-latest` | `openai` | Responses |
 | GPT-6.2 Sol | `openai/gpt-6.2-sol` | `openai` | Responses |
 | Claude latest | `claude-latest` | `anthropic` | Anthropic Messages |
+| Opus 5.6 | `claude-opus-5-6` | `anthropic` | Anthropic Messages |
+| Sonnet 5.6 | `claude-sonnet-5-6` | `anthropic` | Anthropic Messages |
 | Opus 5.5 | `claude-opus-5-5` | `anthropic` | Anthropic Messages |
 | Google latest | `google-latest` | `openai` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | `openai` | Chat Completions |
@@ -270,7 +290,7 @@ Execute o modelo com o tipo de autenticação do grupo dele: `--auth-type openai
 
 ### Por que as solicitações Claude falham com `Unsupported Claude Messages model`?
 
-Os modelos Claude em `anthropic` precisam dos IDs Claude sem prefixo, como `claude-opus-5-5`.
+Os modelos Claude em `anthropic` precisam dos IDs Claude sem prefixo, como `claude-opus-5-6`.
 
 ## Observações
 

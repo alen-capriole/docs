@@ -1,10 +1,10 @@
 ---
 title: "Eigener Anbieter im Coding-Agent Pi: Capriole AI einrichten"
 sidebarTitle: "Pi"
-description: "Capriole AI in der models.json des Coding-Agents Pi eintragen. Nutzen Sie GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5 und Gemini 4 Carbon bis zu 90 % unter den offiziellen API-Preisen."
+description: "Capriole AI in der models.json des Coding-Agents Pi eintragen. Nutzen Sie GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6 und Gemini 4 Carbon bis zu 90 % unter den offiziellen API-Preisen."
 ---
 
-Mit einem einzigen Capriole-AI-API-Schlüssel nutzen Sie GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5 und Gemini 4 Carbon in Pi, bis zu 90% unter den offiziellen API-Preisen.
+Mit einem einzigen Capriole-AI-API-Schlüssel nutzen Sie GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6 und Gemini 4 Carbon in Pi, bis zu 90% unter den offiziellen API-Preisen.
 
 ## Was ist Pi
 
@@ -74,6 +74,24 @@ Erstellen oder aktualisieren Sie `~/.pi/agent/models.json`:
         },
         {
           "id": "claude-latest",
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true,
+          "api": "anthropic-messages",
+          "baseUrl": "https://api.caprioletech.com",
+          "compat": { "forceAdaptiveThinking": true }
+        },
+        {
+          "id": "claude-opus-5-6",
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true,
+          "api": "anthropic-messages",
+          "baseUrl": "https://api.caprioletech.com",
+          "compat": { "forceAdaptiveThinking": true }
+        },
+        {
+          "id": "claude-sonnet-5-6",
           "contextWindow": 1000000,
           "maxTokens": 128000,
           "reasoning": true,
@@ -165,7 +183,7 @@ Was die einzelnen Einstellungen bewirken:
 - Das `api` des Anbieters ist `openai-completions`, sodass Gemini, Grok, GLM, Kimi und Qwen Chat Completions verwenden. GPT-Modelle überschreiben es mit `openai-responses`, Claude-Modelle mit `anthropic-messages` und einer `baseUrl` ohne `/v1`.
 - `$CAPRIOLE_AI_API_KEY` liest Ihren Schlüssel aus der Umgebung.
 - `authHeader: true` sendet den Schlüssel bei jedem Protokoll als Bearer-Token.
-- `forceAdaptiveThinking` sorgt dafür, dass Claude-Modelle adaptives Thinking verwenden. Opus 5.5 lehnt ein festes Thinking-Budget ab.
+- `forceAdaptiveThinking` sorgt dafür, dass Claude-Modelle adaptives Thinking verwenden. Aktuelle Claude-Modelle lehnen ein festes Thinking-Budget ab.
 - Bei Reasoning-Modellen sendet Pi den System-Prompt mit der Rolle `developer`, die Kimi K3.1 Pro nicht akzeptiert. Deshalb setzt sein Eintrag `supportsDeveloperRole: false`.
 - `contextWindow` und `maxTokens` teilen Pi die Limits jedes Modells mit.
 
@@ -191,6 +209,8 @@ pi -p --model xai/grok-4.7 "Explain this repository."
 | OpenAI latest | `openai-latest` | Responses |
 | GPT-6.2 Sol | `openai/gpt-6.2-sol` | Responses |
 | Claude latest | `claude-latest` | Anthropic Messages |
+| Opus 5.6 | `claude-opus-5-6` | Anthropic Messages |
+| Sonnet 5.6 | `claude-sonnet-5-6` | Anthropic Messages |
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
@@ -214,13 +234,13 @@ Pi blendet ein benutzerdefiniertes Modell aus, bis es dessen Schlüssel auflöse
 
 Bestätigen Sie, dass der Anbieter `"authHeader": true` enthält.
 
-### Warum schlägt Opus 5.5 mit `requires adaptive thinking` fehl?
+### Warum schlägt ein Claude-Modell mit `requires adaptive thinking` fehl?
 
 Bestätigen Sie, dass die Claude-Modelleinträge `"compat": { "forceAdaptiveThinking": true }` enthalten.
 
 ### Warum schlagen Claude-Anfragen mit `Unsupported Claude Messages model` fehl?
 
-Claude-Modelle auf `anthropic-messages` benötigen die Claude-IDs ohne Präfix, etwa `claude-opus-5-5`. Die IDs mit dem Präfix `anthropic/` sind für Chat Completions gedacht.
+Claude-Modelle auf `anthropic-messages` benötigen die Claude-IDs ohne Präfix, etwa `claude-opus-5-6`. Die IDs mit dem Präfix `anthropic/` sind für Chat Completions gedacht.
 
 ## Hinweise
 

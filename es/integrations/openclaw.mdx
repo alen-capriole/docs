@@ -1,10 +1,10 @@
 ---
 title: "Proveedores de modelos en OpenClaw: configura Capriole AI"
 sidebarTitle: "OpenClaw"
-description: "Añade Capriole AI a OpenClaw como proveedores personalizados. Usa GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5 y Gemini 4 Carbon pagando hasta un 90% menos que en la API oficial."
+description: "Añade Capriole AI a OpenClaw como proveedores personalizados. Usa GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6 y Gemini 4 Carbon pagando hasta un 90% menos que en la API oficial."
 ---
 
-Con una sola clave API de Capriole AI, usas GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5 y Gemini 4 Carbon en OpenClaw pagando hasta un 90% menos que los precios oficiales de la API.
+Con una sola clave API de Capriole AI, usas GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6 y Gemini 4 Carbon en OpenClaw pagando hasta un 90% menos que los precios oficiales de la API.
 
 ## Qué es OpenClaw
 
@@ -59,6 +59,8 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
         "capriole-ai-openai/openai-latest": {},
         "capriole-ai-openai/openai/gpt-6.2-sol": {},
         "capriole-ai-anthropic/claude-latest": {},
+        "capriole-ai-anthropic/claude-opus-5-6": {},
+        "capriole-ai-anthropic/claude-sonnet-5-6": {},
         "capriole-ai-anthropic/claude-opus-5-5": {},
         "capriole-ai-compatible/zai/glm-5.4": {},
         "capriole-ai-compatible/zai/glm-5.3-flash": {},
@@ -117,6 +119,26 @@ Añade el bloque `models` y los ajustes de modelo de `agents.defaults` siguiente
           {
             "id": "claude-latest",
             "name": "Claude latest",
+            "reasoning": false,
+            "input": ["text", "image"],
+            "contextWindow": 1000000,
+            "maxTokens": 128000,
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "api": "anthropic-messages"
+          },
+          {
+            "id": "claude-opus-5-6",
+            "name": "Opus 5.6",
+            "reasoning": false,
+            "input": ["text", "image"],
+            "contextWindow": 1000000,
+            "maxTokens": 128000,
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "api": "anthropic-messages"
+          },
+          {
+            "id": "claude-sonnet-5-6",
+            "name": "Sonnet 5.6",
             "reasoning": false,
             "input": ["text", "image"],
             "contextWindow": 1000000,
@@ -244,7 +266,7 @@ Qué hace cada ajuste:
 - `${CAPRIOLE_AI_API_KEY}` lee tu clave del entorno.
 - `request.auth` con `authorization-bearer` hace que el proveedor de Anthropic envíe la clave como token Bearer.
 - El `baseUrl` de Anthropic no lleva `/v1`, porque OpenClaw añade `/v1/messages` por su cuenta.
-- `reasoning` es `false` para Claude latest y Opus 5.5. Cuando es `true`, OpenClaw envía un presupuesto de razonamiento y ambos modelos lo rechazan con `requires adaptive thinking`.
+- `reasoning` es `false` para todos los modelos Claude. Cuando es `true`, OpenClaw envía un presupuesto de razonamiento y estos modelos lo rechazan con `requires adaptive thinking`.
 - `contextWindow` y `maxTokens` indican a OpenClaw los límites de cada modelo.
 - `input` indica qué entradas acepta cada modelo. Con `"image"`, OpenClaw envía las imágenes al modelo; sin él, OpenClaw sustituye cada imagen por una nota.
 - `agents.defaults.model.primary` es el modelo por defecto. Antes de OpenClaw 2026.8.1, `agents.defaults.models` es la lista de modelos que pueden usar los agentes. Desde 2026.8.1 solo guarda alias y ajustes por modelo, y una lista en `agents.defaults.modelPolicy.allow` limita los modelos. Si tu configuración tiene esa lista, añade `capriole-ai-openai/*`, `capriole-ai-anthropic/*` y `capriole-ai-compatible/*`.
@@ -284,6 +306,8 @@ Las referencias de modelo usan el formato `<provider-id>/<model-id>`.
 | OpenAI latest | `capriole-ai-openai/openai-latest` | Responses |
 | GPT-6.2 Sol | `capriole-ai-openai/openai/gpt-6.2-sol` | Responses |
 | Claude latest | `capriole-ai-anthropic/claude-latest` | Anthropic Messages |
+| Opus 5.6 | `capriole-ai-anthropic/claude-opus-5-6` | Anthropic Messages |
+| Sonnet 5.6 | `capriole-ai-anthropic/claude-sonnet-5-6` | Anthropic Messages |
 | Opus 5.5 | `capriole-ai-anthropic/claude-opus-5-5` | Anthropic Messages |
 | Google latest | `capriole-ai-compatible/google-latest` | Chat Completions |
 | Gemini 4 Carbon | `capriole-ai-compatible/google/gemini-4-carbon` | Chat Completions |
@@ -304,9 +328,9 @@ Las referencias de modelo usan el formato `<provider-id>/<model-id>`.
 
 Exporta `CAPRIOLE_AI_API_KEY` en la terminal que inicia `openclaw gateway` u `openclaw agent`. OpenClaw muestra `missing env var` cuando la variable no está definida.
 
-### ¿Por qué Claude latest y Opus 5.5 fallan con `requires adaptive thinking`?
+### ¿Por qué un modelo Claude falla con `requires adaptive thinking`?
 
-Define `reasoning` como `false` para `claude-latest` y `claude-opus-5-5`.
+Define `reasoning` como `false` para ese modelo.
 
 ### ¿Por qué OpenClaw indica que un modelo no está permitido o que falta?
 

@@ -1,10 +1,10 @@
 ---
 title: "Charm Crush にカスタム プロバイダーを追加"
 sidebarTitle: "Crush"
-description: "Capriole AI を Charm Crush のプロバイダーとして追加します。GPT-6.3 Astra、Claude Fable 5.2、Opus 5.5、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。"
+description: "Capriole AI を Charm Crush のプロバイダーとして追加します。GPT-6.3 Astra、Claude Fable 5.2、Opus 5.6、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。"
 ---
 
-Capriole AI の API キー 1 つで、Crush から GPT-6.3 Astra、Claude Fable 5.2、Opus 5.5、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。
+Capriole AI の API キー 1 つで、Crush から GPT-6.3 Astra、Claude Fable 5.2、Opus 5.6、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。
 
 ## Crush とは
 
@@ -63,6 +63,8 @@ provider add capriole --name "Capriole AI" --type openai-compat \
 model add capriole/openai-latest --name "OpenAI latest" --context-window 872000 --default-max-tokens 32000 --can-reason true
 model add capriole/openai/gpt-6.2-sol --name "GPT-6.2 Sol" --context-window 872000 --default-max-tokens 32000 --can-reason true
 model add capriole/claude-latest --name "Claude latest" --context-window 1000000 --default-max-tokens 32000 --can-reason true
+model add capriole/anthropic/claude-opus-5-6 --name "Opus 5.6" --context-window 1000000 --default-max-tokens 32000 --can-reason true
+model add capriole/anthropic/claude-sonnet-5-6 --name "Sonnet 5.6" --context-window 1000000 --default-max-tokens 32000 --can-reason true
 model add capriole/anthropic/claude-opus-5-5 --name "Opus 5.5" --context-window 1000000 --default-max-tokens 32000 --can-reason true
 model add capriole/google-latest --name "Google latest" --context-window 1048576 --default-max-tokens 32000 --can-reason true
 model add capriole/google/gemini-4-carbon --name "Gemini 4 Carbon" --context-window 1048576 --default-max-tokens 32000 --can-reason true
@@ -110,6 +112,8 @@ crush run -m capriole/xai/grok-4.7 "Explain this repository."
 | OpenAI latest | `openai-latest` |
 | GPT-6.2 Sol | `openai/gpt-6.2-sol` |
 | Claude latest | `claude-latest` |
+| Opus 5.6 | `anthropic/claude-opus-5-6` |
+| Sonnet 5.6 | `anthropic/claude-sonnet-5-6` |
 | Opus 5.5 | `anthropic/claude-opus-5-5` |
 | Google latest | `google-latest` |
 | Gemini 4 Carbon | `google/gemini-4-carbon` |
@@ -132,7 +136,7 @@ Crush を起動する前に `CAPRIOLE_AI_API_KEY` をエクスポートしてく
 
 ### Claude モデルが `Unsupported chat model_key` で失敗するのはなぜですか？
 
-Chat Completions では、`anthropic/claude-opus-5-5` などの `anthropic/` プレフィックス付きの Claude ID を使ってください。`claude-opus-5-5` などのプレフィックスなしの ID は Anthropic Messages 用です。
+Chat Completions では、`anthropic/claude-opus-5-6` などの `anthropic/` プレフィックス付きの Claude ID を使ってください。`claude-opus-5-6` などのプレフィックスなしの ID は Anthropic Messages 用です。
 
 ### 設定の変更が反映されないのはなぜですか？
 

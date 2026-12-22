@@ -1,10 +1,10 @@
 ---
 title: "OpenClaw 添加自定义模型提供商：Capriole AI 配置"
 sidebarTitle: "OpenClaw"
-description: "将 Capriole AI 添加为 OpenClaw 的自定义模型提供商，使用 GPT-6.3 Astra、Claude Fable 5.2、Opus 5.5 和 Gemini 4 Carbon，价格比官方 API 最多低 90%。"
+description: "将 Capriole AI 添加为 OpenClaw 的自定义模型提供商，使用 GPT-6.3 Astra、Claude Fable 5.2、Opus 5.6 和 Gemini 4 Carbon，价格比官方 API 最多低 90%。"
 ---
 
-只需一个 Capriole AI API Key，就能在 OpenClaw 中使用 GPT-6.3 Astra、Claude Fable 5.2、Opus 5.5 和 Gemini 4 Carbon，价格比官方 API 最多低 90%。
+只需一个 Capriole AI API Key，就能在 OpenClaw 中使用 GPT-6.3 Astra、Claude Fable 5.2、Opus 5.6 和 Gemini 4 Carbon，价格比官方 API 最多低 90%。
 
 ## OpenClaw 是什么
 
@@ -59,6 +59,8 @@ openclaw onboard
         "capriole-ai-openai/openai-latest": {},
         "capriole-ai-openai/openai/gpt-6.2-sol": {},
         "capriole-ai-anthropic/claude-latest": {},
+        "capriole-ai-anthropic/claude-opus-5-6": {},
+        "capriole-ai-anthropic/claude-sonnet-5-6": {},
         "capriole-ai-anthropic/claude-opus-5-5": {},
         "capriole-ai-compatible/zai/glm-5.4": {},
         "capriole-ai-compatible/zai/glm-5.3-flash": {},
@@ -117,6 +119,26 @@ openclaw onboard
           {
             "id": "claude-latest",
             "name": "Claude latest",
+            "reasoning": false,
+            "input": ["text", "image"],
+            "contextWindow": 1000000,
+            "maxTokens": 128000,
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "api": "anthropic-messages"
+          },
+          {
+            "id": "claude-opus-5-6",
+            "name": "Opus 5.6",
+            "reasoning": false,
+            "input": ["text", "image"],
+            "contextWindow": 1000000,
+            "maxTokens": 128000,
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
+            "api": "anthropic-messages"
+          },
+          {
+            "id": "claude-sonnet-5-6",
+            "name": "Sonnet 5.6",
             "reasoning": false,
             "input": ["text", "image"],
             "contextWindow": 1000000,
@@ -244,7 +266,7 @@ openclaw onboard
 - `${CAPRIOLE_AI_API_KEY}` 从环境变量读取你的 API Key。
 - `request.auth` 使用 `authorization-bearer` 时，Anthropic 提供商会以 Bearer Token 形式发送 Key。
 - Anthropic 的 `baseUrl` 不含 `/v1`，因为 OpenClaw 会自行添加 `/v1/messages`。
-- Claude latest 和 Opus 5.5 的 `reasoning` 为 `false`。设为 `true` 时，OpenClaw 会发送思考预算，这两个模型都会以 `requires adaptive thinking` 拒绝请求。
+- 所有 Claude 模型的 `reasoning` 都是 `false`。设为 `true` 时，OpenClaw 会发送思考预算，这些模型会以 `requires adaptive thinking` 拒绝请求。
 - `contextWindow` 和 `maxTokens` 告诉 OpenClaw 每个模型的限制。
 - `input` 列出每个模型接受的输入。含 `"image"` 时，OpenClaw 会把图片发给模型；不含时，OpenClaw 会用一条说明替代每张图片。
 - `agents.defaults.model.primary` 是默认模型。在 OpenClaw 2026.8.1 之前，`agents.defaults.models` 是智能体可以使用的模型列表。从 2026.8.1 起，它只保存别名和单个模型的设置，可用模型由 `agents.defaults.modelPolicy.allow` 列表限制。如果你的配置里有这个列表，请把 `capriole-ai-openai/*`、`capriole-ai-anthropic/*` 和 `capriole-ai-compatible/*` 加进去。
@@ -284,6 +306,8 @@ openclaw agent --local --session-id capriole-test --message "Summarize the files
 | OpenAI latest | `capriole-ai-openai/openai-latest` | Responses |
 | GPT-6.2 Sol | `capriole-ai-openai/openai/gpt-6.2-sol` | Responses |
 | Claude latest | `capriole-ai-anthropic/claude-latest` | Anthropic Messages |
+| Opus 5.6 | `capriole-ai-anthropic/claude-opus-5-6` | Anthropic Messages |
+| Sonnet 5.6 | `capriole-ai-anthropic/claude-sonnet-5-6` | Anthropic Messages |
 | Opus 5.5 | `capriole-ai-anthropic/claude-opus-5-5` | Anthropic Messages |
 | Google latest | `capriole-ai-compatible/google-latest` | Chat Completions |
 | Gemini 4 Carbon | `capriole-ai-compatible/google/gemini-4-carbon` | Chat Completions |
@@ -304,9 +328,9 @@ openclaw agent --local --session-id capriole-test --message "Summarize the files
 
 在启动 `openclaw gateway` 或 `openclaw agent` 的终端中导出 `CAPRIOLE_AI_API_KEY`。未设置该变量时，OpenClaw 会输出 `missing env var`。
 
-### 为什么 Claude latest 和 Opus 5.5 因 `requires adaptive thinking` 失败
+### 为什么 Claude 模型因 `requires adaptive thinking` 失败
 
-将 `claude-latest` 和 `claude-opus-5-5` 的 `reasoning` 设为 `false`。
+将该模型的 `reasoning` 设为 `false`。
 
 ### 为什么 OpenClaw 提示模型不被允许或缺失
 

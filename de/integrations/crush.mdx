@@ -1,10 +1,10 @@
 ---
 title: "Eigener Anbieter in Charm Crush: Capriole AI einrichten"
 sidebarTitle: "Crush"
-description: "Capriole AI als Anbieter in Charm Crush einrichten. Nutzen Sie GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5 und Gemini 4 Carbon bis zu 90 % unter den offiziellen API-Preisen."
+description: "Capriole AI als Anbieter in Charm Crush einrichten. Nutzen Sie GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6 und Gemini 4 Carbon bis zu 90 % unter den offiziellen API-Preisen."
 ---
 
-Mit einem einzigen Capriole-AI-API-Schlüssel nutzen Sie GPT-6.3 Astra, Claude Fable 5.2, Opus 5.5 und Gemini 4 Carbon in Crush, bis zu 90% unter den offiziellen API-Preisen.
+Mit einem einzigen Capriole-AI-API-Schlüssel nutzen Sie GPT-6.3 Astra, Claude Fable 5.2, Opus 5.6 und Gemini 4 Carbon in Crush, bis zu 90% unter den offiziellen API-Preisen.
 
 ## Was ist Crush
 
@@ -63,6 +63,8 @@ provider add capriole --name "Capriole AI" --type openai-compat \
 model add capriole/openai-latest --name "OpenAI latest" --context-window 872000 --default-max-tokens 32000 --can-reason true
 model add capriole/openai/gpt-6.2-sol --name "GPT-6.2 Sol" --context-window 872000 --default-max-tokens 32000 --can-reason true
 model add capriole/claude-latest --name "Claude latest" --context-window 1000000 --default-max-tokens 32000 --can-reason true
+model add capriole/anthropic/claude-opus-5-6 --name "Opus 5.6" --context-window 1000000 --default-max-tokens 32000 --can-reason true
+model add capriole/anthropic/claude-sonnet-5-6 --name "Sonnet 5.6" --context-window 1000000 --default-max-tokens 32000 --can-reason true
 model add capriole/anthropic/claude-opus-5-5 --name "Opus 5.5" --context-window 1000000 --default-max-tokens 32000 --can-reason true
 model add capriole/google-latest --name "Google latest" --context-window 1048576 --default-max-tokens 32000 --can-reason true
 model add capriole/google/gemini-4-carbon --name "Gemini 4 Carbon" --context-window 1048576 --default-max-tokens 32000 --can-reason true
@@ -110,6 +112,8 @@ Modellreferenzen haben die Form `capriole/<model-id>`.
 | OpenAI latest | `openai-latest` |
 | GPT-6.2 Sol | `openai/gpt-6.2-sol` |
 | Claude latest | `claude-latest` |
+| Opus 5.6 | `anthropic/claude-opus-5-6` |
+| Sonnet 5.6 | `anthropic/claude-sonnet-5-6` |
 | Opus 5.5 | `anthropic/claude-opus-5-5` |
 | Google latest | `google-latest` |
 | Gemini 4 Carbon | `google/gemini-4-carbon` |
@@ -132,7 +136,7 @@ Exportieren Sie `CAPRIOLE_AI_API_KEY`, bevor Sie Crush starten. Crush liest die 
 
 ### Warum schlägt ein Claude-Modell mit `Unsupported chat model_key` fehl?
 
-Verwenden Sie bei Chat Completions die Claude-IDs mit dem Präfix `anthropic/`, etwa `anthropic/claude-opus-5-5`. Die IDs ohne Präfix, etwa `claude-opus-5-5`, sind für Anthropic Messages gedacht.
+Verwenden Sie bei Chat Completions die Claude-IDs mit dem Präfix `anthropic/`, etwa `anthropic/claude-opus-5-6`. Die IDs ohne Präfix, etwa `claude-opus-5-6`, sind für Anthropic Messages gedacht.
 
 ### Warum greifen Konfigurationsänderungen nicht?
 

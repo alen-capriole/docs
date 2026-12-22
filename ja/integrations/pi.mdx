@@ -1,10 +1,10 @@
 ---
 title: "Pi コーディング エージェントにプロバイダーを追加"
 sidebarTitle: "Pi"
-description: "Capriole AI を Pi コーディング エージェントの models.json に追加し、GPT-6.3 Astra、Claude Fable 5.2、Opus 5.5、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。"
+description: "Capriole AI を Pi コーディング エージェントの models.json に追加し、GPT-6.3 Astra、Claude Fable 5.2、Opus 5.6、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。"
 ---
 
-Capriole AI の API キー 1 つで、Pi から GPT-6.3 Astra、Claude Fable 5.2、Opus 5.5、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。
+Capriole AI の API キー 1 つで、Pi から GPT-6.3 Astra、Claude Fable 5.2、Opus 5.6、Gemini 4 Carbon を公式 API 価格より最大 90% 安く使えます。
 
 ## Pi とは
 
@@ -74,6 +74,24 @@ Pi 1.3.0 は、下記の設定を使い、「対応モデル」のすべての�
         },
         {
           "id": "claude-latest",
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true,
+          "api": "anthropic-messages",
+          "baseUrl": "https://api.caprioletech.com",
+          "compat": { "forceAdaptiveThinking": true }
+        },
+        {
+          "id": "claude-opus-5-6",
+          "contextWindow": 1000000,
+          "maxTokens": 128000,
+          "reasoning": true,
+          "api": "anthropic-messages",
+          "baseUrl": "https://api.caprioletech.com",
+          "compat": { "forceAdaptiveThinking": true }
+        },
+        {
+          "id": "claude-sonnet-5-6",
           "contextWindow": 1000000,
           "maxTokens": 128000,
           "reasoning": true,
@@ -165,7 +183,7 @@ Pi 1.3.0 は、下記の設定を使い、「対応モデル」のすべての�
 - プロバイダーの `api` は `openai-completions` のため、Gemini、Grok、GLM、Kimi、Qwen は Chat Completions を使います。GPT モデルはこれを `openai-responses` で上書きし、Claude モデルは `anthropic-messages` と `/v1` なしの `baseUrl` で上書きします。
 - `$CAPRIOLE_AI_API_KEY` は環境変数からキーを読み取ります。
 - `authHeader: true` により、どのプロトコルでもキーが Bearer トークンとして送られます。
-- `forceAdaptiveThinking` により、Claude モデルは adaptive thinking を使います。Opus 5.5 は固定の思考予算を拒否します。
+- `forceAdaptiveThinking` により、Claude モデルは adaptive thinking を使います。現在の Claude モデルは固定の思考予算を拒否します。
 - Pi は推論モデルにはシステム プロンプトを `developer` ロールで送りますが、Kimi K3.1 Pro はこのロールを受け付けないため、そのエントリーで `supportsDeveloperRole: false` を設定しています。
 - `contextWindow` と `maxTokens` は各モデルの上限を Pi に伝えます。
 
@@ -191,6 +209,8 @@ pi -p --model xai/grok-4.7 "Explain this repository."
 | OpenAI latest | `openai-latest` | Responses |
 | GPT-6.2 Sol | `openai/gpt-6.2-sol` | Responses |
 | Claude latest | `claude-latest` | Anthropic Messages |
+| Opus 5.6 | `claude-opus-5-6` | Anthropic Messages |
+| Sonnet 5.6 | `claude-sonnet-5-6` | Anthropic Messages |
 | Opus 5.5 | `claude-opus-5-5` | Anthropic Messages |
 | Google latest | `google-latest` | Chat Completions |
 | Gemini 4 Carbon | `google/gemini-4-carbon` | Chat Completions |
@@ -214,13 +234,13 @@ Pi は、キーを解決できるまでカスタム モデルを表示しませ�
 
 プロバイダーに `"authHeader": true` があることを確認してください。
 
-### Opus 5.5 が `requires adaptive thinking` で失敗するのはなぜですか？
+### Claude モデルが `requires adaptive thinking` で失敗するのはなぜですか？
 
 Claude モデルのエントリーに `"compat": { "forceAdaptiveThinking": true }` があることを確認してください。
 
 ### Claude のリクエストが `Unsupported Claude Messages model` で失敗するのはなぜですか？
 
-`anthropic-messages` 上の Claude モデルには、`claude-opus-5-5` などのプレフィックスなしの Claude ID が必要です。`anthropic/` プレフィックス付きの ID は Chat Completions 用です。
+`anthropic-messages` 上の Claude モデルには、`claude-opus-5-6` などのプレフィックスなしの Claude ID が必要です。`anthropic/` プレフィックス付きの ID は Chat Completions 用です。
 
 ## 注意事項
 
