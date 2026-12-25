@@ -65,6 +65,7 @@ OpenClaw 2026.4.21 は、下記の設定を使い、「対応モデル」のす�
         "capriole-ai-compatible/zai/glm-5.4": {},
         "capriole-ai-compatible/zai/glm-5.3-flash": {},
         "capriole-ai-compatible/moonshot/kimi-k3.1-pro": {},
+        "capriole-ai-compatible/moonshot/kimi-k3.2-flash": {},
         "capriole-ai-compatible/moonshot/kimi-k3": {},
         "capriole-ai-compatible/qwen/qwen4-max": {},
         "capriole-ai-compatible/xai/grok-4.7": {},
@@ -184,6 +185,15 @@ OpenClaw 2026.4.21 は、下記の設定を使い、「対応モデル」のす�
           {
             "id": "moonshot/kimi-k3.1-pro",
             "name": "Kimi K3.1 Pro",
+            "reasoning": true,
+            "input": ["text", "image"],
+            "contextWindow": 1048576,
+            "maxTokens": 131072,
+            "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 }
+          },
+          {
+            "id": "moonshot/kimi-k3.2-flash",
+            "name": "Kimi K3.2 Flash",
             "reasoning": true,
             "input": ["text", "image"],
             "contextWindow": 1048576,
@@ -317,6 +327,7 @@ openclaw agent --local --session-id capriole-test --message "Summarize the files
 | GLM 5.4 | `capriole-ai-compatible/zai/glm-5.4` | Chat Completions |
 | GLM 5.3 Flash | `capriole-ai-compatible/zai/glm-5.3-flash` | Chat Completions |
 | Kimi K3.1 Pro | `capriole-ai-compatible/moonshot/kimi-k3.1-pro` | Chat Completions |
+| Kimi K3.2 Flash | `capriole-ai-compatible/moonshot/kimi-k3.2-flash` | Chat Completions |
 | Kimi K3 | `capriole-ai-compatible/moonshot/kimi-k3` | Chat Completions |
 | Qwen4-Max | `capriole-ai-compatible/qwen/qwen4-max` | Chat Completions |
 

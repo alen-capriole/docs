@@ -18,6 +18,10 @@ latest エイリアスは、モデル ID の代わりに指定できる略記で
 
 Kimi K3.1 Pro は `temperature` を 1、`top_p` を 0.95 に固定しています。このモデルでは `temperature`、`top_p`、`n`、`presence_penalty`、`frequency_penalty` を省略し、指示は `developer` ではなく `system` ロールで送ってください。
 
+## Kimi K3.2 Flash
+
+Kimi K3.2 Flash を選ぶには `moonshot/kimi-k3.2-flash` を指定してください。Moonshot AI のモデル仕様では、コンテキストウィンドウは 100 万トークンで、テキストと画像の入力、ツール呼び出しに対応しています。常に思考するモデルで、`reasoning_effort` には `low`、`medium`、`high`、`xhigh`、`max`（既定）を指定できます。Moonshot AI は日常的な用途に `low`、`medium`、`high` のいずれかを推奨しています。`temperature` は 1、`top_p` は 0.95 に固定されているため、`temperature`、`top_p`、`n`、`presence_penalty`、`frequency_penalty` は省略し、指示は `system` ロールで送ってください。**Kimi K3.2 Flash Thinking** プリセットはウェブチャット専用です。[Moonshot AI のモデルドキュメント](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart)をご覧ください。
+
 ## Gemini 4 Carbon
 
 `google-latest` は `google/gemini-4-carbon` に解決されます。このエンドポイントはリクエストの残りをそのまま転送するため、Gemini 4 Carbon は Google の既定の思考レベル `medium` で思考します。OpenAI の `reasoning_effort` では Carbon の思考レベルは変わりません。設定するには、Google のフィールドを `low`、`medium`、`high` のいずれかで送信してください。

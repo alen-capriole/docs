@@ -90,7 +90,7 @@ Capriole AI는 API 요청 가격을 100만 토큰당 미국 달러로 매기며,
 capriole_cost = fresh_input × input_price + cached_input × cached_input_price + output × output_price
 ```
 
-캐시된 입력은 입력 가격의 10%이며 센트 단위로 올림합니다. 단, Claude Fable 5.2, Claude Opus 5.6, Claude Opus 5.5는 100만 토큰당 USD 0.18, Claude Sonnet 5.6은 USD 0.09, Gemini 4 Neon은 USD 0.14입니다. 예시에는 캐시된 입력이 없으므로 GPT-6.3 Astra는 4 × USD 1.50 + 1 × USD 0.69 = USD 6.69, Claude Fable 5.2는 4 × USD 6 + 1 × USD 30 = USD 54입니다.
+캐시된 입력은 입력 가격의 10%이며 센트 단위로 올림합니다. 단, Claude Fable 5.2, Claude Opus 5.6, Claude Opus 5.5는 100만 토큰당 USD 0.18, Claude Sonnet 5.6은 USD 0.09, Gemini 4 Neon은 USD 0.14, Kimi K3.2 Flash는 USD 0.01입니다. 예시에는 캐시된 입력이 없으므로 GPT-6.3 Astra는 4 × USD 1.50 + 1 × USD 0.69 = USD 6.69, Claude Fable 5.2는 4 × USD 6 + 1 × USD 30 = USD 54입니다.
 
 비용은 먼저 플랜의 월별 이용 한도에서 차감됩니다. [Capriole AI 과금 토큰 설명](/ko/articles/charged-tokens)에서 추가 예시 세 개, 캐시된 입력 가격, 기존 Team 플랜의 토큰 계산 방식을 확인할 수 있습니다.
 

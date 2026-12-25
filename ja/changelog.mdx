@@ -4,6 +4,22 @@ description: "Capriole AI の新機能と変更点。"
 rss: true
 ---
 
+<Update label="2026年12月25日">
+## Kimi K3.2 Flash
+
+<Frame>
+  <img src="/images/changelog/2026-12-25-kimi-k3-2-flash-card.jpg" alt="Moonshot AI × Capriole：Kimi K3.2 Flash、月額 14 ドルで無制限" />
+</Frame>
+
+Moonshot AI の Kimi K3.2 Flash が、ウェブチャットと API で使えるようになりました。Kimi 初の Flash モデルで、高速でコスト効率がよく、日常の作業に向いています。ドキュメント処理、情報抽出、分類など、処理量の多いタスクにも適しています。負荷の高いタスクでは引き続き Kimi K3.1 Pro のほうが強力だと、[Moonshot AI は説明しています](https://www.kimi.com/blog/kimi-k3-2-flash)。Kimi K3.2 Flash はテキストと画像の入力、ツール呼び出しに対応し、100 万トークンのコンテキスト ウィンドウを備えています。
+
+ウェブチャットのモデルメニューでは、**Kimi K3.2 Flash** が Moonshot AI のページに Kimi K3.1 Pro と並び、**モード** で **Thinking** と **Fast** を選べます。どの有料プランでも無制限で、ゲストと無料アカウントも無料メッセージで使えます。API では [Chat Completions](/ja/api-reference/endpoint/chat-completions) で `moonshot/kimi-k3.2-flash` を呼び出してください。料金は 100 万トークンあたり入力 USD 0.20、キャッシュ入力 USD 0.01、出力 USD 0.80 で、入力と出力は Moonshot AI の公式価格より 33% 安くなっています。常に思考するモデルで、`reasoning_effort` は `low` から `max` まで設定できます。既定は `max` で、Moonshot AI は日常的な用途に `low`、`medium`、`high` のいずれかを推奨しています。[モデルの選び方](/ja/guides/choose-a-model)にほかのモデルと並べて掲載し、[OpenClaw のガイド](/ja/integrations/openclaw)にも追加しました。
+
+<Frame>
+  <img src="/images/changelog/2026-12-25-kimi-k3-2-flash-light.png" alt="ウェブチャットのモデルメニューの Moonshot AI のページで、Kimi K3.2 Flash が選ばれている様子" />
+</Frame>
+</Update>
+
 <Update label="2026年12月22日">
 ## Claude Opus 5.6 と Claude Sonnet 5.6 {#claude-opus-5-6-and-claude-sonnet-5-6}
 

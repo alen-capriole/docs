@@ -128,6 +128,9 @@
                           "id": "moonshot/kimi-k3.1-pro"
                         },
                         {
+                          "id": "moonshot/kimi-k3.2-flash"
+                        },
+                        {
                           "id": "moonshot/kimi-k3"
                         },
                         {
@@ -750,6 +753,7 @@
               "zai/glm-5.3-flash",
               "zai/glm-5.2",
               "moonshot/kimi-k3.1-pro",
+              "moonshot/kimi-k3.2-flash",
               "moonshot/kimi-k3",
               "qwen/qwen4-max"
             ]

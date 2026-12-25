@@ -18,6 +18,10 @@ latest 别名只是请求输入的简写。用量按解析后的具体模型记�
 
 Kimi K3.1 Pro 固定 `temperature` 为 1、`top_p` 为 0.95。调用此模型时请省略 `temperature`、`top_p`、`n`、`presence_penalty` 和 `frequency_penalty`，并用 `system` 角色而不是 `developer` 发送指令。
 
+## Kimi K3.2 Flash
+
+调用 `moonshot/kimi-k3.2-flash` 选择 Kimi K3.2 Flash。Moonshot AI 的模型文档列明上下文窗口为 100 万 token，支持文本和图片输入以及工具调用。模型始终会思考：`reasoning_effort` 可设为 `low`、`medium`、`high`、`xhigh` 或 `max`（默认），Moonshot AI 建议日常使用选 `low`、`medium` 或 `high`。模型固定 `temperature` 为 1、`top_p` 为 0.95，因此请省略 `temperature`、`top_p`、`n`、`presence_penalty` 和 `frequency_penalty`，并用 `system` 角色发送指令。**Kimi K3.2 Flash Thinking** 预设只在网页聊天中提供。详见 [Moonshot AI 模型文档](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart)。
+
 ## Gemini 4 Carbon
 
 `google-latest` 解析为 `google/gemini-4-carbon`。此端点会原样转发请求的其余部分，因此 Gemini 4 Carbon 按 Google 的默认思考等级 `medium` 思考。OpenAI 的 `reasoning_effort` 不会改变 Carbon 的思考等级。如需设置，请发送 Google 的字段，取值为 `low`、`medium` 或 `high`：

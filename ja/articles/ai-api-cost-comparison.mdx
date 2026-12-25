@@ -90,7 +90,7 @@ Capriole AI は、API リクエストを 100 万トークンあたりの米ド�
 capriole_cost = fresh_input × input_price + cached_input × cached_input_price + output × output_price
 ```
 
-キャッシュ入力は入力価格の 10%（1 セント単位で切り上げ）です。ただし、Claude Fable 5.2、Claude Opus 5.6、Claude Opus 5.5 では 100 万トークンあたり USD 0.18、Claude Sonnet 5.6 では USD 0.09、Gemini 4 Neon では USD 0.14 です。この例にはキャッシュ入力がないため、GPT-6.3 Astra は 4 × USD 1.50 + 1 × USD 0.69 = USD 6.69、Claude Fable 5.2 は 4 × USD 6 + 1 × USD 30 = USD 54 です。
+キャッシュ入力は入力価格の 10%（1 セント単位で切り上げ）です。ただし、Claude Fable 5.2、Claude Opus 5.6、Claude Opus 5.5 では 100 万トークンあたり USD 0.18、Claude Sonnet 5.6 では USD 0.09、Gemini 4 Neon では USD 0.14、Kimi K3.2 Flash では USD 0.01 です。この例にはキャッシュ入力がないため、GPT-6.3 Astra は 4 × USD 1.50 + 1 × USD 0.69 = USD 6.69、Claude Fable 5.2 は 4 × USD 6 + 1 × USD 30 = USD 54 です。
 
 料金は、まずプランの月額利用枠から差し引かれます。[Capriole AI の課金トークンの説明](/ja/articles/charged-tokens)では、さらに 3 つの例、キャッシュ入力の料金、既存の Team プランでのトークンの数え方を説明しています。
 

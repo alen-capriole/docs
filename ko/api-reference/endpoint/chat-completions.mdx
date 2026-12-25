@@ -18,6 +18,10 @@ latest 별칭은 모델 ID 대신 입력하는 약칭입니다. 사용량은 해
 
 Kimi K3.1 Pro는 `temperature`를 1, `top_p`를 0.95로 고정합니다. 이 모델에서는 `temperature`, `top_p`, `n`, `presence_penalty`, `frequency_penalty`를 생략하고, 지침은 `developer`가 아닌 `system` 역할로 보내세요.
 
+## Kimi K3.2 Flash
+
+Kimi K3.2 Flash를 선택하려면 `moonshot/kimi-k3.2-flash`를 호출하세요. Moonshot AI 문서에 따르면 컨텍스트 창은 100만 토큰이며, 텍스트와 이미지 입력, 도구 호출을 지원합니다. 이 모델은 항상 추론합니다. `reasoning_effort`에는 `low`, `medium`, `high`, `xhigh`, `max`(기본값)를 쓸 수 있으며, Moonshot AI는 일상적인 용도에 `low`, `medium` 또는 `high`를 권장합니다. `temperature`는 1, `top_p`는 0.95로 고정되어 있으므로 `temperature`, `top_p`, `n`, `presence_penalty`, `frequency_penalty`를 생략하고, 지침은 `system` 역할로 보내세요. **Kimi K3.2 Flash Thinking** 프리셋은 웹 채팅에서만 제공됩니다. [Moonshot AI 모델 문서](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart)를 확인하세요.
+
 ## Gemini 4 Carbon
 
 `google-latest`는 `google/gemini-4-carbon`으로 해석됩니다. 이 엔드포인트는 요청의 나머지 부분을 그대로 전달하므로, Gemini 4 Carbon은 Google의 기본 수준인 `medium`으로 추론합니다. OpenAI의 `reasoning_effort`로는 Carbon의 추론 수준이 바뀌지 않습니다. 수준을 설정하려면 Google의 필드를 `low`, `medium`, `high` 중 하나로 보내세요.
