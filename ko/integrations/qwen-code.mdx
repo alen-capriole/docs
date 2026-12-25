@@ -120,6 +120,15 @@ CAPRIOLE_AI_API_KEY=YOUR_CAPRIOLE_AI_API_KEY
         }
       },
       {
+        "id": "moonshot/kimi-k3.2-flash",
+        "name": "moonshot/kimi-k3.2-flash",
+        "baseUrl": "https://api.caprioletech.com/v1",
+        "envKey": "CAPRIOLE_AI_API_KEY",
+        "generationConfig": {
+          "contextWindowSize": 1048576
+        }
+      },
+      {
         "id": "moonshot/kimi-k3",
         "name": "moonshot/kimi-k3",
         "baseUrl": "https://api.caprioletech.com/v1",
@@ -273,6 +282,7 @@ qwen "Explain this repository." -m claude-latest --auth-type anthropic
 | GLM 5.4 | `zai/glm-5.4` | `openai` | Chat Completions |
 | GLM 5.3 Flash | `zai/glm-5.3-flash` | `openai` | Chat Completions |
 | Kimi K3.1 Pro | `moonshot/kimi-k3.1-pro` | `openai` | Chat Completions |
+| Kimi K3.2 Flash | `moonshot/kimi-k3.2-flash` | `openai` | Chat Completions |
 | Kimi K3 | `moonshot/kimi-k3` | `openai` | Chat Completions |
 | Qwen4-Max | `qwen/qwen4-max` | `openai` | Chat Completions |
 

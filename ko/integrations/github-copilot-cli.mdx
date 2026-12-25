@@ -102,7 +102,7 @@ export COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"
 export COPILOT_PROVIDER_WIRE_MODEL="moonshot/kimi-k3"
 ```
 
-다른 모델은 `COPILOT_PROVIDER_WIRE_MODEL`을 `google-latest`, `google/gemini-4-carbon`, `google/gemini-4-neon`, `google/gemini-3.8-flash`, `xai/grok-4.7`, `zai/glm-5.4`, `zai/glm-5.3-flash` 또는 `qwen/qwen4-max`로 바꾸세요.
+다른 모델은 `COPILOT_PROVIDER_WIRE_MODEL`을 `google-latest`, `google/gemini-4-carbon`, `google/gemini-4-neon`, `google/gemini-3.8-flash`, `xai/grok-4.7`, `zai/glm-5.4`, `zai/glm-5.3-flash`, `moonshot/kimi-k3.2-flash` 또는 `qwen/qwen4-max`로 바꾸세요.
 
 `COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"`를 유지하세요. `gpt-5.4` 같은 GPT 프로필을 쓰면 Copilot이 이 모델들이 거부하는 도구 유형을 보냅니다.
 
@@ -142,6 +142,7 @@ copilot -p "Explain this repository." --allow-all-tools
 | GLM 5.4 | `zai/glm-5.4` | `claude-sonnet-4` | Chat Completions |
 | GLM 5.3 Flash | `zai/glm-5.3-flash` | `claude-sonnet-4` | Chat Completions |
 | Kimi K3.1 Pro | `moonshot/kimi-k3.1-pro` | `claude-opus-4.6` | Chat Completions |
+| Kimi K3.2 Flash | `moonshot/kimi-k3.2-flash` | `claude-sonnet-4` | Chat Completions |
 | Kimi K3 | `moonshot/kimi-k3` | `claude-sonnet-4` | Chat Completions |
 | Qwen4-Max | `qwen/qwen4-max` | `claude-sonnet-4` | Chat Completions |
 

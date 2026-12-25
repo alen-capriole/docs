@@ -102,7 +102,7 @@ export COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"
 export COPILOT_PROVIDER_WIRE_MODEL="moonshot/kimi-k3"
 ```
 
-Change `COPILOT_PROVIDER_WIRE_MODEL` to `google-latest`, `google/gemini-4-carbon`, `google/gemini-4-neon`, `google/gemini-3.8-flash`, `xai/grok-4.7`, `zai/glm-5.4`, `zai/glm-5.3-flash`, or `qwen/qwen4-max` for the other models.
+Change `COPILOT_PROVIDER_WIRE_MODEL` to `google-latest`, `google/gemini-4-carbon`, `google/gemini-4-neon`, `google/gemini-3.8-flash`, `xai/grok-4.7`, `zai/glm-5.4`, `zai/glm-5.3-flash`, `moonshot/kimi-k3.2-flash`, or `qwen/qwen4-max` for the other models.
 
 Keep `COPILOT_PROVIDER_MODEL_ID="claude-sonnet-4"`. With a GPT profile such as `gpt-5.4`, Copilot sends tool types that these models reject.
 
@@ -142,6 +142,7 @@ copilot -p "Explain this repository." --allow-all-tools
 | GLM 5.4 | `zai/glm-5.4` | `claude-sonnet-4` | Chat Completions |
 | GLM 5.3 Flash | `zai/glm-5.3-flash` | `claude-sonnet-4` | Chat Completions |
 | Kimi K3.1 Pro | `moonshot/kimi-k3.1-pro` | `claude-opus-4.6` | Chat Completions |
+| Kimi K3.2 Flash | `moonshot/kimi-k3.2-flash` | `claude-sonnet-4` | Chat Completions |
 | Kimi K3 | `moonshot/kimi-k3` | `claude-sonnet-4` | Chat Completions |
 | Qwen4-Max | `qwen/qwen4-max` | `claude-sonnet-4` | Chat Completions |
 
