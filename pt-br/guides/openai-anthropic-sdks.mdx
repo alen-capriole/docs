@@ -222,7 +222,10 @@ Não mova `google-latest` para `responses.create()`. A rota Responses aceita mod
 |---|---|---|
 | `KeyError: CAPRIOLE_AI_API_KEY` | A variável de ambiente está ausente | Exporte a key no shell que executa o Python |
 | `401 Missing Bearer token` | O SDK usou a opção de autenticação errada | Use `api_key` para OpenAI e `auth_token` para Anthropic |
-| `404 Not Found` | A base URL do cliente tem o limite `/v1` errado | OpenAI usa a base `/v1`; Anthropic usa a raiz da API |
+| Página HTML `403` com o texto `Request blocked` | A base URL tem o limite `/v1` errado | OpenAI usa a base `/v1`; Anthropic usa a raiz da API |
+| `404 Not Found` | A base URL já termina com o caminho de um endpoint, como `/chat/completions` | Remova o caminho do endpoint; o SDK o adiciona |
+| A mesma página `403` ou um `404` com a base URL correta | O endpoint não é suportado | Use Responses, Chat Completions, Messages ou Models |
+| `403 Invalid API key` | A key está errada, incompleta ou aparece como **Inativo** | Confira a key na [página da API](https://www.capriole.ai/pt-br?view=api) ou crie outra |
 | Modelo não suportado | O alias selecionado não pertence ao endpoint | Use `openai-latest` com Responses ou `claude-latest` com Messages |
 | A pré-checagem de contagem de tokens falha | O upstream Claude selecionado não oferece suporte à contagem de tokens da Anthropic | Trate o suporte a `/v1/messages/count_tokens` como dependente do upstream |
 | Erro de cota `403` | O plano ou o saldo não autoriza a solicitação | Revise seu plano ativo e o saldo restante |

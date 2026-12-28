@@ -136,7 +136,7 @@ As solicitações de agente de programação usam seu [saldo mensal](/pt-br/guid
 | Sintoma | Causa provável | Correção |
 |---|---|---|
 | `401` ou Bearer token ausente | O cliente não recebeu a key da Capriole | Exporte a variável específica do cliente no mesmo shell que inicia o agente |
-| `404` ou erro de protocolo | A base URL inclui ou omite `/v1` de forma incorreta | Copie a base URL exata da página de integração correspondente |
+| Página HTML `403`, erro `404` ou erro de protocolo | A base URL inclui ou omite `/v1` de forma incorreta, ou já termina com o caminho de um endpoint | Copie a base URL exata da página de integração correspondente |
 | Modelo não suportado | O modelo não pertence a esse protocolo | Comece com `openai-latest` para Responses ou `claude-latest` para Messages |
 | O cliente usa outro provedor | Um provedor interno ou uma sobreposição do projeto tem precedência | Selecione o provedor personalizado Capriole e reinicie o cliente |
 | O agente para quando o saldo chega a USD 0 | O tráfego do agente de programação usou todo o saldo mensal e as recargas | Revise o uso da API e depois faça uma recarga no Pro ou no Max, faça upgrade ou aguarde a renovação |

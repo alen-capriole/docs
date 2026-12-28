@@ -222,7 +222,10 @@ print(completion.choices[0].message.content)
 |---|---|---|
 | `KeyError: CAPRIOLE_AI_API_KEY` | 缺少环境变量 | 在运行 Python 的 Shell 中导出 Key |
 | `401 Missing Bearer token` | SDK 使用了错误的身份验证选项 | OpenAI 使用 `api_key`，Anthropic 使用 `auth_token` |
-| `404 Not Found` | 客户端 Base URL 的 `/v1` 边界错误 | OpenAI 使用包含 `/v1` 的地址，Anthropic 使用 API 根地址 |
+| 显示 `Request blocked` 的 HTML `403` 页面 | Base URL 的 `/v1` 边界错误 | OpenAI 使用包含 `/v1` 的地址，Anthropic 使用 API 根地址 |
+| `404 Not Found` | Base URL 末尾已经带了端点路径，例如 `/chat/completions` | 删除端点路径，SDK 会自动添加 |
+| Base URL 正确，仍出现同样的 `403` 页面或 `404` | 该端点不受支持 | 使用 Responses、Chat Completions、Messages 或 Models |
+| `403 Invalid API key` | Key 错误、不完整或已**停用** | 在 [API 页面](https://www.capriole.ai/zh?view=api)检查 Key，或创建新的 Key |
 | 模型不受支持 | 所选别名不属于该端点 | Responses 使用 `openai-latest`，Messages 使用 `claude-latest` |
 | Token 计数预检失败 | 所选 Claude 上游不支持 Anthropic Token 计数 | 将 `/v1/messages/count_tokens` 支持视为取决于上游的能力 |
 | `403` 额度错误 | 方案或余额无法授权请求 | 检查有效方案和剩余余额 |

@@ -222,7 +222,10 @@ Verschieben Sie `google-latest` nicht zu `responses.create()`. Die Responses-Rou
 |---|---|---|
 | `KeyError: CAPRIOLE_AI_API_KEY` | Die Umgebungsvariable fehlt | Exportieren Sie den Schlüssel in der Shell, die Python ausführt |
 | `401 Missing Bearer token` | Das SDK hat die falsche Authentifizierungsoption verwendet | Verwenden Sie `api_key` für OpenAI und `auth_token` für Anthropic |
-| `404 Not Found` | Die Client-Base-URL hat die falsche `/v1`-Grenze | OpenAI verwendet die `/v1`-Base; Anthropic verwendet die API-Wurzel |
+| `403`-HTML-Seite mit dem Text `Request blocked` | Die Base URL hat die falsche `/v1`-Grenze | OpenAI verwendet die `/v1`-Base; Anthropic verwendet die API-Wurzel |
+| `404 Not Found` | Die Base URL endet bereits mit einem Endpunktpfad, zum Beispiel `/chat/completions` | Entfernen Sie den Endpunktpfad; das SDK ergänzt ihn |
+| Dieselbe `403`-Seite oder `404` trotz richtiger Base URL | Der Endpunkt wird nicht unterstützt | Verwenden Sie Responses, Chat Completions, Messages oder Models |
+| `403 Invalid API key` | Der Schlüssel ist falsch, unvollständig oder steht auf **Inaktiv** | Prüfen Sie den Schlüssel auf der [API-Seite](https://www.capriole.ai/de?view=api) oder erstellen Sie einen neuen |
 | Unsupported model | Der gewählte Alias gehört nicht zum Endpunkt | Verwenden Sie `openai-latest` mit Responses oder `claude-latest` mit Messages |
 | Token-Zähl-Preflight schlägt fehl | Das gewählte Claude-Upstream unterstützt Anthropic Token Counting nicht | Behandeln Sie die Unterstützung von `/v1/messages/count_tokens` als upstream-abhängig |
 | `403`-Kontingentfehler | Der Plan oder das Guthaben kann die Anfrage nicht autorisieren | Prüfen Sie Ihren aktiven Plan und Ihr verbleibendes Guthaben |

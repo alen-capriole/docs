@@ -136,7 +136,7 @@ Reply with CAPRIOLE_OK and no other text.
 | 现象 | 可能原因 | 解决方法 |
 |---|---|---|
 | `401` 或缺少 Bearer Token | 客户端没有收到 Capriole Key | 在启动智能体的同一个 Shell 中导出客户端专用变量 |
-| `404` 或协议错误 | Base URL 错误地包含或遗漏了 `/v1` | 从对应的集成页面复制准确的 Base URL |
+| HTML `403` 页面、`404` 或协议错误 | Base URL 错误地包含或遗漏了 `/v1`，或末尾已经带了端点路径 | 从对应的集成页面复制准确的 Base URL |
 | 模型不受支持 | 模型不属于该协议 | Responses 先使用 `openai-latest`，Messages 先使用 `claude-latest` |
 | 客户端使用其他提供商 | 内置提供商或项目覆盖项优先级更高 | 选择自定义 Capriole 提供商并重启客户端 |
 | 余额降到 USD 0 后智能体停止 | 编程智能体流量用完了每月用量和充值余额 | 查看 API 用量，然后在 Pro 或 Max 上充值、升级方案或等待续费 |

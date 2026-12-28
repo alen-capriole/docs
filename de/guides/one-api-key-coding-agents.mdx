@@ -136,7 +136,7 @@ Coding-Agent-Anfragen nutzen Ihr [Monatsguthaben](/de/guides/plans-and-limits#wa
 | Symptom | Wahrscheinliche Ursache | Behebung |
 |---|---|---|
 | `401` oder fehlendes Bearer-Token | Der Client hat den Capriole-Schlüssel nicht erhalten | Exportieren Sie die client-spezifische Variable in derselben Shell, die den Agenten startet |
-| `404` oder Protokollfehler | Die Base URL enthält oder lässt `/v1` falsch weg | Kopieren Sie die genaue Base URL von der passenden Integrationsseite |
+| `403`-HTML-Seite, `404` oder Protokollfehler | Die Base URL enthält oder lässt `/v1` falsch weg oder endet bereits mit einem Endpunktpfad | Kopieren Sie die genaue Base URL von der passenden Integrationsseite |
 | Unsupported model | Das Modell gehört nicht zu diesem Protokoll | Beginnen Sie mit `openai-latest` für Responses oder `claude-latest` für Messages |
 | Client verwendet einen anderen Anbieter | Ein integrierter Anbieter oder eine Projektüberschreibung hat Vorrang | Wählen Sie den benutzerdefinierten Capriole-Anbieter und starten Sie den Client neu |
 | Agent stoppt, wenn das Guthaben USD 0 erreicht | Coding-Agent-Traffic hat Monatsguthaben und Aufladungen verbraucht | Prüfen Sie die API-Nutzung und laden Sie dann bei Pro oder Max auf, führen Sie ein Upgrade durch oder warten Sie auf die Verlängerung |

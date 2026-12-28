@@ -222,7 +222,10 @@ Gemini 4 Neon を指定するには `google/gemini-4-neon` を使ってくださ
 |---|---|---|
 | `KeyError: CAPRIOLE_AI_API_KEY` | 環境変数がない | Python を実行するシェルでキーをエクスポートする |
 | `401 Missing Bearer token` | SDK が誤った認証オプションを使った | OpenAI では `api_key`、Anthropic では `auth_token` を使う |
-| `404 Not Found` | クライアントの Base URL の `/v1` 境界が誤っている | OpenAI は `/v1` 付き、Anthropic は API ルートを使う |
+| `Request blocked` と表示される HTML の `403` ページ | Base URL の `/v1` 境界が誤っている | OpenAI は `/v1` 付き、Anthropic は API ルートを使う |
+| `404 Not Found` | Base URL の末尾に `/chat/completions` などのエンドポイント パスが含まれている | エンドポイント パスを削除する。パスは SDK が追加する |
+| Base URL が正しいのに同じ `403` ページまたは `404` になる | 対応していないエンドポイントを使っている | Responses、Chat Completions、Messages、Models のいずれかを使う |
+| `403 Invalid API key` | キーが誤っている、一部が欠けている、または **無効** になっている | [API ページ](https://www.capriole.ai/ja?view=api) でキーを確認するか、新しいキーを作成する |
 | 非対応モデル | 選択したエイリアスがそのエンドポイントに属さない | Responses では `openai-latest`、Messages では `claude-latest` を使う |
 | トークンカウントの事前確認が失敗する | 選択した Claude 上流が Anthropic のトークンカウントに対応していない | `/v1/messages/count_tokens` の対応は上流依存として扱う |
 | `403` クォータ エラー | プランまたは残高がリクエストを認可できない | 有効なプランと残高を確認する |

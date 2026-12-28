@@ -136,7 +136,7 @@ Coding-agent requests use your [monthly usage](/guides/plans-and-limits#what-use
 | Symptom | Likely cause | Fix |
 |---|---|---|
 | `401` or missing Bearer token | The client did not receive the Capriole key | Export the client-specific variable in the same shell that starts the agent |
-| `404` or protocol error | The base URL includes or omits `/v1` incorrectly | Copy the exact base URL from the matching integration page |
+| HTML `403` page, `404`, or protocol error | The base URL includes or omits `/v1` incorrectly, or already ends with an endpoint path | Copy the exact base URL from the matching integration page |
 | Unsupported model | The model does not belong to that protocol | Start with `openai-latest` for Responses or `claude-latest` for Messages |
 | Client uses another provider | A built-in provider or project override takes precedence | Select the custom Capriole provider and restart the client |
 | Agent stops when the balance reaches USD 0 | Coding-agent traffic used up your monthly usage and top-ups | Review API usage, then add a top-up on Pro or Max, upgrade, or wait for your renewal |
