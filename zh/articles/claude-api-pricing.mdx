@@ -74,12 +74,13 @@ client = Anthropic(
     base_url="https://api.caprioletech.com",
 )
 
-message = client.messages.create(
+with client.messages.stream(
     model="claude-latest",
-    max_tokens=1024,
+    max_tokens=32000,
     messages=[{"role": "user", "content": "Summarize this pull request."}],
-)
-print(message.content[0].text)
+) as stream:
+    for text in stream.text_stream:
+        print(text, end="")
 ```
 
 同一个 Key 也可用于 `/v1/chat/completions` 上的 OpenAI Chat Completions，该端点同样接受 `claude-latest`。每个 Key 每分钟最多 300 个请求。所有可用的 Claude 模型 ID 见 [Messages 参考](/zh/api-reference/endpoint/messages)；如需用 Capriole Key 运行 Claude Code，请参阅 [Claude Code 配置](/zh/integrations/claude-code)。按一个月的用量估算 Claude Code 的花费，见 [Claude Code 费用](/zh/articles/claude-code-cost)。

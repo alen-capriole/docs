@@ -74,12 +74,13 @@ client = Anthropic(
     base_url="https://api.caprioletech.com",
 )
 
-message = client.messages.create(
+with client.messages.stream(
     model="claude-latest",
-    max_tokens=1024,
+    max_tokens=32000,
     messages=[{"role": "user", "content": "Summarize this pull request."}],
-)
-print(message.content[0].text)
+) as stream:
+    for text in stream.text_stream:
+        print(text, end="")
 ```
 
 Derselbe Schlüssel funktioniert mit OpenAI Chat Completions unter `/v1/chat/completions`, das ebenfalls `claude-latest` akzeptiert. Jeder Schlüssel erlaubt 300 Anfragen pro Minute. Alle akzeptierten Claude-Modell-IDs finden Sie in der [Messages-Referenz](/de/api-reference/endpoint/messages); wie Sie Claude Code mit Ihrem Capriole-Schlüssel betreiben, zeigt die [Claude-Code-Einrichtung](/de/integrations/claude-code). Einen durchgerechneten Monat mit Claude Code finden Sie unter [Claude-Code-Kosten](/de/articles/claude-code-cost).

@@ -11,3 +11,11 @@ Send a standard Messages payload with `model`, `messages`, and `max_tokens`. Cap
 `POST /v1/messages` accepts `claude-latest`, `claude-fable-5-2`, `claude-fable-5-1`, `claude-fable-5`, `claude-opus-5-6`, `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6`, `claude-sonnet-5-6`, and `claude-sonnet-4-6`. Use `claude-latest` to select Fable 5.2 without changing your configuration.
 
 `POST /v1/messages/count_tokens` accepts the same Claude model IDs for Anthropic-compatible token-count checks. It returns the input token count for the selected Claude model, or an error.
+
+## Output limits
+
+Claude's thinking counts toward `max_tokens`. If Claude reaches the limit while it is still thinking, the response has no text block, `stop_reason` is `max_tokens`, and the thinking is still billed as output. `usage.output_tokens_details.thinking_tokens` shows how many tokens went to thinking.
+
+For hard prompts, set `max_tokens` to at least 32,000 and use `"stream": true`; without streaming, the connection can time out after about 2 minutes. You pay for the tokens Claude uses, not for the limit. For less thinking, set `output_config.effort` to `low`. Fable models, Opus 5.6, Opus 5.5, and Sonnet 5.6 cannot turn thinking off.
+
+A `thinking` block can come before the text, so read the blocks whose `type` is `text`, not the first block.

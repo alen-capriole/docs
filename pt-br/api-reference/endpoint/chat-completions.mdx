@@ -56,6 +56,12 @@ Este endpoint não oferece pesquisa na web. Para modelos Grok, uma solicitação
 
 Ferramentas de função definidas pelo seu cliente, mesmo uma chamada `web_search`, são encaminhadas sem alteração. Para pesquisar na web com GPT ou Grok, use [`POST /v1/responses`](/pt-br/api-reference/endpoint/responses) com `"tools": [{"type": "web_search"}]`.
 
+## Limites de saída
+
+Na maioria dos modelos, o raciocínio conta para `max_tokens` e `max_completion_tokens`. Se o modelo atingir o limite enquanto ainda está raciocinando, `content` vem sem texto, `finish_reason` é `length` e o raciocínio ainda assim é cobrado como saída.
+
+Para prompts difíceis, defina o limite como pelo menos 32,000 e use `"stream": true`. Você paga pelos tokens que o modelo usa, não pelo limite. Para menos raciocínio, reduza `reasoning_effort` nos modelos compatíveis.
+
 ## Tarefas longas
 
 Para tarefas longas, como raciocínio extenso, defina `"stream": true`. Sem streaming, a conexão pode expirar após cerca de 2 minutos. Enquanto uma solicitação com streaming espera pelo modelo, a Capriole AI envia um comentário SSE `: heartbeat` a cada 15 segundos, e solicitações `google/*` com streaming podem esperar até 20 minutos pelo primeiro token. Se o modelo não tiver respondido em 60 segundos, a resposta 200 já terá começado, então um erro posterior do upstream chega como um último evento SSE com um objeto `error`.

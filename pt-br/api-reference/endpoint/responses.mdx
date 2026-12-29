@@ -37,6 +37,12 @@ A pesquisa na web adiciona os resultados obtidos aos tokens de entrada da solici
 
 `POST /v1/chat/completions` não oferece pesquisa na web.
 
+## Limites de saída
+
+Nos modelos GPT, o raciocínio conta para `max_output_tokens`. Se o modelo atingir o limite enquanto ainda está raciocinando, a resposta não tem texto de saída, `status` é `incomplete` e o raciocínio ainda assim é cobrado como saída.
+
+Para prompts difíceis, defina `max_output_tokens` como pelo menos 32,000 e use `"stream": true`. Você paga pelos tokens que o modelo usa, não pelo limite. Para menos raciocínio, reduza `reasoning.effort`.
+
 ## Tarefas longas
 
 Para tarefas longas, como pesquisa na web ou raciocínio extenso, defina `"stream": true`. Sem streaming, a conexão pode expirar após cerca de 2 minutos.

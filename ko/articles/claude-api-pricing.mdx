@@ -74,12 +74,13 @@ client = Anthropic(
     base_url="https://api.caprioletech.com",
 )
 
-message = client.messages.create(
+with client.messages.stream(
     model="claude-latest",
-    max_tokens=1024,
+    max_tokens=32000,
     messages=[{"role": "user", "content": "Summarize this pull request."}],
-)
-print(message.content[0].text)
+) as stream:
+    for text in stream.text_stream:
+        print(text, end="")
 ```
 
 같은 키는 `/v1/chat/completions`의 OpenAI Chat Completions에서도 작동하며, 여기서도 `claude-latest`를 쓸 수 있습니다. 키마다 분당 300개 요청을 보낼 수 있습니다. 허용되는 모든 Claude 모델 ID는 [Messages 레퍼런스](/ko/api-reference/endpoint/messages)에서, Capriole 키로 Claude Code를 실행하는 방법은 [Claude Code 설정](/ko/integrations/claude-code)에서 확인하세요. 한 달 동안 Claude Code를 쓸 때의 비용은 [Claude Code 비용](/ko/articles/claude-code-cost)에서 계산합니다.

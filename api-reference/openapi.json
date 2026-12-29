@@ -354,7 +354,7 @@
                 "text": {
                   "value": {
                     "model": "claude-latest",
-                    "max_tokens": 1024,
+                    "max_tokens": 16000,
                     "messages": [
                       {
                         "role": "user",
@@ -904,7 +904,7 @@
           "max_tokens": {
             "type": "integer",
             "exclusiveMinimum": 0,
-            "description": "Maximum number of output tokens."
+            "description": "Maximum number of output tokens, including thinking."
           },
           "system": {
             "description": "Optional Anthropic-compatible system prompt.",

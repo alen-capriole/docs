@@ -88,7 +88,7 @@ anthropic_client = Anthropic(
 
 anthropic_response = anthropic_client.messages.create(
     model="claude-latest",
-    max_tokens=32,
+    max_tokens=16000,
     messages=[
         {
             "role": "user",
@@ -96,7 +96,9 @@ anthropic_response = anthropic_client.messages.create(
         }
     ],
 )
-print(anthropic_response.content[0].text)
+for block in anthropic_response.content:
+    if block.type == "text":
+        print(block.text)
 ```
 
 `auth_token` 是有意使用的配置。它让 Anthropic SDK 以 Bearer Token 形式发送 Capriole API Key。
@@ -168,7 +170,7 @@ const anthropic = new Anthropic({
 
 const anthropicResponse = await anthropic.messages.create({
   model: "claude-latest",
-  max_tokens: 32,
+  max_tokens: 16000,
   messages: [
     {
       role: "user",

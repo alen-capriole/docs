@@ -56,6 +56,12 @@ Kimi K3.1 Pro 固定 `temperature` 为 1、`top_p` 为 0.95。调用此模型时
 
 客户端自行定义的函数工具会原样转发，即使名为 `web_search` 也是如此。如需让 GPT 或 Grok 搜索网页，请使用 [`POST /v1/responses`](/zh/api-reference/endpoint/responses) 并设置 `"tools": [{"type": "web_search"}]`。
 
+## 输出上限
+
+在大多数模型上，思考计入 `max_tokens` 和 `max_completion_tokens`。如果模型还在思考时就到了上限，`content` 里没有文字，`finish_reason` 为 `length`，思考部分仍按输出计费。
+
+较难的提示词请把上限至少设为 32,000，并使用 `"stream": true`。费用按模型实际使用的 token 计算，不按上限计算。想减少思考，可在支持的模型上调低 `reasoning_effort`。
+
 ## 长任务
 
 长时间推理等长任务请设置 `"stream": true`。不使用流式传输时，连接可能在约 2 分钟后超时。流式请求等待模型时，Capriole AI 每 15 秒发送一条 SSE `: heartbeat` 注释；以流式发送的 `google/*` 请求最多可以等待 20 分钟才收到第一个 token。如果模型在 60 秒内还没有开始回答，200 响应就已经开始发送，因此之后的上游错误会作为最后一个 SSE 事件返回，其中带有 `error` 对象。

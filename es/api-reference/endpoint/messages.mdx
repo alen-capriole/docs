@@ -11,3 +11,11 @@ Envía un payload estándar de Messages con `model`, `messages` y `max_tokens`. 
 `POST /v1/messages` acepta `claude-latest`, `claude-fable-5-2`, `claude-fable-5-1`, `claude-fable-5`, `claude-opus-5-6`, `claude-opus-5-5`, `claude-opus-5`, `claude-opus-4-8`, `claude-opus-4-7`, `claude-opus-4-6`, `claude-sonnet-5-6` y `claude-sonnet-4-6`. Usa `claude-latest` para seleccionar Fable 5.2 sin cambiar tu configuración.
 
 `POST /v1/messages/count_tokens` acepta los mismos IDs de modelo Claude para comprobaciones de recuento de tokens compatibles con Anthropic. Devuelve el número de tokens de entrada del modelo Claude seleccionado, o un error.
+
+## Límites de salida
+
+El razonamiento de Claude cuenta para `max_tokens`. Si Claude alcanza el límite mientras aún está razonando, la respuesta no tiene ningún bloque de texto, `stop_reason` es `max_tokens` y el razonamiento se cobra igualmente como salida. `usage.output_tokens_details.thinking_tokens` indica cuántos tokens se usaron para razonar.
+
+Para prompts difíciles, establece `max_tokens` en al menos 32,000 y usa `"stream": true`; sin streaming, la conexión puede agotar el tiempo de espera después de unos 2 minutos. Pagas por los tokens que usa Claude, no por el límite. Para que razone menos, establece `output_config.effort` en `low`. Los modelos Fable, Opus 5.6, Opus 5.5 y Sonnet 5.6 no permiten desactivar el razonamiento.
+
+Un bloque `thinking` puede ir antes del texto, así que lee los bloques cuyo `type` es `text`, no el primer bloque.

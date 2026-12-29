@@ -56,6 +56,12 @@ This endpoint does not provide web search. For Grok models, a request with a non
 
 Function tools that your client defines, even one named `web_search`, are forwarded unchanged. To search the web with GPT or Grok, use [`POST /v1/responses`](/api-reference/endpoint/responses) with `"tools": [{"type": "web_search"}]`.
 
+## Output limits
+
+On most models, thinking counts toward `max_tokens` and `max_completion_tokens`. If the model reaches the limit while it is still thinking, `content` has no text, `finish_reason` is `length`, and the thinking is still billed as output.
+
+For hard prompts, set the limit to at least 32,000 and use `"stream": true`. You pay for the tokens the model uses, not for the limit. For less thinking, lower `reasoning_effort` on models that support it.
+
 ## Long tasks
 
 For long tasks such as long reasoning, set `"stream": true`. Without streaming, the connection can time out after about 2 minutes. While a stream waits for the model, Capriole AI sends an SSE `: heartbeat` comment every 15 seconds, and streamed `google/*` requests can wait up to 20 minutes for the first token. If the model has not answered within 60 seconds, the 200 response has already started, so a later upstream error arrives as one final SSE event with an `error` object.

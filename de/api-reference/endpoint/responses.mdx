@@ -37,6 +37,12 @@ Die Websuche fügt die abgerufenen Suchergebnisse den Eingabe-Tokens der Anfrage
 
 `POST /v1/chat/completions` bietet keine Websuche.
 
+## Ausgabelimits
+
+Bei GPT-Modellen zählt Reasoning zu `max_output_tokens`. Erreicht das Modell das Limit noch während des Reasonings, enthält die Antwort keinen Ausgabetext und `status` ist `incomplete`. Das Reasoning wird trotzdem als Ausgabe berechnet.
+
+Setzen Sie `max_output_tokens` für schwierige Prompts auf mindestens 32,000 und verwenden Sie `"stream": true`. Sie zahlen für die Tokens, die das Modell verbraucht, nicht für das Limit. Für weniger Reasoning senken Sie `reasoning.effort`.
+
 ## Lange Aufgaben
 
 Setzen Sie für lange Aufgaben wie Websuche oder ausgedehntes Reasoning `"stream": true`. Ohne Streaming kann die Verbindung nach etwa 2 Minuten in ein Timeout laufen.

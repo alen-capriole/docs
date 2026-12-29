@@ -56,6 +56,12 @@ Qwen4-Max를 선택하려면 `qwen/qwen4-max`를 호출하세요. Alibaba 문서
 
 클라이언트가 정의한 함수 도구는 이름이 `web_search`여도 그대로 전달됩니다. GPT 또는 Grok으로 웹을 검색하려면 [`POST /v1/responses`](/ko/api-reference/endpoint/responses)에서 `"tools": [{"type": "web_search"}]`를 사용하세요.
 
+## 출력 한도
+
+대부분의 모델에서 추론은 `max_tokens`와 `max_completion_tokens`에 포함됩니다. 모델이 추론하는 도중에 한도에 도달하면 `content`에 텍스트가 없고 `finish_reason`은 `length`가 되며, 추론에 쓴 토큰은 그대로 출력으로 과금됩니다.
+
+어려운 프롬프트에서는 한도를 32,000 이상으로 설정하고 `"stream": true`를 사용하세요. 요금은 한도가 아니라 모델이 실제로 사용한 토큰에 부과됩니다. 추론을 줄이려면 지원하는 모델에서 `reasoning_effort`를 낮추세요.
+
 ## 긴 작업
 
 긴 추론 같은 긴 작업에는 `"stream": true`를 설정하세요. 스트리밍을 사용하지 않으면 약 2분 후 연결이 시간 초과될 수 있습니다. 스트림이 모델을 기다리는 동안 Capriole AI는 15초마다 SSE `: heartbeat` 주석을 보내며, 스트리밍하는 `google/*` 요청은 첫 토큰을 최대 20분까지 기다릴 수 있습니다. 모델이 60초 안에 응답하지 않으면 200 응답이 이미 시작된 상태이므로, 이후의 업스트림 오류는 `error` 객체가 담긴 마지막 SSE 이벤트 하나로 전달됩니다.

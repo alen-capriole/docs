@@ -37,6 +37,12 @@ Web search adds the retrieved search results to the request's input tokens, so a
 
 `POST /v1/chat/completions` does not provide web search.
 
+## Output limits
+
+On GPT models, reasoning counts toward `max_output_tokens`. If the model reaches the limit while it is still reasoning, the response has no output text, `status` is `incomplete`, and the reasoning is still billed as output.
+
+For hard prompts, set `max_output_tokens` to at least 32,000 and use `"stream": true`. You pay for the tokens the model uses, not for the limit. For less reasoning, lower `reasoning.effort`.
+
 ## Long tasks
 
 For long tasks such as web search or long reasoning, set `"stream": true`. Without streaming, the connection can time out after about 2 minutes.

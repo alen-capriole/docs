@@ -37,6 +37,12 @@ curl https://api.caprioletech.com/v1/responses \
 
 `POST /v1/chat/completions`는 웹 검색을 제공하지 않습니다.
 
+## 출력 한도
+
+GPT 모델에서 추론은 `max_output_tokens`에 포함됩니다. 모델이 추론하는 도중에 한도에 도달하면 출력 텍스트가 없고 `status`는 `incomplete`가 되며, 추론에 쓴 토큰은 그대로 출력으로 과금됩니다.
+
+어려운 프롬프트에서는 `max_output_tokens`를 32,000 이상으로 설정하고 `"stream": true`를 사용하세요. 요금은 한도가 아니라 모델이 실제로 사용한 토큰에 부과됩니다. 추론을 줄이려면 `reasoning.effort`를 낮추세요.
+
 ## 긴 작업
 
 웹 검색이나 긴 추론 같은 긴 작업에는 `"stream": true`를 설정하세요. 스트리밍을 사용하지 않으면 약 2분 후 연결이 시간 초과될 수 있습니다.

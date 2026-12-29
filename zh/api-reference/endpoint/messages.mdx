@@ -11,3 +11,11 @@ openapi: "api-reference/openapi.json POST /v1/messages"
 `POST /v1/messages` 接受 `claude-latest`、`claude-fable-5-2`、`claude-fable-5-1`、`claude-fable-5`、`claude-opus-5-6`、`claude-opus-5-5`、`claude-opus-5`、`claude-opus-4-8`、`claude-opus-4-7`、`claude-opus-4-6`、`claude-sonnet-5-6` 和 `claude-sonnet-4-6`。使用 `claude-latest` 可以在不修改配置的情况下选择 Fable 5.2。
 
 `POST /v1/messages/count_tokens` 接受相同的 Claude 模型 ID，用于执行 Anthropic 兼容的 Token 计数检查。它会返回所选 Claude 模型的输入 Token 数，或返回错误。
+
+## 输出上限
+
+Claude 的思考计入 `max_tokens`。如果 Claude 还在思考时就到了上限，返回内容里没有文本块，`stop_reason` 为 `max_tokens`，思考部分仍按输出计费。`usage.output_tokens_details.thinking_tokens` 显示思考用了多少 token。
+
+较难的提示词请把 `max_tokens` 至少设为 32,000，并使用 `"stream": true`；不使用流式传输时，连接可能在约 2 分钟后超时。费用按 Claude 实际使用的 token 计算，不按上限计算。想减少思考，可把 `output_config.effort` 设为 `low`。Fable 系列、Opus 5.6、Opus 5.5 和 Sonnet 5.6 无法关闭思考。
+
+`thinking` 块可能排在文本前面，所以请读取 `type` 为 `text` 的块，不要直接读第一个块。

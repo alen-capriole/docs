@@ -37,6 +37,12 @@ curl https://api.caprioletech.com/v1/responses \
 
 `POST /v1/chat/completions` はウェブ検索を提供しません。
 
+## 出力の上限
+
+GPT モデルでは、推論は `max_output_tokens` に含まれます。推論の途中で上限に達すると、出力テキストがなく、`status` は `incomplete` になり、推論の分は出力として課金されます。
+
+難しいプロンプトでは、`max_output_tokens` を 32,000 以上にし、`"stream": true` を使ってください。料金は上限ではなく、モデルが実際に使ったトークンにかかります。推論を減らすには、`reasoning.effort` を下げてください。
+
 ## 長時間のタスク
 
 ウェブ検索や長い推論などの長時間タスクでは `"stream": true` を設定してください。ストリーミングを使わない場合、約 2 分で接続がタイムアウトすることがあります。

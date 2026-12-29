@@ -37,6 +37,12 @@ curl https://api.caprioletech.com/v1/responses \
 
 `POST /v1/chat/completions` 不提供网页搜索。
 
+## 输出上限
+
+在 GPT 模型上，推理计入 `max_output_tokens`。如果模型还在推理时就到了上限，返回内容里没有输出文字，`status` 为 `incomplete`，推理部分仍按输出计费。
+
+较难的提示词请把 `max_output_tokens` 至少设为 32,000，并使用 `"stream": true`。费用按模型实际使用的 token 计算，不按上限计算。想减少推理，可调低 `reasoning.effort`。
+
 ## 长任务
 
 网页搜索、长时间推理等长任务请设置 `"stream": true`。不使用流式传输时，连接可能在约 2 分钟后超时。
